@@ -2864,3 +2864,6 @@
 
 ## Archived 2026-11-27 (keep=12 days=0 require_done=False)
 - [2026-11-25T08:34:30Z] [dd-MBB rev6' 25/11] XONG job Taylor_20261125_082754: 8881d7289 (wt-dd-mbb-agm-20261125) tâm 17.925 (k 11,59% gồm quỹ khác), E17 18.059 — CHỜ Mike ghi sổ+merge; CAR 30/09 gốc còn mở
+
+## Archived 2026-11-27 (keep=12 days=0 require_done=False)
+- [2026-11-25T10:43:16Z] ĐANG DỞ: job Taylor_20261125_104308 dcf-vn-behavioral (plan + pilot tâm hành vi) | NEXT: kiểm kê dữ liệu, đọc REPORT 20261125c
