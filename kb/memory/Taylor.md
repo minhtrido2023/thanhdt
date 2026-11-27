@@ -15,7 +15,6 @@
   không nuôi riêng trong file này.
 - Quá 12 entry thì phần cũ tự sang `kb/memory/archive/Taylor_history.md` — không mất, không auto-load.
 
-- [2026-11-25T10:55:06Z] [dcf-vn-behavioral 25/11] XONG job Taylor_20261125_104308: 7294cf0d1 nhánh session/Taylor_20261125_104308 (wt-dcf-behav-20261125) — pilot YẾU, tâm hành vi không hơn giá hôm nay về mức; đề xuất bốn ô nội tại × hi52 — CHỜ Mike quant-skeptic 1 vòng + user duyệt G1 hẹp/dừng
 - [2026-11-25T11:50:51Z] [dcf-behav 25/11] XONG job Taylor_20261125_114526: 83d5f99c3 (wt-dcf-behav-20261125) PLAN/PRELOCK sửa theo skeptic + paper_cell_monthly — CHỜ Mike skeptic vòng 2 + duyệt entry registry/cron; blocker: lv_ENS2 cần panel dựng lại hằng tháng; user quyết G1 (dự kiến NO-GO 1)
 - [2026-11-25T11:57:36Z] ĐANG DỞ: job Taylor_20261125_115701 lv_ENS2 incremental (wt-dcf-lvens2-inc-20261125) | NEXT: đo b_panel.py
 - [2026-11-25T12:33:54Z] [lvens2-inc 25/11] XONG job Taylor_20261125_115701: 6eb45da21 (wt-dcf-lvens2-inc-20261125) — v31 khớp vp2 Δ=0, PIT lệch do N_next/route look-ahead của V3.1 — CHỜ Mike/user: mc strict vs step (skeptic), chỗ đặt snapshot VND, duyệt cron
@@ -27,3 +26,4 @@
 - [2026-11-27T16:26:58Z] CAPIT-Select v2: P0+P1 IS XONG 27/11 (agents/Taylor/research/capit_select_v2_20261127/REPORT_P0_P1.md). ĐANG CHỜ user duyệt PREREG_P2_DRAFT.md (3 câu mục 7). NEXT: khoá md5 PREREG → viết p2 OOS Tầng A + bản sao pt_v23 Tầng B. OOS 2021-2026 CHƯA được tính.
 - [2026-11-27T18:05:13Z] CAPIT-Select v2 P2 XONG 27/11: C1+C2T PARTIAL, C2/C2V NO-GO (agents/Taylor/research/capit_select_v2_20261127/REPORT_P2.md). ĐANG CHỜ quant-skeptic verdict. NEXT: báo user verdict; nếu CONFIRMED → user chọn wire C1 (cutover sau khi đợt CAPIT-2026-11-26 đóng) + paper-track C2T.
 - [2026-11-27T18:18:10Z] CAPIT-Select v2: quant-skeptic NEEDS_CHANGES 27/11 — C1 tăng giải ngân CAPIT 13-85%, OOS sleeve lãi ít hơn trên nhiều vốn hơn; KHÔNG wire. Chờ user duyệt 5 re-run (REPORT_P2.md mục ⚠️).
+- [2026-11-27T22:06:05Z] [annualize 28/11] DRI P2 đã đổi theo lịch (chưa commit, cổng/hạng không đổi); --scan còn đỏ vì capitsel engine copy — CHỜ Mike/user chọn A/B/C (question annualization-basis-capitsel-engine-copy-20261128), chưa đóng Wags/selfcheck-red
