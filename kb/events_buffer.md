@@ -890,3 +890,6 @@
 
 ## Consolidation 2026-11-27T17:35:02Z
 - [2026-11-27T17:34:27Z] Mike/heartbeat — Mike_20261127_173414: {"status": "in_progress", "note": "retro step3: apply Wags gaps"}
+
+## Consolidation 2026-11-27T17:35:15Z
+- [2026-11-27T17:35:05Z] Mike/finding — daily-retro-final-2026-11-27: {"entry": "kb/incidents/retro/retro-2026-11-27.md", "incidents": 8, "patterns": 2, "verify": "Wags GAPS FOUND, da sua", "open": ["backup mike fail 2 dem", "cron vn_realestate", "16 CSV thieu", "bao gia vi the sau plan", "claude auth het han 03-06/12"]}
