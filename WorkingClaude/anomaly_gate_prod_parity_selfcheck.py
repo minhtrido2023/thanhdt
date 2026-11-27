@@ -21,7 +21,7 @@ W = r"/home/trido/thanhdt/WorkingClaude"
 sys.path.insert(0, W)
 PROJECT = "lithe-record-440915-m9"
 
-from anomaly_gate import anomaly_excluded as shared
+from anomaly_gate import anomaly_excluded as shared, anomaly_skipped
 
 # --- bản inline production PRE-PATCH, ghim vào 1 git rev bất biến (commit 569bdca, ngay
 # trước khi golive_recommend_v23.py được sửa thành delegate sang anomaly_gate.py) — KHÔNG
@@ -57,9 +57,30 @@ flags = json.load(open(os.path.join(W, "data", "anomaly_flags.json"), encoding="
 # anomaly_excluded(), file NÀY không được re-run cùng lúc).
 print(f"cờ hiện có: { {t: f['last_alert'] for t, f in flags.items() if not t.startswith('_')} }")
 
-diffs, n_active, n_empty = [], 0, 0
+# Từ 2026-11-27 (user duyệt) bản dùng chung CỐ Ý bỏ qua cờ người dùng duyệt gỡ + cờ giá giả đã
+# rút; bản ghim pre-patch không biết 2 cơ chế này. Parity đúng: shared == prod − skipped, VÀ mỗi mã
+# skipped phải có chỗ dựa đọc THẲNG từ file (không tin lời module đang bị kiểm).
+cp = os.path.join(W, "data", "anomaly_clearances.json")
+clear_rows = json.load(open(cp, encoding="utf-8"))["clearances"] if os.path.exists(cp) else []
+
+
+def backed(t, d):
+    r = flags[t].get("retracted")
+    if isinstance(r, dict) and str(r.get("on", "9999")) <= d:
+        return True
+    return any(c.get("ticker") == t and c.get("flag_date") == flags[t]["last_alert"]
+               and c.get("decided_by") == "user" and str(c.get("decided_on", "9999")) <= d
+               for c in clear_rows)
+
+
+diffs, n_active, n_empty, n_skip = [], 0, 0, 0
 for d in days:
-    a, b = prod(d), shared(d)
+    a, b, sk = prod(d), shared(d), set(anomaly_skipped(d))
+    unbacked = sorted(t for t in sk if not backed(t, d))
+    if unbacked:
+        diffs.append((d, "skipped KHÔNG có chỗ dựa trong file", unbacked))
+    n_skip += bool(sk)
+    a = a - sk
     if a != b:
         diffs.append((d, sorted(a), sorted(b)))
     (n_active := n_active + 1) if a else (n_empty := n_empty + 1)
@@ -67,6 +88,7 @@ for d in days:
 print(f"\nso sánh {len(days)} phiên ({days[0]} → {days[-1]})")
 print(f"  ngày CÓ cờ active : {n_active}")
 print(f"  ngày KHÔNG cờ     : {n_empty}")
+print(f"  ngày có cờ bỏ qua : {n_skip}")
 print(f"  diff              : {len(diffs)}")
 for d in diffs:
     print("   ", d)
