@@ -5,7 +5,7 @@ owner: Mike
 status: active
 updated: 2026-11-27
 format: OKF — 1 sự cố = 1 file, index tự đồng bộ bởi bin/incidents_index_sync.py
-entries: 254 file (115 sự cố + 138 RETRO + 1 mục open-items chung)
+entries: 255 file (116 sự cố + 138 RETRO + 1 mục open-items chung)
 ---
 
 # Incidents — Mike fleet
@@ -41,6 +41,7 @@ python3 mike/bin/incidents_index_sync.py --check   # --fix để tự đồng b�
 
 | Ngày | Sự cố | status |
 |---|---|---|
+| 2026-11-28 | [2026-11-28 — `cron_health_check.py`: ack 22/11 che lỗi TÁI DIỄN (fleet backup FAIL 27+28/11 ICT, kb_nightly 27/11) — báo \"0 cần chú ý\"](2026-11/2026-11-28-cron-health-ack-masked-recurrence.md) | fixed |
 | 2026-11-21 | [2026-11-21 — `fleet_backup.sh`: commit mike-fleet bị discord-id-gate chặn 2 đêm (19+20/11), log vẫn có dòng \"✅ Backup pushed\"](2026-11/2026-11-21-fleet-backup-blocked-discord-id-gate-2-nights.md) | fixed |
 | 2026-11-14 | [2026-11-14 — `production_manifest_selfcheck.sh` FAIL giả dưới cron/headless: file chỉ có gốc systemd bị coi \"rời production\"](2026-11/2026-11-14-production-manifest-selfcheck-dbus-false-drift.md) | logged |
 | 2026-11-14 | [2026-11-14 — `cron_health_check.py` resolve log tương đối theo CWD của chính nó ⇒ 10 job báo LOG_MISSING giả VÀ không bao giờ được quét lỗi](2026-11/2026-11-14-cron-health-check-relative-log-path-blindspot.md) | logged |
