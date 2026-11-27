@@ -69,6 +69,13 @@ Fix: cộng tín dụng JIT theo tỉ lệ nhu cầu từng nhóm gói vay, ch�
 priority mọi lệnh mua, commit `087a3d0`. Cả 2 quant-skeptic CONFIRMED. ⚠️ 2 dispatch (Mafee+Taylor)
 sửa CÙNG file trong 1 phút không cách ly — lần sau tách file/chạy tuần tự khi trùng.
 
+## Cổng lệnh MUA trong `bot_execute.py` (LIVE) — lệnh bị loại là ĐÚNG THIẾT KẾ, không tự chèn lại
+- Cổng cờ DD (từ 03/11/2026): mã RED_FLAG/quality_flag≠OK bị loại; miễn book PARK; DISCRETIONARY*
+  chỉ cảnh báo. `kb/projects/dd-flag-rules-20261102.md`.
+- Cổng LAG (từ 09/11/2026, `filter_lag_dd_zone_orders`): mua LAG cần DD còn hiệu lực và giá ≤
+  min(tâm, đỉnh vùng); fail-closed. `kb/projects/lag-dd-zone-gate-20261109.md`.
+- Lệnh BÁN không bao giờ bị hai cổng này chặn.
+
 ## excluded_tickers — enforcement
 `trading_bot.plan.filter_excluded_tickers()`, gọi NGAY sau `load_plan()` trong `bot_execute.py`
 — áp dụng bất kể plan generator có nhớ loại trừ hay không. Đọc từ

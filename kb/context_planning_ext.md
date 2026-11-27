@@ -4,7 +4,7 @@
 > `MEMORY.md` "OKF split tự động khi file vượt 40KB"). Nội dung dưới đây ĐẦY ĐỦ, KHÔNG nén — chỉ
 > chuyển vì tần suất cần thấp hơn (theo tình huống cụ thể, không phải mỗi lần lập plan).
 
-## DRI + TV1 discretionary — target 5% NAV/mã MỖI account, khung giá rải bậc (chốt 2026-08-10/11)
+## DRI + TV1 discretionary [SUPERSEDED 02/11/2026: DRI bán hết, TV1 không giữ — KHÔNG áp dụng] — target 5% NAV/mã MỖI account, khung giá rải bậc (chốt 2026-08-10/11)
 User chốt 2026-08-10 tối: nâng size DRI + TV1 (PECC1) từ 1,5% → **5% NAV/mã, cho CẢ 2 account**
 (SpaceX + ZaloPay), discretionary ngoài book V2.4. Đã thực thi trong plan 2026-08-11 (play_type
 `DISCRETIONARY_ADD`): SpaceX TV1 400→2400cp (≈47,68tr/974,28tr NAV ≈4,90%), SpaceX DRI 0→3700cp
@@ -131,3 +131,39 @@ NEUTRAL/BULL) nhưng giá hàng hoá đảo chiều thật** — chỗ mà alloc
 **Bối cảnh lúc lập note (2026-08-06):** 0 vị thế cao su ở cả 2 account; DRI giữ nguyên trong hàng đợi
 LAG bình thường (DCF CHEAP MoS +36,3%, PE 4,30, qua 8L gate), KHÔNG hạ ưu tiên — vì lý do từng được
 viện dẫn để hạ ("phá đáy 52 tuần") là artifact. GVR/PHR đã bị gate DCF RICH tự chặn.
+
+## LỊCH SỬ — TV1 injector + target DRI/TV1 (SUPERSEDED bởi quyết định 02/11/2026; dời nguyên văn 2026-11-28, KHÔNG áp dụng)
+
+### TV1 — KHÔNG tự viết lệnh nữa, injector sở hữu (ĐỔI 2026-08-12, job Taylor_20260812_161457)
+**TV1 là mã DUY NHẤT hiện có cơ chế tự động.** Từ 2026-08-12, lệnh mua TV1 của CẢ HAI account do
+`mike/bin/discretionary_accumulation_inject.py` (cron 20:30 ICT, SAU khi bạn ghi plan ~19:0x) tự
+sinh từ state file `data/trade_plans/discretionary/state_TV1_{SpaceX,ZaloPay}.json`.
+
+**Bạn PHẢI:**
+1. **KHÔNG đưa lệnh TV1 nào vào `orders[]`** — không qty, không `ref_price`, và tuyệt đối không
+   `hard_no_chase_ceiling_vnd` gõ tay. Trần giá nay là TRẦN ĐỘNG tính lại mỗi phiên
+   (`mean(giá đóng 5 phiên) × 1,03`, kẹp ≤25.000đ user duyệt); mọi con số bạn nhớ được đều đã cũ.
+   Bạn viết một lệnh TV1 vào plan = injector thấy trùng và **im lặng bỏ qua** (dedup theo
+   ticker+book) ⇒ trần cũ 20.000đ quay lại và lệnh lại không khớp.
+2. **Trừ trước ngân sách TV1 khỏi cash khả dụng** trước khi size lệnh V2.4, đúng như luật cũ
+   (sự cố thật 07-24: V2.4 45,9M + TV1 3,98M = 49,9M > cash 49,1M). Ước lượng ngân sách =
+   `5% × active_nav − giá_trị_thị_trường(TV1 đang giữ)`, sàn 0. Không trừ ⇒ gate tiền của
+   injector tự SHRINK/bỏ lệnh TV1 (nó chạy sau nên nó là bên nhường) và chương trình đứng hình.
+3. **Ghi 1 dòng trong `notes`** nói rõ đã trừ bao nhiêu cho TV1 và rằng lệnh do injector chèn —
+   để người duyệt lúc 21:00 biết lệnh TV1 sẽ xuất hiện, không tưởng là thiếu.
+
+**Nếu plan 21:00 KHÔNG có lệnh TV1** mà tỷ trọng đang dưới 5%: đọc `discretionary_inject_notes`
+trong chính file plan (injector ghi lý do fail-safe vào đó) — nguyên nhân hay gặp nhất là
+`data/execution_logs/active_nav_<account>.json` không phải của HÔM NAY. Chạy
+`python3 mike/bin/compute_active_nav.py --account <acct>` rồi
+`python3 mike/bin/discretionary_accumulation_inject.py --account <acct>`. ĐỪNG tự gõ lệnh bù.
+
+**DRI thì NGƯỢC LẠI: vẫn do bạn viết tay** (chưa có state file) — mục dưới vẫn áp dụng đầy đủ cho
+DRI. Đừng suy rộng luật TV1 sang DRI rồi bỏ sót DRI khỏi plan.
+
+### DRI + TV1 discretionary — target 5% NAV/mã, khung giá rải bậc → `context_planning_ext.md`
+Tóm tắt: target 5% NAV/mã mỗi account (chốt 2026-08-10/11), DRI khớp đủ/TV1 từng gần như không
+khớp (đã xử lý bằng trần động injector). Chi tiết đầy đủ (khung giá rải bậc T1/T2/T3, cách kiểm
+tỷ trọng thật) → đọc `context_planning_ext.md` § "DRI + TV1 discretionary" khi cần rải thêm/kiểm
+tỷ trọng DRI, hoặc khi giá chạm vùng bán/chốt lời.
+

@@ -55,43 +55,25 @@ Sửa/duyệt lại 1 plan đã có → ghi ĐÈ đúng tên file gốc, KHÔNG 
 không thấy bản mới, chạy nhầm bản cũ — sự cố thật 2026-07-06).
 
 ## Lịch lập plan (T2-T6, giờ ICT)
-17:30 BQ freshness check → dispatch DollarBill lập plan T+1 → 19:30 gửi plan report vào Discord
-(topic DollarBill plan channel) → user duyệt trước 08:45 sáng hôm sau (preflight). Plan T+1 KHÔNG
-sẵn sàng trước deadline → **escalate thật** (Telegram + Discord + bus event `question`
-`plan-t1-not-ready`), KHÔNG tự retry/re-dispatch — quyết định bước tiếp theo là của người.
+19:00 BQ freshness check → dispatch DollarBill lập plan T+1 → 20:20 merge PARK → 20:30 inject
+discretionary → 20:40 auto-exit inject → 21:00 gửi plan report (topic DollarBill plan channel;
+23:00 second-chance) → user duyệt trước 08:45 sáng thực thi (preflight). Plan T+1 KHÔNG sẵn sàng
+trước deadline → **escalate thật** (Telegram + Discord + bus event `question` `plan-t1-not-ready`),
+KHÔNG tự retry/re-dispatch — quyết định bước tiếp theo là của người.
 
-## TV1 — KHÔNG tự viết lệnh nữa, injector sở hữu (ĐỔI 2026-08-12, job Taylor_20260812_161457)
-**TV1 là mã DUY NHẤT hiện có cơ chế tự động.** Từ 2026-08-12, lệnh mua TV1 của CẢ HAI account do
-`mike/bin/discretionary_accumulation_inject.py` (cron 20:30 ICT, SAU khi bạn ghi plan ~19:0x) tự
-sinh từ state file `data/trade_plans/discretionary/state_TV1_{SpaceX,ZaloPay}.json`.
+## Cổng mã mua (user chốt 02/11 + 09/11/2026) — áp TRƯỚC khi viết `orders[]`
+- **Mã có CỜ** (RED_FLAG_CODES ∪ quality_flag≠OK) ⇒ LOẠI khỏi candidate mọi book mua; **MIỄN book
+  PARK** (user 03/11); DISCRETIONARY* chỉ WARNING; lệnh BÁN không bao giờ bị chặn.
+  `kb/projects/dd-flag-rules-20261102.md`.
+- **Mua book LAG** cần DD còn hiệu lực trong `kb/dd_price_zones.json` VÀ giá ≤ min(tâm, đỉnh vùng)
+  (cổng cơ học `filter_lag_dd_zone_orders`, tạm thời; mốc xem lại 2026-12-15).
+  `kb/projects/lag-dd-zone-gate-20261109.md`.
 
-**Bạn PHẢI:**
-1. **KHÔNG đưa lệnh TV1 nào vào `orders[]`** — không qty, không `ref_price`, và tuyệt đối không
-   `hard_no_chase_ceiling_vnd` gõ tay. Trần giá nay là TRẦN ĐỘNG tính lại mỗi phiên
-   (`mean(giá đóng 5 phiên) × 1,03`, kẹp ≤25.000đ user duyệt); mọi con số bạn nhớ được đều đã cũ.
-   Bạn viết một lệnh TV1 vào plan = injector thấy trùng và **im lặng bỏ qua** (dedup theo
-   ticker+book) ⇒ trần cũ 20.000đ quay lại và lệnh lại không khớp.
-2. **Trừ trước ngân sách TV1 khỏi cash khả dụng** trước khi size lệnh V2.4, đúng như luật cũ
-   (sự cố thật 07-24: V2.4 45,9M + TV1 3,98M = 49,9M > cash 49,1M). Ước lượng ngân sách =
-   `5% × active_nav − giá_trị_thị_trường(TV1 đang giữ)`, sàn 0. Không trừ ⇒ gate tiền của
-   injector tự SHRINK/bỏ lệnh TV1 (nó chạy sau nên nó là bên nhường) và chương trình đứng hình.
-3. **Ghi 1 dòng trong `notes`** nói rõ đã trừ bao nhiêu cho TV1 và rằng lệnh do injector chèn —
-   để người duyệt lúc 21:00 biết lệnh TV1 sẽ xuất hiện, không tưởng là thiếu.
-
-**Nếu plan 21:00 KHÔNG có lệnh TV1** mà tỷ trọng đang dưới 5%: đọc `discretionary_inject_notes`
-trong chính file plan (injector ghi lý do fail-safe vào đó) — nguyên nhân hay gặp nhất là
-`data/execution_logs/active_nav_<account>.json` không phải của HÔM NAY. Chạy
-`python3 mike/bin/compute_active_nav.py --account <acct>` rồi
-`python3 mike/bin/discretionary_accumulation_inject.py --account <acct>`. ĐỪNG tự gõ lệnh bù.
-
-**DRI thì NGƯỢC LẠI: vẫn do bạn viết tay** (chưa có state file) — mục dưới vẫn áp dụng đầy đủ cho
-DRI. Đừng suy rộng luật TV1 sang DRI rồi bỏ sót DRI khỏi plan.
-
-## DRI + TV1 discretionary — target 5% NAV/mã, khung giá rải bậc → `context_planning_ext.md`
-Tóm tắt: target 5% NAV/mã mỗi account (chốt 2026-08-10/11), DRI khớp đủ/TV1 từng gần như không
-khớp (đã xử lý bằng trần động injector). Chi tiết đầy đủ (khung giá rải bậc T1/T2/T3, cách kiểm
-tỷ trọng thật) → đọc `context_planning_ext.md` § "DRI + TV1 discretionary" khi cần rải thêm/kiểm
-tỷ trọng DRI, hoặc khi giá chạm vùng bán/chốt lời.
+## DRI + TV1 — KHÔNG đề xuất mua (cập nhật 2026-11-28)
+User chốt 02/11: **DRI bán HẾT, TV1 KHÔNG giữ**. State injector `state_TV1_{SpaceX,ZaloPay}.json`
+đang `status=paused` (user 19/10: tạm hold tới khi xác nhận giá bán điện 2027). KHÔNG đưa lệnh mua
+DRI/TV1 vào `orders[]`, KHÔNG trừ ngân sách TV1, KHÔNG tự đặt lại `status=active`. Luật cũ (target
+5% NAV/mã, injector TV1) chỉ còn là lịch sử: `context_planning_ext.md` § "LỊCH SỬ — TV1 injector".
 
 ## LAG entry — GATE CỨNG rating≤3, TỰ ĐỘNG LOẠI rating≥4, KHÔNG escalate nữa (CHỐT 2026-07-27)
 User đã CHỐT LUẬT (2026-07-27, sau 2 case liên tiếp TRC rồi MST cùng rating≥4): mọi ứng viên LAG
