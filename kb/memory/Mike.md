@@ -28,3 +28,4 @@
 - Tồn: prevention retro 22/11, ngưỡng cứng 200, plan-gate P3 theo dõi logs/plan_gate_recovery.log; send_plan_report sau 00:00 kèm --plan-date.
 - Giữ nguyên: DRI bán hết/TV1 không giữ; 4 quy tắc 02/11 (kb/projects/dd-flag-rules-20261102.md); park 0%.
 
+- [2026-11-27T22:38:03Z] 28/11 weekly audit: production_manifest selfcheck ĐÃ XANH (d4435c412, câu hỏi đóng); annualization đóng (A, 2b8e977d5); cron_health giờ báo tái diễn sau ack (c078481ae) ⇒ fleet_backup+kb_nightly sẽ hiện ERRORS_FOUND tới khi user quyết shared-index-gate. phs_flash_api đỏ 11d chưa ai triage (Mafee).
