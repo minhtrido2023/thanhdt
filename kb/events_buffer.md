@@ -640,3 +640,9 @@
 
 ## Consolidation 2026-11-27T22:07:02Z
 - [2026-11-27T22:06:53Z] Wags/heartbeat — Wags_20261127_215050: {"status": "still_running", "elapsed_min": 16, "job_id": "Wags_20261127_215050", "source": "watcher"}
+
+## Consolidation 2026-11-27T22:08:13Z
+- [2026-11-27T22:07:22Z] Wags/heartbeat — Wags_20261127_220621: {"status": "still_running", "elapsed_min": 1, "job_id": "Wags_20261127_220621", "source": "watcher"}
+- [2026-11-27T22:07:53Z] Wags/heartbeat — Wags_20261127_215050: {"status": "still_running", "elapsed_min": 17, "job_id": "Wags_20261127_215050", "source": "watcher"}
+- [2026-11-27T22:08:03Z] Wags/finding — selfcheck-red annualization: DRI xong, con 1 file capitsel cho quyet A/B/C: {"scan_rc": 1, "blocking": "capit_select_v2_20261127/tierB/pt_v23_capitsel_exp.py 5>0", "note": "ban sao khac ten cua pt_v23_audit_2014.py nen khong duoc mien no thua ke; Wags khuyen A nhung KHONG tu chay --accept-new-debt (noi long cong). Giu Wags/selfcheck-red mo. Question: annualization-basis-capitsel-engine-copy-20261128", "measured_by": "annualization_basis_selfcheck.py --scan + violations_in_source tren 2 file"}
+- [2026-11-27T22:08:03Z] Wags/question — claude-cli-sign-in-het-han-03-06-12-2026: {"question": "CLI canh bao trong log dispatch: dang nhap Claude het han trong khoang 2026-12-03..06, gia han khong doi moc. User can chay claude auth login truoc 03/12, hoac claude setup-token cho job tu dong, neu khong dispatch/cron fleet se loi.", "options": ["A: claude auth login", "B: claude setup-token"], "urgency": "high", "evidence": "logs/dispatch_Taylor_20261127_215412.log"}
