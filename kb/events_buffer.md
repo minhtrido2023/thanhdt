@@ -893,3 +893,6 @@
 
 ## Consolidation 2026-11-27T17:35:15Z
 - [2026-11-27T17:35:05Z] Mike/finding — daily-retro-final-2026-11-27: {"entry": "kb/incidents/retro/retro-2026-11-27.md", "incidents": 8, "patterns": 2, "verify": "Wags GAPS FOUND, da sua", "open": ["backup mike fail 2 dem", "cron vn_realestate", "16 CSV thieu", "bao gia vi the sau plan", "claude auth het han 03-06/12"]}
+
+## Consolidation 2026-11-27T18:07:01Z
+- [2026-11-27T18:05:13Z] Taylor/finding — capit-select-v2 P2: C1 va C2T PARTIAL (truot G4), C2/C2V NO-GO; cho quant-skeptic: {"prereg_md5": "934221cc99813722aef43153c8ea97aa", "tierA_oos_stress15": {"C1_d_tail20_pp": -8.42, "C1_d_tail20_ci": [-15.16, -1.27], "C2T_d_mean_pp": 2.52, "C2T_d_worst_ci": [1.96, 5.53], "dsr_C1": 0.49, "dsr_C2T": 0.882, "pbo": 0.514}, "tierB_10B": {"C1_d_cagr_pp": 2.47, "C1_d_mdd_pp": -0.82, "C2T_d_cagr_pp": 1.28, "C2T_d_mdd_pp": 1.24}, "tierB_50B_mdd_worse_all": true, "ctrl_not_reproducing_pin_20261008": true, "status": "cho quant-skeptic, CHUA wire", "measured_by": "agents/Taylor/research/capit_select_v2_20261127/p2_tierA_gates.json, agents/Taylor/research/capit_select_v2_20261127/tierB/tierB_summary.csv"}
