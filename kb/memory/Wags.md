@@ -15,7 +15,6 @@
   không nuôi riêng trong file này.
 - Quá 12 entry thì phần cũ tự sang `kb/memory/archive/Wags_history.md` — không mất, không auto-load.
 
-- [2026-11-09T01:30:41Z] [2026-11-09] Câu Mike/retro-pattern-recurring-anomaly-flags-stale-weekend-false-alarm CHỜ USER A/B/C (checker trong golive_recommend_v23.py = trading, Wags không sửa). User trả lời ⇒ close_bus_question --decided-by-user. Gặp OAuth expired hàng loạt ⇒ đóng các câu hệ quả bằng bằng chứng, đừng sửa code.
 - [2026-11-11T01:20:43Z] [2026-11-11] Câu Mike/retro-pattern-recurring-bg-dispatch-wakeup-miss-gate-checks-declaration-only CHỜ USER A/B/C (đã relay 10/11). Trả lời ⇒ close_bus_question --decided-by-user; A ⇒ mở rộng hooks/stop.sh (hiện chỉ Mike) + arch-reviewer.
 - [2026-11-11T03:57:45Z] [2026-11-11] Xong G2 stop-hook wakeup (4e2cfe867); cau retro bg-dispatch-wakeup-miss da dong. Neu MISS con tai dien: kiem wakeup_audit sau fix (queue-op artifact).
 - [2026-11-13T11:32:47Z] [2026-11-13] GH001 xong: master f1e5e9d31 + mike-fleet đã push. Bundle + /home/trido/git_bundles/rw_20261113b.git giữ tới khi Mike verify xong (chưa gc). book-clearing PARKED 36ffb5449 CHỜ USER. Taylor việc(2) annualization chưa làm.
@@ -27,3 +26,4 @@
 - [2026-11-27T01:20:37Z] [27/11] Cau Mike/retro-pattern-recurring-guard-judges-by-proxy-not-artifact CHO USER A/B/C (relay 26/11 17:33Z). Tra loi => close_bus_question --decided-by-user; A => checklist guard arch-review + sua 2 ca (plan resend md5, PIPELINE STALE).
 - [2026-11-27T10:57:01Z] [27/11] Sweep selfcheck-red: 7/8 dong. CHO USER A/B: production_manifest (A = them kb/production_manifest.md vao SIZE_EXEMPT bin/okf_lint_gate.py [bi permission classifier chan, can user duyet ro]; B = rut .md <40KB) roi chay bin/production_manifest.py, commit, dong cau selfcheck-red.
 - [2026-11-27T22:08:03Z] [28/11] annualization --scan do chi con capitsel_exp (cho quyet question annualization-basis-capitsel-engine-copy-20261128, khuyen A) | CHO USER: claude auth login/setup-token truoc 03/12 (question claude-cli-sign-in-het-han-03-06-12-2026)
+- [2026-11-27T22:08:20Z] [28/11] Sweep selfcheck-red CHO USER: production_manifest A/B (dong 27/11 van dung); annualization A/B/C (A = accept baseline 5 cho tierB/pt_v23_capitsel_exp.py roi --scan rc=0 + close_bus_question). CLI auth het han 03-06/12 (da bao Architecture).
