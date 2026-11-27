@@ -29,6 +29,10 @@ REQUIRED_KEYS = ("kind", "owner", "status", "updated")
 SIZE_EXEMPT = {
     "kb/context_pack.md",
     "kb/events_buffer.md",
+    # Sinh tự động bởi bin/production_manifest.py (header: "không sửa file này"), không nạp vào
+    # context mặc định; chặn size ở đây khoá luôn việc tái sinh ⇒ production_manifest_selfcheck đỏ
+    # 6 ngày (22-28/11). Weekly ops audit 2026-11-28, job Mike_20261127_222246.
+    "kb/production_manifest.md",
 }
 
 SIZE_EXEMPT_PREFIXES = (
