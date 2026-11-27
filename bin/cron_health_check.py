@@ -130,12 +130,52 @@ def cadence_bucket(schedule):
         # cả T7/CN (rà 2026-11-22: 5 job). 3,5 ngày phủ T6 cuối phiên → T2 trước giờ chạy.
         if dow != "*":
             return "frequent_wd", int(3.5 * 86400)
+        # Job tần suất cao có giới hạn khung giờ trong ngày (vd `*/15 1-15 * * *`, nghỉ đêm >9h):
+        # ngưỡng 2h báo STALE giả mỗi sáng trước khi khung giờ mở lại.
+        if hour != "*":
+            return "frequent_window", 18 * 3600
         return "frequent", 2 * 3600
     if dom != "*" or month != "*":
         return "monthly", 33 * 86400
     if dow != "*":
         return "weekly", 8 * 86400
     return "daily", 3 * 86400  # 3d buffer covers Fri->Mon weekday-only jobs
+
+
+def extract_script(cmd):
+    """Trích tên script thực thi từ lệnh cron, bỏ qua `wc_env.sh` và pattern `[b]ot_execute`."""
+    cmd_body = re.split(r">>", cmd)[0]
+    found = []
+    for m in re.finditer(r"([^\s\"';&|]+\.(?:sh|py))\b", cmd_body):
+        tok = m.group(1)
+        if tok.startswith("[") or "[b]ot_execute" in tok:
+            continue
+        if os.path.basename(tok) == "wc_env.sh":
+            continue
+        found.append(tok)
+    if len(found) >= 2:
+        return f"{found[0]} -> {found[-1]}"
+    if found:
+        return found[0]
+    return cmd_body.strip()[:60]
+
+
+INTERNAL_LOG_MAP = {
+    "papertrade_daily.sh": "/home/trido/thanhdt/WorkingClaude/data/papertrade_run_*.log",
+    "pt_8l_daily.sh": "/home/trido/thanhdt/WorkingClaude/data/pt_8l_daily_*.log",
+    "telegram_run_daily.sh": "/home/trido/thanhdt/WorkingClaude/telegram_run_*.log",
+    "daily_refresh_v34b_linux.sh": "/home/trido/thanhdt/WorkingClaude/data/refresh_v34b_linux_*.log",
+    "auto_update_commodity_wb.sh": "/home/trido/thanhdt/WorkingClaude/data/auto_update_commodity_wb_*.log",
+    "rubber_weekly.sh": "/home/trido/thanhdt/WorkingClaude/data/rubber_weekly_*.log",
+    "update_shares_live.sh": "/home/trido/thanhdt/WorkingClaude/data/shares_scan_*.log",
+    "fetch_new_listings_daily.sh": "/home/trido/thanhdt/WorkingClaude/mike/logs/new_listings.log",
+    "refresh_deposit_rate_vn.sh": "/home/trido/thanhdt/WorkingClaude/data/refresh_deposit_rate_vn_*.log",
+    "paper_late_feeds.sh": "/home/trido/thanhdt/WorkingClaude/data/paper_late_feeds_*.log",
+    "bq_monthly_pin.sh": "/home/trido/thanhdt/WorkingClaude/mike/logs/bq_monthly_pin.log",
+    "fleet_housekeeping.sh": "/home/trido/thanhdt/WorkingClaude/mike/logs/fleet_housekeeping.log",
+    "refresh_deposit_cctg_weekly.sh": "/home/trido/thanhdt/WorkingClaude/data/refresh_deposit_cctg_weekly_*.log",
+    "ai_momentum_cron.sh": "/home/trido/thanhdt/WorkingClaude/mike/logs/ai_momentum/cron.log",
+}
 
 
 def extract_log_target(cmd):
@@ -147,27 +187,41 @@ def extract_log_target(cmd):
     return m.group(1)
 
 
-def resolve_log_paths(path):
-    if "$(date" in path or "%Y" in path:
-        # dynamic filename (e.g. run_bot_SpaceX_$(date +%Y-%m-%d).log) -> glob the stem
-        stem = re.split(r"\$\(", path)[0]
-        pattern = stem + "*"
-        matches = sorted(glob.glob(pattern), key=os.path.getmtime, reverse=True)
-        return matches[:1]
-    return [path] if os.path.exists(path) else []
+def resolve_log_paths(path, script=""):
+    cands = []
+    if path:
+        if "$(date" in path or "%Y" in path:
+            # dynamic filename (e.g. run_bot_SpaceX_$(date +%Y-%m-%d).log) -> glob the stem
+            stem = re.split(r"\$\(", path)[0]
+            cands.extend(glob.glob(stem + "*"))
+        elif os.path.exists(path):
+            cands.append(path)
+    if script:
+        parts = [os.path.basename(p.strip()) for p in script.split("->")]
+        for k, pat in INTERNAL_LOG_MAP.items():
+            if k in parts:
+                cands.extend(glob.glob(pat))
+    uniq = [p for p in dict.fromkeys(cands) if os.path.exists(p)]
+    if not uniq:
+        return []
+    uniq.sort(key=lambda p: (os.path.getsize(p) > 0, os.path.getmtime(p)), reverse=True)
+    return uniq[:1]
 
 
 DATE_RE = re.compile(r"(20\d\d-\d\d-\d\d)")
 RECENT_DAYS = 10  # a hit whose nearest surrounding datestamp is older than this = historical noise
 
 
-def scan_errors(path):
-    """Lỗi gần đây trong đuôi log — cửa sổ DUY NHẤT là RECENT_DAYS (theo datestamp gần nhất)."""
+def scan_errors(path, with_dates=False):
+    """Lỗi gần đây trong đuôi log — cửa sổ DUY NHẤT là RECENT_DAYS (theo datestamp gần nhất).
+    `with_dates=True` ⇒ trả [(dòng, ngày-gần-nhất-của-lần-xuất-hiện-MUỘN-nhất)] để main() biết
+    một ack có đang che một lần TÁI DIỄN sau ngày ack hay không."""
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
             content = f.read()
     except Exception as e:
-        return [f"(không đọc được log: {e})"]
+        msg = f"(không đọc được log: {e})"
+        return [(msg, None)] if with_dates else [msg]
     # only look at the tail — bound cost on multi-MB logs
     tail = content[-200_000:]
     lines = tail.splitlines()
@@ -193,15 +247,17 @@ def scan_errors(path):
             nd = nearest_date(i)
             if nd is not None and nd < cutoff:
                 continue
-            hits.append(line.strip()[:200])
-    # dedup, keep last 5
-    seen = []
-    for h in reversed(hits):
+            hits.append((line.strip()[:200], nd))
+    # dedup, keep last 5 (lần xuất hiện muộn nhất của mỗi dòng giữ ngày của nó)
+    seen, out = [], []
+    for h, nd in reversed(hits):
         if h not in seen:
             seen.append(h)
+            out.append((h, nd))
         if len(seen) >= 5:
             break
-    return list(reversed(seen))
+    out.reverse()
+    return out if with_dates else [h for h, _ in out]
 
 
 ACK_PATH = os.path.join(ROOT, "state", "cron_health_ack.json")
@@ -279,14 +335,17 @@ def find_job_ack(script, errs, acks):
     unacked and still alarming (caught live 2026-08-16: discover.log kept showing the header
     line even after acking its OSError message). Match at job granularity instead: if the
     ack's script matches AND its match_substr appears ANYWHERE among this job's hits, treat
-    the whole batch as one already-triaged incident."""
+    the whole batch as one already-triaged incident. Nhiều ack cùng khớp ⇒ lấy ack MỚI NHẤT
+    (acked_at lớn nhất): một lần triage lại sau tái diễn phải thay được ack cũ hơn."""
+    best = None
     for a in acks:
         if a.get("script") and a["script"] not in script:
             continue
         sub = a.get("match_substr", "")
         if sub and any(sub in e for e in errs):
-            return a
-    return None
+            if best is None or str(a.get("acked_at", "")) > str(best.get("acked_at", "")):
+                best = a
+    return best
 
 
 def main():
@@ -299,8 +358,7 @@ def main():
         if bucket == "reboot":
             continue
         log_target = extract_log_target(j["cmd"])
-        script_m = re.search(r"(/\S+\.(?:sh|py))", j["cmd"])
-        script = script_m.group(1) if script_m else j["cmd"][:60]
+        script = extract_script(j["cmd"])
         if log_target is None:
             q = find_quiet_ok(script, j["schedule"], "", quiet)
             rows.append({
@@ -320,7 +378,7 @@ def main():
             cd_m = re.match(r"^\s*cd\s+(\S+)\s*&&", j["cmd"])
             base = cd_m.group(1) if cd_m else os.path.expanduser("~")
             log_target = os.path.join(base, log_target)
-        paths = resolve_log_paths(log_target)
+        paths = resolve_log_paths(log_target, script)
         if not paths:
             q = find_quiet_ok(script, j["schedule"], log_target, quiet)
             rows.append({
@@ -334,8 +392,21 @@ def main():
         p = paths[0]
         age_s = NOW - os.path.getmtime(p)
         age_days = age_s / 86400
-        errs = scan_errors(p)
+        errs_d = scan_errors(p, with_dates=True)
+        errs = [e for e, _ in errs_d]
         job_ack = find_job_ack(script, errs, acks) if errs else None
+        # Ack = snooze cho DƯ ÂM của một sự cố đã sửa, KHÔNG phải giấy phép im lặng cho lần TÁI
+        # DIỄN sau đó. Trước 2026-11-28 ack khớp theo chuỗi con chung chung (vd "FAIL fleet")
+        # che luôn lỗi mới trong suốt expires_days: fleet_backup FAIL commit 24/26/27-11 nằm dưới
+        # ack 22/11 ("Đã vá 70eeb517d"), cron_health báo "0 cần chú ý" (weekly ops audit
+        # 2026-11-28, job Mike_20261127_222246). Hit có ngày > ngày ack ⇒ ack không áp; ack cho
+        # dòng LẶP LẠI theo thiết kế (phán quyết cổng, timeout thoáng qua) khai "recurring": true.
+        recur = []
+        if job_ack and not job_ack.get("recurring"):
+            ack_day = str(job_ack.get("acked_at", ""))[:10]
+            recur = [f"[{d}] {e}" for e, d in errs_d if d and ack_day and d > ack_day]
+            if recur:
+                job_ack = None
         if age_s > max_age:
             q = find_quiet_ok(script, j["schedule"], p, quiet)
             if q:
@@ -355,7 +426,9 @@ def main():
             rows.append({
                 "script": script, "schedule": j["schedule"], "bucket": bucket,
                 "status": "ERRORS_FOUND",
-                "detail": f"{len(errs)} dòng lỗi gần nhất trong {os.path.basename(p)}: " + " | ".join(errs),
+                "detail": (f"TÁI DIỄN SAU NGÀY ACK — {len(recur)} dòng mới hơn ack trong {os.path.basename(p)}: "
+                           + " | ".join(recur)) if recur else
+                          f"{len(errs)} dòng lỗi gần nhất trong {os.path.basename(p)}: " + " | ".join(errs),
             })
         elif errs and job_ack:
             rows.append({
