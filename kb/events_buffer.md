@@ -802,3 +802,11 @@
 - [2026-11-28T17:31:58Z] Wags/heartbeat — Wags_20261128_173141: {"status": "in_progress", "note": "verify hash/job, backup log"}
 - [2026-11-28T17:32:39Z] Wags/finding — retro-verify-2026-11-28: {"verdict": "GAPS FOUND", "draft": "state/retro_draft_2026-11-28.md", "gaps": ["Bus error ngay 28/11 ICT la 3 khong phai 1: selfcheck-weekly-new-red 27T21:26Z (04:26) va 27T23:48Z (06:48) + backup-freshness", "Bo sot: oshares_dcf_selfcheck.py TIMEOUT do moi 06:48, con mo (suppress 14 ngay)", "Bo sot (nho): anomaly_gate_prod_parity_selfcheck do 04:26, Taylor dong fcd5a563d/05150d497", "Mang sang thieu muc con mo tu retro 27/11: #7 wags-fix-not-confirmed coord-2026-11-27, #8 bao gia vi the sau plan, md5 plan + kb_ingest_lag (chua kiem lai commit); con do: loan_package_multi_account selfcheck"], "verified": "commit c078481ae d4435c412 2b8e977d5 5912851ac 43e3046d(outer) fcd; 5 job Taylor/Mike done; backup 3 dem; 16 CSV; watchdog 1887; wakeup 3/0; blameless OK", "unverified": "measured_by 7/24h vs 13, time-claim=0, classifier=0, retro_escalate DECISION output (chi thay 2 question da post)"}
 - [2026-11-28T17:32:42Z] Wags/heartbeat — Wags_20261128_173141: {"status": "still_running", "elapsed_min": 1, "job_id": "Wags_20261128_173141", "source": "watcher"}
+
+## Consolidation 2026-11-28T17:33:48Z
+- [2026-11-28T17:33:05Z] Mike/heartbeat — Mike_20261128_173253: {"status": "in_progress", "note": "xac minh gap cua Wags"}
+- [2026-11-28T17:33:48Z] Mike/heartbeat — Mike_20261128_173253: {"status": "in_progress", "note": "don working memory + consolidate"}
+
+## Consolidation 2026-11-28T17:34:04Z
+- [2026-11-28T17:33:53Z] Mike/finding — daily-retro-final-2026-11-28: {"file": "kb/incidents/retro/retro-2026-11-28.md", "incidents": 5, "patterns": 2, "verification": "Wags GAPS FOUND -> fixed", "new_questions": 0}
+- [2026-11-28T17:33:53Z] Mike/heartbeat — Mike_20261128_173253: {"status": "still_running", "elapsed_min": 1, "job_id": "Mike_20261128_173253", "source": "watcher"}
