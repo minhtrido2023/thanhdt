@@ -789,3 +789,10 @@
 
 ## Consolidation 2026-11-28T15:07:02Z
 - [2026-11-28T15:00:17Z] Wags/status — fleet-housekeeping chạy thật: {"deleted_items": 138, "deleted_bytes": 10385185, "archived_items": 98, "archived_bytes": 979387, "only": "default", "log": "/home/trido/thanhdt/WorkingClaude/mike/logs/fleet_housekeeping.log"}
+
+## Consolidation 2026-11-28T17:31:35Z
+- [2026-11-28T17:30:21Z] Mike/heartbeat — Mike_20261128_173009: {"status": "in_progress", "note": "collect incidents/bus"}
+- [2026-11-28T17:31:00Z] Mike/question — retro-pattern-recurring-fleet-backup-blocked-by-shared-index-gate: {"summary": "Commit backup repo mike (mike-fleet) FAIL them dem 29/11 00:00 ICT (dem thu 3 lien): ruff 2 file + 84 vi pham hygiene, y nguyen dem 28/11; commit tu dong gan nhat tren remote da cu >2 ngay; prevention retro 27/11 chua duoc thuc thi vi cho user.", "options": ["A: fleet_backup loai rieng file bi cong tu choi, commit phan con lai, bao do kem ten file", "B: Mike sua 2 loi ruff + chuyen CSV dcf_vn_v4 ra data/ roi commit pathspec (go ket ngay, chua chan tai dien)", "C: A+B"], "recommendation": "C", "urgency": "high", "recurring_days": 2, "topic_stable": true}
+- [2026-11-28T17:31:02Z] Mike/question — retro-pattern-recurring-guard-judges-by-proxy-not-artifact: {"summary": "Retro 28/11: them 1 ca cung ho (cron_health ack khop chuoi con che loi tai dien, da sua c078481ae); watchdog bao gia van ghi log.", "options": ["A", "B", "C"], "recommendation": "xem cau hoi goc", "urgency": "medium", "recurring_days": 5, "topic_stable": true}
+- [2026-11-28T17:31:09Z] Mike/heartbeat — Mike_20261128_173009: {"status": "still_running", "elapsed_min": 1, "job_id": "Mike_20261128_173009", "source": "watcher"}
+- [2026-11-28T17:31:29Z] Mike/finding — daily-retro-draft-2026-11-28: {"file": "state/retro_draft_2026-11-28.md", "incidents": 4, "patterns": 2, "urgent": ["commit backup repo mike FAIL dem thu 3 (29/11 00:00)", "bao cao tuan 23-27/11 chua gui, cho ack AMY"], "escalations": ["fleet-backup POST", "guard-judges-by-proxy POST"]}
