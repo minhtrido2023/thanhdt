@@ -2,14 +2,14 @@
 kind: reference
 title: Production manifest ARIA — tự sinh, ĐỪNG sửa tay
 generated_by: python3 mike/bin/production_manifest.py
-generated_at: 2026-11-27T22:30:51Z
+generated_at: 2026-11-28T11:56:02Z
 ---
 
 # Production manifest (auto-generated — sửa `mike/bin/production_manifest.py`, không sửa file này)
 
 Tái sinh: `cd /home/trido/thanhdt/WorkingClaude && python3 mike/bin/production_manifest.py` · Kiểm drift: `bash mike/bin/production_manifest_selfcheck.sh` (lệch bản commit = FAIL).
 
-**818 file** — T0 money-path **207** · T1 dữ liệu/regime/paper **126** · T2 fleet-ops **101** · T3 selfcheck **384** · gốc: 177 (systemd: ok).
+**821 file** — T0 money-path **209** · T1 dữ liệu/regime/paper **126** · T2 fleet-ops **101** · T3 selfcheck **385** · gốc: 178 (systemd: ok).
 
 Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settings*.json`; đóng bao AST import + tham chiếu exec `*.py|*.sh` resolve ra file có thật, lặp tới điểm bất động. Tầng = nhỏ nhất theo các gốc với tới, KHÔNG đi xuyên entry script của gốc khác (và dispatch.sh với gốc ngoài T2) — tầng blast radius thuần nằm ở `blast_tier` trong JSON. T3 = selfcheck ngoài bao đóng import/exec trực tiếp file T0–T2. Loại trừ: mike_paseo/, wt-*/ (mọi worktree), .claude/worktrees/, venv/__pycache__/node_modules.
 
@@ -106,9 +106,10 @@ Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settin
 | `mike/bin/filter_lag_entry_window.py` | T0 | 2 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+2) |
 | `mike/bin/finding_measured_by.py` | T0 | 2 | exec | cron `0 12 * * 1-5` bq_freshness_check.sh (+70) |
 | `mike/bin/for_each_live_account.sh` | T0 | 0 | exec | cron `50 13 * * 1-5` plan_position_drift_check.py (+9) |
-| `mike/bin/fund_bench_cron.sh` | T0 | 0 | exec | cron `35 17 * * 1-5` fund_bench_cron.sh (+6) |
+| `mike/bin/fund_bench_cron.sh` | T0 | 0 | exec | cron `35 17 * * 1-5` fund_bench_cron.sh (+7) |
 | `mike/bin/gate_block_question.py` | T0 | 0 | exec | cron `*/15 1-15 * * *` gate_block_question.py |
 | `mike/bin/gate_source_check.py` | T0 | 1 | exec | cron `0 12 * * 1-5` bq_freshness_check.sh (+2) |
+| `mike/bin/hnx_transfer_reminder.py` | T0 | 0 | exec | cron `0 2 20 12 *` fund_bench_cron.sh |
 | `mike/bin/hose_membership_refresh.py` | T0 | 0 | exec | cron `40 0 * * 6` fund_bench_cron.sh |
 | `mike/bin/incident_lookup.py` | T0 | 2 | exec | cron `5 2 * * 1-5` run_bot.sh (+6) |
 | `mike/bin/inject_discretionary_orders.sh` | T0 | 0 | exec | cron `30 13 * * 1-5` inject_discretionary_orders.sh |
@@ -187,7 +188,7 @@ Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settin
 | `mike/bin/verify_account_snapshot.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+31) |
 | `mike/bin/vnindex_total_return.py` | T0 | 0 | exec | cron `0 12 * * 1-5` bq_freshness_check.sh (+33) |
 | `mike/bin/vnindex_total_return_selfcheck.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+33) |
-| `mike/bin/wc_paths.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+50) |
+| `mike/bin/wc_paths.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+51) |
 | `moat_5f.py` | T0 | 2 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+37) |
 | `oshares_dcf.py` | T0 | 2 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+54) |
 | `oshares_live.py` | T0 | 1 | exec | cron `0 12 * * 1-5` bq_freshness_check.sh (+54) |
@@ -207,7 +208,7 @@ Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settin
 | `simulate_holistic_nav.py` | T0 | 2 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+54) |
 | `state_publish_immutable.py` | T0 | 1 | exec | cron `0 12 * * 1-5` bq_freshness_check.sh (+2) |
 | `telegram_recommend.py` | T0 | 1 | exec | cron `0 14 * * 1-5` send_plan_report.sh (+25) |
-| `trading_bot/__init__.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+95) |
+| `trading_bot/__init__.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+97) |
 | `trading_bot/brokers.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+50) |
 | `trading_bot/config.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+76) |
 | `trading_bot/discretionary_accumulation.py` | T0 | 2 | import | cron `30 13 * * 1-5` inject_discretionary_orders.sh |
@@ -215,6 +216,7 @@ Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settin
 | `trading_bot/exdate_gate.py` | T0 | 1 | import | cron `10 2 * * 1,3,5` bot_execute.py (+2) |
 | `trading_bot/executor.py` | T0 | 1 | import | cron `10 2 * * 1,3,5` bot_execute.py (+4) |
 | `trading_bot/gdkhq_rollout.py` | T0 | 1 | import | cron `10 2 * * 1,3,5` bot_execute.py (+2) |
+| `trading_bot/hnx_transfer.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+49) |
 | `trading_bot/netting_recon.py` | T0 | 1 | import | cron `10 2 * * 1,3,5` bot_execute.py (+2) |
 | `trading_bot/no_chase_ceiling.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+48) |
 | `trading_bot/orb_futures.py` | T0 | 1 | exec | cron `0 14 * * 1-5` send_plan_report.sh (+5) |
@@ -225,7 +227,7 @@ Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settin
 | `trading_bot/strategies.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+49) |
 | `trading_bot/vn_market.py` | T0 | 1 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+87) |
 | `value_radar.py` | T0 | 2 | import | cron `0 12 * * 1-5` bq_freshness_check.sh (+36) |
-| `wc_env.sh` | T0 | 0 | exec | cron `0 12 * * 1-5` bq_freshness_check.sh (+115) |
+| `wc_env.sh` | T0 | 0 | exec | cron `0 12 * * 1-5` bq_freshness_check.sh (+116) |
 | `append_deposit_rate.py` | T1 | 2 | import | cron `5 1 * * 1` refresh_deposit_cctg_weekly.sh |
 | `assert_chain_outputs.sh` | T1 | 1 | exec | cron `30 11 * * 1-5` daily_refresh_v34b_linux.sh |
 | `auto_update_commodity_wb.py` | T1 | 1 | exec | cron `0 1 5 * *` auto_update_commodity_wb.sh (+1) |
@@ -528,6 +530,7 @@ Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settin
 | `gdkhq_rollout_selfcheck.py` | T3 | - | selfcheck | phủ: trading_bot/__init__.py, trading_bot/exdate_gate.py (+3) |
 | `ghost_order_selfcheck.py` | T3 | - | selfcheck | phủ: trading_bot/__init__.py, trading_bot/brokers.py (+3) |
 | `hard_no_chase_ceiling_selfcheck.py` | T3 | - | selfcheck | phủ: trading_bot/__init__.py, trading_bot/config.py (+2) |
+| `hnx_transfer_selfcheck.py` | T3 | - | selfcheck | phủ: bot_execute.py, mike/bin/hose_membership_refresh.py (+3) |
 | `hybrid_fill_timing_selfcheck.py` | T3 | - | selfcheck | phủ: trading_bot/__init__.py, trading_bot/config.py (+3) |
 | `idle_cash_age_selfcheck.py` | T3 | - | selfcheck | phủ: simulate_holistic_nav.py |
 | `lag_adv_basis_selfcheck.py` | T3 | - | selfcheck | phủ: lag_adv_basis.py, pt_v22_dt5g.py |
@@ -1007,6 +1010,7 @@ Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settin
 | cron | `30,40 0 * * 1-5` | plan_gate_recovery.py | T0 | `mike/bin/plan_gate_recovery.py`, `wc_env.sh` |
 | cron | `8 1 * * 1` | trading_calendar_watch.py | T1 | `mike/bin/trading_calendar_watch.py`, `wc_env.sh` |
 | cron | `23 1 1-5 * *` | run_monthly_pit2.sh | T1 | `mike/agents/Taylor/research/dcf_lvens2_pit2_20261126/calc/run_monthly_pit2.sh` |
+| cron | `0 2 20 12 *` | fund_bench_cron.sh | T0 | `mike/bin/fund_bench_cron.sh`, `mike/bin/hnx_transfer_reminder.py`, `wc_env.sh` |
 | unit | `ccdb-mike.service` | unit:ccdb-mike.service | T2 | (ngoài repo / không file) |
 | unit | `mike-work-tree-tunnel.service` | unit:mike-work-tree-tunnel.service | T2 | `mike/bin/work_tree_tunnel.sh` |
 | unit | `mike-work-tree.service` | unit:mike-work-tree.service | T2 | `mike/bin/work_tree_server.py` |

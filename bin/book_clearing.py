@@ -346,7 +346,7 @@ def sell_cap_problems(plan):
 # Tên hàm cổng của bot_execute (trading_bot.plan) áp cho lệnh MUA, theo thứ tự bot gọi. KHÔNG có
 # cap_lag_orders (xem docstring). `book_clearing_g3_selfcheck` có AST parity test: tập này phải
 # BẰNG tập `filter_*` mà bot_execute.py gọi — bot thêm cổng mới mà quên ở đây ⇒ selfcheck đỏ.
-GATE_STEPS = ("filter_excluded_tickers", "filter_signal_holds", "filter_dd_flag_orders",
+GATE_STEPS = ("filter_excluded_tickers", "filter_transfer_suspended", "filter_signal_holds", "filter_dd_flag_orders",
               "filter_lag_dd_zone_orders", "filter_lag_rating_orders", "filter_lag_governance_orders")
 
 
@@ -438,9 +438,9 @@ def target_book_gates(plan, x, excluded):
     except Exception as e:
         return False, f"không dựng được TradePlan ({type(e).__name__}: {e})"
     want = {o.id for o in pos}
-    steps = [(name, (lambda t: TP.filter_excluded_tickers(t, sorted(excluded)))
-              if name == "filter_excluded_tickers" else getattr(TP, name))
-             for name in GATE_STEPS]
+    bound = {"filter_excluded_tickers": lambda t: TP.filter_excluded_tickers(t, sorted(excluded)),
+             "filter_transfer_suspended": lambda t: TP.filter_transfer_suspended(t, plan.get("plan_date"))}
+    steps = [(name, bound.get(name) or getattr(TP, name)) for name in GATE_STEPS]
     for name, fn in steps:
         try:
             tp, acts = fn(tp)

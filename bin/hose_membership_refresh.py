@@ -24,6 +24,10 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vnindex_total_return as VTR  # noqa: E402
 
+if VTR.WC_ROOT not in sys.path:
+    sys.path.insert(0, VTR.WC_ROOT)
+from trading_bot import hnx_transfer as HNXT  # noqa: E402
+
 FAR = "2100-01-01"
 FLOORS = ("HOSE", "HNX", "UPCOM")
 VND_URL = "https://api-finfo.vndirect.com.vn/v4/stocks?q=type:STOCK~floor:{fl}&size=3000"
@@ -46,7 +50,13 @@ def hose_spells(floor_lists: dict, ca, first_seen: dict) -> list:
         if fl != "HOSE" or not ld:
             continue
         end = dd if (st == "delisted" and dd and dd > ld) else FAR
-        rows.append((code, ld[:10], end[:10], "vnd_master"))
+        start = ld[:10]
+        if code in HNXT.TRANSFER_TICKERS:
+            if HNXT.VNINDEX_INCLUDES_TRANSFERRED is False:
+                continue
+            # không để listedDate cũ (ngày lên HNX) kéo mã vào rổ HOSE của quá khứ
+            start = max(start, HNXT.FIRST_HOSE_DATE)
+        rows.append((code, start, end[:10], "vnd_master"))
     t = ca[ca.event_code.isin(["MOVE", "SUSP", "NLIS"])].copy()
     t["title"] = t.event_title_vi.fillna("")
     t["effective_date"] = pd.to_datetime(t["effective_date"])
@@ -74,7 +84,9 @@ def snapshot(floor_lists: dict, ca, first_seen: dict, vintage: str, sources: dic
     for code, a, b, src in sorted(hose_spells(floor_lists, ca, first_seen)):
         spells.setdefault(code, []).append([a, b, src])
     now_hose = sorted(r["code"] for r in floor_lists.get("HOSE", [])
-                      if r.get("status") != "delisted")
+                      if r.get("status") != "delisted"
+                      and not (HNXT.VNINDEX_INCLUDES_TRANSFERRED is False
+                               and r["code"] in HNXT.TRANSFER_TICKERS))
     return {"vintage": vintage, "built_at_ict": VTR.now_ict().isoformat(timespec="seconds"),
             "sources": sources, "n_tickers": len(spells), "hose_now": now_hose, "spells": spells}
 
@@ -88,6 +100,11 @@ def implausible(old: dict, new: dict, tol: float = COUNT_TOL):
     """Lý do (chuỗi) nếu số mã HOSE hiện tại đổi quá `tol` so với `_latest` cũ, ngược lại None. Bảng sàn
     thật đổi vài mã/tuần; nhảy > 5% gần như chắc là nguồn trả thiếu/thừa (cắt trang, đổi API)."""
     n0, n1 = len(old.get("hose_now") or []), len(new.get("hose_now") or [])
+    # Đợt chuyển HNX → HOSE: mã MỚI VÀO nằm trong danh sách chuyển sàn không tính vào độ nhảy, CHỈ khi
+    # đã xác nhận chúng thuộc VN-Index và bản chụp từ phiên HOSE đầu tiên trở đi. Mọi thay đổi khác
+    # vẫn chịu ngưỡng `tol`.
+    if HNXT.VNINDEX_INCLUDES_TRANSFERRED is True and (new.get("vintage") or "") >= HNXT.FIRST_HOSE_DATE:
+        n1 -= len(set(diff(old, new)["added"]) & HNXT.TRANSFER_TICKERS)
     if n0 and abs(n1 - n0) > tol * n0:
         return (f"số mã HOSE {old.get('vintage')} = {n0} → {new.get('vintage')} = {n1} "
                 f"({n1 - n0:+d}, > {tol:.0%} của {n0})")
@@ -183,7 +200,8 @@ def main(argv=None) -> int:
     bad = implausible(old, snap)
     if bad and not a.accept_count_change:
         print(f"🔴 hose_membership_refresh: KHÔNG ghi — {bad}. Kiểm nguồn {sources.get('floors')}; thật thì "
-              f"chạy lại với --accept-count-change.", file=sys.stderr)
+              f"chạy lại với --accept-count-change. Đợt HNX→HOSE: đặt VNINDEX_INCLUDES_TRANSFERRED trong "
+              f"trading_bot/hnx_transfer.py theo thông báo HOSE.", file=sys.stderr)
         return 2
     if not a.dry_run:
         os.makedirs(a.out_dir, exist_ok=True)

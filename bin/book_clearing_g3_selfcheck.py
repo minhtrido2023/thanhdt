@@ -1028,7 +1028,7 @@ def part_r2(M, r):
     r["R2c_fail_open_holds_blocks_transfer"] = (rc2 == 0 and not p2.get("book_transfers") and same2
                                                 and any("FAIL_OPEN" in b.get("reason", "") for b in rep2["blocked"]))
     bot_set = bot_filter_names()
-    r["R2d_ast_parity_gates_vs_bot_execute"] = bot_set == set(BCm.GATE_STEPS) and len(bot_set) == 6
+    r["R2d_ast_parity_gates_vs_bot_execute"] = bot_set == set(BCm.GATE_STEPS) and len(bot_set) == 7
     if not r["R2d_ast_parity_gates_vs_bot_execute"] and not QUIET[0]:
         print(f"      bot_execute filter_*={sorted(bot_set)} vs GATE_STEPS={sorted(BCm.GATE_STEPS)}")
     # tích hợp: cổng THẬT (không vá), mã excluded ⇒ chặn ở bước 1; mã thường ⇒ đi hết chuỗi thật
@@ -1292,7 +1292,7 @@ MUTANTS = {
     "K1_pause_no_restore_qty": ("book_clearing", 'o["qty"] = _orig_qty(o, ref) - others', 'o["qty"] = o["qty"]'),
     "K1b_pause_no_reappend_removed": ("book_clearing", "                    orders.append(o)\n                    by_id[oid] = o", "                    by_id[oid] = o"),
     "K9_sell_cap_ignores_removed": ("book_clearing", "                _cap_from(ro)", "                pass"),
-    "K10_gate_without_signal_holds": ("book_clearing", '"filter_excluded_tickers", "filter_signal_holds", "filter_dd_flag_orders"', '"filter_excluded_tickers", "filter_dd_flag_orders"'),
+    "K10_gate_without_signal_holds": ("book_clearing", '"filter_transfer_suspended", "filter_signal_holds", "filter_dd_flag_orders"', '"filter_transfer_suspended", "filter_dd_flag_orders"'),
     "K11_corp_action_ignored": ("book_clearing", "    if ev:\n        e0 = ev[0]", "    if False:\n        e0 = ev[0]"),
     "K12_approval_problem_off": ("book_clearing", '    if not req:\n        return None\n    ap = plan.get("approved_by")', '    if True:\n        return None\n    ap = plan.get("approved_by")'),
     "X12_partial_last_line_ok": ("apply_book_transfers", 'if f.read(1) != b"\\n":', "if False:"),
