@@ -15,7 +15,6 @@
   không nuôi riêng trong file này.
 - Quá 12 entry thì phần cũ tự sang `kb/memory/archive/Taylor_history.md` — không mất, không auto-load.
 
-- [2026-11-25T11:57:36Z] ĐANG DỞ: job Taylor_20261125_115701 lv_ENS2 incremental (wt-dcf-lvens2-inc-20261125) | NEXT: đo b_panel.py
 - [2026-11-25T12:33:54Z] [lvens2-inc 25/11] XONG job Taylor_20261125_115701: 6eb45da21 (wt-dcf-lvens2-inc-20261125) — v31 khớp vp2 Δ=0, PIT lệch do N_next/route look-ahead của V3.1 — CHỜ Mike/user: mc strict vs step (skeptic), chỗ đặt snapshot VND, duyệt cron
 - [2026-11-25T16:04:27Z] ĐANG DỞ: job Taylor_20261125_160331 lvens2 pit2 (skeptic REFUTED fixes 1-6), worktree wt-dcf-lvens2-pit2-20261126 dir dcf_lvens2_pit2_20261126 | NEXT: đọc lvens2_incremental.py, data_registry CA/oshares
 - [2026-11-25T17:17:56Z] [lvens2-pit2 26/11] XONG job Taylor_20261125_160331: 58e35d1dd (wt-dcf-lvens2-pit2-20261126) stepcar+e_guard, selfcheck PASS 3TZ — CHỜ Mike quant-skeptic vòng 2 + merge; blocker cron B1 CA_MD5 hardcode
@@ -27,3 +26,4 @@
 - [2026-11-27T18:18:10Z] CAPIT-Select v2: quant-skeptic NEEDS_CHANGES 27/11 — C1 tăng giải ngân CAPIT 13-85%, OOS sleeve lãi ít hơn trên nhiều vốn hơn; KHÔNG wire. Chờ user duyệt 5 re-run (REPORT_P2.md mục ⚠️).
 - [2026-11-27T22:06:05Z] [annualize 28/11] DRI P2 đã đổi theo lịch (chưa commit, cổng/hạng không đổi); --scan còn đỏ vì capitsel engine copy — CHỜ Mike/user chọn A/B/C (question annualization-basis-capitsel-engine-copy-20261128), chưa đóng Wags/selfcheck-red
 - [2026-11-28T02:13:40Z] [weekly 28/11] Báo cáo tuần 23-27/11 CHƯA GỬI: G8 AMY chặn cả 2; draft + narrative đã sẵn (reports/v2). CHỜ user ack AMY (question weekly-report-20261127-g8-amy-ack) hoặc BQ lấp → build --promote + delivery gate.
+- [2026-11-28T05:32:13Z] CAPIT-Select v2 ĐÓNG nghiên cứu 28/11 (agents/Taylor/research/capit_select_v2_20261127/REPORT_P2X.md): giữ golden C0, không wire C1/C2T. Mở: chờ user chốt có làm Reserve Bench (C2T) + bảng Tầng 3 + paper-track không (cần plan + arch-review, chạm golive_recommend_v23).
