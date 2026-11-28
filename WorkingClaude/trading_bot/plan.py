@@ -14,6 +14,7 @@ import time
 import sys
 from zoneinfo import ZoneInfo
 
+from . import hnx_transfer
 from .config import PLAN_DIR
 from .no_chase_ceiling import resolve_buy_ceiling
 
@@ -287,6 +288,18 @@ def filter_excluded_tickers(plan, excluded_tickers):
         return plan, []
     blocked = [o for o in plan.orders if o.ticker in excluded]
     plan.orders = [o for o in plan.orders if o.ticker not in excluded]
+    return plan, blocked
+
+
+def filter_transfer_suspended(plan, plan_date):
+    """Ngày tạm ngừng chuyển sàn HNX → HOSE: loại MỌI lệnh (mua lẫn bán) của mã chuyển sàn — sàn
+    không nhận lệnh. Ngày khác: no-op. Cùng khuôn filter_excluded_tickers (enforce ở tầng order).
+    """
+    day = plan_date if isinstance(plan_date, str) else plan_date.strftime("%Y-%m-%d")
+    if day not in hnx_transfer.SUSPENDED_DATES:
+        return plan, []
+    blocked = [o for o in plan.orders if o.ticker in hnx_transfer.TRANSFER_TICKERS]
+    plan.orders = [o for o in plan.orders if o.ticker not in hnx_transfer.TRANSFER_TICKERS]
     return plan, blocked
 
 
