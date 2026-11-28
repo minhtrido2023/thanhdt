@@ -29,3 +29,5 @@
 - Giữ nguyên: DRI bán hết/TV1 không giữ; 4 quy tắc 02/11 (kb/projects/dd-flag-rules-20261102.md); park 0%.
 
 - [2026-11-27T22:38:03Z] 28/11 weekly audit: production_manifest selfcheck ĐÃ XANH (d4435c412, câu hỏi đóng); annualization đóng (A, 2b8e977d5); cron_health giờ báo tái diễn sau ack (c078481ae) ⇒ fleet_backup+kb_nightly sẽ hiện ERRORS_FOUND tới khi user quyết shared-index-gate. phs_flash_api đỏ 11d chưa ai triage (Mafee).
+- [2026-11-28T10:09:07Z] 28/11 HNX->HOSE (topic 1575677670962765895): DIFF soạn xong CHƯA ÁP, chờ user duyệt: mike/agents/Mike/proposals_20261126/hnx_hose_transfer_20261128.diff. Mốc: áp trước 23/12; chụp lại 299 mã; VNINDEX_INCLUDES_TRANSFERRED chờ HOSE; ZaloPay giữ VGS (không bán được 24-25/12).
+- [2026-11-28T10:28:24Z] 28/11 HNX->HOSE: arch-review v1 NEEDS_CHANGES (book_clearing parity) -> v2 diff sửa xong, selfcheck xanh trên bản gương, CHƯA ÁP, chờ user: proposals_20261126/hnx_hose_transfer_20261128_v2.diff; sau áp: chạy production_manifest.py + commit pathspec 2 repo. Nhắc: chụp lại TRANSFER_TICKERS ~20/12.
