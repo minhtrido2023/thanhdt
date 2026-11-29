@@ -1,14 +1,14 @@
-# Fleet status — 2026-11-29T00:07:04 UTC
+# Fleet status — 2026-11-29T01:07:02 UTC
 
 | agent | title (desktop) | kind | status | last_heartbeat | age(min) | current_task |
 |---|---|---|---|---|---|---|
-| DollarBill | DollarBill | child | dead | 2026-11-27T12:04:19Z | 2162 |  |
-| Mike | Mike | child | dead | 2026-11-28T23:01:37Z | 65 |  |
-| Taylor | Taylor | child | dead | 2026-11-28T11:56:33Z | 730 |  |
-| Wags | Wags | child | dead | 2026-11-28T23:01:35Z | 65 |  |
-| mike-4d | mike-4d | external | dead | 2026-11-28T06:00:01Z | 1087 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
-| mike-78 | mike-78 | external | dead | 2026-11-28T08:50:01Z | 917 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
-| mike-a6 | mike-a6 | external | dead | 2026-11-28T02:00:01Z | 1327 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
-| mike-e6 | mike-e6 | external | dead | 2026-11-27T19:10:01Z | 1737 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
-| mike-f9 | mike-f9 | external | dead | 2026-11-28T06:30:01Z | 1057 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
-| thanhdt-1e | thanhdt-1e | external | dead | 2026-11-27T03:00:01Z | 2707 | interactive · cwd=/home/trido/thanhdt |
+| DollarBill | DollarBill | child | dead | 2026-11-27T12:04:19Z | 2222 |  |
+| Mike | Mike | child | dead | 2026-11-28T23:01:37Z | 125 |  |
+| Taylor | Taylor | child | dead | 2026-11-28T11:56:33Z | 790 |  |
+| Wags | Wags | child | dead | 2026-11-29T00:30:36Z | 36 |  |
+| mike-4d | mike-4d | external | dead | 2026-11-28T06:00:01Z | 1147 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
+| mike-78 | mike-78 | external | dead | 2026-11-28T08:50:01Z | 977 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
+| mike-a6 | mike-a6 | external | dead | 2026-11-28T02:00:01Z | 1387 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
+| mike-e6 | mike-e6 | external | dead | 2026-11-27T19:10:01Z | 1797 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
+| mike-f9 | mike-f9 | external | dead | 2026-11-28T06:30:01Z | 1117 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
+| thanhdt-1e | thanhdt-1e | external | dead | 2026-11-27T03:00:01Z | 2767 | interactive · cwd=/home/trido/thanhdt |
