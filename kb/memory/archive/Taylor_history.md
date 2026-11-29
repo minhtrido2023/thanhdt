@@ -2882,3 +2882,6 @@
 
 ## Archived 2026-11-28 (keep=12 days=0 require_done=False)
 - [2026-11-25T16:04:27Z] ĐANG DỞ: job Taylor_20261125_160331 lvens2 pit2 (skeptic REFUTED fixes 1-6), worktree wt-dcf-lvens2-pit2-20261126 dir dcf_lvens2_pit2_20261126 | NEXT: đọc lvens2_incremental.py, data_registry CA/oshares
+
+## Archived 2026-11-29 (keep=12 days=0 require_done=False)
+- [2026-11-25T17:17:56Z] [lvens2-pit2 26/11] XONG job Taylor_20261125_160331: 58e35d1dd (wt-dcf-lvens2-pit2-20261126) stepcar+e_guard, selfcheck PASS 3TZ — CHỜ Mike quant-skeptic vòng 2 + merge; blocker cron B1 CA_MD5 hardcode
