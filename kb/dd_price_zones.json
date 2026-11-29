@@ -9846,6 +9846,188 @@
    "supersedes": "NNC@2026-11-03#7",
    "correction_reason": "rev mới DD cập nhật 29/11 theo skill v4: đóng hạng mục phản biện 24/11 bằng văn bản gốc (trích quỹ 10% bậc A, capex duy trì dựng lại bậc B, truy thu Núi Nhỏ đủ dự phòng, MVC đã vá, phạt thuế QĐ 8284 mới), skeptic r1 REFUTED → áp E-1/E-2; tâm adj E17 cũ (58914) HẾT HIỆU LỰC — v4 gộp bậc A/B vào kịch bản, không còn adj.json",
    "report_md5": "015d5318a4e3c696c3f45c1ca3d76caa"
+  },
+  {
+   "ticker": "FPT",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_FPT_20261129/skeptic/r1.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-01",
+   "rev": 6,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 40757,
+   "center": 51944,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 1.080 kết cục r4b (kịch bản 0,275/0,45/0,275 × conv ±0,2 × g ±1pp × FRT ±20% × liên kết khác × ESOP gia hạn w=0,5; trừ cổ tức 1.000 đ đã GDKHQ, số dư + dòng trích KTPL 5,44% trên NOPAT, dự phòng phải trả; cộng đầu tư khác; FTEL/FRT thị giá 27/11), sau CK 0,19% @5 tỷ (ADV250 558,5 tỷ)",
+   "zone_high": 62131,
+   "center_range": null,
+   "center_alt": 52043,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 44600,
+   "price_date": "2026-11-27",
+   "verdict_label": "TRONG vùng: giá 44.600 (DNSE 27/11, đã qua GDKHQ cổ tức 1.000 đ) cao hơn P10 sau CK 40.757 9,4%; 23,3% trọng số kết cục dưới giá; giá/tâm 0,859; luật 0,85×tâm = 44.153 chưa đạt (giá cao hơn 1,0%). Không đủ điều kiện sleeve fear-buy §2.5",
+   "skeptic_status": "DD cập nhật 29/11 (job Taylor_20261129_072214): định giá mù qua dd_blind_valuer_run (khoá r4 14:41, reconcile+lint strict 0), dd_skeptic_run DD_GENERAL r1 = CONFIRMED medium · model_integrity CONFIRMED · disclosure_gap_tier MEDIUM (k KTPL theo phạm vi mới, lãi LK Q4/25 điều chỉnh, ESOP gia hạn, chuyển giao vốn Nhà nước FTEL, nợ/sở hữu chéo FTEL-FRT). Áp đính chính E-1 đầu tư khác +719, E-2 dời mốc +612, E-3 dự phòng −402 (trước CK); tâm dịch +1,8% so bản skeptic đọc, nhãn không đổi ⇒ xác nhận cơ học, giữ FIXED_UNVERIFIED (CONFIRMED-cơ-học chờ user)",
+   "source_file": "agents/Taylor/research/dd_FPT_20261129/REPORT_r4b.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_FPT_20261129/REPORT_r4b.md",
+     "quote": "| **Tâm kỳ vọng trọng số r4b** | **52.043** | **51.944** |",
+     "fields": [
+      "center",
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_FPT_20261129/REPORT_r4b.md",
+     "quote": "| P10 / P50 / P90 (n = 1.080) | 40.834 / 52.756 / 62.249 | **40.757 / 52.655 / 62.131** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_FPT_20261129/REPORT_r4b.md",
+     "quote": "- Sau khoá: giá DNSE **44.600** (27/11, đã qua GDKHQ) nằm trong vùng 40.757–62.131 ⇒ **TRONG vùng** (cao hơn P10 9,4%; 23,3% trọng số kết cục dưới giá; giá/tâm = 0,859; luật 0,85×tâm = 44.153 — giá cao hơn ngưỡng 1,0%, chưa đạt).",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_FPT_20261129/calc/LOCK_r4b_md5.txt",
+   "assumptions_md5": "3432f5b4697f2d113e67b35635e04ddb",
+   "expires_on": "2027-03-01",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-11-29T14:50:41+07:00",
+   "supersedes": "FPT@2026-11-01#5",
+   "correction_reason": "rev mới DD cập nhật 29/11 theo skill v4: đóng hạng mục phản biện 24/11 bằng văn bản gốc (cam kết vốn = tăng trưởng NPV0; quỹ KTPL số dư + trích hằng năm k 5,44%; ESOP khung ĐHĐCĐ 2026; cổ tức 1.000 đ ex 27/11 trừ theo A4; lãi LK Q4/25 bậc B 674; XDCB khác), skeptic r1 CONFIRMED + đính chính E-1..E-3; tâm adj E17 cũ (55668) HẾT HIỆU LỰC — v4 gộp bậc A/B vào kịch bản, không còn adj.json",
+   "report_md5": "431cf83789fc4320daf65d9b82d10c66"
+  },
+  {
+   "ticker": "SIP",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_SIP_20261129/skeptic/r1.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-01",
+   "rev": 6,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 40006,
+   "center": 51193,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 11.664 kết cục r4 (r 13,5%; KTPL dòng trích k×NOPAT/(r−g) 7,37%; G16 PV vượt run-rate; VAT−DTL p0,75; NCI 9,9/20/31%; ha 9T26 21,5/43; GPM ×1/×0,9457; perha ×0,75/1/1,25), SAU quyền (trừ cổ tức tiền 4.500 đ/cp, GDKHQ 19/11/2026), sau CK 1,46% @5 tỷ (ADV120 3,95 tỷ)",
+   "zone_high": 66436,
+   "center_range": null,
+   "center_alt": 51954,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 41950,
+   "price_date": "2026-11-27",
+   "verdict_label": "TRONG vùng: giá 41.950 (DNSE 27/11, sau quyền) trong [P10 40.006; P90 66.436] sau CK 5 tỷ; giá/tâm 0,819 (≤0,85×tâm 43.514 ⇒ luật 4 thoả); 17,4% trọng số kết cục dưới giá",
+   "skeptic_status": "DD cập nhật 29/11 (job Taylor_20261129_072218): định giá mù dd_blind_valuer_run (khoá r4 14:35, reconcile+lint strict 0), dd_skeptic_run DD_GENERAL r1 = CONFIRMED medium · model_integrity CONFIRMED · disclosure_gap_tier HIGH (danh tính bên vay CTCK/trái phiếu, mức ròng/ha 937 ha bậc C, số ha cho thuê 9T26, phân bổ NCI theo con, nội dung lấy ý kiến cổ đông 12/2026, thu hồi tạm ứng BLQ 635,5, thời điểm thu hồi VAT). Không áp đính chính (followups <5%, hai chiều bù trừ) ⇒ REPORT.md md5 khớp r1; ghi FIXED_UNVERIFIED trước, Mike nâng CONFIRMED qua dd_ledger_append_confirmed.py nếu duyệt",
+   "source_file": "agents/Taylor/research/dd_SIP_20261129/REPORT.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_SIP_20261129/REPORT.md",
+     "quote": "| **SAU quyền (as-of 29/11, đã trừ cổ tức tiền 4.500 đ/cp, GDKHQ 19/11)** | **51.954** | **40.600** | **50.748** | **67.423** | 29.916 | 76.708 |",
+     "fields": [
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_SIP_20261129/post_lock/POST_LOCK.md",
+     "quote": "| Tâm | 51.954 | **51.193** | 51.789 |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_SIP_20261129/post_lock/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 40.600 / 50.748 / 67.423 | **40.006 / 50.005 / 66.436** | 40.471 / 50.587 / 67.209 |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_SIP_20261129/post_lock/POST_LOCK.md",
+     "quote": "- Giá: **41.950 đ** — DNSE `close_price` bảng G1, phiên 27/11/2026 14:45 (29/11 Chủ nhật). DNSE `secdef`: tham chiếu 41,95, `admin = NRM`. Giá đã ở cơ sở sau quyền (ex 19/11) ⇒ cùng cơ sở với tâm (A4).",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_SIP_20261129/calc/LOCK_r4_md5.txt",
+   "assumptions_md5": "01589d6e13a9daa4e588e2e55374cc05",
+   "expires_on": "2027-03-01",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-11-29T15:00:00+07:00",
+   "supersedes": "SIP@2026-11-01#5",
+   "correction_reason": "rev mới DD cập nhật 29/11 theo skill v4: đóng hạng mục phản biện 24/11 bằng văn bản gốc (BCTC HN Q3/2026, 6T soát xét TM8/17/31/32/33, NQ HĐQT 5361) — G16, VAT−DTL, NCI, ha 9T26, KTPL 7,37% + phương pháp dòng trích, GPM; đưa về cơ sở sau quyền cổ tức 4.500 đ/cp (ex 19/11); skeptic r1 CONFIRMED. Tâm adj E17 cũ HẾT HIỆU LỰC — v4 gộp bậc A/B vào kịch bản",
+   "report_md5": "23e528237b4c514e486d5ab0d721f14b",
+   "notes": "Tâm trước CK 51.954 = center_alt; trước quyền 56.454 (đối chiếu). E15 @Ke 12,3% sau CK 54.289. V_mkt ICB4 8633 mid 44.774; KCN thuần V_PE 46.460. Followups skeptic (không áp): VAT theo lịch thu hồi −1.425; cộng 2 tháng +~2,1%; trục tổn thất tạm ứng BLQ."
+  },
+  {
+   "ticker": "SIP",
+   "skeptic_final": "CONFIRMED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_SIP_20261129/skeptic/r1.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-01",
+   "rev": 7,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 40006,
+   "center": 51193,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 11.664 kết cục r4 (r 13,5%; KTPL dòng trích k×NOPAT/(r−g) 7,37%; G16 PV vượt run-rate; VAT−DTL p0,75; NCI 9,9/20/31%; ha 9T26 21,5/43; GPM ×1/×0,9457; perha ×0,75/1/1,25), SAU quyền (trừ cổ tức tiền 4.500 đ/cp, GDKHQ 19/11/2026), sau CK 1,46% @5 tỷ (ADV120 3,95 tỷ)",
+   "zone_high": 66436,
+   "center_range": null,
+   "center_alt": 51954,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 41950,
+   "price_date": "2026-11-27",
+   "verdict_label": "TRONG vùng: giá 41.950 (DNSE 27/11, sau quyền) trong [P10 40.006; P90 66.436] sau CK 5 tỷ; giá/tâm 0,819 (≤0,85×tâm 43.514 ⇒ luật 4 thoả); 17,4% trọng số kết cục dưới giá",
+   "skeptic_status": "CONFIRMED (phản biện lại 29/11/2026, agents/Taylor/research/dd_SIP_20261129/skeptic/r1.json); lịch sử: DD cập nhật 29/11 (job Taylor_20261129_072218): định giá mù dd_blind_valuer_run (khoá r4 14:35, reconcile+lint strict 0), dd_skeptic_run DD_GENERAL r1 = CONFIRMED medium · model_integrity CONFIRMED · disclosure_gap_tier HIGH (danh tính bên vay CTCK/trái phiếu, mức ròng/ha 937 ha bậc C, số ha cho thuê 9T26, phân bổ NCI theo con, nội dung lấy ý kiến cổ đông 12/2026, thu hồi tạm ứng BLQ 635,5, thời điểm thu hồi VAT). Không áp đính chính (followups <5%, hai chiều bù trừ) ⇒ REPORT.md md5 khớp r1; ghi FIXED_UNVERIFIED trước, Mike nâng CONFIRMED qua dd_ledger_append_confirmed.py nếu duyệt",
+   "source_file": "agents/Taylor/research/dd_SIP_20261129/REPORT.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_SIP_20261129/REPORT.md",
+     "quote": "| **SAU quyền (as-of 29/11, đã trừ cổ tức tiền 4.500 đ/cp, GDKHQ 19/11)** | **51.954** | **40.600** | **50.748** | **67.423** | 29.916 | 76.708 |",
+     "fields": [
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_SIP_20261129/post_lock/POST_LOCK.md",
+     "quote": "| Tâm | 51.954 | **51.193** | 51.789 |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_SIP_20261129/post_lock/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 40.600 / 50.748 / 67.423 | **40.006 / 50.005 / 66.436** | 40.471 / 50.587 / 67.209 |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_SIP_20261129/post_lock/POST_LOCK.md",
+     "quote": "- Giá: **41.950 đ** — DNSE `close_price` bảng G1, phiên 27/11/2026 14:45 (29/11 Chủ nhật). DNSE `secdef`: tham chiếu 41,95, `admin = NRM`. Giá đã ở cơ sở sau quyền (ex 19/11) ⇒ cùng cơ sở với tâm (A4).",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_SIP_20261129/calc/LOCK_r4_md5.txt",
+   "assumptions_md5": "01589d6e13a9daa4e588e2e55374cc05",
+   "expires_on": "2027-03-01",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-11-29T18:34:32+07:00",
+   "supersedes": "SIP@2026-11-01#6",
+   "correction_reason": "phản biện lại 29/11/2026: CONFIRMED",
+   "report_md5": "23e528237b4c514e486d5ab0d721f14b",
+   "notes": "Tâm trước CK 51.954 = center_alt; trước quyền 56.454 (đối chiếu). E15 @Ke 12,3% sau CK 54.289. V_mkt ICB4 8633 mid 44.774; KCN thuần V_PE 46.460. Followups skeptic (không áp): VAT theo lịch thu hồi −1.425; cộng 2 tháng +~2,1%; trục tổn thất tạm ứng BLQ."
   }
  ],
  "center_kinds": [

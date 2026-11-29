@@ -2897,3 +2897,6 @@
 
 ## Archived 2026-11-29 (keep=12 days=0 require_done=False)
 - [2026-11-27T16:26:58Z] CAPIT-Select v2: P0+P1 IS XONG 27/11 (agents/Taylor/research/capit_select_v2_20261127/REPORT_P0_P1.md). ĐANG CHỜ user duyệt PREREG_P2_DRAFT.md (3 câu mục 7). NEXT: khoá md5 PREREG → viết p2 OOS Tầng A + bản sao pt_v23 Tầng B. OOS 2021-2026 CHƯA được tính.
+
+## Archived 2026-11-29 (keep=12 days=0 require_done=False)
+- [2026-11-27T18:05:13Z] CAPIT-Select v2 P2 XONG 27/11: C1+C2T PARTIAL, C2/C2V NO-GO (agents/Taylor/research/capit_select_v2_20261127/REPORT_P2.md). ĐANG CHỜ quant-skeptic verdict. NEXT: báo user verdict; nếu CONFIRMED → user chọn wire C1 (cutover sau khi đợt CAPIT-2026-11-26 đóng) + paper-track C2T.
