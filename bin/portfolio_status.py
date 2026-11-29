@@ -744,7 +744,16 @@ def build_output(account, date, returns_fn=None, lag_lots_fn=None, ledger_split_
 
     account_no = account_no_for(account)
     positions = broker_positions_with_cost(account_no, date) if account_no else None
-    if positions is None:
+    # None = KHÔNG ĐỌC ĐƯỢC vị thế (thiếu dnse_raw_{date}.jsonl / không có bản ghi positions của
+    # account / account không map được số TK) — KHÁC {} = đọc được và không giữ mã nào. Trước
+    # 2026-11-29 (code-quality cq-2026-11-29, :747) None bị gộp thành {} ⇒ bảng chỉ còn Trứng
+    # vàng + Cash và mục corp action khẳng định "không có" mà không ai biết là chưa đọc được.
+    positions_unknown = positions is None
+    if positions_unknown:
+        why = (f"không có bản ghi positions cho TK {account_no} ngày {date} (dnse_raw)"
+               if account_no else f"không map được số tài khoản cho {account}")
+        print(f"portfolio_status: KHÔNG đọc được vị thế ({account} {date}) — {why}; báo cáo ghi "
+              f"rõ 'chưa đọc được vị thế', không coi là không giữ cổ phiếu", file=sys.stderr)
         positions = {}
 
     journal_sleeve = sleeve_map_from_journal(account)
@@ -913,6 +922,10 @@ def build_output(account, date, returns_fn=None, lag_lots_fn=None, ledger_split_
     cash_pct = f"{cash / nav * 100:.1f}%" if nav else "—"
     lines.append(f"| Cash | {cash / 1e6:,.1f}M | {cash_pct} | 0% | Idle |")
     lines.append("")
+    if positions_unknown:
+        lines.append("⚠️ Chưa đọc được vị thế cổ phiếu từ công ty chứng khoán cho ngày này — bảng trên "
+                     "KHÔNG gồm phần cổ phiếu, không có nghĩa là danh mục không giữ cổ phiếu.")
+        lines.append("")
     if ledger_split is None:
         lines.append("ⓘ Chưa dựng được sổ lô nên phân nhóm sleeve ở trên theo nhãn lệnh phổ biến nhất "
                      "của từng mã; mã nằm lẫn nhiều sleeve có thể bị xếp gộp vào một nhóm. Tổng giá trị "
@@ -1003,13 +1016,17 @@ def build_output(account, date, returns_fn=None, lag_lots_fn=None, ledger_split_
 
     # ---------------- corp action ----------------
     lines.append("**Corp Action — 7 ngày tới** (mã đang giữ)")
-    events = []
+    events, ca_err = [], None
     try:
         sys.path.insert(0, _HERE)
         from nav_exdate_forecast import build_report, classify
         _lines, _snap, events = build_report(asof=date, days_ahead_max=7)
-    except Exception:
-        events = []
+    except Exception as exc:                                    # noqa: BLE001
+        # §29 (cq-2026-11-29, :1011): trước đây nuốt lỗi rồi in "Không có corp action" — báo cáo
+        # (kể cả bản gửi nhà đầu tư) khẳng định không có sự kiện trong khi chưa hề tra được.
+        events, ca_err = [], f"{type(exc).__name__}: {exc}"
+        print(f"portfolio_status: KHÔNG tra được corp action ({account} {date}) — báo cáo ghi "
+              f"'chưa kiểm được', không ghi 'không có': {ca_err}", file=sys.stderr)
     mine = [e for e in events if e.get("ticker") in held]
     if mine:
         lines.append("| Mã | Sự kiện | Ngày | Tác động dự kiến |")
@@ -1024,6 +1041,11 @@ def build_output(account, date, returns_fn=None, lag_lots_fn=None, ledger_split_
             else:
                 impact = e.get("title") or e.get("event_code", "—")
             lines.append(f"| {e['ticker']} | {e.get('event_code', '?')} | {e['date']} | {impact} |")
+    elif ca_err:
+        lines.append("⚠️ Chưa kiểm được corp action 7 ngày tới (lỗi tra cứu dữ liệu sự kiện) — "
+                     "không có nghĩa là không có sự kiện.")
+    elif positions_unknown:
+        lines.append("⚠️ Chưa kiểm được corp action trên mã đang giữ: chưa đọc được danh sách vị thế.")
     else:
         lines.append("Không có corp action trong 7 ngày tới trên mã đang giữ.")
     lines.append("")
