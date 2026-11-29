@@ -15,7 +15,6 @@
   không nuôi riêng trong file này.
 - Quá 12 entry thì phần cũ tự sang `kb/memory/archive/Taylor_history.md` — không mất, không auto-load.
 
-- [2026-11-25T18:12:08Z] [lvens2-pit2 B1 26/11] XONG job Taylor_20261125_173540: script_md5 3f5041d6 (wt-dcf-lvens2-pit2-20261126) — CHỜ Mike quant-skeptic vòng 2 (B2) + B3 VND + merge/cron sau user duyệt
 - [2026-11-26T04:04:11Z] [lvens2-pit2 v3 26/11] XONG job Taylor_20261126_021759: 7649df7c4 (wt-dcf-lvens2-pit2-20261126) — CHỜ Mike quant-skeptic vòng 3 + user duyệt merge/cron; mở: B3 VND dừng 11-23, cảnh báo wrapper
 - [2026-11-26T05:42:58Z] [POW NĐT 26/11] XONG 81c15ddf5 (REV4 9.387, chưa gửi email) — CHỜ Mike skeptic + quyết E17 (sổ chưa có center_adj) trước khi gửi
 - [2026-11-27T16:26:58Z] CAPIT-Select v2: P0+P1 IS XONG 27/11 (agents/Taylor/research/capit_select_v2_20261127/REPORT_P0_P1.md). ĐANG CHỜ user duyệt PREREG_P2_DRAFT.md (3 câu mục 7). NEXT: khoá md5 PREREG → viết p2 OOS Tầng A + bản sao pt_v23 Tầng B. OOS 2021-2026 CHƯA được tính.
@@ -27,3 +26,4 @@
 - [2026-11-28T10:28:25Z] [8L forward corr 28/11] Phương án đính chính sổ forward XONG (agents/Taylor/research/rating_8l_forward_correction_20261128/PROPOSAL.md), CHƯA ÁP — CHỜ Mike/user duyệt Addendum 2 + tracker.diff + chọn (a)/(b) cho 17 PENDING_VENDOR
 - [2026-11-28T11:56:09Z] [RD rootcause 28/11] XONG điều tra (agents/Taylor/research/release_date_rootcause_20261128/REPORT.md), CHƯA sửa gì — CHỜ user duyệt: gửi văn bản C1 cho bq_admin + làm view tav2_mike.ticker_financial_clean (C2) + vintage/probe (C3); sổ forward làm sau theo tf_status.
 - [2026-11-29T03:12:16Z] [cq 29/11] CAPIT pool<3: patch 5ba948ff8 (nhánh cq/capit-min3-20261129, wt-capit-min3-20261129), 2 reviewer pass, CHƯA merge — CHỜ user 'bắt đầu' (question capit-min3-merge-approval-20261129)
+- [2026-11-29T07:09:21Z] [DD DGC 29/11] XONG job Taylor_20261129_062320 (5af36ba85): sổ DGC rev5 FIXED_UNVERIFIED, PDF NĐT chưa gửi — CHỜ user: giữ trừ KTPL? CONFIRMED-cơ-học? 'gửi email'?
