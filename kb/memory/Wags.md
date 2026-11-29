@@ -15,7 +15,6 @@
   không nuôi riêng trong file này.
 - Quá 12 entry thì phần cũ tự sang `kb/memory/archive/Wags_history.md` — không mất, không auto-load.
 
-- [2026-11-11T01:20:43Z] [2026-11-11] Câu Mike/retro-pattern-recurring-bg-dispatch-wakeup-miss-gate-checks-declaration-only CHỜ USER A/B/C (đã relay 10/11). Trả lời ⇒ close_bus_question --decided-by-user; A ⇒ mở rộng hooks/stop.sh (hiện chỉ Mike) + arch-reviewer.
 - [2026-11-11T03:57:45Z] [2026-11-11] Xong G2 stop-hook wakeup (4e2cfe867); cau retro bg-dispatch-wakeup-miss da dong. Neu MISS con tai dien: kiem wakeup_audit sau fix (queue-op artifact).
 - [2026-11-13T11:32:47Z] [2026-11-13] GH001 xong: master f1e5e9d31 + mike-fleet đã push. Bundle + /home/trido/git_bundles/rw_20261113b.git giữ tới khi Mike verify xong (chưa gc). book-clearing PARKED 36ffb5449 CHỜ USER. Taylor việc(2) annualization chưa làm.
 - [2026-11-13T12:24:21Z] [2026-11-13] annualization XANH (c2f5862c2, verify rc=0). Sweep selfcheck-red còn: book_clearing_g3 PARKED 36ffb5449 CHỜ USER.
@@ -23,7 +22,7 @@
 - [2026-11-17T01:20:57Z] [2026-11-17] Câu Mike/retro-pattern-recurring-bq-raw-gap-wire-0b-unmerged CHỜ USER A/B (relay 16/11 17:31Z). A ⇒ wire [0b] ticker_integrity_precheck vào bq_freshness_check.sh sau step [0] + arch-reviewer, rồi close_bus_question --decided-by-user. Checker báo tới lúc đó là đúng.
 - [2026-11-20T10:07:07Z] [2026-11-20] Chờ user A/B: weekly_orphan_review bảo vệ cả thư mục ⇒ TRIM_DD gần tắt cho 36/57 dd_* (~1,9GB); B = guard mức file trong nhánh is_dd (weekly_orphan_review.py ~125). Nêu trong finding selfcheck-red-owner-sweep-2026-11-20-Wags.
 - [2026-11-25T02:32:19Z] [25/11] Plan-gate VÒNG CUỐI xong nhánh wags/plan-gate-rootfix-20261125 (mike 60bbabfa7, outer bbecd22bd), CHƯA merge — chờ arch-reviewer + user; merge mike trước outer; cron theo kb/cron_registry.md (có source wc_env.sh).
-- [2026-11-27T01:20:37Z] [27/11] Cau Mike/retro-pattern-recurring-guard-judges-by-proxy-not-artifact CHO USER A/B/C (relay 26/11 17:33Z). Tra loi => close_bus_question --decided-by-user; A => checklist guard arch-review + sua 2 ca (plan resend md5, PIPELINE STALE).
 - [2026-11-27T10:57:01Z] [27/11] Sweep selfcheck-red: 7/8 dong. CHO USER A/B: production_manifest (A = them kb/production_manifest.md vao SIZE_EXEMPT bin/okf_lint_gate.py [bi permission classifier chan, can user duyet ro]; B = rut .md <40KB) roi chay bin/production_manifest.py, commit, dong cau selfcheck-red.
 - [2026-11-27T22:08:03Z] [28/11] annualization --scan do chi con capitsel_exp (cho quyet question annualization-basis-capitsel-engine-copy-20261128, khuyen A) | CHO USER: claude auth login/setup-token truoc 03/12 (question claude-cli-sign-in-het-han-03-06-12-2026)
 - [2026-11-27T22:08:20Z] [28/11] Sweep selfcheck-red CHO USER: production_manifest A/B (dong 27/11 van dung); annualization A/B/C (A = accept baseline 5 cho tierB/pt_v23_capitsel_exp.py roi --scan rc=0 + close_bus_question). CLI auth het han 03-06/12 (da bao Architecture).
+- [2026-11-29T06:54:35Z] [29/11] portfolio_status cq diff (agents/Mike/proposals_20261129/portfolio_status_cq.diff, selfcheck 8/8) CHỜ USER duyệt áp; question code-reviewer/cq-2026-11-29-hard-boundary giữ mở. Việc 1+2 xong 63087471b.
