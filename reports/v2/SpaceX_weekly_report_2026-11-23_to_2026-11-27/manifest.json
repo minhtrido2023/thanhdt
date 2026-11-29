@@ -1,0 +1,163 @@
+{
+ "version": 1,
+ "stem": "SpaceX_weekly_report_2026-11-23_to_2026-11-27",
+ "cadence": "weekly",
+ "account": "SpaceX",
+ "pdf": "SpaceX_weekly_report_2026-11-23_to_2026-11-27.pdf",
+ "pdf_sha256": "8e55351a73ce1e1c933111ee034eacbecce6c91579a625a1d91818a6984f53cc",
+ "html": "SpaceX_weekly_report_2026-11-23_to_2026-11-27_email.html",
+ "html_sha256": "419ee1b46a69a18396bbb1c1d1f72301073ba23c66bc32cdb46a71a1c0ffc170",
+ "cid": {
+  "banner": {
+   "file": "00_banner.png",
+   "sha256": "1958a74b6b4cb2441e417be98d41075c54d10fcc6a0dd5453b732ff32d58e0cf"
+  },
+  "fig1": {
+   "file": "01_nav_vs_vni.png",
+   "sha256": "652daf500cc0f3cb32c75cb26dfd9cdd96047d62f1dce413388d9a40ad843574"
+  },
+  "fig5": {
+   "file": "02_bridge.png",
+   "sha256": "3566a2238694bc08646375fc332b914e018f6ed81860fc31aa54986fa33a926b"
+  },
+  "fig17": {
+   "file": "03_attribution.png",
+   "sha256": "ed55f95086f2eb61d0ad83bbd6168bbe04725dea9e0c74e339ee3129b9c15dcd"
+  },
+  "fig25": {
+   "file": "04_allocation.png",
+   "sha256": "3a2ad6c8c524497cd075d4642036b6ce06fd738a3b1220539e3f6178cf391521"
+  }
+ },
+ "pages": 4,
+ "page_cap": 5,
+ "lint": {
+  "pages": 4,
+  "words_total": 1366,
+  "raw_markdown_hits": [],
+  "fonts": [
+   "Be Vietnam Pro Bold",
+   "Be Vietnam Pro Regular"
+  ],
+  "non_bvp_fonts": []
+ },
+ "recon": [
+  [
+   "Cầu NAV: đầu kỳ + lãi/lỗ + nạp/rút so với NAV cuối kỳ",
+   942758962.0,
+   942758962.0,
+   0.0
+  ],
+  [
+   "Giá trị cổ phiếu đầu kỳ theo giá đóng cửa sàn so với định giá CTCK (tham khảo)",
+   192916200.0,
+   192916200.0,
+   0.0
+  ],
+  [
+   "Giá trị cổ phiếu cuối kỳ theo giá đóng cửa sàn so với định giá CTCK (tham khảo)",
+   364658350.0,
+   364658350.0,
+   0.0
+  ]
+ ],
+ "positions": [
+  [
+   "PVT",
+   2400.0,
+   "+4,23%"
+  ],
+  [
+   "GAS",
+   600.0,
+   "+4,90%"
+  ],
+  [
+   "VGS",
+   2300.0,
+   "−6,50%"
+  ],
+  [
+   "QNS",
+   900.0,
+   "−0,26%"
+  ],
+  [
+   "VNM",
+   800.0,
+   "−0,31%"
+  ],
+  [
+   "FPT",
+   800.0,
+   "−10,93%"
+  ],
+  [
+   "HT1",
+   2700.0,
+   "−7,56%"
+  ],
+  [
+   "VPB",
+   1500.0,
+   "−15,07%"
+  ],
+  [
+   "MCH",
+   200.0,
+   "−3,15%"
+  ],
+  [
+   "NNC",
+   400.0,
+   "−4,12%"
+  ],
+  [
+   "MBB",
+   175.0,
+   "−11,68%"
+  ],
+  [
+   "VIB",
+   47.0,
+   "−4,18%"
+  ]
+ ],
+ "period": "2026-11-23_to_2026-11-27",
+ "report_date": "2026-11-27",
+ "nav_date": "2026-11-27",
+ "market_block": {
+  "md": "/home/trido/thanhdt/WorkingClaude/mike/data/livermore/report_block_2026-11-27_weekly.md",
+  "block_sha256": "a614438e6e059e02226ef0968ce86d2c7078376747ad3ffaecb0af8a1d13946c"
+ },
+ "market_facts_error": null,
+ "regime_error": null,
+ "attribution_error": null,
+ "numbers": {
+  "wtd_pct": 0.283,
+  "mtd_pct": -0.779,
+  "inception_pct": -4.441,
+  "nav1": 942758962.0,
+  "pnl_vnd": 2655949.0,
+  "flow_vnd": 0.0
+ },
+ "daily_rows": [
+  [
+   "23/11",
+   "+0,20%"
+  ],
+  [
+   "25/11",
+   "−0,26%"
+  ],
+  [
+   "26/11",
+   "−0,39%"
+  ],
+  [
+   "27/11",
+   "+0,74%"
+  ]
+ ],
+ "narrative": true
+}

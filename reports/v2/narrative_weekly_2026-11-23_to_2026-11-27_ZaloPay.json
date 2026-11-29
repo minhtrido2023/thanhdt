@@ -40,13 +40,6 @@
  ],
  "internal": [
   {
-   "title": "VN-Index có cổ tức chưa có số",
-   "bullets": [
-    "Cổng G8 chặn: AMY niêm yết HOSE từ 2026-11-20 nhưng bảng `ticker` không có dòng nào.",
-    "Không tự tính thay; chờ BQ lấp dữ liệu hoặc người có thẩm quyền xác nhận."
-   ]
-  },
-  {
    "title": "Đối soát",
    "bullets": [
     "Cầu NAV khớp 0 đồng; giá trị cổ phiếu đầu và cuối kỳ khớp định giá CTCK.",
