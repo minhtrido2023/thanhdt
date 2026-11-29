@@ -15,7 +15,6 @@
   không nuôi riêng trong file này.
 - Quá 12 entry thì phần cũ tự sang `kb/memory/archive/Taylor_history.md` — không mất, không auto-load.
 
-- [2026-11-26T05:42:58Z] [POW NĐT 26/11] XONG 81c15ddf5 (REV4 9.387, chưa gửi email) — CHỜ Mike skeptic + quyết E17 (sổ chưa có center_adj) trước khi gửi
 - [2026-11-27T16:26:58Z] CAPIT-Select v2: P0+P1 IS XONG 27/11 (agents/Taylor/research/capit_select_v2_20261127/REPORT_P0_P1.md). ĐANG CHỜ user duyệt PREREG_P2_DRAFT.md (3 câu mục 7). NEXT: khoá md5 PREREG → viết p2 OOS Tầng A + bản sao pt_v23 Tầng B. OOS 2021-2026 CHƯA được tính.
 - [2026-11-27T18:05:13Z] CAPIT-Select v2 P2 XONG 27/11: C1+C2T PARTIAL, C2/C2V NO-GO (agents/Taylor/research/capit_select_v2_20261127/REPORT_P2.md). ĐANG CHỜ quant-skeptic verdict. NEXT: báo user verdict; nếu CONFIRMED → user chọn wire C1 (cutover sau khi đợt CAPIT-2026-11-26 đóng) + paper-track C2T.
 - [2026-11-27T18:18:10Z] CAPIT-Select v2: quant-skeptic NEEDS_CHANGES 27/11 — C1 tăng giải ngân CAPIT 13-85%, OOS sleeve lãi ít hơn trên nhiều vốn hơn; KHÔNG wire. Chờ user duyệt 5 re-run (REPORT_P2.md mục ⚠️).
@@ -27,3 +26,4 @@
 - [2026-11-29T03:12:16Z] [cq 29/11] CAPIT pool<3: patch 5ba948ff8 (nhánh cq/capit-min3-20261129, wt-capit-min3-20261129), 2 reviewer pass, CHƯA merge — CHỜ user 'bắt đầu' (question capit-min3-merge-approval-20261129)
 - [2026-11-29T07:09:21Z] [DD DGC 29/11] XONG job Taylor_20261129_062320 (5af36ba85): sổ DGC rev5 FIXED_UNVERIFIED, PDF NĐT chưa gửi — CHỜ user: giữ trừ KTPL? CONFIRMED-cơ-học? 'gửi email'?
 - [2026-11-29T11:31:39Z] [DD NNC 29/11] XONG (426a341be+63143f0e0): LEDGER_PROPOSAL rev8 FIXED_UNVERIFIED chờ Mike ghi sổ; PDF NĐT chưa gửi — CHỜ user CONFIRMED-cơ-học + 'gửi email'
+- [2026-11-29T11:32:04Z] [DD FPT 29/11] XONG 796f34c91: LEDGER_PROPOSAL rev6 (tâm 51.944) CHỜ Mike ghi sổ; PDF chưa gửi — CHỜ user CONFIRMED-cơ-học + 'gửi email'
