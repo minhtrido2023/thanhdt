@@ -58,19 +58,77 @@ if [ -n "$unstage_out" ]; then
   "$MIKE/bin/append_event.sh" Wags finding "fleet-backup-unstaged-oversized-$(date -u +%F)" \
     "fleet_backup bỏ khỏi commit file >95MB (còn trên đĩa, cần gitignore): $(echo "$unstage_out" | sed 's/.*limit 100MB): //; s/ — add.*//' | tr '\n' ' ')" >/dev/null 2>&1 || true
 fi
+# commit_excluding_rejected() — user duyệt 2026-11-29 (phương án A, bus question
+# Mike/retro-pattern-recurring-fleet-backup-blocked-by-shared-index-gate): 3 đêm liền (27-29/11)
+# commit backup TOÀN index bị cổng pre-commit chặn vì vài file (2 lỗi ruff + CSV hygiene) ⇒ cả
+# ngày làm việc không vào backup. Cổng GIỮ NGUYÊN (không warn/SKIP); khi nó từ chối, loại RIÊNG
+# những file staged mà hook Failed gọi tên (bin/precommit_rejected_paths.py), rồi thử lại phần
+# còn lại. Lặp vì repo_hygiene_gate chỉ liệt kê 20 vi phạm/lần, collision gate 8 path/lần.
+# Hook Failed mà KHÔNG gọi tên file staged nào ⇒ dừng, FAIL như cũ (không đoán).
+# In ra stdout dòng "   EXCLUDED: <path>" cho mỗi file bị loại (caller gom để báo đỏ).
+# Trả 0 = đã commit; 2 = loại hết, không còn gì; 1 = FAIL commit.
+# Extracted + tested by bin/fleet_backup_guard_selfcheck.sh — keep it standalone.
+commit_excluding_rejected() {
+  local repo="$1" msg="$2" max="${FLEET_BACKUP_MAX_ROUNDS:-20}" round=0 err names lst
+  local py="${FLEET_BACKUP_REJECTED_PY:-/home/trido/thanhdt/WorkingClaude/mike/bin/precommit_rejected_paths.py}"
+  lst="$(mktemp)"
+  while [ "$round" -lt "$max" ]; do
+    round=$((round+1))
+    if git -C "$repo" diff --cached --quiet; then rm -f "$lst"; return 2; fi
+    if err="$(MIKE_KB_SIZE_GATE=warn git -C "$repo" commit -q -m "$msg" 2>&1)"; then
+      rm -f "$lst"; return 0
+    fi
+    git -C "$repo" diff --cached --name-only --no-renames -z >"$lst"
+    names="$(python3 "$py" "$lst" <<<"$err")"
+    if [ -z "$names" ]; then
+      echo "   FAIL fleet commit (vòng $round) — cổng từ chối nhưng không gọi tên file staged nào:"
+      echo "$err" | sed 's/^/     /'
+      rm -f "$lst"; return 1
+    fi
+    while IFS= read -r f; do
+      git -C "$repo" reset -q -- "$f" && echo "   EXCLUDED: $f"
+    done <<<"$names"
+  done
+  echo "   FAIL fleet commit — quá $max vòng loại file, dừng. Output cổng vòng cuối:"
+  echo "$err" | sed 's/^/     /'
+  rm -f "$lst"; return 1
+}
 if git -C "$MIKE" diff --cached --quiet; then
   echo "   (no fleet changes to commit)"
-elif commit_err="$(MIKE_KB_SIZE_GATE=warn git -C "$MIKE" commit -q -m "fleet backup $ts" 2>&1)"; then
-  echo "   committed: $(git -C "$MIKE" rev-parse --short HEAD)"
 else
-  # `|| true` here (arch-review round 2, 2026-08-12): the pre-commit collision gate
-  # (bin/repo_commit_gate.sh) can REFUSE this commit — and this one stages the WHOLE index
-  # (`git add -A` above), so it is the most likely of the three automatic callers to hit it.
-  # Swallowed, the push below still printed "OK fleet pushed: <sha>" — of the OLD head, with
-  # today's work left uncommitted and unbacked-up. The push is deliberately still attempted:
-  # backing up what IS committed beats skipping the backup entirely.
-  echo "   FAIL fleet commit — hôm nay KHÔNG vào backup, push dưới đây chỉ đẩy HEAD CŨ:"
-  echo "$commit_err" | sed 's/^/     /'
+  commit_out="$(commit_excluding_rejected "$MIKE" "fleet backup $ts")"; commit_rc=$?
+  [ -n "$commit_out" ] && echo "$commit_out"
+  excluded="$(sed -n 's/^   EXCLUDED: //p' <<<"$commit_out")"
+  case "$commit_rc" in
+    0) echo "   committed: $(git -C "$MIKE" rev-parse --short HEAD)" ;;
+    2) echo "   (mọi file staged đều bị cổng từ chối — không còn gì để commit)" ;;
+    *) # Push below still runs on purpose (arch-review round 2, 2026-08-12): backing up what IS
+       # committed beats skipping the backup entirely — but say loudly that it is the OLD head.
+       echo "   FAIL fleet commit — hôm nay KHÔNG vào backup, push dưới đây chỉ đẩy HEAD CŨ" ;;
+  esac
+  if [ -n "$excluded" ] || [ "$commit_rc" = 1 ]; then
+    n_ex="$(grep -c . <<<"$excluded")"
+    list="$(head -25 <<<"$excluded" | sed 's/^/• /')"
+    [ "$n_ex" -gt 25 ] && list="$list
+… và $((n_ex-25)) file khác (xem logs/backup.log)"
+    if [ "$commit_rc" = 1 ]; then head_line="🔴 fleet_backup: commit FAIL — hôm nay KHÔNG vào backup (xem logs/backup.log)."
+    else head_line="🔴 fleet_backup: $n_ex file bị cổng pre-commit từ chối ⇒ ĐÃ GỠ khỏi index chung (git reset, file vẫn trên đĩa) và KHÔNG vào backup đêm nay; phần còn lại đã commit. Chủ file: sửa/gitignore rồi git add lại:"
+    fi
+    # Known limit (arch-review 29/11 #4): code_quality_gate có thể đã ghi+stage baseline ruff cho
+    # 1 file .py ở vòng trước rồi file đó bị cổng KHÁC loại ⇒ baseline đã commit lệch HEAD của file
+    # đó. Không tự khôi phục baseline (có thể đè sửa tay đã stage) — nói ra để người xử lý.
+    if grep -qE '^bin/.*\.py$' <<<"$excluded" && git -C "$MIKE" diff --name-only HEAD~1 HEAD -- kb/code_quality_baseline.json 2>/dev/null | grep -q .; then
+      head_line="$head_line
+(ⓘ commit này có đổi kb/code_quality_baseline.json trong khi có file bin/*.py bị loại — kiểm baseline của các file đó có lệch không)"
+    fi
+    msg_red="$head_line${excluded:+
+$list}"
+    "$MIKE/bin/append_event.sh" Wags error "fleet-backup-excluded-rejected-$(date -u +%F)" \
+      "$(python3 -c 'import json,sys; print(json.dumps({"commit_rc": int(sys.argv[1]), "excluded": [l for l in sys.argv[2].splitlines() if l]}, ensure_ascii=False))' "$commit_rc" "$excluded")" \
+      >/dev/null 2>&1 || echo "   WARN: append_event báo đỏ thất bại"
+    "$MIKE/bin/notify_thread.sh" "$msg_red" architecture >/dev/null 2>&1 \
+      || echo "   WARN: notify_thread architecture thất bại — báo đỏ CHỈ nằm trên bus + log này"
+  fi
 fi
 # stderr is CAPTURED, not discarded: the old 2>/dev/null + fixed "PAT expired?" hint misdiagnosed
 # a GH001 large-file rejection as an auth problem for 2 nights (2026-11-10/11).

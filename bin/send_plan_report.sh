@@ -119,15 +119,82 @@ print(hashlib.md5(json.dumps(plan, sort_keys=True, ensure_ascii=False).encode())
 PYHASH
 }
 
+# md5 của CÁI USER DUYỆT = danh sách lệnh (orders + deferred_orders) + account + plan_date
+# + signal_date (executor đọc signal_date, fail-closed — giữ bảo thủ).
+# Thêm 2026-11-29 (user duyệt phương án A, bus question Mike/retro-pattern-recurring-guard-
+# judges-by-proxy-not-artifact; retro 26/11 #5): lượt late_plan_catchup 21:45 ghi lại các khối
+# merge_park_orders/park_trim_proposal/jit_unpark_proposal/discretionary_inject_notes (số dư,
+# giờ chạy) ⇒ md5 NỘI DUNG file đổi ⇒ cả 2 plan bị gửi lại "PLAN ĐÃ THAY ĐỔI… cần duyệt lại"
+# trong khi 4 lệnh y nguyên. Second-chance giờ so hash LỆNH; content_md5 (cả file) vẫn ghi vào
+# marker để gate_block_question.py probe plan-t1 giữ nguyên ngữ nghĩa cũ, và làm đường so
+# DỰ PHÒNG cho marker cũ chưa có orders_md5 (marker ghi trước bản vá — tránh gửi lại hàng loạt
+# đêm chuyển giao).
+plan_orders_hash() {
+  local f="$1"
+  [ -n "$f" ] && [ -f "$f" ] || { echo ""; return; }
+  python3 - "$f" << 'PYOHASH' 2>/dev/null || echo ""
+import sys, json, hashlib
+with open(sys.argv[1]) as fh:
+    plan = json.load(fh)
+if not isinstance(plan, dict) or not isinstance(plan.get("orders"), list):
+    raise SystemExit(1)            # không có danh sách lệnh ⇒ "" ⇒ caller coi là đã đổi (gửi lại)
+key = {k: plan.get(k) for k in ("account", "plan_date", "signal_date", "orders", "deferred_orders")}
+print(hashlib.md5(json.dumps(key, sort_keys=True, ensure_ascii=False).encode()).hexdigest())
+PYOHASH
+}
+
+invalidate_marker_orders_hash() {
+  local m="$1"
+  [ -n "$m" ] && [ -f "$m" ] || return 0
+  python3 - "$m" << 'PYINV' || echo "[send_plan_report] WARN: không gỡ được orders_md5 khỏi $m — recover có thể NO-OP nhầm"
+import sys, json, os, tempfile
+p = sys.argv[1]
+rec = json.load(open(p))
+if "orders_md5" in rec:
+    rec.pop("orders_md5")
+    rec["orders_md5_invalidated"] = "escalate"
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(p))
+    with os.fdopen(fd, "w") as fh:
+        json.dump(rec, fh, ensure_ascii=False, indent=1)
+    os.replace(tmp, p)
+PYINV
+}
+
 MARKER_FILE=""
 [ -n "$EXPECTED_DATE" ] && MARKER_FILE="$MARKER_DIR/${ACCOUNT}_${EXPECTED_DATE}.json"
 CUR_HASH="$(plan_content_hash "$PLAN_FILE")"
+CUR_ORD_HASH="$(plan_orders_hash "$PLAN_FILE")"
 PLAN_CHANGED_AFTER_SEND=0
 
 if [ "$SECOND_CHANCE" = "1" ] && [ -n "$MARKER_FILE" ] && [ -f "$MARKER_FILE" ]; then
   SENT_HASH="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("content_md5",""))' "$MARKER_FILE" 2>/dev/null || echo "")"
-  if [ -n "$CUR_HASH" ] && [ "$CUR_HASH" = "$SENT_HASH" ]; then
-    echo "[send_plan_report] second-chance NO-OP — plan $ACCOUNT $EXPECTED_DATE đã gửi thành công trước đó và không đổi (md5 $CUR_HASH) — $NOW_ICT"
+  SENT_ORD_HASH="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("orders_md5",""))' "$MARKER_FILE" 2>/dev/null || echo "")"
+  if [ -n "$SENT_ORD_HASH" ] && [ -n "$CUR_ORD_HASH" ] && [ "$CUR_ORD_HASH" = "$SENT_ORD_HASH" ]; then
+    _why="lệnh không đổi (orders_md5 $CUR_ORD_HASH)"
+    [ "$CUR_HASH" != "$SENT_HASH" ] && _why="$_why; phần khác của file có đổi (content_md5 $SENT_HASH→$CUR_HASH) — không cần duyệt lại"
+    echo "[send_plan_report] second-chance NO-OP — plan $ACCOUNT $EXPECTED_DATE đã gửi thành công trước đó, $_why — $NOW_ICT"
+    # Consumer của marker (arch-review vòng 2 29/11): `gate_block_question.py probe plan-t1` so
+    # content_md5 với md5 cả file. Không làm mới ⇒ catchup ghi lại khối merge/park sau recover-send
+    # ⇒ probe rc=11 mãi ⇒ câu hỏi kẹt mở. Chỉ cập nhật content_md5; giữ sent_at/orders_md5/mode và
+    # mtime (probe dùng mtime làm mốc "gửi sau lúc mở" — không được làm marker cũ trông mới).
+    if [ -n "$CUR_HASH" ] && [ "$CUR_HASH" != "$SENT_HASH" ]; then
+      python3 - "$MARKER_FILE" "$CUR_HASH" << 'PYREFRESH' || echo "[send_plan_report] WARN: không làm mới content_md5 trong $MARKER_FILE — probe plan-t1 có thể kẹt"
+import sys, json, os, tempfile
+p, md5 = sys.argv[1], sys.argv[2]
+st = os.stat(p)
+rec = json.load(open(p))
+rec["content_md5"] = md5
+fd, tmp = tempfile.mkstemp(dir=os.path.dirname(p))
+with os.fdopen(fd, "w") as fh:
+    json.dump(rec, fh, ensure_ascii=False, indent=1)
+os.utime(tmp, ns=(st.st_atime_ns, st.st_mtime_ns))
+os.replace(tmp, p)
+PYREFRESH
+    fi
+    exit 0
+  fi
+  if [ -z "$SENT_ORD_HASH" ] && [ -n "$CUR_HASH" ] && [ "$CUR_HASH" = "$SENT_HASH" ]; then
+    echo "[send_plan_report] second-chance NO-OP — plan $ACCOUNT $EXPECTED_DATE đã gửi thành công trước đó và không đổi (md5 $CUR_HASH, marker cũ) — $NOW_ICT"
     exit 0
   fi
   PLAN_CHANGED_AFTER_SEND=1
@@ -1633,6 +1700,12 @@ if [ "$STATUS" = "ESCALATE" ]; then
   if [ "$DRY_RUN" = "0" ]; then
     "$ROOT/bin/notify.sh" "$MSG" 2>/dev/null || true
     "$ROOT/bin/notify_thread.sh" "$MSG" "$DISCORD_PLAN_CHANNEL" 2>/dev/null || true
+    # Plan vừa hỏng sau lần gửi OK ⇒ marker cũ KHÔNG còn chứng minh được gì. Gỡ orders_md5 để
+    # lượt recover (dựng lại plan + --second-chance) rơi về so content_md5 ⇒ GỬI LẠI + ghi marker
+    # mới — `gate_block_question.py probe plan-t1` cần marker MỚI hơn lúc mở câu hỏi để đóng nó.
+    # Không gỡ: plan dựng lại cùng lệnh ⇒ NO-OP theo orders_md5 ⇒ câu hỏi kẹt mở tới hết T+1
+    # (arch-review 29/11, guard checklist mục 8 — consumer của marker).
+    invalidate_marker_orders_hash "$MARKER_FILE"
     _QPAYLOAD="{\"reason\":\"$REASON\",\"detail\":$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$DETAIL"),\"expected_date\":\"$EXPECTED_DATE\",\"account\":\"$ACCOUNT\",\"second_chance\":$SECOND_CHANCE,\"checked_at\":\"$TODAY $NOW_ICT\"}"
     # GATE_BLOCK_PLAN_T1_BEGIN — question CÓ CHỦ + HẠN + LỆNH RECOVER, sweep nhắc tới khi marker
     # "đã gửi plan" (artifact do CHÍNH script này ghi khi gửi OK) được ghi SAU lúc mở VÀ md5 khớp
@@ -1721,11 +1794,11 @@ fi
 if [ -n "$MARKER_FILE" ] && { [ "$DRY_RUN" = "0" ] || [ -n "${SEND_PLAN_MARKER_DIR:-}" ]; }; then
   mkdir -p "$MARKER_DIR"
   SENT_MODE="normal"; [ "$SECOND_CHANCE" = "1" ] && SENT_MODE="second-chance"
-  python3 - "$MARKER_FILE" "$ACCOUNT" "$EXPECTED_DATE" "$PLAN_FILE" "$CUR_HASH" "$SENT_MODE" "$TODAY $NOW_ICT" << 'PYMARK' || true
+  python3 - "$MARKER_FILE" "$ACCOUNT" "$EXPECTED_DATE" "$PLAN_FILE" "$CUR_HASH" "$SENT_MODE" "$TODAY $NOW_ICT" "$CUR_ORD_HASH" << 'PYMARK' || true
 import sys, json, os, tempfile
-marker, acct, pdate, pfile, md5, mode, sent_at = sys.argv[1:8]
+marker, acct, pdate, pfile, md5, mode, sent_at, omd5 = sys.argv[1:9]
 rec = {"account": acct, "plan_date": pdate, "plan_file": pfile,
-       "content_md5": md5, "mode": mode, "sent_at": sent_at}
+       "content_md5": md5, "orders_md5": omd5, "mode": mode, "sent_at": sent_at}
 fd, tmp = tempfile.mkstemp(dir=os.path.dirname(marker))
 with os.fdopen(fd, "w") as fh:
     json.dump(rec, fh, ensure_ascii=False, indent=1)

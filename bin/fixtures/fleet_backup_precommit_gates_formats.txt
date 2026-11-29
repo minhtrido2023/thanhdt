@@ -1,0 +1,55 @@
+ShellCheck (curated hard-block list — see bin/shellcheck_gate.sh)...........Failed
+- hook id: shellcheck-gate
+- exit code: 1
+
+  ℹ️  bin/innocent.sh:12: SC2001 (style) See if you can use ${variable//search/replace} instead.
+  🔴 bin/bad.sh:40: SC2016 (info) Expressions don't expand in single quotes [HARD-BLOCK]
+
+🔴 shellcheck_gate: 1 hard-blocking finding(s) (🔴 above) — fix before commit.
+   Not one of these but genuinely a new incident-causing pattern? Add its SC code to
+   HARD_BLOCK_CODES in bin/shellcheck_gate.sh (same commit as the fix + kb/incidents/ entry).
+   Advisory (ℹ️) findings above are informational only — not blocking.
+Commit-collision (job khác đang LIVE trong cùng repo — xem bin/repo_commit_gate.sh)....Failed
+- hook id: repo-commit-gate
+- exit code: 1
+
+⛔ commit-collision: job Taylor_20261129_010101 (Mike->Taylor, live 300s) — declared scope
+   paths: agents/Taylor/live.py,bin/jobs.sh
+
+   Another agent's job is live in THIS working copy and the shared git index is not yours
+     1. wait for it        — bin/jobs.sh list   (then commit normally)
+Discord ID trần (dùng tên trong kb/discord_channels.json — xem bin/discord_id_gate.sh)....Failed
+- hook id: discord-id-gate
+- exit code: 1
+
+  🔴 bin/leak.py:33:    tid = "1521475726329516122"  ← Discord ID viết trần [HARD-BLOCK]
+
+🔴 discord_id_gate: 1 chỗ viết Discord ID trần trong code — sửa trước khi commit.
+   Dùng TÊN trong kb/discord_channels.json thay vì ID:
+   Channel mới? Thêm 1 entry vào kb/discord_channels.json rồi dùng tên đó.
+   Lý do gate này tồn tại: kb/incidents/2026-08/2026-08-02-discord-channel-registry.md
+Giờ UTC trong text gửi người (ICT + phút — xem bin/utc_text_gate.sh, §16)....Failed
+- hook id: utc-text-gate
+- exit code: 1
+
+  🔴 bin/utc.sh:9: date -u '+%H:%M UTC'  ← giờ UTC trong text gửi người [HARD-BLOCK] (utc_text_gate.sh)
+
+utc_text_gate: 1 dòng tạo giờ-trong-ngày theo UTC. Giờ cho NGƯỜI đọc phải là ICT:
+  Thoát có chủ đích (phải ghi lý do): thêm  # utc-ok: <lý do>  cuối dòng.  (kb/coding_guidelines.md §16)
+datetime.now()/date.today() không neo TZ (xem bin/tz_anchor_gate.py, §16).......Failed
+- hook id: tz-anchor-gate
+- exit code: 1
+
+=== datetime.now() trần ===
+mike/bin/tz.py:5: datetime.now()
+  ⚠️  bin/warnonly.py: KHÔNG parse được — bỏ qua
+ruff ratchet (F/E9/B006/B008, per-file so với baseline — xem bin/code_quality_gate.sh)....Failed
+- hook id: code-quality-gate
+- exit code: 1
+
+  ⏭️  bin/skipped_rnd.py — loại trừ (R&D/test artifact, xem pyproject.toml extend-exclude)
+  🔴 mike/bin/ruffbad.py: ruff lỗi 1 (baseline 0) — TĂNG so với baseline [HARD-BLOCK] (code_quality_gate.sh)
+  Xem chi tiết:  /home/trido/thanhdt/wc_venv/bin/ruff check <file>
+Chuẩn OKF frontmatter / <=40KB / link (bin/okf_lint_gate.py)......Passed
+- hook id: okf-lint-gate
+  - kb/passed_verbose.md: canh bao trong hook Passed

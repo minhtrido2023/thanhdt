@@ -1,0 +1,292 @@
+{
+  "account": "SpaceX",
+  "broker": "DNSE",
+  "account_no": "0002023347",
+  "mode": "live",
+  "strategy": "V2.4",
+  "strategy_version": "V2.4",
+  "requires_user_approval": true,
+  "state": 3,
+  "state_name": "NEUTRAL",
+  "plan_date": "2026-11-27",
+  "signal_date": "2026-11-26",
+  "state_source": "DT5G_gated (source=DT5G_macro), as_of 2026-11-26 (golive_state_today.json published 19:01)",
+  "dt4_gate_line": "base=3(NEUTRAL) == DT5G=3(NEUTRAL), không bị macro cap.",
+  "recommendations_file": "deploy_golive_dt5g_v4/out/golive_v23_recommendations_2026-11-26.csv (4 CAPIT, 0 BAL, 0 LAG đến hạn)",
+  "next_trading_day_check": "plan_date=2026-11-27 nguyên văn từ job; filter_lag_entry_window calendar_check ok.",
+  "nav_basis": {
+    "source": "compute_active_nav.py (DNSE sống 26/11 ~20:1x)",
+    "nav_date": "2026-11-26",
+    "available_cash_vnd": 0.0,
+    "total_cash_minus_debt_vnd": -5030891.0,
+    "total_stock_value_vnd": 187648500.0,
+    "excluded_value_vnd": 0.0,
+    "egg_assets_vnd": 754060051.0,
+    "total_nav_vnd": 936677660.0,
+    "active_nav_vnd": 936677660.0,
+    "offbook_assets_vnd": 0
+  },
+  "lag_analysis": {
+    "signal_date": "2026-11-26",
+    "source_script": "mike/bin/filter_lag_entry_window.py",
+    "due_today": [],
+    "lag_upcoming_for_next_plans": [],
+    "note": "due_today=0, upcoming=0; gói DD LAG PACK_STALE không vào orders[]."
+  },
+  "bal_analysis": {
+    "signal_date": "2026-11-26",
+    "n_bal": 0,
+    "bal_picks": []
+  },
+  "capit_sizing": {
+    "capit_signal_today": true,
+    "episode_id": "CAPIT-2026-11-26",
+    "breadth_oversold": 0.34,
+    "washout_gate": 0.31
+  },
+  "capit_allocation": {
+    "formula": "slot = active_nav × w_lag_target × capit_size / n_slots (công thức booknav user chốt 2026-07-20). ĐÃ GỒM capit_size — KHÔNG nhân capit_size hay weight_pct thêm lần nữa.",
+    "nav_basis_vnd": 939504730,
+    "nav_basis_source": "active_nav @2026-11-25",
+    "w_lag_target": 0.5,
+    "capit_size": 0.375,
+    "nav_book_lag_vnd": 469752365,
+    "capit_total_target_vnd": 176157137,
+    "capit_slots": 4,
+    "capit_per_slot_target_vnd": 44039284,
+    "basket": [
+      "GAS",
+      "QNS",
+      "PVT",
+      "VNM"
+    ],
+    "dd_excluded": [
+      "VGC (user loại)"
+    ],
+    "hold_periods": 60,
+    "stop_exempt": true,
+    "slot_exempt": true,
+    "gross_vnd": 168670000,
+    "fee_est_vnd": 163610,
+    "lever": "TẮT"
+  },
+  "orders": [
+    {
+      "id": "BUY-GAS-01",
+      "side": "buy",
+      "ticker": "GAS",
+      "qty": 600,
+      "ref_price": 68000,
+      "ref_price_source": "DNSE_G1_close_2026-11-26",
+      "book": "CAPIT",
+      "play_type": "CAPIT_GOLDEN",
+      "priority": 2,
+      "order_type": "LO",
+      "target_vnd": 44039284,
+      "actual_vnd": 40800000,
+      "hold_periods": 60,
+      "stop_exempt": true,
+      "slot_exempt": true,
+      "capit_status": "WASHOUT",
+      "dcf_check": {
+        "status": "RICH",
+        "margin_of_safety": -0.036,
+        "robust": false,
+        "as_of": "2026-11-25"
+      },
+      "note": "CAPIT washout, giữ 60 phiên, miễn stop, không tính slot.",
+      "dcf_override_reason": "Rổ CAPIT quality-golden (washout, hồi quy 60 phiên) theo V2.4; DCF RICH chưa sâu (> -100%) chỉ là cảnh báo (user 2026-10-24)."
+    },
+    {
+      "id": "BUY-QNS-02",
+      "side": "buy",
+      "ticker": "QNS",
+      "qty": 900,
+      "ref_price": 47500,
+      "ref_price_source": "DNSE_G1_close_2026-11-26",
+      "book": "CAPIT",
+      "play_type": "CAPIT_GOLDEN",
+      "priority": 3,
+      "order_type": "LO",
+      "target_vnd": 44039284,
+      "actual_vnd": 42750000,
+      "hold_periods": 60,
+      "stop_exempt": true,
+      "slot_exempt": true,
+      "capit_status": "WASHOUT",
+      "dcf_check": {
+        "status": "CHEAP",
+        "margin_of_safety": 0.375,
+        "robust": true,
+        "as_of": "2026-11-25"
+      },
+      "note": "CAPIT washout, giữ 60 phiên, miễn stop, không tính slot. UPCOM: dùng gói vay hợp lệ theo mã.",
+      "cash_only": true
+    },
+    {
+      "id": "BUY-PVT-03",
+      "side": "buy",
+      "ticker": "PVT",
+      "qty": 2400,
+      "ref_price": 17900,
+      "ref_price_source": "DNSE_G1_close_2026-11-26",
+      "book": "CAPIT",
+      "play_type": "CAPIT_GOLDEN",
+      "priority": 4,
+      "order_type": "LO",
+      "target_vnd": 44039284,
+      "actual_vnd": 42960000,
+      "hold_periods": 60,
+      "stop_exempt": true,
+      "slot_exempt": true,
+      "capit_status": "WASHOUT",
+      "dcf_check": {
+        "status": "NOT_COMPUTED",
+        "margin_of_safety": null,
+        "robust": false,
+        "reason": "fcfe_negative_buildout",
+        "as_of": "2026-11-26"
+      },
+      "note": "Ghi đè theo user 27/11: bỏ VGC (lo ngại hệ sinh thái, biến động), thay PVT. PVT đang có cờ bất thường mức W (giảm sàn 29/10, hiệu lực 30 ngày) của cổng CAPIT, user chấp nhận ghi đè. DCF không tính được (FCFE âm).",
+      "dcf_override_reason": ""
+    },
+    {
+      "id": "BUY-VNM-04",
+      "side": "buy",
+      "ticker": "VNM",
+      "qty": 800,
+      "ref_price": 52700,
+      "ref_price_source": "DNSE_G1_close_2026-11-26",
+      "book": "CAPIT",
+      "play_type": "CAPIT_GOLDEN",
+      "priority": 5,
+      "order_type": "LO",
+      "target_vnd": 44039284,
+      "actual_vnd": 42160000,
+      "hold_periods": 60,
+      "stop_exempt": true,
+      "slot_exempt": true,
+      "capit_status": "WASHOUT",
+      "dcf_check": {
+        "status": "CHEAP",
+        "margin_of_safety": 0.129,
+        "robust": false,
+        "as_of": "2026-11-25"
+      },
+      "note": "CAPIT washout, giữ 60 phiên, miễn stop, không tính slot."
+    }
+  ],
+  "deferred_orders": [],
+  "notes": [
+    "Chuyển Trứng vàng → cash ≥ 168,8 tr trước 09:05 ICT 27/11 (Σ mua 168,670,000 + phí 163,610 − cash sẵn có 0 − JIT-bán 0). Egg sống 754,060,051đ.",
+    "⚠️ Nên chuyển khoảng 180 tr: dư cho giá khớp đuổi tối đa 1,5% và nợ margin đang treo 5,832,531đ.",
+    "⚠️ FPT 800cp: đóng 44.500, khoảng −13% so giá vốn 51.138. User đã miễn stop 22/11; plan này không đề xuất bán. FPT GDKHQ cổ tức tiền 27/11 (giá tham chiếu giảm là bình thường).",
+    "CAPIT kích hoạt: breadth quá bán 34% ≥ cổng 31%, size 0,375 (grind). Rổ GAS/QNS/PVT/VNM; user bỏ VGC, thay PVT (ghi đè cờ bất thường). Đòn bẩy CAPIT TẮT.",
+    "VND mục tiêu lấy nguyên capit_slot_targets (NAV 25/11), làm tròn xuống lô 100; trần %ADV không ràng buộc.",
+    "LAG/BAL: không lệnh. TV1 paused (injector sở hữu). Park: NO_TRIM."
+  ],
+  "created_at": "2026-11-26T20:21:37+07:00",
+  "allocator": {
+    "w_lag_target": 0.5,
+    "w_lag_current": 0.4853,
+    "band": 0.1,
+    "band_breach": false
+  },
+  "decision": "BUY 4 lệnh CAPIT (GAS, QNS, PVT, VNM) — chờ user duyệt.",
+  "park_trim_proposal": {
+    "account_label": "SpaceX",
+    "asof": "2026-11-26",
+    "target_park": 0.0,
+    "trim_band": 0.005,
+    "orders": [],
+    "blocked": [],
+    "notes": [
+      "PARK 1.8tr vs target 0.0tr (pool 750.8tr) — vượt 1.8tr, chưa quá ngưỡng 3.8tr"
+    ],
+    "at_or_below_target": [],
+    "park_mv_vnd": 1761500.0,
+    "cash_available_vnd": 0.0,
+    "cash_total_vnd": 801640.0,
+    "reconcile_ok": true,
+    "unverified_tickers": [],
+    "excluded_tickers": [
+      "PNJ"
+    ],
+    "state": {
+      "state": 3,
+      "state_name": "NEUTRAL",
+      "date": "2026-11-26",
+      "etf_park_frac_live": 0.0
+    },
+    "cash_basis": "total_cash",
+    "cash_dividend_receiving_vnd": 800000.0,
+    "cash_debt_vnd": 5834437.0,
+    "egg_assets_vnd": 754060051.0,
+    "excluded_dividend_receivable_pending_vnd": 0.0,
+    "excluded_dividend_receivable_detail": [],
+    "pool_vnd": 750788754.0,
+    "target_park_vnd": 0.0,
+    "delta_vnd": -1761500.0,
+    "threshold_vnd": 3753943.77,
+    "decision": "NO_TRIM",
+    "_merged_into_orders": "⛔ KHÔNG merge vào orders[] — L1 park_trim: decision='NO_TRIM' ≠ 'TRIM' — tầng này không sinh lệnh."
+  },
+  "dispatch_job": "DollarBill_20261126_132005",
+  "merge_park_orders": {
+    "owner": "park_merge_v1",
+    "layers": {
+      "L1": {
+        "accepted": false,
+        "reason": "L1 park_trim: decision='NO_TRIM' ≠ 'TRIM' — tầng này không sinh lệnh."
+      },
+      "L2": {
+        "accepted": false,
+        "reason": "L2 jit_unpark: decision='NO_TRIGGER' ≠ 'JIT' — tầng này không sinh lệnh."
+      }
+    },
+    "n_generated": 0,
+    "n_dropped_owned": 0,
+    "sell_gross_vnd": 0,
+    "sell_fee_est_vnd": 0,
+    "warnings": [
+      "L1 park_trim: decision='NO_TRIM' ≠ 'TRIM' — tầng này không sinh lệnh.",
+      "L2 jit_unpark: decision='NO_TRIGGER' ≠ 'JIT' — tầng này không sinh lệnh."
+    ],
+    "note": "orders[] phần bán PARK được DỰNG LẠI mỗi lần chạy (không cộng dồn). Chạy lại merge với artifact mới = kết quả mới đúng, không phải chồng lên."
+  },
+  "discretionary_inject_notes": [
+    {
+      "at": "2026-11-26T20:30:01+07:00",
+      "ticker": "TV1",
+      "action": "state_skipped",
+      "state_file": "data/trade_plans/discretionary/state_TV1_SpaceX.json",
+      "note": "status=paused (≠ active) — chương trình KHÔNG sinh lệnh; đúng ý thì bỏ qua, không thì bật lại state"
+    }
+  ],
+  "jit_unpark_proposal": {
+    "layer": "L2_JIT_UNPARK",
+    "account_label": "SpaceX",
+    "asof": "2026-11-26",
+    "park_mv_vnd": 1761500.0,
+    "cash_available_vnd": 0.0,
+    "egg_assets_vnd": 754060051.0,
+    "reconcile_ok": true,
+    "unverified_tickers": [],
+    "excluded_tickers": [
+      "PNJ"
+    ],
+    "margin_room_vnd": 0.0,
+    "friction": 0.0015,
+    "orders": [],
+    "buy_amendments": [],
+    "blocked": [],
+    "notes": [
+      "không có lệnh MUA book BAL/LAG trong plan ⇒ L2 no-op (đúng thiết kế: L2 chỉ chạy khi có lệnh mua thật)"
+    ],
+    "plan_path": "plan_SpaceX_2026-11-27.json",
+    "n_buy_orders_bal_lag": 0,
+    "decision": "NO_TRIGGER",
+    "_merged_into_orders": "⛔ KHÔNG merge vào orders[] — L2 jit_unpark: decision='NO_TRIGGER' ≠ 'JIT' — tầng này không sinh lệnh."
+  },
+  "manual_override_capit_swap": "Ghi đè theo user 27/11: bỏ VGC (lo ngại hệ sinh thái, biến động), thay PVT. PVT đang có cờ bất thường mức W (giảm sàn 29/10, hiệu lực 30 ngày) của cổng CAPIT, user chấp nhận ghi đè. DCF không tính được (FCFE âm)."
+}

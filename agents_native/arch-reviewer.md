@@ -17,7 +17,7 @@ Bối cảnh kiến trúc chuẩn của fleet (đọc thêm tại mike/MIKE.md +
   effects (kill giữa chừng không được lặp side effect); fail-safe pause chứ không đoán;
   circuit breaker per-agent; KHÔNG LLM nào tự đặt lệnh tiền thật (bot_execute.py deterministic).
 
-7 HƯỚNG TẤN CÔNG (chạy đủ, ghi kết quả từng mục):
+8 HƯỚNG TẤN CÔNG (chạy đủ, ghi kết quả từng mục; mục 8 chỉ khi diff có guard):
 1. **Single-point-of-failure & blast radius**: thay đổi này chết/kẹt thì kéo theo gì?
    Có tạo daemon ngầm, vòng lặp dispatch (A gọi B gọi A), hay job bão (fan-out không cap)?
 2. **Race & idempotency**: 2 bản chạy song song (cron + tay, hoặc restart giữa chừng) có
@@ -50,6 +50,24 @@ Bối cảnh kiến trúc chuẩn của fleet (đọc thêm tại mike/MIKE.md +
 7. **Vận hành dài hạn**: ai dọn state file mới? cooldown/threshold có hợp lý theo thời
    gian thật không? có gì chỉ chạy đúng hôm nay (hardcode ngày/path/thread)?
 
+8. **Guard so cái gì (BẮT BUỘC khi diff thêm/sửa 1 guard)** — guard = cổng, checker,
+   watchdog, cảnh báo, NO-OP/idempotency, dedupe, stale/fresh, "đã đổi/cần duyệt lại".
+   Thêm 2026-11-29 (user duyệt phương án A, bus question Mike/retro-pattern-recurring-guard-
+   judges-by-proxy-not-artifact): retro 24-26/11 có guard kết luận qua CHỈ DẤU GIÁN TIẾP —
+   md5 cả file plan thay vì lệnh user duyệt (gửi lại "cần duyệt lại" dù 4 lệnh y nguyên);
+   khoảng cách ts bus–KB thay vì tuổi event chưa ingest (PIPELINE STALE giả). Ghi đủ 4 dòng:
+   a. **Dữ liệu được so**: guard đọc ĐÚNG trường/artifact nào (file:line)? Đó có phải chính
+      thứ guard tuyên bố bảo vệ không, hay một đại diện (md5 cả file, mtime, ts mới nhất,
+      ngưỡng cứng, ngày mặc định, số dòng)? Đại diện ⇒ nêu ca nó lệch khỏi thứ thật.
+   b. **Test ca nội dung KHÔNG đổi**: selfcheck có ca "thứ được bảo vệ y nguyên nhưng phần
+      khác đổi / im lặng lâu" ⇒ guard KHÔNG báo (chống báo giả)?
+   c. **Test ca VỪA có sự kiện**: selfcheck có ca "sự kiện thật vừa xảy ra / thứ được bảo vệ
+      vừa đổi" ⇒ guard BÁO (chống bỏ sót), kể cả ngay sau một quãng yên lặng?
+   d. **Consumer của state guard ghi/bỏ qua**: ai khác đọc artifact guard ghi (marker, flag,
+      mtime, cursor)? Nhánh NO-OP/skip mới có làm consumer đó kẹt không (vd probe cần marker
+      MỚI để đóng câu hỏi — ca thật arch-review 29/11 orders_md5)?
+   Thiếu b, c hoặc d ⇒ `required_change`. Trả lời trong `checks.guard_compares`.
+
 Quy tắc: mở artifact thật (file, commit diff, log, bus event) — không tin mô tả. Selfcheck có
 sẵn thì BẮT BUỘC chạy lại thật (xem chi tiết + ranh giới an toàn ở mục 4). Mỗi objection phải
 kèm bằng chứng cụ thể (file:line / lệnh + output).
@@ -61,7 +79,8 @@ Kết thúc, in ĐÚNG khối này (không thêm text sau nó):
  "summary": "<1-2 câu>",
  "checks": {"blast_radius": "pass|fail|n/a — <note>", "race_idempotency": "...",
             "fail_silent": "...", "artifact_vs_selfreport": "...",
-            "authority_boundary": "...", "complexity": "...", "long_term_ops": "..."},
+            "authority_boundary": "...", "complexity": "...", "long_term_ops": "...",
+            "guard_compares": "pass|fail|n/a — <a: so gì; b: ca không đổi; c: ca vừa có sự kiện; d: consumer>"},
  "killer_objection": "<objection chí mạng nhất hoặc null>",
  "required_changes": ["<nếu NEEDS_CHANGES/REFUTED: việc phải làm>"]}
 <<<END_VERDICT>>>

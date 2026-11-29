@@ -13,7 +13,7 @@ different codepath) — it reads each artifact's own self-reported top-level "ts
 (assumed Asia/Ho_Chi_Minh wall-clock, naive — matches how these scripts write it; see
 macro_healthcheck.py's `datetime.now()` under TZ=Asia/Ho_Chi_Minh via wc_env.sh) and flags
 anything older than its configured max age. An entry with path=None is instead measured by its
-own probe below (kb_ingest_lag compares two timestamps rather than aging one file).
+own probe below (kb_ingest_lag ages the oldest bus event not yet in the KB).
 
   staleness_watch.py            → human summary, one line per watched artifact
   staleness_watch.py --oneline  → "KEY AGE_H MAX_H FLAG" per artifact, for watchdog.sh
@@ -49,16 +49,25 @@ WATCH = [
 ]
 
 
-def kb_ingest_lag_hours():
-    """Hours between the newest event on the bus and the newest event that reached the KB.
-    Both sides are UTC Zulu (bus "ts" fields; the "- [<ts>]" lines consolidate.sh writes), so
-    unlike the ICT artifacts above this needs no timezone handling.
+def kb_ingest_lag_hours(root=MIKE, now=None):
+    """Age (hours, vs NOW) of the OLDEST bus event that has not reached the KB yet; 0 if none.
 
-    Heartbeats are excluded from the BUS side because kb_nightly.sh Phase 1a strips them from
-    the KB side — counting them here but not there lets the gap grow on its own through any
-    heartbeat-only stretch and raises a STALE that ingestion never caused."""
-    newest_bus = ""
-    for fp in glob.glob(os.path.join(MIKE, "bus/inbox/*.jsonl")):
+    Đổi 2026-11-29 (user duyệt phương án A, bus question Mike/retro-pattern-recurring-guard-
+    judges-by-proxy-not-artifact). Bản cũ đo KHOẢNG CÁCH giữa event mới nhất trên bus và event
+    mới nhất trong KB — một chỉ dấu gián tiếp. Sau một quãng bus yên lặng (07:29Z→11:11Z 26/11),
+    event đầu tiên kế tiếp làm khoảng cách nhảy ngay lên 3,7h dù event đó mới 9 phút và cron
+    :07/:37 chưa tới lượt ⇒ PIPELINE STALE giả (25/11 23:40Z, 26/11 11:20Z, 26/11 23:40Z). Đại
+    lượng cần đo là "event chưa ingest đã nằm chờ bao lâu": bus yên ⇒ 0; vừa có event ⇒ tuổi của
+    nó; ingestion chết thật ⇒ tuổi tăng đều theo giờ đồng hồ và vẫn báo sau 3h như trước.
+
+    Both sides are UTC Zulu (bus "ts" fields; the "- [<ts>]" lines consolidate.sh writes).
+    Heartbeats are excluded on BOTH sides because kb_nightly.sh Phase 1a strips them from the KB
+    side — counting them only on the bus side would raise a STALE ingestion never caused.
+    Bus ts not in the Zulu second format cannot be compared with the KB lines and are ignored."""
+    fmt = "%Y-%m-%dT%H:%M:%SZ"
+    zulu = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+    bus_ts = []
+    for fp in glob.glob(os.path.join(root, "bus/inbox/*.jsonl")):
         try:
             with open(fp, encoding="utf-8") as f:
                 for line in f:
@@ -72,15 +81,15 @@ def kb_ingest_lag_hours():
                     if ev.get("event_type") == "heartbeat":
                         continue          # compare like with like (see docstring)
                     ts = ev.get("ts", "")
-                    if ts > newest_bus:
-                        newest_bus = ts
+                    if isinstance(ts, str) and zulu.match(ts):
+                        bus_ts.append(ts)
         except Exception:
             continue
-    if not newest_bus:
+    if not bus_ts:
         return 0.0                        # empty bus: nothing to ingest, not a fault
     newest_kb = ""
     try:
-        with open(os.path.join(MIKE, "kb/events_buffer.md"), encoding="utf-8") as f:
+        with open(os.path.join(root, "kb/events_buffer.md"), encoding="utf-8") as f:
             for line in f:
                 # "/heartbeat" is skipped on this side too, so the comparison is symmetric
                 # both before and after Phase 1a first strips them from the buffer.
@@ -91,13 +100,12 @@ def kb_ingest_lag_hours():
         return -1.0                       # buffer unreadable -> UNKNOWN, louder than STALE
     if not newest_kb:
         return -1.0
-    fmt = "%Y-%m-%dT%H:%M:%SZ"
-    try:
-        gap = (datetime.datetime.strptime(newest_bus, fmt)
-               - datetime.datetime.strptime(newest_kb, fmt))
-    except Exception:
-        return -1.0
-    return round(max(0.0, gap.total_seconds() / 3600), 1)
+    pending = [t for t in bus_ts if t > newest_kb]
+    if not pending:
+        return 0.0                        # everything on the bus is already in the KB
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    oldest = datetime.datetime.strptime(min(pending), fmt).replace(tzinfo=datetime.timezone.utc)
+    return round(max(0.0, (now - oldest).total_seconds() / 3600), 1)
 
 
 def age_hours(path):
