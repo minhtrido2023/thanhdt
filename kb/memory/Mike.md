@@ -39,3 +39,4 @@
 - [2026-11-29T11:20:55Z] 29/11 18:2x: 4 job DD VGS/FPT/NNC/SIP đứt vì usage limit 14:5x, resume_pending đã chạy lại = Taylor_20261129_112002/4/6/8. Chờ xong -> Mike ghi sổ tuần tự -> trình.
 - [2026-11-29T11:36:07Z] 29/11 18:4x: DD 29/11 XONG cả 5 mã (DGC đã email; VGS/FPT/NNC/SIP đã ghi sổ + PDF dry-run, CHƯA email). Chờ user 'gửi email' / quyết tiếp. Topic 1571131291649449984. Không còn wakeup.
 - [2026-11-29T11:46:29Z] 29/11 18:50: đã áp diff portfolio_status (cq), đóng cq-hard-boundary. Còn từ topic 29.11: CAPIT min3 5ba948ff8 chờ 'bắt đầu'; login Claude hết hạn 06/12 14:12 ICT.
+- [2026-11-29T15:01:23Z] 29/11 22:05 topic 1575677670962765895: user 'bắt đầu' dựng lại doanh thu 2027 DGC + Nghi Sơn (Taylor, rev_r5). Xong -> skeptic (dd_skeptic_run.py) -> trình user -> mới sửa sổ/Sheet; email chỉ khi user báo.
