@@ -1,0 +1,65 @@
+{
+ "entry": {
+  "ticker": "VGS",
+  "skeptic_final": "FIXED_UNVERIFIED",
+  "skeptic_final_basis": "skeptic_run",
+  "skeptic_verdict_path": "agents/Taylor/research/dd_VGS_20261129/skeptic/r2.json",
+  "audited_fy_missing": false,
+  "dd_date": "2026-11-10",
+  "rev": 5,
+  "bctc_quarter": "2026Q3",
+  "zone_low": 20623,
+  "center": 27206,
+  "center_kind": "expected_weighted",
+  "center_desc": "kỳ vọng trọng số lưới 18 kết cục r3c (lõi ống EPV × liên kết 28,6% × dự án đô thị Legend City NPV=0 theo giá gốc, vốn ròng 532,0 tỷ), r 13,5%, trừ tồn+luồng KTPL (k 1,27% × EPV lõi), dự phòng phải trả 10,0 tỷ, NCI; sau CK 0,97% @1 tỷ (ADV250 6,13 tỷ)",
+  "zone_high": 35126,
+  "center_range": null,
+  "center_alt": 27474,
+  "center_alt_kind": "expected_weighted",
+  "price_ref": 18700,
+  "price_date": "2026-11-27",
+  "verdict_label": "DƯỚI vùng: giá 18.700 (DNSE 27/11) thấp hơn P10 sau CK 20.623 9,3%; 11,2% trọng số kết cục dưới giá; giá/tâm 0,687 (< 0,85×tâm 23.125). ~51% giá trị từ liên kết 28,6% không công bố BCTC + dự án đô thị; lõi+tiền ròng 13.348 < giá; moat NONE; phải thu 481,2 tỷ tập trung 2 khách hàng chưa giới hạn",
+  "skeptic_status": "DD cập nhật 29/11 (job Taylor_20261129_072212 → resume Taylor_20261129_112002): định giá mù qua dd_blind_valuer_run (khoá r3 14:33, reconcile+lint strict 0), dd_skeptic_run DD_GENERAL r1 = REFUTED medium · model_integrity REFUTED · gap HIGH (bỏ sót GPMB 71,7 tỷ TM7 + trả trước nhà thầu 59,0 tỷ TM6 ⇒ r3b +7,25%, nhãn TRONG→DƯỚI); r2 = INCONCLUSIVE medium · model_integrity REFUTED · gap MEDIUM (phải thu 481,2 tỷ chưa giới hạn, dự phòng phải trả 10,0 tỷ, vế nợ dự án TM14). Áp r3c (dự phòng −163 vào base; phải thu/TM14 thành độ nhạy + mốc); tâm dịch −0,6%, nhãn không đổi ⇒ không chạy vòng 3 (cầu chì), FIXED_UNVERIFIED",
+  "source_file": "agents/Taylor/research/dd_VGS_20261129/REPORT_r3c.md",
+  "evidence": [
+   {
+    "file": "agents/Taylor/research/dd_VGS_20261129/post_lock/POST_LOCK_r3c.md",
+    "quote": "| Tâm | 27.474 | **27.206** | 27.117 |",
+    "fields": [
+     "center"
+    ]
+   },
+   {
+    "file": "agents/Taylor/research/dd_VGS_20261129/post_lock/POST_LOCK_r3c.md",
+    "quote": "| P10 / P50 / P90 | 20.826 / 29.546 / 35.471 | **20.623 / 29.259 / 35.126** | 20.556 / 29.163 / 35.010 |",
+    "fields": [
+     "zone_low",
+     "zone_high"
+    ]
+   },
+   {
+    "file": "agents/Taylor/research/dd_VGS_20261129/post_lock/POST_LOCK_r3c.md",
+    "quote": "- Sau khoá: giá DNSE **18.700** (27/11) < P10 sau CK 20.623 ⇒ **DƯỚI vùng** (thấp hơn P10 9,3%; giá/tâm sau CK = 0,687; luật 4: giá ≤ 0,85×tâm = 23.125 **đạt**).",
+    "fields": [
+     "price_ref"
+    ]
+   },
+   {
+    "file": "agents/Taylor/research/dd_VGS_20261129/REPORT_r3c.md",
+    "quote": "- **Tâm kỳ vọng trọng số (r 13,5%): 27.474 đ/cp** (r3 khoá: 25.768; r3b: 27.637; r2: 26.778 trước CK thanh khoản ⇒ +695, +2.6% so với r2).",
+    "fields": [
+     "center_alt"
+    ]
+   }
+  ],
+  "assumptions_file": "agents/Taylor/research/dd_VGS_20261129/calc/LOCK_r3c_md5.txt",
+  "assumptions_md5": "46dd66cbd47405f15a9a0139ae9d408d",
+  "expires_on": "2027-02-26",
+  "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+  "recorded_at": "2026-11-29T18:21:46+07:00",
+  "supersedes": "VGS@2026-11-10#4",
+  "correction_reason": "rev mới DD cập nhật 29/11 theo skill v4: đóng hạng mục phản biện 24/11 (KTPL tồn+luồng, NCI, văn bản ĐHĐCĐ dự án đô thị, tài sản dự án ngoài XDCB TM6/TM7, dự phòng phải trả), tâm sau CK 26.526 → 27.206; tâm adj E17 cũ (25148) HẾT HIỆU LỰC — v4 gộp bậc A/B vào kịch bản, không còn adj.json",
+  "notes": "Ke 12,3%/13,4% trước CK: 29.240/27.609. CK holding (liên kết+dự án) 20%/30% trước CK: 24.648/23.236. Độ nhạy C: phải thu tổn thất 10/20/30% −782/−1.564/−2.346; nghĩa vụ đất bổ sung 100 tỷ −1.625; chênh lãi âm −1.375; capex duy trì 2× KH −1.141. V_mkt ICB4 thép (display): P/B 17.104 · P/E chuẩn hoá 28.875. Sàn: sổ 23.297, sau cắt 19.456. E16: KHÔNG CHẮC ⚠ ĐỈNH LỢI NHUẬN? (ROE TTM/5Y 1,50). Không có sự kiện quyền 10–27/11. V8: ngoại lệ 5% NAV đã duyệt riêng. Chưa gửi email báo cáo.",
+  "report_md5": "4b5cb55eb7f095fbacd064174a8b539f"
+ }
+}

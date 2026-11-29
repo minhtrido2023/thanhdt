@@ -1,0 +1,200 @@
+{
+ "schema_version": "dd_assumptions_v1",
+ "ticker": "VGS",
+ "dd_date": "2026-11-29",
+ "rev": 3,
+ "loai_hinh": "san_xuat_khac",
+ "method_version": "M20261122",
+ "units": "ty dong; dau ra dong/co phieu",
+ "sources": {
+  "bctc_q3_hn": "src_prev/BCTC-Q3-HN.pdf (lap 27/10/2026; pages/BCTC-Q3-HN/p002-p003)",
+  "bctc_q3_rieng": "src_prev/BCTC-Q3-trang.pdf",
+  "kiem_toan_2025": "src_prev/bctc-2025-hop-nhat-TV.pdf (AASC 24/03/2026, chap nhan toan phan)",
+  "soat_xet_h1": "src_prev/27.8-BCTC-giua-nien-do-trang.pdf (AASC 24/08/2026, khong ngoai tru)",
+  "tai_lieu_dhdcd_2026": "src/Tai-lieu-hop-DHDCD-thuong-nien-nam-2026.pdf (to trinh 02/2026 tr.83-85; 05/2026 tr.90-97)",
+  "bctn_2025": "src/Trang-dau-BCTN.VGS-vietnam-final-up.pdf (inputs/bctn2025.txt)",
+  "nq_02_20261123": "src/261123-NQDHDCD-so-02-vv-thong-qua-viec-sua-doi-bo-sung-nganh-nghe-KD.pdf",
+  "items": "inputs/ITEMS_VGS_20261129.md",
+  "model": "calc/model_r3c.py (ke thua model_r3b.py -> model_r3.py; doc calc/base_r2/assumptions_r2.json, khong sua base)",
+  "reconcile": "calc/reconcile_r3c.json",
+  "skeptic_r1": "skeptic/r1.json (REFUTED: bo sot tai san du an ngoai XDCB)",
+  "skeptic_r2": "skeptic/r2.json (INCONCLUSIVE: model_integrity REFUTED - phai thu tap trung chua co do nhay/moc; du phong 322 chua tru; gap MEDIUM). r3c: tru du phong 10,022 [A] vao base; do nhay ton that phai thu 10/20/30% x 481,2 [C]; GPMB chi Ban QLDA [do nhay]"
+ },
+ "share_base": {
+  "shares_m": 61.524155,
+  "source": "BCTC HN Q3/2026 (src_prev/BCTC-Q3-HN.pdf) tr.2 ma 411 615.241.550.000 d / 10.000; to trinh 02/2026 tr.84 [A]",
+  "as_of_date": "2026-09-30",
+  "treasury_excluded": false,
+  "bonus_esop": {
+   "status": "none",
+   "source": "khong co su kien quyen moi 30/09-29/11; NQ 02 (23/11/2026) chi sua nganh nghe; co tuc 2025 bang tien da tra [A]"
+  }
+ },
+ "projects": {
+  "items": [
+   {
+    "name": "Khu do thi Legend City GD1 (BCC 50:50 Vinaconex) + CC4 Van Canh",
+    "total_bn": {
+     "value": "khong_cong_bo",
+     "searched": [
+      "To trinh 05/2026/TT-DHDCD (tai lieu DHDCD 2026 tr.90-97)",
+      "BCTN 2025 tr.27-28",
+      "BCTC HN Q3/2026 TM10 (XDCB), TM18 (phai tra khac)",
+      "BCTC kiem toan 2025 TM XDCB",
+      "NQ DHDCD 2026 (src_prev/NQ_DHDCD_2026.pdf)"
+     ]
+    },
+    "spent_bn": {
+     "value": 1030.745,
+     "source": "r3b: XDCB 900,122 (ma 252/TM10) + boi thuong GPMB 71,659 (TM7 tr.18, chu thich (*) tru vao tien SDD) [A] + tra truoc nha thau Coteccons 14,045 / Huy An 6,898 / Vinaconex 38,021 (TM6 tr.17) [B: phan loai vao du an la suy luan]"
+    },
+    "remaining_bn": {
+     "value": "khong_cong_bo",
+     "searched": [
+      "To trinh 05/2026/TT-DHDCD (tai lieu DHDCD 2026 tr.90-97)",
+      "BCTN 2025 tr.27-28",
+      "BCTC HN Q3/2026 TM10 (XDCB), TM18 (phai tra khac)",
+      "BCTC kiem toan 2025 TM XDCB",
+      "NQ DHDCD 2026 (src_prev/NQ_DHDCD_2026.pdf)"
+     ]
+    },
+    "generates_revenue": true,
+    "mandatory": false,
+    "classification": "growth",
+    "treatment": "NPV0_BOOK",
+    "source": "V4a: von rong VGS = 900,122 - gop Vinaconex 498,739 (ma 338; to trinh 05/2026 tr.93-94 xac nhan gop theo gia von 50%) = 401,4 cong theo gia goc. Nhanh xau x0,7 [w UL]; trong so xau 0,3 -> 0,4 co so to trinh 05/2026 tr.95-97 (gia han GD1+GD2, chua xac dinh gia dat 21,44 ha, NOXH cho 1/500, tong muc NOXH tang) [A su kien, w UL]. Nghia vu tien dat bo sung khong_cong_bo => do nhay 50/100/200 ty = -813/-1.625/-3.251 d/cp [C]. Tran LN NOXH 10% chi phi [B luat] x ty trong NOXH khong_cong_bo (gia dinh 20%/40%, 3 nam) => -323/-646 d/cp [C]. | r3b (sau skeptic r1): von rong = 1.030,745 - 498,739 = 532,0 ty; bac B 58,964 co do nhay bo ra (-843 d/cp)."
+   },
+   {
+    "name": "Capex tuan thu moi truong (GPMT 1656/GPMT-UBND)",
+    "total_bn": {
+     "value": 0.0,
+     "source": "khong co so cong bo (BCTN 2025 ~tr.70; KQ quan trac khi thai Q2/2026); 0 = chua co khoan nao duoc cong bo, KHONG phai uoc tinh [C]"
+    },
+    "spent_bn": 0.0,
+    "remaining_bn": 0.0,
+    "generates_revenue": false,
+    "mandatory": true,
+    "classification": "compliance",
+    "treatment": "CASH_OUTFLOW",
+    "source": "D3: neu co so se tru CASH_OUTFLOW o base; do nhay mot lan 10/50 ty = -163/-813 d/cp [C]"
+   }
+  ]
+ },
+ "welfare_fund": {
+  "balance_deducted": {
+   "value": 38.307,
+   "source": "BCTC HN Q3/2026 (src_prev/BCTC-Q3-HN.pdf) tr.2 ma 323 36,105 + trich KT+PL 2025 2,202 (to trinh 02/2026 tr.83-85, NQ DHDCD 01/2026 Dieu 5) chua ghi so toi 30/09; tru khoi tien rong [A]"
+  },
+  "annual_appropriation_pct_of_npat": {
+   "value": 0.0127,
+   "source": "KTPL 2025 2,202 / LN loi HN 2025 (217,018 - lai lien ket 43,559 = 173,459) [A tu so, mau so uoc luong]; co so trich khong gom LN tu lien ket (to trinh 02/2026) => khong ap len khoi lien ket; tran NQ 2026 KT+PL <=10% LNST chi do nhay (-1.298 d/cp)"
+  },
+  "applied_to_cashflow": true,
+  "source": "model_r3.py: luong = k x EPV loi (g=0, cung r), tru rieng; khong nhan (1-k) vao dong tien sau tai dau tu; ton (qua khu) va luong (tuong lai) khong dem hai lan"
+ },
+ "tax": {
+  "rate_path": [
+   {
+    "from_year": 2026,
+    "rate": 0.2
+   }
+  ],
+  "source": "thue TNDN 20% pho thong (giu r2); thue hieu dung TTM 40,2/(317,0-116,3 lai LK) = 20,0% [A]"
+ },
+ "working_capital": {
+  "method": "zero_change_base",
+  "source": "EPV g=0, RONIC=Ke: khong tang von luu dong; capex duy tri = khau hao ~12 ty/nam (KH 2024 12,62 · 2025 12,01 · 9T/26 9,11; nguyen gia TSCD +4,90 (2025) +4,01 (9T/26) < KH) [A]; do nhay 1,5x/2x KH = -571/-1.141 d/cp [C]"
+ },
+ "scenarios": {
+  "items": [
+   {
+    "name": "loi xau: DT 7.000 x (GPM 2,5% - SGA 1,5%)",
+    "side": "down",
+    "p": 0.25,
+    "basis": "giu r2: GPM 2,5% ~ day lich su 2016-2025 (2,3-2,6%) [A lich su; w UL]"
+   },
+   {
+    "name": "loi co so: DT 7.700 x (GPM 3,6% - SGA 1,5%)",
+    "side": "base",
+    "p": 0.5,
+    "basis": "giu r2: GPM trung vi 2016-2025 3,6%; SGA 1,5% giua FY25 1,28% va TTM 1,62% (hai chieu; do nhay +1.590/-867 d/cp) [A]"
+   },
+   {
+    "name": "loi tot: DT 8.000 x (GPM 4,3% - SGA 1,5%)",
+    "side": "up",
+    "p": 0.25,
+    "basis": "giu r2: GPM TTM Q3/26 4,3% [A]"
+   }
+  ]
+ },
+ "discount_rate": {
+  "r": 0.135,
+  "deposit_rate_now": 0.074,
+  "deposit_rate_date": "2026-11-16",
+  "deposit_rate_source": "deposit_rate_vn.effective_deposit_rate(2026-11-29) = max(Big-4 12M 6,8%, CCTG 12M 7,4% [hieu luc 02/11]) = 7,40%; last_update chuoi 16/11 => r = 13,5% + 1,0 x (7,40% - 7,40%) = 13,50%",
+  "beta_passthrough": 1.0,
+  "sensitivity_bp": [
+   -100,
+   -50,
+   50,
+   100
+  ],
+  "band_ends_reported": true,
+  "finite_life_rate_note": "khong ap dung (EPV g=0)"
+ },
+ "terminal": {
+  "moat_tier": "NONE",
+  "terminal_ronic": "EQUALS_KE",
+  "g": 0.0
+ },
+ "liquidity_discount": {
+  "basis": "computed_after_lock",
+  "pct": null,
+  "source": "buoc rieng sau khoa (khong nam trong file mu)"
+ },
+ "audit_opinion": {
+  "status": "unqualified",
+  "fy": 2025,
+  "auditor": "AASC (24/03/2026)",
+  "emphasis_or_basis": "chap nhan toan phan",
+  "interim_review": "reviewed_unqualified",
+  "source": "src_prev/bctc-2025-hop-nhat-TV.pdf; soat xet ban nien AASC 24/08/2026 khong ngoai tru [A]"
+ },
+ "related_parties": {
+  "items": [
+   {
+    "desc": "CTCP Tap doan SX Thep Viet Duc (lien ket 28,6%): co tuc tien 26,60 ty nhan 2025 (to trinh 02/2026); lien ket khong cong bo BCTC",
+    "amount_bn": 26.599,
+    "source": "to trinh 02/2026 tr.83; BCTN 2025 tr.28 [A]"
+   },
+   {
+    "desc": "Vinaconex (doi tac BCC 50:50 Legend City): gop von/dat coc 498,7 (ma 338); ung truoc Vinaconex 38,02",
+    "amount_bn": 498.739,
+    "source": "BCTC HN Q3/2026 (src_prev/BCTC-Q3-HN.pdf) ma 338; to trinh 05/2026 tr.93-94 [A]"
+   }
+  ]
+ },
+ "one_offs": {
+  "items": [
+   {
+    "desc": "Co tuc tu lien ket 26,6 ty nam trong DT tai chinh 9T/25 & FY25 (khong lap lai 9T/26); da loai khoi LN loi (lien ket dinh gia rieng)",
+    "amount_bn": 26.599,
+    "source": "assumptions_r2 pl.div_from_assoc_in_fin_inc [A]"
+   }
+  ]
+ },
+ "capital_commitments_12m": {
+  "items": [
+   {
+    "desc": "Legend City GD1/NOXH Kira Home: von con phai gop/tong muc dau tu khong_cong_bo; NPV=0 => trung tinh gia tri",
+    "amount_bn": 0.0,
+    "source": "to trinh 05/2026 tr.90-97 (khong co so) [A]; 0 = khong co so cong bo"
+   }
+  ]
+ },
+ "sector": {
+  "nganh": "che bien ha nguon thep: ong thep han/ma + ton can nguoi/ma, mua HRC, ban noi dia",
+  "five_forces": "tai dung NONE · SCALE/DISTRIBUTION (lap 10/11/2026, <12 thang); kiem nhanh 29/11: khong co du kien moi doi cau truc (dau vao HRC 2 chu the, dau ra nha phan phoi)",
+  "sector_reads": "Bobby 31/10/2026 sector_read_thep: ong han 6T +5,2% ban; ton ma yeu do XK bi chan; spread HRC giua chu ky — chi boi canh, khong doi base"
+ }
+}

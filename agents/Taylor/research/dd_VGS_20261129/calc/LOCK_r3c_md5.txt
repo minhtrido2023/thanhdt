@@ -1,0 +1,6 @@
+# LOCK r3c VGS — 2026-11-29 14:53:16 ICT — bước 8, áp đính chính skeptic r2 (không giả định nào đổi theo giá; không chạy thêm vòng phản biện: tâm dịch −0,6%, nhãn không đổi)
+3abace3dd6bfd33e64b7f9a87eea10eb  calc/model_r3c.py
+0fccfbdf14c913c9de65dfb732b30415  calc/model_out_r3c.json
+a66587bb4c1a1f44133a3393c4d892f1  calc/assumptions_r3c.json
+5b735871d410b6b9944f0f022747fd7e  calc/reconcile_r3c.json
+4b5cb55eb7f095fbacd064174a8b539f  REPORT_r3c.md

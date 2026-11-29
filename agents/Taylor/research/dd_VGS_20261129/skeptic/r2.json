@@ -1,0 +1,23 @@
+{
+  "round": 2,
+  "mode": "DD_GENERAL",
+  "verdict": "INCONCLUSIVE",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_VGS_20261129/REPORT_r3b.md",
+  "report_md5": "f59c39ad3bc9f006b435ff0536d36eed",
+  "brief_md5": "e4aac0e72a7d71761e8a60cfb78e5bc6",
+  "model": "opus",
+  "cost_usd": 0.9255448000000002,
+  "started_at_ict": "2026-11-29T14:47:51+07:00",
+  "summary": "Mô hình r3b đúng về số học và kế toán: lõi, dự án, tiền ròng, cầu nối vốn chủ, sàn và các dòng TM6/TM7 đều khớp khi tính lại; thay đổi r3b truy được về BCTC đã công bố, khoản bậc B có độ nhạy riêng. Chưa thể xác nhận vì một lỗ hổng trọng yếu chưa được giới hạn: phải thu 481 tỷ tập trung, không dự phòng, CFO sụt mạnh — chỉ là WARNING, không có kịch bản hay mốc đổi số. Thêm: r3b chỉ soát vế tài sản dự án, chưa soát vế nợ (rủi ro thấp); TM7 có chênh 27,3 tỷ chưa rõ; dự phòng phải trả 10 tỷ chưa trừ. Chiều rẻ: r cao hơn dải Ke, haircut dự án không có cơ sở độc lập, dự án không có nhánh tăng. Bổ sung độ nhạy và mốc cho phải thu thì nhiều khả năng đạt CONFIRMED.",
+  "verdict_raw_path": "agents/Taylor/research/dd_VGS_20261129/skeptic/r2_raw.md",
+  "model_integrity": "REFUTED",
+  "disclosure_gap_tier": "MEDIUM",
+  "disclosure_gap_items": [
+    "Tuổi nợ / khả năng thu hồi phải thu 481,2 tỷ tập trung 2 khách hàng (74% TM5), chưa trích dự phòng — khong_cong_bo; mới ghi WARNING, CHƯA bao bằng kịch bản/độ nhạy và chưa có mốc trong Bảng điều kiện đổi số",
+    "Nghĩa vụ tiền đất bổ sung 21,44 ha — khong_cong_bo; đã bao bằng độ nhạy 50/100/200 tỷ và có mốc",
+    "Tổng mức đầu tư / vốn còn phải góp Legend City và tỷ trọng NOXH — khong_cong_bo; đã có độ nhạy và mốc",
+    "Capex môi trường — khong_cong_bo; đã có độ nhạy 10/50 tỷ",
+    "BCTC công ty liên kết 28,6% — không công bố; đã bao bằng 3 nhánh và độ nhạy"
+  ]
+}

@@ -1,0 +1,6 @@
+# LOCK r3 VGS — 2026-11-29 14:33:16 ICT — khoá MÙ GIÁ (chưa đọc dữ liệu thị trường)
+a32053c41f38ebd3854b7ea726c0b794  calc/model_r3.py
+de398f465604dec0ee2e742a11332fbb  calc/model_out_r3.json
+00501460121e2e3891c4fd04e181e850  calc/assumptions.json
+51fdef015935016c00fa7bdf34458f2e  calc/reconcile.json
+64bc545400a2d71566a69c2bee83a127  REPORT.md

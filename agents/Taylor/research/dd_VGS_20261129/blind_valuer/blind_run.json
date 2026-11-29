@@ -1,0 +1,15 @@
+{
+  "ticker": "VGS",
+  "dd_dir": "agents/Taylor/research/dd_VGS_20261129",
+  "brief_md5": "b8c13473ac71e75b55dc6bffc767ff08",
+  "prompt_md5": "307185de7b40cb72cd99d31416e123a4",
+  "model": "opus",
+  "effort": "medium",
+  "cost_usd": 1.7644418000000002,
+  "started_at_ict": "2026-11-29T14:28:16+07:00",
+  "workdir": "/home/trido/.cache/mike_isolated_rev",
+  "mike_skip": true,
+  "lint_mode": "valuation",
+  "lint_ticker": false,
+  "raw_path": "agents/Taylor/research/dd_VGS_20261129/blind_valuer/blind_run_raw.md"
+}

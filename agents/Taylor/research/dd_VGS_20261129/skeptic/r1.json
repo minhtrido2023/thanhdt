@@ -1,0 +1,23 @@
+{
+  "round": 1,
+  "mode": "DD_GENERAL",
+  "verdict": "REFUTED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_VGS_20261129/REPORT.md",
+  "report_md5": "64bc545400a2d71566a69c2bee83a127",
+  "brief_md5": "2fa4bef5effa14b69313f55ec14d1c2d",
+  "model": "opus",
+  "cost_usd": 1.4170820000000002,
+  "started_at_ict": "2026-11-29T14:38:43+07:00",
+  "summary": "Mô hình r3 truy được nguồn và số học đúng: các số bảng cân đối khớp ảnh BCTC Q3/2026; khối lõi, liên kết, dự án đô thị và cầu nối vốn chủ đều tính lại khớp. Quỹ KTPL, NCI, số cổ phiếu, kiểm toán và bên liên quan đều đạt. Tuy nhiên đòn 8 trượt theo chiều RẺ: BCTC đã công bố có 71,5 tỷ tiền bồi thường GPMB của Legend City (TM7, được trừ vào tiền sử dụng đất) và ~59 tỷ trả trước nhà thầu xây dựng (TM6), nhưng cả hai không có trong SOTP. Trong khi đó phần góp 498,7 tỷ của Vinaconex — tương ứng ~50% của tổng chi phí gồm cả hai khoản này — lại bị trừ toàn bộ. Tâm vì vậy bị đánh giá thấp khoảng +1.870 đ/cp (~7%, vượt ngưỡng 5%), nên model_integrity = REFUTED. Ở chiều đắt có các rủi ro nhỏ hơn, chưa định lượng hết: lãi liên kết trùng quý 4/2025, tập trung phải thu vào 2 khách hàng, chênh lãi âm. Các khoảng trống công bố (giá đất 21,44 ha, tổng mức đầu tư, BCTC liên kết) được ghi nhận và có độ nhạy, nhưng tầm cỡ lớn nên xếp HIGH.",
+  "verdict_raw_path": "agents/Taylor/research/dd_VGS_20261129/skeptic/r1_raw.md",
+  "model_integrity": "REFUTED",
+  "disclosure_gap_tier": "HIGH",
+  "disclosure_gap_items": [
+    "Nghĩa vụ tiền đất bổ sung 21,44 ha (tỉnh chưa xác định giá đất, tờ trình 05/2026 tr.95) — chỉ độ nhạy 50/100/200 tỷ, trần 200 không có cơ sở",
+    "Tổng mức đầu tư/vốn còn phải góp Legend City + tỷ trọng NOXH (khong_cong_bo)",
+    "Liên kết 28,6% Thép Việt Đức không công bố BCTC (~25% tâm dựa trên phần lãi hợp nhất)",
+    "Capex môi trường tuân thủ (khong_cong_bo, độ nhạy 10/50 tỷ)",
+    "Phân loại 33,7 tỷ chênh mã 21 − ΔXDCB"
+  ]
+}

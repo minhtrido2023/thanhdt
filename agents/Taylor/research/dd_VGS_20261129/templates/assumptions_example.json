@@ -1,0 +1,246 @@
+{
+ "schema_version": "dd_assumptions_v1",
+ "ticker": "DGC",
+ "dd_date": "2026-11-29",
+ "rev": 4,
+ "loai_hinh": "san_xuat_khac",
+ "method_version": "M20261122",
+ "units": "ty dong; dau ra dong/co phieu",
+ "sources": {
+  "bctc_q3_hn": "src/20261028-DGC-Q3-2026-Consolidated-Financial-statements.pdf",
+  "bctc_q3_giai_trinh": "src/20261028-DGC-CBTT-BCTC-Quy-3-va-giai-trinh-kem-theo.pdf",
+  "soat_xet_h1": "src/20260826-DGC-2026-Reviewed-interim-consolidated-Financial-statements.pdf",
+  "kiem_toan_2025": "src/20260620-DGC-2025-audited-Consolidated-FS.pdf",
+  "nq_dhdcd_2026": "src/20260814-DGC-CBTT-BB-va-Nghi-quyet-DHDCD-thuong-nien-2026.pdf",
+  "nq_hdqt_34": "src/20261015-DGC-CBTT-NQ-HDQT-34-Thong-qua-de-nghi-dieu-chinh-GCNDT-du-an-Nghi-Son.pdf",
+  "items6": "inputs/ITEMS_6_20261129.md",
+  "model": "calc/model_r4.py (import calc/base_r3b/)",
+  "reconcile": "calc/reconcile.json"
+ },
+ "share_base": {
+  "shares_m": 379.779286,
+  "source": "src/20261028-DGC-Q3-2026-Consolidated-Financial-statements.pdf TM19 p35 (phat hanh 379.779.286; quy 873 cp, luu hanh 379.778.413 — lech 0,0002%, dung so phat hanh nhu r3b) [A]",
+  "as_of_date": "2026-09-30",
+  "treasury_excluded": false,
+  "bonus_esop": {
+   "status": "none",
+   "source": "khong co CBTT phat hanh/thuong/ESOP sau 30/09 (CBTT moi nhat 29/10; ITEMS_6 #6) [A]"
+  }
+ },
+ "projects": {
+  "items": [
+   {
+    "name": "To hop hoa chat Duc Giang Nghi Son",
+    "total_bn": {
+     "value": 2400.0,
+     "source": "src/20261028-DGC-Q3-2026-Consolidated-Financial-statements.pdf TM11 p30 (QD 2152/QD-UBND 11/06/2020); NQ DHDCD 2026 p21 [A]"
+    },
+    "spent_bn": {
+     "value": 1408.815,
+     "source": "src/20261028-DGC-Q3-2026-Consolidated-Financial-statements.pdf TM11 p30 [A]"
+    },
+    "remaining_bn": {
+     "value": 991.185,
+     "source": "2.400 - 1.408,8 (suy tu so A)"
+    },
+    "generates_revenue": true,
+    "mandatory": false,
+    "classification": "growth",
+    "treatment": "NPV0_BOOK",
+    "source": "NQ HDQT 34 15/10/2026: chay thu Q4/2026, van hanh toan bo Q1/2027 (tre so voi Q1/2026 cu). Base NPV=0 theo gia von (V4a); truc -500/0/+500 ty (0,25/0,5/0,25) giu nhu r2-r3b vi khong co so von moi [B cho bien do 500: TBTCVN 17/09/2025]"
+   },
+   {
+    "name": "Du phong phuc hoi moi truong da ghi so (ma 322)",
+    "total_bn": {
+     "value": 200.0,
+     "source": "src/20261028-DGC-Q3-2026-Consolidated-Financial-statements.pdf p06 ma 322 [A]"
+    },
+    "spent_bn": 0.0,
+    "remaining_bn": 200.0,
+    "generates_revenue": false,
+    "mandatory": true,
+    "classification": "compliance",
+    "treatment": "CASH_OUTFLOW",
+    "source": "TM19 soat xet ban nien p33: 'Provision for environmental restoration costs' tu SXKD [A]; tru 200 khoi tien rong moi ket cuc + truc lap 100 ty/quy {mot lan/4 quy/vinh vien} 1/3 moi nhanh [w UL]"
+   },
+   {
+    "name": "Capex tuan thu moi truong/khai thac rieng sau vu an (D3)",
+    "total_bn": {
+     "value": "khong_cong_bo",
+     "searched": [
+      "BCTC HN Q3/2026 VN+EN (TM TSCD vo hinh p29, XDCB p30)",
+      "BCTC soat xet ban nien 2026 (TM19 p33, TM35-36 p45-46)",
+      "BCTC kiem toan 2025 (TM10 chi phi tra truoc p31, TM12 TSCD vo hinh p33, TM17 p37)",
+      "BCTN 2025 p02-30 (p19-20 vu an KT25)",
+      "Tai lieu + bo sung + BB/NQ DHDCD 2026",
+      "CBTT bat thuong 23/07/2026; giai trinh Q3 p02-03 va ban nien p04-05",
+      "quet web legal-vn 29/11: khong thay quyet dinh UBND Lao Cai / Bo NN&MT ve giay phep KT25/19B",
+      "ke hoach dau tu 2026 NQ DHDCD p21: chi Nghi Son 2.400 + 7 hang muc khong so tien, khong co hang muc moi truong"
+     ]
+    },
+    "spent_bn": 0.0,
+    "remaining_bn": 0.0,
+    "generates_revenue": false,
+    "mandatory": true,
+    "classification": "compliance",
+    "treatment": "CASH_OUTFLOW",
+    "source": "khong co so => dong tien ra base = 0 (khong bia); do nhay mot lan 100/500/1.000 ty = -255/-1.277/-2.555 d/cp [C]. spent/remaining 0 = chua co khoan nao duoc cong bo, KHONG phai uoc tinh"
+   }
+  ]
+ },
+ "welfare_fund": {
+  "balance_deducted": {
+   "value": 592.812,
+   "source": "src/20261028-DGC-Q3-2026-Consolidated-Financial-statements.pdf p06 ma 323 (no phai tra; tru khoi tien rong, khong tru them VCSH) [A]"
+  },
+  "annual_appropriation_pct_of_npat": {
+   "value": 0.0607,
+   "source": "src/20261028-DGC-Q3-2026-Consolidated-Financial-statements.pdf TM20 p37: trich KTPL phan me 9T/2026 181,585 / LNST me 2025 2.990,397 [A]"
+  },
+  "applied_to_cashflow": true,
+  "source": "model_r4.py KTPL_K: loi x (1 - 6,07%) — moi o r4 (r3b chi tru so du)"
+ },
+ "tax": {
+  "rate_path": [
+   {
+    "from_year": 2026,
+    "rate": 0.1318
+   },
+   {
+    "from_year": 2029,
+    "rate": 0.15
+   }
+  ],
+  "source": "thue hieu dung 9T/2026 = (205,55 + 2,36)/1.577,30 (BCTC Q3 r07) [A]; dai han 15% [UL: uu dai het dan, giua 13,2% va 20%]",
+  "note": "du phong moi truong: la chan thue 0 o base (TT48 tru khi chi that — chua xac minh), do nhay 20%"
+ },
+ "working_capital": {
+  "method": "zero_change_base",
+  "source": "tai dau tu = g/RONIC voi RONIC = Ke bao gom tang von luu dong + capex tang truong; khong tach rieng (nhu r3/r3b)"
+ },
+ "scenarios": {
+  "items": [
+   {
+    "name": "xau (EBIT 2027-28 nen R2 kich ban nghich)",
+    "side": "down",
+    "p": 0.25,
+    "basis": "base_r3b/out_A_forecast.csv + dich bien R2 (model_r3.py c5) [B: GPM Q3/26 thuc te 20,5%/24,6% bo du phong]; w UL"
+   },
+   {
+    "name": "co so",
+    "side": "base",
+    "p": 0.5,
+    "basis": "nhu tren, co so"
+   },
+   {
+    "name": "tot",
+    "side": "up",
+    "p": 0.25,
+    "basis": "nhu tren, thuan; bien do -/+ gan doi xung (r3 c2)"
+   }
+  ]
+ },
+ "discount_rate": {
+  "r": 0.135,
+  "deposit_rate_now": 0.074,
+  "deposit_rate_date": "2026-11-16",
+  "deposit_rate_source": "deposit_rate_vn.effective_deposit_rate(2026-11-29) = max(Big-4 12M 6,8% [hang 16/11], CCTG 12M 7,4% [hieu luc 02/11]) = 7,40%; last_update chuoi 16/11; refresh tuan 23/11 khong thay doi (chua xac nhan tay)",
+  "beta_passthrough": 1.0,
+  "sensitivity_bp": [
+   -100,
+   -50,
+   50,
+   100
+  ],
+  "band_ends_reported": true,
+  "finite_life_rate_note": "khong ap dung (DCF Gordon g 3%); bien the mo lai huu han [C] chiet khau cung r"
+ },
+ "terminal": {
+  "moat_tier": "NARROW",
+  "terminal_ronic": "EQUALS_KE",
+  "g": 0.03
+ },
+ "liquidity_discount": {
+  "basis": "computed_after_lock",
+  "pct": null,
+  "source": "buoc rieng sau khoa (khong nam trong file mu)"
+ },
+ "audit_opinion": {
+  "status": "qualified",
+  "fy": 2025,
+  "auditor": "UHY (BCKT 752/2026/UHY-BCKT 20/06/2026)",
+  "emphasis_or_basis": "2 co so ngoai tru FY2025: (1) ton kho >950,9 ty khong chung kien kiem ke — DA GO o soat xet ban nien 2026; (2) vu an (TM36) chua du bang chung — VAN CON, khong so tien",
+  "interim_review": "reviewed_qualified",
+  "source": "src/20260620-DGC-2025-audited-Consolidated-FS.pdf p06; soat xet UHY 995/2026/UHY-BCSX 26/08/2026 (pages/hi/h1_p05-06) [A]"
+ },
+ "related_parties": {
+  "items": [
+   {
+    "desc": "Cong ty TNHH Van Minh (cung kiem soat voi Chu tich cu): ban hang 9T/2026",
+    "amount_bn": 221.2,
+    "source": "BCTC HN Q3/2026 TM BLQ (inputs/extract_suppliers_related.md) [A]"
+   },
+   {
+    "desc": "Cong ty TNHH Van Minh: mua hang 9T/2026 (~2% gia von 9T)",
+    "amount_bn": 115.7,
+    "source": "nhu tren [A]"
+   },
+   {
+    "desc": "NQ HDQT 15 (08/05/2026): nghi quyet khung giao dich BLQ, tran 20% tong TS/giao dich",
+    "source": "src/20260508-DGC-CBTT-NQ-HDQT-so-15-thong-qua-giao-dich-voi-ben-lien-quan.pdf [A]"
+   }
+  ]
+ },
+ "one_offs": {
+  "items": [
+   {
+    "desc": "Du phong moi truong trich 9T/2026 (Q2 100 + Q3 100), da trong gia von; Q4 EBIT base cong lai, xu ly bang truc du phong",
+    "amount_bn": 200.0,
+    "source": "src/20261028-DGC-Q3-2026-Consolidated-Financial-statements.pdf p06/p08 [A]"
+   },
+   {
+    "desc": "Chuyen nhuong Nha may Con Duc Giang (NQ HDQT 16 09/06/2026) — chua cong bo ben mua/gia tri, khong vao base",
+    "source": "src/20260609-DGC-CBTT-NQ-HDQT-16-thong-qua-chu-truong-chuyen-nhuong-nha-may-con-Duc-Giang.pdf [A]"
+   }
+  ]
+ },
+ "capital_commitments_12m": {
+  "items": [
+   {
+    "desc": "Nghi Son phan con lai den von 2.400 (van hanh toan bo Q1/2027)",
+    "amount_bn": 991.2,
+    "source": "NQ DHDCD 2026 p21 + TM11 p30 + NQ HDQT 34 [A]"
+   }
+  ]
+ },
+ "sector": {
+  "nganh": "hoa chat phot pho (P4, H3PO4) + phan bon; quang apatit tu KT25/19B (tam dung) va nhap khau/mua ngoai",
+  "reserves": {
+   "value": "khong_cong_bo",
+   "searched": [
+    "BCTC HN Q3/2026 VN+EN (TM TSCD vo hinh p29, XDCB p30)",
+    "BCTC soat xet ban nien 2026 (TM19 p33, TM35-36 p45-46)",
+    "BCTC kiem toan 2025 (TM10 chi phi tra truoc p31, TM12 TSCD vo hinh p33, TM17 p37)",
+    "BCTN 2025 p02-30 (p19-20 vu an KT25)",
+    "Tai lieu + bo sung + BB/NQ DHDCD 2026",
+    "CBTT bat thuong 23/07/2026; giai trinh Q3 p02-03 va ban nien p04-05",
+    "quet web legal-vn 29/11: khong thay quyet dinh UBND Lao Cai / Bo NN&MT ve giay phep KT25/19B"
+   ]
+  },
+  "license_expiry": {
+   "value": "khong_cong_bo",
+   "searched": [
+    "BCTC HN Q3/2026 VN+EN (TM TSCD vo hinh p29, XDCB p30)",
+    "BCTC soat xet ban nien 2026 (TM19 p33, TM35-36 p45-46)",
+    "BCTC kiem toan 2025 (TM10 chi phi tra truoc p31, TM12 TSCD vo hinh p33, TM17 p37)",
+    "BCTN 2025 p02-30 (p19-20 vu an KT25)",
+    "Tai lieu + bo sung + BB/NQ DHDCD 2026",
+    "CBTT bat thuong 23/07/2026; giai trinh Q3 p02-03 va ban nien p04-05",
+    "quet web legal-vn 29/11: khong thay quyet dinh UBND Lao Cai / Bo NN&MT ve giay phep KT25/19B"
+   ]
+  },
+  "ore_branch": "mo lai KT25 w=0,5 cach B (+500 ty LN gop 2028, terminal +0) — quyet dinh user 08/11; '~5 nam/mo' (CTCK qua bao 29/10) = bac C, chi do nhay",
+  "five_forces": "tai dung NARROW · COST/LOCATION (ADDENDUM_5F_r2, <12 thang)",
+  "sector_reads": "Bobby 14/11 phot pho, 09/11 xut-clo, 28/10 DAP — chi boi canh, khong doi EBIT base"
+ }
+}

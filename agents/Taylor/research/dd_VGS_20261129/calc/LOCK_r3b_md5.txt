@@ -1,0 +1,6 @@
+# LOCK r3b VGS — 2026-11-29 14:47:45 ICT — bước 8, áp đính chính skeptic r1 (không giả định nào đổi theo giá)
+b349dd5a00e79f808ec37c5684a85d51  calc/model_r3b.py
+f05f09f5b1da4f8f1a374fec42d4895d  calc/model_out_r3b.json
+bdad775849efcd63f9c36911ca7ef945  calc/assumptions_r3b.json
+580ddf77785c66853e6e72279a06a8fe  calc/reconcile_r3b.json
+f59c39ad3bc9f006b435ff0536d36eed  REPORT_r3b.md
