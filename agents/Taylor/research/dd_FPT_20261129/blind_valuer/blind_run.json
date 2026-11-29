@@ -1,0 +1,15 @@
+{
+  "ticker": "FPT",
+  "dd_dir": "agents/Taylor/research/dd_FPT_20261129",
+  "brief_md5": "78c622bba49143e0522a6825ad2353a7",
+  "prompt_md5": "d4890753ded45aec9a3e547bf613ec3e",
+  "model": "opus",
+  "effort": "medium",
+  "cost_usd": 2.5130770000000004,
+  "started_at_ict": "2026-11-29T14:33:50+07:00",
+  "workdir": "/home/trido/.cache/mike_isolated_rev",
+  "mike_skip": true,
+  "lint_mode": "valuation",
+  "lint_ticker": false,
+  "raw_path": "agents/Taylor/research/dd_FPT_20261129/blind_valuer/blind_run_raw.md"
+}

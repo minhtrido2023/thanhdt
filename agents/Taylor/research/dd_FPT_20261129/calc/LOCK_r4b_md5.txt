@@ -1,0 +1,10 @@
+# FPT r4b LOCK — 2026-11-29 14:50:23 ICT (sau skeptic r1; dinh chinh E-1..E-3)
+e071c02818941ed166f1bb631ad3236b  model_r4b.py
+afab81e3721381b1354ed163cfbc0ff8  model_r4b_out.json
+575b11109229abc19ac1370e4f8c0401  model_r4.py
+6c602087b15c0c08e5f9fe9fbc87b3ec  assumptions.json
+43c93354c0bb4a833253ee3685904c42  reconcile.json
+d7fc0622d23c74d6c1f67ff475289fdb  base_r3/fpt_r3_core.py
+8036a4b4a559750424dd28e90813ba7b  base_r3/common.py
+431cf83789fc4320daf65d9b82d10c66  ../REPORT_r4b.md
+ade9e0c5176329254990b3d6d5499b22  ../REPORT.md

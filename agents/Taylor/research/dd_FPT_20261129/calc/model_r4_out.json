@@ -1,0 +1,341 @@
+{
+ "control_r3": {
+  "center": 57419.98,
+  "p10": 45354.96,
+  "p90": 68595.54,
+  "note": "fpt_r3_core.control() assert tam r3 truoc CK 57.419,98 @ r 13,5%, FOX/FRT r3"
+ },
+ "r": {
+  "r": 0.135,
+  "r_anchor": {
+   "r": 0.135,
+   "rate": 0.07400000000000001,
+   "source": "cctg_12m(2026-11-02)",
+   "date": "2026-11-03"
+  },
+  "dep_asof": {
+   "rate": 0.07400000000000001,
+   "source": "cctg_12m(2026-11-02)",
+   "date": "2026-11-29"
+  },
+  "effective_detail": {
+   "big4_12m_pct": 6.8,
+   "big4_last_update": "2026-11-16",
+   "cctg_12m_pct": 7.4,
+   "cctg_date": "2026-11-02",
+   "rule": "deposit_rate_vn.effective_deposit_rate = max(Big-4 12M, CCTG 12M)"
+  }
+ },
+ "bridge": [
+  {
+   "step": "s0",
+   "desc": "Control r3 tai lap (r 13,5%)",
+   "center": 57419.98,
+   "delta": 0.0
+  },
+  {
+   "step": "s1",
+   "desc": "r tai 29/11 (V1)",
+   "center": 57419.98,
+   "delta": 0.0,
+   "p10": 45354.96,
+   "p50": 58233.58,
+   "p90": 68595.54
+  },
+  {
+   "step": "s2",
+   "desc": "Gia tri phan so huu FTEL/FRT 27/11",
+   "center": 57632.26,
+   "delta": 212.28,
+   "p10": 45549.02,
+   "p50": 58454.89,
+   "p90": 68798.32
+  },
+  {
+   "step": "s3",
+   "desc": "A4 co tuc 1.000 d (GDKHQ 27/11) tru tien rong",
+   "center": 56632.26,
+   "delta": -1000.0,
+   "p10": 44549.02,
+   "p50": 57454.89,
+   "p90": 67798.32
+  },
+  {
+   "step": "s4",
+   "desc": "Tru so du quy KTPL 1.476,9",
+   "center": 55849.04,
+   "delta": -783.22,
+   "p10": 43765.8,
+   "p50": 56671.66,
+   "p90": 67015.09
+  },
+  {
+   "step": "s5",
+   "desc": "Trich KTPL hang nam k x PV(NOPAT khong tai dau tu)",
+   "center": 53284.05,
+   "delta": -2564.99,
+   "p10": 41869.84,
+   "p50": 54137.65,
+   "p90": 63848.07
+  },
+  {
+   "step": "s6",
+   "desc": "ESOP da duyet (base) + nhanh gia han w=0,5",
+   "center": 51249.78,
+   "delta": -2034.27,
+   "p10": 40137.24,
+   "p50": 51960.48,
+   "p90": 61372.38
+  },
+  {
+   "step": "s7",
+   "desc": "Lai lien ket Q4/25 673,9 thay 600 (B)",
+   "center": 50925.35,
+   "delta": -324.43,
+   "p10": 39942.5,
+   "p50": 51646.74,
+   "p90": 60938.38
+  },
+  {
+   "step": "s8",
+   "desc": "XDCB khac 371,1 theo so (V4a)",
+   "center": 51113.47,
+   "delta": 188.12,
+   "p10": 40135.87,
+   "p50": 51838.55,
+   "p90": 61121.74
+  }
+ ],
+ "r4": {
+  "center": 51113.47,
+  "p10": 40135.87,
+  "p50": 51838.55,
+  "p90": 61121.74,
+  "n": 1080
+ },
+ "r4_central_params": 51286.27,
+ "esop_branches": {
+  "no_ext": 52379.07,
+  "ext": 49847.87,
+  "w_ext": 0.5,
+  "central_no_ext": 52584.61,
+  "central_ext": 49987.93,
+  "approved_only_vs_no_esop": -769.03
+ },
+ "ktpl_flow_central": -2445.04,
+ "r_sens": {
+  "beta1.0_-100bp": {
+   "r": 0.125,
+   "center": 53606.46
+  },
+  "beta1.0_-50bp": {
+   "r": 0.13,
+   "center": 52316.65
+  },
+  "beta1.0_+50bp": {
+   "r": 0.14,
+   "center": 49989.57
+  },
+  "beta1.0_+100bp": {
+   "r": 0.145,
+   "center": 48938.24
+  },
+  "beta0.5_-100bp": {
+   "r": 0.13,
+   "center": 52316.65
+  },
+  "beta0.5_-50bp": {
+   "r": 0.1325,
+   "center": 51704.71
+  },
+  "beta0.5_+50bp": {
+   "r": 0.1375,
+   "center": 50542.04
+  },
+  "beta0.5_+100bp": {
+   "r": 0.14,
+   "center": 49989.57
+  }
+ },
+ "ke_band": {
+  "0.105": 59797.15,
+  "0.123": 54148.4,
+  "0.134": 51347.54,
+  "0.135": 51113.47,
+  "0.140": 49989.57
+ },
+ "E15": "Tâm @ Ke 12,3% (cùng mô hình, chỉ đổi r): 54.148 đ/cp (+5,9% so với tâm base)",
+ "parallel": {
+  "cap_ronic5y_roic17.7": {
+   "center": 46382.29,
+   "p10": 40135.87,
+   "p90": 50910.86,
+   "d_vs_base": -4731.18
+  },
+  "cap_ronic5y_ke": {
+   "center": 44811.84,
+   "p10": 40135.87,
+   "p90": 48732.44,
+   "d_vs_base": -6301.63
+  },
+  "tru_tien_khach_ung_truoc_2370": {
+   "center": 49912.05,
+   "p10": 38900.92,
+   "p90": 59949.83,
+   "d_vs_base": -1201.42
+  },
+  "tru_312_319_337_3199.3": {
+   "center": 49491.66,
+   "p10": 38468.81,
+   "p90": 59529.03,
+   "d_vs_base": -1621.81
+  },
+  "k_ktpl_half_2.72pct": {
+   "center": 52325.33,
+   "p10": 41024.13,
+   "p90": 62569.47,
+   "d_vs_base": 1211.86
+  },
+  "k_ktpl_0": {
+   "center": 53537.19,
+   "p10": 41934.99,
+   "p90": 64053.35,
+   "d_vs_base": 2423.72
+  },
+  "q4a_600": {
+   "center": 51437.9,
+   "p10": 40330.62,
+   "p90": 61556.39,
+   "d_vs_base": 324.43
+  },
+  "q4a_740": {
+   "center": 50823.28,
+   "p10": 39956.89,
+   "p90": 60728.97,
+   "d_vs_base": -290.19
+  },
+  "capex_tuan_thu_100": {
+   "center": 51062.78,
+   "p10": 40083.77,
+   "p90": 61072.33,
+   "d_vs_base": -50.69
+  },
+  "capex_tuan_thu_500": {
+   "center": 50860.0,
+   "p10": 39875.34,
+   "p90": 60874.69,
+   "d_vs_base": -253.47
+  },
+  "capex_tuan_thu_1000": {
+   "center": 50606.54,
+   "p10": 39614.8,
+   "p90": 60627.63,
+   "d_vs_base": -506.93
+  },
+  "g1_coso_12pct": {
+   "center": 52776.57,
+   "p10": 40135.87,
+   "p90": 61492.22,
+   "d_vs_base": 1663.1
+  },
+  "g1_coso_6pct": {
+   "center": 49610.09,
+   "p10": 40135.87,
+   "p90": 61121.74,
+   "d_vs_base": -1503.38
+  },
+  "g1_all_+3pp": {
+   "center": 54738.94,
+   "p10": 42721.32,
+   "p90": 65576.92,
+   "d_vs_base": 3625.47
+  },
+  "esop_ext_w0": {
+   "center": 52379.07,
+   "p10": 41285.24,
+   "p90": 62618.73,
+   "d_vs_base": 1265.6
+  },
+  "esop_ext_w1": {
+   "center": 49847.87,
+   "p10": 39531.37,
+   "p90": 59461.96,
+   "d_vs_base": -1265.6
+  },
+  "w_0.35_0.45_0.20": {
+   "center": 49709.66,
+   "p10": 39776.43,
+   "p90": 59914.29,
+   "d_vs_base": -1403.81
+  },
+  "w_0.20_0.45_0.35": {
+   "center": 52517.27,
+   "p10": 41228.95,
+   "p90": 61840.56,
+   "d_vs_base": 1403.8
+  }
+ },
+ "components_central_dps": {
+  "core_dcf": 33828.3,
+  "ktpl_flow": -2559.8,
+  "fox": 9659.5,
+  "frt": 6443.2,
+  "other_assoc_book": 795.4,
+  "tpb_fts_cost": 501.4,
+  "cip_edu": 403.0,
+  "cip_other": 196.8,
+  "net_cash": 6487.2,
+  "nci": -618.2,
+  "div_payable": -1000.0,
+  "ktpl_balance": -783.2
+ },
+ "core_op_ttm": 6631.23,
+ "v6_internal": {
+  "V_ngan": 49545.9,
+  "V_dai": 51113.5,
+  "D": 0.0311,
+  "note": "CHI HIEN THI NOI BO. V_ngan: LNST loi TTM (9T26 + Q4/25, tru LK & lai tien gui rong) x (1+g) x (1 - g/ROIC5Y 17,7%) x (1-k) / (r-g), g 4%, + cung cac khoan SOTP, ESOP da duyet; nen LNST la TTM 1 ky (khong co trung vi 3 nam pham vi moi) => xap xi. C4: khong tinh (khong co CFO 3 nam pham vi moi)."
+ },
+ "inputs": {
+  "FOX_27": 18215.2,
+  "FRT_27": 12150.2,
+  "DIV_PAY": 1885.7276,
+  "KTPL_BAL": 1476.946474828,
+  "K_KTPL": 0.054411,
+  "Q4A_R4": 673.8999999999999,
+  "CIP_OTHER": 371.099447553,
+  "ESOP_APPROVED": [
+   [
+    0.55,
+    0.005
+   ],
+   [
+    1.55,
+    0.005
+   ],
+   [
+    2.55,
+    0.005
+   ],
+   [
+    0.55,
+    0.00135
+   ],
+   [
+    1.55,
+    0.00135
+   ],
+   [
+    2.55,
+    0.00135
+   ],
+   [
+    3.55,
+    0.00135
+   ]
+  ],
+  "W_ESOP_EXT": 0.5,
+  "SH": 1885.727648,
+  "NC": 12233.0
+ }
+}

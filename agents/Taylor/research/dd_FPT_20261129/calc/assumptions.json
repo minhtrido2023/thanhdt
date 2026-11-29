@@ -1,0 +1,225 @@
+{
+ "schema_version": "dd_assumptions_v1",
+ "ticker": "FPT",
+ "dd_date": "2026-11-29",
+ "rev": 4,
+ "loai_hinh": "holding_sotp",
+ "method_version": "M20261122",
+ "units": "ty dong; d/cp truoc chiet khau thanh khoan",
+ "sources": {
+  "Q3HN": "src/20261028_FPT_BCTC_hop_nhat_Quy_3_nam_2026_5cc2369cdd.pdf",
+  "BN": "src/20260821_FPT_BCTC_hop_nhat_ban_nien_da_soat_xet_nam_2026_3b1ebb3536.pdf",
+  "FY25": "src/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_0159f59257.pdf",
+  "AGM": "src/20260319_FPT_CBTT_tai_lieu_DHDCD_thuong_nien_nam_2026_fe6333bc86.pdf",
+  "NQAGM": "src/20260417_FPT_Nghi_quyet_va_bien_ban_hop_DHDCD_thuong_nien_nam_2026_3570b88f6d.pdf",
+  "DIV": "src/20261028_FPT_Nghi_quyet_HDQT_so_02_10_2026_vv_tam_ung_co_tuc_tien_dot_1_nam_2026_82fcc65ee4.pdf",
+  "ESOP0519": "src/20260519_fpt_nghi_quyet_hdqt_so_02052026_vv_phat_hanh_esop_ban_cbtt_0f0cd50500.pdf",
+  "KQ9T": "src/20261021_FPT_Ket_qua_kinh_doanh_9_thang_2026_d2a3d1293e.pdf",
+  "ASSOC_MV": "inputs/assoc_mv_20261127.json",
+  "BASE_R3": "calc/base_r3/fpt_r3_core.py",
+  "SECTOR": "kb/data_registry/market-state/sector_read_cntt_vienthong_giaoduc_vn_20261101.md"
+ },
+ "share_base": {
+  "shares_m": 1885.727648,
+  "source": "Q3HN p44: phat hanh = luu hanh 1.885.727.648, quy 0",
+  "as_of_date": "2026-09-30",
+  "treasury_excluded": true,
+  "bonus_esop": {
+   "status": "pending_in_base",
+   "ratio": 0.0204,
+   "source": "AGM p07 (ESOP L3+ 2026-2028 <=0,5%/nam x 3 dot 2027-2029); NQAGM p11 (QLCC 2026-2030, muc thuc 0,135% E0519 p05)",
+   "note": "Khong cong vao so cp: dua vao bang cong thuc chuyen giao gia tri V0 = (E + P0*sum n_t d_t)/(N0 + sum n_t (1+g)^t d_t), P0 = 10.000 d. Nhanh gia han vo han sau 2029/2030 (bac B) w = 0,5. Thuong 10:1 va ESOP 06/2026 da nam trong so 30/09."
+  }
+ },
+ "projects": {
+  "items": [
+   {
+    "name": "XDCB khuon vien GD (Hoa Lac, Binh Duong, Long An, Quy Nhon)",
+    "spent_bn": 759.89,
+    "remaining_bn": {
+     "value": "khong_cong_bo",
+     "searched": [
+      "Q3HN TM13 p37",
+      "Q3HN TM29 p48",
+      "BN TM36 p59",
+      "AGM p31-32 ke hoach dau tu"
+     ]
+    },
+    "generates_revenue": true,
+    "mandatory": false,
+    "classification": "growth",
+    "treatment": "NPV0_BOOK",
+    "source": "Q3HN p37; V4a NPV0 — phan con phai chi khong tru"
+   },
+   {
+    "name": "XDCB cac cong trinh khac",
+    "spent_bn": 371.1,
+    "remaining_bn": 0.0,
+    "generates_revenue": true,
+    "mandatory": false,
+    "classification": "growth",
+    "treatment": "NPV0_BOOK",
+    "source": "Q3HN p37 (ITEMS #8); s8 cong theo so"
+   },
+   {
+    "name": "Khoi Cong nghe: van phong HN/HCM/Binh Dinh, Trung tam AI - Do thi phu tro, Cty Ha tang CN so FPT",
+    "total_bn": 4200.0,
+    "spent_bn": 0.0,
+    "remaining_bn": 4200.0,
+    "generates_revenue": true,
+    "mandatory": false,
+    "classification": "growth",
+    "treatment": "NPV0_BOOK",
+    "source": "AGM p31-32 (4.200 ty 2026; AI >4.300 ty), NQ HDQT 02.01-2026 (gop 1.000 ty); NPV0 khong tru"
+   }
+  ]
+ },
+ "welfare_fund": {
+  "balance_deducted": {
+   "value": 1476.946,
+   "source": "Q3HN p05 ma 323 (30/09/2026), tru khoi tien rong o s4"
+  },
+  "annual_appropriation_pct_of_npat": {
+   "value": 0.054411,
+   "source": "AGM p36: trich 2025 510,17 ty (tai cty con, gom FTEL) / LNST me 9.376,13 => 5,44%, CAN TREN; 9T/2026 khong co dong trich (Q3HN p43)"
+  },
+  "applied_to_cashflow": true,
+  "source": "Ap dung: khoan tru = k x PV(NOPAT loi KHONG tai dau tu, conv=1 moi nam + terminal, cung r va g) — KHONG nhan (1-k) vao dong tien sau tai dau tu; so du va dong trich tach biet (khong dem hai lan). Do nhay k/2, k=0."
+ },
+ "tax": {
+  "rate_path": [
+   {
+    "from_year": 2026,
+    "rate": 0.113
+   }
+  ],
+  "source": "Mo hinh dung LNST truc tiep (thue an trong nen). Hieu dung 9T/26 = 1 - LNST HN 7.776,4 / LNTT 8.770 (Q3HN p07; KQ9T p02) = 11,3%",
+  "note": "Thue toi thieu toan cau (ND 236/2025) chua co so rieng cho FPT (legal_scan #5) => rui ro xuong, khong vao base"
+ },
+ "working_capital": {
+  "method": "zero_change_base",
+  "source": "Tai dau tu (capex + VLD) gop trong conv (CO_SO 0,75; truc +-0,2) — r3; khong tach VLD"
+ },
+ "scenarios": {
+  "items": [
+   {
+    "name": "XAU",
+    "side": "down",
+    "p": 0.275,
+    "basis": "g1 3%, conv 0,40, gT 3% (r3): giam phat AI outsourcing (sector read 01/11 khoi 1a STRUCTURAL bat loi 0,45)"
+   },
+   {
+    "name": "CO_SO",
+    "side": "base",
+    "p": 0.45,
+    "basis": "g1 9%, conv 0,75, gT 4% (r3); 9T/26 LNST me +13,3% (KQ9T p02) la 1 nam, khong doi g 5 nam (ITEMS #7)"
+   },
+   {
+    "name": "TOT",
+    "side": "up",
+    "p": 0.275,
+    "basis": "g1 14%, conv 0,85, gT 4% (r3); ky moi CNTT nuoc ngoai +23,1% 9T (KQ9T p02)"
+   }
+  ]
+ },
+ "discount_rate": {
+  "r": 0.135,
+  "deposit_rate_now": 0.074,
+  "deposit_rate_date": "2026-11-16",
+  "deposit_rate_source": "deposit_rate_vn.effective_deposit_rate('2026-11-29') = max(Big-4 12M 6,8% [cap nhat 16/11], CCTG 12M 7,4% [hieu luc 02/11]) = 7,40%; neo 03/11 = 7,40% => dr = 0",
+  "beta_passthrough": 1.0,
+  "sensitivity_bp": [
+   -100,
+   -50,
+   50,
+   100
+  ],
+  "band_ends_reported": true
+ },
+ "terminal": {
+  "moat_tier": "NARROW",
+  "terminal_ronic": "EQUALS_KE",
+  "g": 0.04
+ },
+ "liquidity_discount": {
+  "basis": "computed_after_lock",
+  "pct": null,
+  "source": "Tinh o buoc rieng sau khoa (M20261102); file nay khong chua du lieu thi truong cua FPT"
+ },
+ "audit_opinion": {
+  "status": "unqualified_with_emphasis",
+  "fy": 2025,
+  "auditor": "Cong ty TNHH PwC (Viet Nam), HAN 4324, 19/03/2026",
+  "emphasis_or_basis": "Van de can nhan manh: Thuyet minh 1 trinh bay co so hop nhat BCTC cua FTEL cho den 31/12/2025; y kien khong bi anh huong (FY25 p07)",
+  "interim_review": "reviewed_unqualified",
+  "source": "FY25 p06-p07; BN p07 (PwC HAN 4580, 17/08/2026, chap nhan toan phan)"
+ },
+ "related_parties": {
+  "items": [
+   {
+    "desc": "FTEL (lien ket 45,66%; Bo Cong an 50,17%) — chuyen sang PP von chu so huu tu 2026; co tuc 2.000 d + thuong 100:15 chot 10/12 (FPT nhan ~674,6 ty, da nam trong thi gia con quyen)",
+    "amount_bn": 674.6,
+    "source": "Q3HN p43; inputs/legal_scan_20261129.md #1"
+   },
+   {
+    "desc": "FRT (lien ket 46,54%) — dinh gia theo gia tri niem yet phan so huu",
+    "source": "Q3HN p14 (qua inputs/assoc_mv_20261127.json)"
+   }
+  ],
+  "searched": [
+   "Q3HN thuyet minh giao dich BLQ chua doc lai trong r4 (tai dung r3)"
+  ]
+ },
+ "one_offs": {
+  "items": [
+   {
+    "desc": "Doi PP hop nhat FTEL: bien dong VCSH chuyen noi bo (-2.838,2 von khac, -265,1 quy DTPT, +3.103,3 LNCPP; rong 0) — khong qua LNST",
+    "amount_bn": 0.0,
+    "source": "Q3HN p43"
+   },
+   {
+    "desc": "Lai LK Q4/25 pham vi moi khong cong bo; uoc bac B 673,9 (FTEL 403,9 + FRT 134,7 + khac 135,3) dung trong nen TTM",
+    "amount_bn": 673.9,
+    "source": "inputs/ITEMS_FPT_20261129.md #5"
+   }
+  ]
+ },
+ "capital_commitments_12m": {
+  "items": [
+   {
+    "desc": "Cam ket von TSCD da ky (truong hoc, TT nghien cuu, phat trien SP) 30/06/2026",
+    "amount_bn": 755.7,
+    "source": "BN TM36 p59"
+   },
+   {
+    "desc": "Ke hoach dau tu 2026: Cong nghe 4.200 + GD/DT/Khac 3.000 (growth, NPV0)",
+    "amount_bn": 7200.0,
+    "source": "AGM p31-32"
+   },
+   {
+    "desc": "Gop von lan dau Cty TNHH Ha tang Cong nghe so FPT (Phu Dien - Tay Tuu)",
+    "amount_bn": 1000.0,
+    "source": "NQ HDQT 02.01-2026 (src/20260128_fpt_nghi_quyet_hdqt_so_02012026_0cc5a78e9e.pdf p01-03)"
+   }
+  ]
+ },
+ "sector": {
+  "listed_subs_nav_pct": {
+   "value": 0.315,
+   "source": "(FTEL 18.215,2 + FRT 12.150,2) / gia tri von chu tam r4"
+  },
+  "holding_discount_pct": {
+   "value": 0.0,
+   "source": "Khong ap chiet khau holding (cau truc SOTP r3); FTEL/FRT theo gia tri niem yet cua chinh hai don vi, truc FRT +-20%"
+  },
+  "look_through_debt_bn": {
+   "value": "khong_cong_bo",
+   "searched": [
+    "Khong doc BCTC FTEL/FRT trong r4 (ngoai pham vi src/)",
+    "Q3HN TM dau tu lien ket p32"
+   ]
+  },
+  "cross_ownership_checked": false,
+  "source": "calc/model_r4.py; inputs/assoc_mv_20261127.json"
+ }
+}

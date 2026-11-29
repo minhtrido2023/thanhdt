@@ -1,0 +1,9 @@
+# FPT r4 LOCK — 2026-11-29 14:41:04 ICT
+# DD_R_ASOF=2026-11-29; reconcile --strict 0 vi pham; lint --strict 0 vi pham
+575b11109229abc19ac1370e4f8c0401  calc/model_r4.py
+9147e2cecfa5b9ec91bc224f4cb75aac  calc/model_r4_out.json
+6c602087b15c0c08e5f9fe9fbc87b3ec  calc/assumptions.json
+43c93354c0bb4a833253ee3685904c42  calc/reconcile.json
+ade9e0c5176329254990b3d6d5499b22  REPORT.md
+d7fc0622d23c74d6c1f67ff475289fdb  calc/base_r3/fpt_r3_core.py
+8036a4b4a559750424dd28e90813ba7b  calc/base_r3/common.py
