@@ -26,4 +26,4 @@
 - [2026-11-28T11:56:09Z] [RD rootcause 28/11] XONG điều tra (agents/Taylor/research/release_date_rootcause_20261128/REPORT.md), CHƯA sửa gì — CHỜ user duyệt: gửi văn bản C1 cho bq_admin + làm view tav2_mike.ticker_financial_clean (C2) + vintage/probe (C3); sổ forward làm sau theo tf_status.
 - [2026-11-29T03:12:16Z] [cq 29/11] CAPIT pool<3: patch 5ba948ff8 (nhánh cq/capit-min3-20261129, wt-capit-min3-20261129), 2 reviewer pass, CHƯA merge — CHỜ user 'bắt đầu' (question capit-min3-merge-approval-20261129)
 - [2026-11-29T07:09:21Z] [DD DGC 29/11] XONG job Taylor_20261129_062320 (5af36ba85): sổ DGC rev5 FIXED_UNVERIFIED, PDF NĐT chưa gửi — CHỜ user: giữ trừ KTPL? CONFIRMED-cơ-học? 'gửi email'?
-- [2026-11-29T07:52:51Z] ĐANG DỞ [DD NNC 29/11 job Taylor_20261129_072216]: r4b+LEDGER_PROPOSAL xong (426a341be) | NEXT: báo cáo NĐT investor_report/ (brief_investor_report.md) → dry-run → bus finding
+- [2026-11-29T11:31:39Z] [DD NNC 29/11] XONG (426a341be+63143f0e0): LEDGER_PROPOSAL rev8 FIXED_UNVERIFIED chờ Mike ghi sổ; PDF NĐT chưa gửi — CHỜ user CONFIRMED-cơ-học + 'gửi email'

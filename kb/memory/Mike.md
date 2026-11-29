@@ -36,3 +36,4 @@
 - [2026-11-29T07:10:36Z] 29/11 14:1x DGC DD xong (sổ DGC rev5 tâm 40.127, FIXED_UNVERIFIED, PDF dry-run, CHƯA gửi email). Chờ user: gửi email? chấp nhận xác nhận cơ học? làm tiếp VGS/FPT/NNC? Topic 1571131291649449984.
 - [2026-11-29T07:22:22Z] 29/11 14:22 topic 1571131291649449984: đã gửi email DD DGC (nhãn sổ giữ FIXED_UNVERIFIED). Đang chạy song song DD: VGS Taylor_20261129_072212, FPT _072214, NNC _072216, SIP _072218. Xong: MIKE ghi sổ tuần tự từ LEDGER_PROPOSAL_<MÃ>.json + selfcheck, release claim, trình user; email chỉ khi user báo.
 - [2026-11-29T07:36:09Z] 29/11 14:4x: đã email user Google Sheet DCF DGC (agents/Mike/dgc_dcf_sheet_20261129, topic 1575677670962765895). Xong.
+- [2026-11-29T11:20:55Z] 29/11 18:2x: 4 job DD VGS/FPT/NNC/SIP đứt vì usage limit 14:5x, resume_pending đã chạy lại = Taylor_20261129_112002/4/6/8. Chờ xong -> Mike ghi sổ tuần tự -> trình.
