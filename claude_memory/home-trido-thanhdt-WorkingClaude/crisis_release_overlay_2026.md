@@ -10,7 +10,7 @@ metadata:
 User concern ([REDACTED]02): DT5G held CRISIS 14/05→30/08/2024 (78 sessions @ 0% equity) with no macro confirm (easing_conf=0), driver=DT4-regime, exited HIGHER (+3.3%). Asked: are we too lax marking CRISIS?
 
 **Diagnosis [REDACTED]— recurrent false-positive pattern.** CRISIS entered by internal r_score (`DT4-regime`, not MACRO-cap/easing), held long in flat markets:
-- 2016-08-30→2017-01-04 (90d, +0.3%, max intra-DD −3.2%)
+- 2016-08-30→[REDACTED]04 (90d, +0.3%, max intra-DD −3.2%)
 - 2023-10-23→2023-11-30 (28d, +0.1%, −6.0%)
 - 2024-05-14→2024-08-30 (78d, +3.3%, −4.4%)
 vs REAL crises (deep DD): 2018 −19.6%, COVID −11.9%, 2022 −21.3%. Clean separation: false-pos <6.5% DD, real >11%. NOT a DT smoothing artifact — ALL 4 family variants (canonical TinhTe, DT_10_25_25, v3.4b, DT5G state_raw) agree CRISIS the whole 2024 window. Root cause = r_score momentum-heavy/lagging (P3M 30%): a sharp-brief dip (Apr-2024) tanks rank <0.10 and min_stay locks it for months while price recovers. BULL→CRISIS skip (4 levels in 1 session) is itself a red flag.

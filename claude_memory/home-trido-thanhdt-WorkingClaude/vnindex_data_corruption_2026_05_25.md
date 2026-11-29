@@ -21,7 +21,7 @@ User uploaded VNINDEX_PE update tới BQ → bulk-upload script vô tình **over
 Tested W_PE = 0.00 / 0.01 / 0.03 → all give CRISIS ~55% (no recovery). Model architecture OK. 100% data-source issue.
 
 ## Restore procedure
-BQ time-travel works (verified 24h ago = clean Close 672.01, D_CMF 0.079 for 2017-01-03).
+BQ time-travel works (verified 24h ago = clean Close 672.01, D_CMF 0.079 for [REDACTED]03).
 
 ### Option A (full revert):
 ```sql
