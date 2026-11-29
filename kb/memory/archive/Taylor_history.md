@@ -2894,3 +2894,6 @@
 
 ## Archived 2026-11-29 (keep=12 days=0 require_done=False)
 - [2026-11-26T05:42:58Z] [POW NĐT 26/11] XONG 81c15ddf5 (REV4 9.387, chưa gửi email) — CHỜ Mike skeptic + quyết E17 (sổ chưa có center_adj) trước khi gửi
+
+## Archived 2026-11-29 (keep=12 days=0 require_done=False)
+- [2026-11-27T16:26:58Z] CAPIT-Select v2: P0+P1 IS XONG 27/11 (agents/Taylor/research/capit_select_v2_20261127/REPORT_P0_P1.md). ĐANG CHỜ user duyệt PREREG_P2_DRAFT.md (3 câu mục 7). NEXT: khoá md5 PREREG → viết p2 OOS Tầng A + bản sao pt_v23 Tầng B. OOS 2021-2026 CHƯA được tính.

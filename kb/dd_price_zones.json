@@ -9790,6 +9790,62 @@
    "supersedes": "DGC@2026-10-30#4",
    "correction_reason": "rev mới DD cập nhật 29/11 theo skill v4: đối chiếu văn bản gốc 6 hạng mục (HTM khớp; ngoại trừ tồn kho đã gỡ ở soát xét bán niên; giấy phép/trữ lượng khong_cong_bo ⇒ giữ cách B), đính chính phương pháp trừ dòng trích quỹ KTPL (r3b chỉ trừ số dư), skeptic r1 CONFIRMED; tâm adj E17 cũ (41132) HẾT HIỆU LỰC — v4 gộp bậc A/B vào kịch bản, không còn adj.json",
    "report_md5": "9ce6f32c8383e071c81e055042aebf2c"
+  },
+  {
+   "ticker": "NNC",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_NNC_20261129/skeptic/r1.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-03",
+   "rev": 8,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 28029,
+   "center": 55394,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số r4b: 5.832 kết cục r3 (trạng thái biên Bobby × K × SL × ADMIN × trần 3 mức × thuê) × lưới G{0/2/5} × LNST Q4{55/69,3/88}; trừ trích quỹ k=10% trên NOPAT (NQ ĐHĐCĐ 2026), QĐ 8284 −5,67 tỷ, dây chuyền NHC còn lại −27,5 tỷ; sau CK 3,70% @5 tỷ (ADV250 2,02 tỷ)",
+   "zone_high": 86442,
+   "center_range": null,
+   "center_alt": 57525,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 44750,
+   "price_date": "2026-11-27",
+   "verdict_label": "TRONG vùng: giá 44.750 (DNSE 27/11) thấp hơn tâm 55.394 −19,2%; 31,3% trọng số kết cục dưới giá. Luật sổ (giá ≤ 0,85×tâm = 47.085): ĐẠT — chỉ là điều kiện được XÉT làm candidate discretionary (user duyệt từng lần). Giá thấp hơn cả nhánh CYCLICAL; phân phối lệch phải (P90 do nhánh STRUCTURAL)",
+   "skeptic_status": "DD cập nhật 29/11 (job Taylor_20261129_072216): văn bản gốc nuinho.vn (NQ ĐHĐCĐ 2026 tỷ lệ quỹ 10%; cổ tức CP/ESOP KHÔNG thông qua; QĐ 8284 20/11; dự phòng 22,37 đủ; HTM 322,44 khớp; MVC đã đi qua bản vá trần chu kỳ). Định giá mù qua dd_blind_valuer_run (khoá r4 14:43, reconcile+lint strict 0). dd_skeptic_run DD_GENERAL r1 = REFUTED medium · model_integrity REFUTED · disclosure_gap_tier MEDIUM (G=10 đếm hai lần phân bổ trả trước; thiếu ~27,5 tỷ dây chuyền NHC). Đã áp E-1/E-2: tâm trước CK 56.311→57.525 (+2,16% ≤5%), nhãn không đổi ⇒ xác nhận cơ học, giữ FIXED_UNVERIFIED (CONFIRMED-cơ-học chờ user)",
+   "source_file": "agents/Taylor/research/dd_NNC_20261129/REPORT_r4b.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_NNC_20261129/REPORT_r4b.md",
+     "quote": "| **Tâm kỳ vọng trọng số r4b** | **57.525** | **55.394** |",
+     "fields": [
+      "center",
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_NNC_20261129/REPORT_r4b.md",
+     "quote": "| P10 / P50 / P90 | 29.107 / 55.510 / 89.767 | **28.029 / 53.454 / 86.442** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_NNC_20261129/REPORT_r4b.md",
+     "quote": "- Sau khoá: giá DNSE **44.750** (27/11) nằm **TRONG vùng** [28.029; 86.442]; giá/tâm = 0,808 (< 0,85×tâm = 47.085 ⇒ luật 4 ĐẠT); 31,3% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_NNC_20261129/calc/LOCK_r4b_md5.txt",
+   "assumptions_md5": "3273746d69093378860a59f5fb9bfb96",
+   "expires_on": "2027-03-03",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn",
+   "recorded_at": "2026-11-29T14:51:04+07:00",
+   "supersedes": "NNC@2026-11-03#7",
+   "correction_reason": "rev mới DD cập nhật 29/11 theo skill v4: đóng hạng mục phản biện 24/11 bằng văn bản gốc (trích quỹ 10% bậc A, capex duy trì dựng lại bậc B, truy thu Núi Nhỏ đủ dự phòng, MVC đã vá, phạt thuế QĐ 8284 mới), skeptic r1 REFUTED → áp E-1/E-2; tâm adj E17 cũ (58914) HẾT HIỆU LỰC — v4 gộp bậc A/B vào kịch bản, không còn adj.json",
+   "report_md5": "015d5318a4e3c696c3f45c1ca3d76caa"
   }
  ],
  "center_kinds": [
