@@ -211,7 +211,8 @@ def unsent_plans(date, accts):
     for a in accts:
         if plan_class(a, date) != "OK" or (mdir / f"{a}_{date}.json").exists():
             continue
-        if not json.loads(Path(PP.plan_path(WC, a, date)).read_text()).get("approved_by"):
+        plan = json.loads(Path(PP.plan_path(WC, a, date)).read_text())
+        if not (plan.get("approved_by") or plan.get("approved_by_user")):  # bí danh như late_plan_catchup.sh
             out.append(a)
     return out
 
@@ -348,11 +349,14 @@ def cmd_retry(now):
 
 
 def _send_direct(nxt, rec, tag, steps, absent, note):
+    errs = []
     for a in absent:
         rc, out = run([str(BIN / "send_plan_report.sh"), "--account", a, "--second-chance", "--plan-date", str(nxt)],
                       {"PLAN_REPORT_NOTE": note}, timeout=900)
         steps.append(f"send_plan_report {a} rc={rc}")
-    return _retry_done(nxt, rec, tag, steps, None, warn=note)
+        if rc != 0:
+            errs.append(f"send_plan_report {a} rc={rc}: {out[-200:]}")
+    return _retry_done(nxt, rec, tag, steps, "; ".join(errs) or None, warn=note)
 
 
 def _depth_not_ready(nxt, rec, tag, drc, dline, now, session):
@@ -385,7 +389,11 @@ def _retry_done(nxt, rec, tag, steps, err, warn=None):
     rec["retry"].update(result="ok" if not err else "fail", steps=steps, error=err,
                         finished_at=now_ict().isoformat(timespec="seconds"))
     st_save(nxt, rec)
-    if err:
+    if err and warn:   # warn chỉ do _send_direct truyền: plan ĐÃ ghi, chỉ khâu gửi duyệt hỏng
+        resend = send_cmds(rec["retry"].get("absent") or [], nxt)
+        msg = (f"🟠 Plan {nxt}: retry tự động 1/1 — plan ĐÃ ghi nhưng GỬI để duyệt HỎNG. {err}. "
+               f"Các bước: {'; '.join(steps)}. Gửi tay: {resend}. {warn}")
+    elif err:
         msg = (f"🟠 Plan {nxt}: retry tự động 1/1 sau khi dữ liệu nền đo lại đạt ngưỡng — CHƯA ra plan. {err}. "
                f"Các bước: {'; '.join(steps)}. Không retry thêm; 07:30 sẽ tăng cấp kèm lệnh khôi phục nếu vẫn thiếu.")
     else:

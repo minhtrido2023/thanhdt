@@ -76,8 +76,10 @@ if cmd == "cancel":
     open(f"{SC}/cancel.log", "a").write(jid + "\n")
     if os.environ.get("STUB_CANCEL_RC"):          # mô phỏng cancel lỗi (vd rc=5 process sống sót): KHÔNG đổi trạng thái
         print("stub cancel forced rc"); sys.exit(int(os.environ["STUB_CANCEL_RC"]))
-    if st != "running":                            # đúng như cmd_job_cancel: !=running (retrying/usage_limited/...) => no-op rc=0
+    if st in ("done", "failed", "timeout", "orphaned", "cancelled", "aborted", "superseded"):  # đúng như cmd_job_cancel
         print(f"job {jid} is already {st} — nothing to cancel"); sys.exit(0)
+    if st != "running":                            # retrying/usage_limited/... => TỪ CHỐI rc=3
+        print(f"REFUSED: job {jid} is {st}, not cancelled", file=sys.stderr); sys.exit(3)
     pf = f"{SC}/js/{jid}.pid"
     if os.path.exists(pf):
         try: os.kill(int(open(pf).read()), signal.SIGKILL)

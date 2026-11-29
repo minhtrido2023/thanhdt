@@ -992,6 +992,9 @@ _assert_fresh_artifact "golive_state_today.json (DT5G state DollarBill đọc)" 
   "$WORKDIR/deploy_golive_dt5g_v4/golive_state_today.json"
 _assert_fresh_artifact "golive_v23_recommendations (recommend output DollarBill đọc)" \
   "$(ls -1t "$WORKDIR"/deploy_golive_dt5g_v4/out/golive_v23_recommendations_*.csv 2>/dev/null | head -1)"
+# golive ghi CSV TRƯỚC status.json — chết giữa hai lần ghi thì CSV tươi mà status còn của phiên trước.
+_assert_fresh_artifact "golive_v23_status.json (CAPIT_STATE + consumer đọc)" \
+  "$WORKDIR/data/golive_v23_status.json"
 
 # [pipeline-3b] gói DD LAG trước plan (user duyệt 2026-10-21 23:28 ICT; design Taylor_20261021_151302,
 # arch-review vòng 1+2) — WARN-only, KHÔNG chặn DollarBill: thiếu gói ⇒ cổng coi là NO_PACK ⇒ mã LAG đứng

@@ -653,7 +653,13 @@ _maybe_fallback_provider_on_usage_limit() {
        result_summary="provider '$PROVIDER' hết usage/rate limit — fallback NGAY sang claude (quota độc lập, không chờ)"
   local _fb_argv=("$ROOT/bin/dispatch.sh" "$id" "[FALLBACK provider->claude sau usage-limit, job gốc=$job_id] $prompt" --bg --timeout "$TIMEOUT")
   [ -n "${EFFORT:-}" ] && _fb_argv+=(--effort "$EFFORT")
-  DISPATCH_FROM="$from" "${_fb_argv[@]}" >> "$ROOT/logs/dispatch_${id}_${ts}.log" 2>&1 || true
+  local _fb_rc=0
+  DISPATCH_FROM="$from" "${_fb_argv[@]}" >> "$ROOT/logs/dispatch_${id}_${ts}.log" 2>&1 || _fb_rc=$?
+  if [ "$_fb_rc" -ne 0 ]; then
+    # Không có job thay thế nào chạy ⇒ KHÔNG báo "đã fallback"; trả 1 để caller đi tiếp nhánh lỗi.
+    "$ROOT/bin/notify.sh" "[dispatch] $id: fallback sang claude THẤT BẠI rc=$_fb_rc (provider '$PROVIDER', job $job_id) — KHÔNG có job claude thay thế, đi tiếp nhánh lỗi thường (có thể hẹn resume cùng provider). Xem $ROOT/logs/dispatch_${id}_${ts}.log" 2>/dev/null || true
+    return 1
+  fi
   "$ROOT/bin/notify.sh" "[dispatch] $id: provider '$PROVIDER' hết usage/rate limit (job $job_id) — đã fallback NGAY sang claude (không chờ, quota độc lập)." 2>/dev/null || true
   local _tid; _tid="$(_job_thread_id "$job_id")"
   if [ -n "$_tid" ]; then
@@ -829,7 +835,7 @@ _ambient_thread() {
 #   ANOMALY track (fires immediately, no cap): unusually-slow vs this bucket's history
 #   (see threshold comment below — NOT a flat 60s/120s anymore, 2026-08-12).
 #   PROGRESS track (milestone only, max 2): 10m and 30m "still running" messages.
-# Bus heartbeat fires every 60s poll regardless (internal, not sent to Discord).
+# Bus heartbeat fires every 60s poll while within deadline (internal); OVERDUE ⇒ only the zombie cap runs.
 _job_watcher() {
   local jid="$1" caller="$2" target="$3" logfile_path="$4" wmodel="$5" weffort="$6"
   local poll=60
@@ -884,7 +890,9 @@ _job_watcher() {
     python3 "$ROOT/bin/mike_json.py" job-get "$JOBS_DIR" "$jid" >/dev/null 2>&1
     local jrc=$?
     set -e
-    [ "$jrc" -eq 2 ] || break  # non-running terminal state → stop watching
+    # 2 = running trong hạn, 3 = running QUÁ HẠN (OVERDUE) — cả hai còn phải canh, nếu break ở 3 thì
+    # cảnh báo zombie bên dưới không bao giờ chạy tới. Trần elapsed vẫn chặn watcher bất tử.
+    case "$jrc" in 2|3) ;; *) break ;; esac
 
     # Hard lifetime cap (2026-07-09, cùng đợt fix cgroup-detach): watcher giờ được
     # detach khỏi cgroup caller nên KHÔNG còn bị dọn "nhờ" caller chết nữa — nếu record
@@ -895,6 +903,10 @@ _job_watcher() {
       _discord "🧟 **$target** job \`$jid\`: record vẫn 'running' quá deadline worst-case +15m — wrapper có thể bị kill cứng (SIGKILL/OOM), record kẹt. Kiểm tra: \`$ROOT/bin/jobs.sh status $jid\`"
       break
     fi
+
+    # OVERDUE: chỉ chờ trần zombie ở trên — KHÔNG ghi heartbeat/tin tiến độ, nếu không record chết
+    # vẫn có HB_AGE tươi trong `jobs.sh list` (che đúng tín hiệu triage).
+    [ "$jrc" -eq 2 ] || continue
 
     local elapsed_min=$((elapsed / 60))
 

@@ -505,6 +505,10 @@ fi
 # chụp sau thì dòng hôm nay chưa có ⇒ cảnh báo "NAV hôm nay CHƯA có" lặp mỗi ngày dù NAV vẫn ra ở cuối báo cáo.
 _nav_section
 
+# stderr của khối dựng báo cáo được gom tạm (fd 3 giữ stderr thật) để cảnh báo mang LỖI THẬT (§29).
+# Đặt trong thư mục memo (trap EXIT dọn) để không rò file khi script bị dừng giữa chừng.
+_report_err="$(mktemp "${_eod_memo:-${TMPDIR:-/tmp}}/eod_report_err.XXXXXX")"
+exec 3>&2 2>"$_report_err"
 REPORT="$(python3 - "$PLAN_FILE" "$STATE_FILE" "$ACCOUNT" "$PLAN_DATE" "$WC_ROOT" << 'PYEOF'
 import sys, json, os
 
@@ -950,6 +954,29 @@ elif os.path.exists(mismatch_file):
     os.remove(mismatch_file)  # ngày trước có lệch, hôm nay sạch -> dọn cờ cũ
 PYEOF
 )"
+REPORT_RC=$?
+exec 2>&3 3>&-
+cat "$_report_err" >&2
+_report_why="$(grep -v '^[[:space:]]*$' "$_report_err" | tail -n 3 | tr '\n' ' ')"
+rm -f "$_report_err"
+# Khối trên lỗi ⇒ KHÔNG giao bản 'full' thiếu phần giao dịch, và KHÔNG đi qua _deliver_eod (sổ giao ghi
+# "delivered" sẽ làm check_report_cadence thôi đòi báo cáo thật). Exit khác 0 để chạy lại được.
+if [ "$REPORT_RC" -ne 0 ] || [ -z "$REPORT" ]; then
+  echo "eod_trading_report: khối dựng báo cáo giao dịch LỖI rc=$REPORT_RC ($ACCOUNT $PLAN_DATE) — KHÔNG giao báo cáo. ${_report_why}" >&2
+  _report_payload="$(python3 -c 'import json,sys; print(json.dumps({"account": sys.argv[1], "plan_date": sys.argv[2], "rc": sys.argv[3], "reason": sys.argv[4][-400:]}, ensure_ascii=False))' \
+    "$ACCOUNT" "$PLAN_DATE" "$REPORT_RC" "$_report_why")"
+  "$ROOT/bin/append_event.sh" Mafee error "eod-trading-report-render-failed" "$_report_payload" || \
+    echo "eod_trading_report: KHÔNG ghi được bus event eod-trading-report-render-failed ($ACCOUNT $PLAN_DATE)" >&2
+  if [ "$ACCOUNT" = "SpaceX" ]; then
+    MSG="🟡 **Báo cáo giao dịch ngày — SpaceX ($PLAN_DATE)** — Báo cáo đang được xử lý, dữ liệu giao dịch trong ngày chưa sẵn sàng để tổng hợp. Đội ngũ sẽ cập nhật báo cáo đầy đủ ngay khi hoàn tất."
+  else
+    MSG="🔴 **EOD $ACCOUNT ($PLAN_DATE)** — khối dựng báo cáo giao dịch LỖI (rc=$REPORT_RC), báo cáo CHƯA được giao; đối soát lệch fill chưa chạy. Lỗi thật: ${_report_why:-không có stderr}"
+  fi
+  echo "$MSG"
+  "$ROOT/bin/notify_thread.sh" "$MSG" "$TRADING_REPORT_THREAD" || \
+    echo "eod_trading_report: KHÔNG gửi được cảnh báo render-failed ($ACCOUNT $PLAN_DATE)" >&2
+  exit 1
+fi
 
 # DC-book NEUTRAL waterfall (paper sleeve) MOVED OUT 2026-07-07 — user mandate: mọi
 # paper-trading report gộp về MỘT nhóm (Paper Programs Daily Report,

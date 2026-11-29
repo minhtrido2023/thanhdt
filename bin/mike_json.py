@@ -2141,7 +2141,8 @@ def cmd_job_cancel(a):
     Never stamps a status it cannot back up. Exit codes are distinct so a caller can tell a
     typo from a live writer that refused to die:
       0 - cancelled (or already terminal — idempotent)
-      3 - cannot act: pid<=1, pid not provably this job's, or cancelling own job
+      3 - cannot act: status live but not 'running' (retrying / usage_limited / maxturns_pending /
+          provider_fallback / unknown), pid<=1, pid not provably this job's, or cancelling own job
           (a sync record with no pid is NOT in this list any more — see below)
       4 - job record not found
       5 - process(es) SURVIVED SIGTERM+SIGKILL; record deliberately left at running"""
@@ -2155,9 +2156,24 @@ def cmd_job_cancel(a):
         print("not-found: %s" % job_id)
         sys.exit(4)
     st = o.get("status", "?")
-    if st != "running":
+    if st in TERMINAL_STATUSES:
         print("job %s is already %s — nothing to cancel" % (job_id, st))
         sys.exit(0)
+    if st != "running":
+        # Parked/in-between states (retrying, usage_limited, maxturns_pending, provider_fallback)
+        # are NOT over: saying "nothing to cancel" with rc 0 let a queued resume fire after the
+        # operator believed the job was cancelled.
+        pend = os.path.join(os.path.dirname(os.path.abspath(jobs_dir)), "pending_resumes", job_id + ".json")
+        if os.path.exists(pend):
+            hint = "a resume is queued and WILL re-dispatch it; remove %s to stop that" % pend
+        elif st == "retrying":
+            hint = "a retry is about to start; run cancel again once status is running"
+        elif st == "provider_fallback":
+            hint = "the work moved to a new claude job; find it with jobs.sh list and cancel that one"
+        else:
+            hint = "no pending-resume record found at %s; check jobs.sh list for a resumed job" % pend
+        sys.stderr.write("REFUSED: job %s is %s, not cancelled — %s\n" % (job_id, st, hint))
+        sys.exit(3)
     pid = o.get("pid")
     if not pid:
         # A SYNC record carries no pid, but that no longer means there is nothing to act on:

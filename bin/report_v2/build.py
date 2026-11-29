@@ -145,6 +145,16 @@ def savings_cols(header, per_rows, periods, acct, report_date):
     return header + ["Gửi tiết kiệm (tham chiếu)", "Chênh so tiết kiệm (điểm %)"], rows, (7,), notes
 
 
+def period_rows(pairs):
+    """Dòng bảng hiệu suất [nhãn, tỷ suất, VN-Index, VN-Index TR, chênh, chênh TR] cho tuần/tháng/quý."""
+    def cell(b_, key, fmt):
+        return fmt(b_[key]) if b_.get(key) is not None else "không có"
+    diff = lambda v: R.pp(v).replace(" điểm %", "")  # noqa: E731
+    return [[lab, pct(p["return_pct"]), cell(p["benchmark"], "vnindex_price_pct", pct),
+             cell(p["benchmark"], "vnindex_tr_pct", pct), cell(p["benchmark"], "excess_vs_price_pp", diff),
+             cell(p["benchmark"], "excess_vs_tr_pp", diff)] for lab, p in pairs]
+
+
 def bridge_numbers(p, attr=None):
     """Cầu NAV từ khối kỳ nav_period_returns: NAV đầu → lãi/lỗ đầu tư → nạp/rút → NAV cuối.
     attr (tuỳ chọn) tách lãi/lỗ đầu tư thành giá cổ phiếu / phí-thuế / phần còn lại."""
@@ -398,14 +408,8 @@ def build_monthly(acct, period, out_dir, nar_path=None):
                                 size=(7.6, 2.7))
     png_br, tb_br, fl_txt = bridge_section(cx, br, f"tháng {mlab}", "02_bridge.png")
 
-    per_rows = []
-    for lab, p in ((f"Tháng {mlab}", mtd), (f"Quý {(m - 1) // 3 + 1}/{y} (từ {ddmm(max(q_start, S.D(inc['from_date'])))})", qtd),
-                   (f"Năm {y} (từ {ddmm(max(dt.date(y, 1, 1), S.D(inc['from_date'])))})", ytd), (f"Từ khi bắt đầu ({ddmm(S.D(inc['from_date']))})", inc)):
-        b_ = p["benchmark"]
-        per_rows.append([lab, pct(p["return_pct"]), pct(b_["vnindex_price_pct"]) if b_.get("vnindex_price_pct") is not None else "không có",
-                         pct(b_["vnindex_tr_pct"]) if b_.get("vnindex_tr_pct") is not None else "không có",
-                         R.pp(b_["excess_vs_price_pp"]).replace(" điểm %", "") if b_.get("excess_vs_price_pp") is not None else "không có",
-                         R.pp(b_["excess_vs_tr_pp"]).replace(" điểm %", "") if b_.get("excess_vs_tr_pp") is not None else "không có"])
+    per_rows = period_rows(((f"Tháng {mlab}", mtd), (f"Quý {(m - 1) // 3 + 1}/{y} (từ {ddmm(max(q_start, S.D(inc['from_date'])))})", qtd),
+                   (f"Năm {y} (từ {ddmm(max(dt.date(y, 1, 1), S.D(inc['from_date'])))})", ytd), (f"Từ khi bắt đầu ({ddmm(S.D(inc['from_date']))})", inc)))
     ph, per_rows, pc, sav_notes = savings_cols(["Giai đoạn", cx.acct, "VN-Index", "VN-Index có cổ tức", "Chênh (điểm %)", "Chênh có cổ tức"],
                                                per_rows, [mtd, qtd, ytd, inc], cx.acct, m_end)
     tb_per = cx.tbl(ph, per_rows, color_cols=(1, 4, 5) + pc)
@@ -783,13 +787,7 @@ def build_weekly(acct, period, out_dir, nar_path=None):
                                 size=(7.6, 2.6))
     png_br, tb_br, fl_txt = bridge_section(cx, br, f"tuần {wl}", "02_bridge.png")
 
-    per_rows = []
-    for lab, p in ((f"Tuần {wl}", wtd), (f"Từ đầu tháng {d1:%m/%Y}", mtd), (f"Từ khi bắt đầu ({ddmm(S.D(inc['from_date']))})", inc)):
-        b_ = p["benchmark"]
-        per_rows.append([lab, pct(p["return_pct"]), pct(b_["vnindex_price_pct"]) if b_.get("vnindex_price_pct") is not None else "không có",
-                         pct(b_["vnindex_tr_pct"]) if b_.get("vnindex_tr_pct") is not None else "không có",
-                         R.pp(b_["excess_vs_price_pp"]).replace(" điểm %", "") if b_.get("excess_vs_price_pp") is not None else "không có",
-                         R.pp(b_["excess_vs_tr_pp"]).replace(" điểm %", "") if b_.get("excess_vs_tr_pp") is not None else "không có"])
+    per_rows = period_rows(((f"Tuần {wl}", wtd), (f"Từ đầu tháng {d1:%m/%Y}", mtd), (f"Từ khi bắt đầu ({ddmm(S.D(inc['from_date']))})", inc)))
     ph, per_rows, pc, sav_notes = savings_cols(["Giai đoạn", cx.acct, "VN-Index", "VN-Index có cổ tức", "Chênh (điểm %)", "Chênh có cổ tức"],
                                                per_rows, [wtd, mtd, inc], cx.acct, fri)
     tb_per = cx.tbl(ph, per_rows, color_cols=(1, 4, 5) + pc)
@@ -994,15 +992,10 @@ def build_quarterly(acct, period, out_dir, nar_path=None):
                                 f"{SRC_ACC} {SRC_VNI}", size=(7.6, 1.6))
     for x in months:
         cx.fact(pct(x[1]), pct(x[2]) if x[2] is not None else "", R.pp(x[1] - x[2]) if x[2] is not None else "")
-    per_rows = []
-    for lab, p in ((ql, qtd), (f"Năm {y}", ytd), (f"Từ khi bắt đầu ({ddmm(S.D(inc['from_date']))})", inc)):
-        b_ = p["benchmark"]
-        per_rows.append([lab, pct(p["return_pct"]), pct(b_["vnindex_price_pct"]) if b_.get("vnindex_price_pct") is not None else "không có",
-                         pct(b_["vnindex_tr_pct"]) if b_.get("vnindex_tr_pct") is not None else "không có",
-                         R.pp(b_["excess_vs_price_pp"]).replace(" điểm %", "") if b_.get("excess_vs_price_pp") is not None else "không có",
-                         R.pp(b_["excess_vs_tr_pp"]).replace(" điểm %", "") if b_.get("excess_vs_tr_pp") is not None else "không có"])
-    tb_per = cx.tbl(["Giai đoạn", cx.acct, "VN-Index", "VN-Index có cổ tức", "Chênh (điểm %)", "Chênh có cổ tức"],
-                    per_rows, color_cols=(1, 4, 5))
+    per_rows = period_rows(((ql, qtd), (f"Năm {y}", ytd), (f"Từ khi bắt đầu ({ddmm(S.D(inc['from_date']))})", inc)))
+    ph, per_rows, pc, sav_notes = savings_cols(["Giai đoạn", cx.acct, "VN-Index", "VN-Index có cổ tức", "Chênh (điểm %)", "Chênh có cổ tức"],
+                                               per_rows, [qtd, ytd, inc], cx.acct, q_end)
+    tb_per = cx.tbl(ph, per_rows, color_cols=(1, 4, 5) + pc)
     risk_rows = [
         ["Độ biến động ngày", pct(rk["sd"], 2, False) if rk["sd"] is not None else "không có", pct(rk_v["sd"], 2, False) if rk_v["sd"] else "không có"],
         ["Độ biến động quy năm", pct(rk["ann"], 1, False) if rk["ann"] is not None else "không có", pct(rk_v["ann"], 1, False) if rk_v["ann"] else "không có"],
@@ -1083,7 +1076,7 @@ def build_quarterly(acct, period, out_dir, nar_path=None):
     cx.add(kp_html, img(f1), section("3 điều cần biết"), bullets(key))
     cx.add(section(f"Cầu NAV: lãi/lỗ đầu tư {R.mil(br['pnl'])}, nạp/rút {R.mil(br['flow'])}"), img(png_br, 470), tb_br,
            footnote(fl_txt), apply_narrative(cx, nar, "bridge", ["Hiệu suất tính theo giá đơn vị, đã loại nạp/rút; NAV tuyệt đối chỉ dùng trong cầu NAV."]))
-    cx.add(section(f"Hiệu suất: {ql} {pct(qtd['return_pct'])}, từ đầu {pct(inc['return_pct'])}"), tb_per, img(f_grid),
+    cx.add(section(f"Hiệu suất: {ql} {pct(qtd['return_pct'])}, từ đầu {pct(inc['return_pct'])}"), tb_per, *sav_notes, img(f_grid),
            apply_narrative(cx, nar, "performance", [f"Chênh {ql} so VN-Index giá {R.pp(ex_q)}."]))
     cx.add(section(f"Rủi ro: sụt giảm quý {pct(rk['mdd'], 2, False)} so với VN-Index {pct(rk_v['mdd'], 2, False)}"), tb_risk, img(f_uw),
            apply_narrative(cx, nar, "risk", ["Beta chưa công bố: lịch sử NAV chưa đủ dài để ước lượng ổn định."]))
@@ -1129,6 +1122,7 @@ def build_quarterly(acct, period, out_dir, nar_path=None):
           "## Cầu NAV", *md_table(["Khoản mục", "VND"], [["NAV đầu kỳ", vn(br["nav0"])], ["Lãi/lỗ đầu tư", vn(br["pnl"], 0, True)],
                                                         ["Nạp/rút vốn", vn(br["flow"], 0, True)], ["NAV cuối kỳ", vn(br["nav1"])]]),
           f"_{fl_txt}_", "",
+          "## Hiệu suất lũy kế", S.period_table_md(acct, q_end), "",
           f"## Danh mục cuối quý ({ddmmyyyy(d1)})",
           *md_table(["Mã", "Khối lượng", "Giá vốn (đ/cp)", f"Giá đóng cửa {ddmm(d1)}", "Giá trị thị trường (đ)", "% NAV", "Lãi/lỗ chưa thực hiện (%)"], pos_rows), "",
           *md_table(["Lớp tài sản", "Giá trị (VND)", "% NAV", "Lãi/lỗ"], ab), ""]
