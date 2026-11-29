@@ -30,3 +30,6 @@
 - Tồn: prevention retro 22/11, ngưỡng cứng 200, plan-gate P3 logs/plan_gate_recovery.log; send_plan_report sau 00:00 kèm --plan-date.
 - Giữ nguyên: DRI bán hết/TV1 không giữ; 4 quy tắc 02/11; park 0%.
 
+- [2026-11-29T06:18:33Z] 29/11 topic DD cập nhật (1571131291649449984): đã trình phân nhóm agents/Mike/dd_update_triage_20261129.md, CHỜ user chọn nhóm; đề xuất pilot DGC mức Vừa. Chưa chạy gì.
+- [2026-11-29T06:23:21Z] 29/11 13:3x: user duyệt cập nhật DD nhóm 1 (topic 1571131291649449984). Đang chạy DGC (Taylor, dd_DGC_20261129) làm trước; xong trình user rồi mới VGS/FPT/NNC. Email chỉ khi user báo.
+- [2026-11-29T06:32:13Z] 29/11 13:30: user duyệt 1C/4A/5A/6/7. Xong: backup ca1f0c2f5, báo cáo tuần đã gửi (còn: bq_admin lấp AMY ticker), selfcheck. Wags đang làm 1A+5A+diff portfolio_status (topic 29.11). Chưa duyệt: CAPIT min3 5ba948ff8; login hết hạn 06/12 14:12 ICT user tự làm.
