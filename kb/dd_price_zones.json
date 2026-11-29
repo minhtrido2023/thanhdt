@@ -10091,6 +10091,69 @@
    "correction_reason": "rev mới DD cập nhật 29/11 theo skill v4: đóng hạng mục phản biện 24/11 (KTPL tồn+luồng, NCI, văn bản ĐHĐCĐ dự án đô thị, tài sản dự án ngoài XDCB TM6/TM7, dự phòng phải trả), tâm sau CK 26.526 → 27.206; tâm adj E17 cũ (25148) HẾT HIỆU LỰC — v4 gộp bậc A/B vào kịch bản, không còn adj.json",
    "notes": "Ke 12,3%/13,4% trước CK: 29.240/27.609. CK holding (liên kết+dự án) 20%/30% trước CK: 24.648/23.236. Độ nhạy C: phải thu tổn thất 10/20/30% −782/−1.564/−2.346; nghĩa vụ đất bổ sung 100 tỷ −1.625; chênh lãi âm −1.375; capex duy trì 2× KH −1.141. V_mkt ICB4 thép (display): P/B 17.104 · P/E chuẩn hoá 28.875. Sàn: sổ 23.297, sau cắt 19.456. E16: KHÔNG CHẮC ⚠ ĐỈNH LỢI NHUẬN? (ROE TTM/5Y 1,50). Không có sự kiện quyền 10–27/11. V8: ngoại lệ 5% NAV đã duyệt riêng. Chưa gửi email báo cáo.",
    "report_md5": "4b5cb55eb7f095fbacd064174a8b539f"
+  },
+  {
+   "ticker": "DGC",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_DGC_20261129/skeptic/r2.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-10-30",
+   "rev": 6,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 36423,
+   "center": 44166,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số 810 kết cục r5b (doanh thu dựng lại theo dòng, biên gộp neo 9T/2026 và giữ phẳng 2027–28, Nghi Sơn DCF NPV=0 sở hữu 100%, r 13,5%, g 3%), sau CK 0,79% @5 tỷ",
+   "zone_high": 51844,
+   "center_range": null,
+   "center_alt": 44516,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 30000,
+   "price_date": "2026-11-27",
+   "verdict_label": "DƯỚI vùng: giá 30.000 (DNSE 27/11) thấp hơn P10 sau CK 36.423 17,6%; 0,3% trọng số kết cục dưới giá; giá/tâm 0,679 (< 0,85×tâm). Rủi ro giảm lớn nhất: Nghi Sơn biên kiểu CSV ⇒ 39.156. DGC KHÔNG đủ điều kiện sleeve fear-buy (DN tư nhân ⇒ NON) và đang EXCLUDED ở ZaloPay",
+   "skeptic_status": "r5 skeptic r2 DD_GENERAL = CONFIRMED medium · model_integrity CONFIRMED · disclosure_gap_tier MEDIUM. r5b áp 2 sửa cơ học (bỏ bước biên 2028, Nghi Sơn 100%) + độ nhạy thuế 20%; tâm dịch −2,0% so bản skeptic đọc, nhãn không đổi ⇒ xác nhận cơ học, FIXED_UNVERIFIED",
+   "source_file": "agents/Taylor/research/dd_DGC_20261129/rev_r5b/REPORT_r5b.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_DGC_20261129/rev_r5b/REPORT_r5b.md",
+     "quote": "| Tâm sau CK 0,79% | 45.078 | **44.166 (−913, −2,0%)** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_DGC_20261129/rev_r5b/REPORT_r5b.md",
+     "quote": "| P10 / P50 / P90 sau CK | 36.960 / 45.040 / 53.106 | **36.423 / 44.101 / 51.844** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_DGC_20261129/rev_r5b/REPORT_r5b.md",
+     "quote": "| Tâm trước CK | 45.436 | 44.516 |",
+     "fields": [
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_DGC_20261129/rev_r5b/REPORT_r5b.md",
+     "quote": "Giá DNSE 30.000 (27/11) thấp hơn P10 sau CK 36.423 là 17,6%",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_DGC_20261129/rev_r5b/assumptions_r5b.json",
+   "assumptions_md5": "f68c52116355bf1cc43ec90e98c402dc",
+   "model_md5": "2b2b69e51ed25be4b75c28291799a31e",
+   "report_md5": "d376f653d17338c205bf8811c69962dd",
+   "expires_on": "2027-02-27",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-11-29T23:35:42+07:00",
+   "supersedes": "DGC@2026-10-30#5",
+   "correction_reason": "Phản biện user 29/11: r4b giữ giá vốn tuyệt đối trên doanh thu đã hạ; r5 dựng lại doanh thu/biên theo dòng, r5b bỏ bước biên 2028 thừa kế và tính Nghi Sơn sở hữu 100%: tâm 40.127 → 44.166"
   }
  ],
  "center_kinds": [

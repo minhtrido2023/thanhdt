@@ -1,0 +1,23 @@
+{
+  "round": 2,
+  "mode": "DD_GENERAL",
+  "verdict": "CONFIRMED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_DGC_20261129/rev_r5/REPORT_r5.md",
+  "report_md5": "4d4e07cccd872f12a5ec697852264dfd",
+  "brief_md5": "f6cc92849a8b2c896ba156a2c75271bc",
+  "model": "opus",
+  "cost_usd": 0.9389494,
+  "started_at_ict": "2026-11-29T22:13:23+07:00",
+  "summary": "r5 sửa một lỗi thật của r4b: giá vốn cố định trên doanh thu đã hạ khiến biên gộp còn 19,5%, trái với biên bỏ dự phòng đo được 23,56% (9T) và 24,55% (Q3). Mọi số BCTC then chốt đã được kiểm lại trên ảnh trang và khớp. Không có đếm đôi Nghi Sơn. Không bỏ sót văn bản đã công bố nào có tác động >5% tâm. Các khoảng trống do doanh nghiệp chưa công bố (tách mảng Q1/Q3, vận hành Nghi Sơn, capex môi trường, giá bán Nhà máy Cồn) đã được gắn nhãn [UL]/khong_cong_bo và đặt ở trục/độ nhạy, nên disclosure gap ở mức MEDIUM. Hai chiều: chiều đắt có bước +1pp năm 2028 không có cơ sở, chưa có độ nhạy thuế dài hạn, và biên ẩn 42% của Nghi Sơn (rủi ro −10,8%); chiều rẻ có r nằm trên dải Ke, lỗi sở hữu Nghi Sơn chưa áp và lợi ích giá lưu huỳnh chưa cộng. Không phát hiện nào đủ để bác mô hình, nhưng tâm 45k phụ thuộc mạnh vào độ bền biên 9T.",
+  "verdict_raw_path": "agents/Taylor/research/dd_DGC_20261129/skeptic/r2_raw.md",
+  "model_integrity": "CONFIRMED",
+  "disclosure_gap_tier": "MEDIUM",
+  "disclosure_gap_items": [
+    "Tách doanh thu/biên theo mảng Q1 và Q3/2026 (chỉ Q2 có số DSC; Q1/Q3 [UL] — WebSearch 29/11 không ra)",
+    "Số vận hành Nghi Sơn (doanh thu đầy tải 1.400 [UL], biên hiệu chỉnh 42% để NPV=0) — chưa có tin vận hành, CBTT mới nhất 16/10",
+    "Capex môi trường/tuân thủ sau vụ án và bản chất phần dự phòng 100 tỷ Q3 — khong_cong_bo (searched), được giữ ở trục dự phòng 1/3",
+    "Giá/đối tác chuyển nhượng Nhà máy Cồn (NQ HĐQT 16, 09/06) — chưa công bố",
+    "Hậu quả tài chính vụ án (kiểm toán ngoại trừ FY2025 không định lượng) — để ở trục WARNING"
+  ]
+}

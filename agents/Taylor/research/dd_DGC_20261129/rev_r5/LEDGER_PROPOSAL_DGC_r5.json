@@ -1,0 +1,33 @@
+{
+ "status": "PROPOSAL — CHUA ghi so; cho phan bien doc lap (DD_GENERAL) theo dispatch Taylor_20261129_150122. Tam dich +12,3% > 5% => bat buoc phan bien truoc khi ghi.",
+ "entry": {
+  "ticker": "DGC",
+  "skeptic_final": "PENDING_SKEPTIC",
+  "skeptic_final_basis": "none_yet",
+  "audited_fy_missing": false,
+  "dd_date": "2026-10-30",
+  "rev": 6,
+  "bctc_quarter": "2026Q3",
+  "zone_low": 36960,
+  "center": 45078,
+  "center_kind": "expected_weighted",
+  "center_desc": "ky vong trong so luoi 810 ket cuc r5 (nhu r4b + doanh thu 2027-28 dung lai theo dong P4/TPA/khac, bien gop theo dong neo 9T/2026 bo du phong thay gia von co dinh 7.452, SG&A 5,67% DT, Nghi Son DCF hieu chinh NPV=0 thay so sach 1.408,8), sau CK 0,79% @5 ty (ADV250 69,3 ty)",
+  "zone_high": 53106,
+  "center_alt": 45436,
+  "center_alt_kind": "expected_weighted",
+  "price_ref": 30000,
+  "price_date": "2026-11-27",
+  "verdict_label": "DUOI vung: gia 30.000 (DNSE 27/11) thap hon P10 sau CK 36.960 18,8%; 0,2% trong so ket cuc duoi gia; gia/tam 0,666. Rui ro giam lon nhat: Nghi Son bien kieu CSV => tam 40.218; bien % R2 cu => 40.012",
+  "skeptic_status": "r5 (job Taylor_20261129_150122): dung lai DT/bien/SG&A/Nghi Son theo phan bien cua user; chua phan bien",
+  "source_file": "agents/Taylor/research/dd_DGC_20261129/rev_r5/REPORT_r5.md",
+  "evidence": [
+   {"file": "agents/Taylor/research/dd_DGC_20261129/rev_r5/REPORT_r5.md", "quote": "| Tâm sau CK 0,79% | 40.127 | **45.078 (+12,3%)** |", "fields": ["center"]},
+   {"file": "agents/Taylor/research/dd_DGC_20261129/rev_r5/REPORT_r5.md", "quote": "| P10 / P50 / P90 sau CK | 31.923 / 39.745 / 48.003 | **36.960 / 45.040 / 53.106** |", "fields": ["zone_low", "zone_high"]}
+  ],
+  "assumptions_file": "agents/Taylor/research/dd_DGC_20261129/rev_r5/assumptions_r5.json",
+  "assumptions_md5": "3bad4b3ecd83f1b0a929dc4dc5d9ab9e",
+  "model_md5": "a9a661d37f019eff53ca49d51b3d145d",
+  "supersedes": "DGC@2026-10-30#5 (de xuat r4b, neu da ghi)",
+  "correction_reason": "Phan bien user 29/11: DT 2027 r4b 9.261 < ke hoach 2026 10.100. Dung lai: DT co so 2027 10.046 (loi 9.486 + Nghi Son 560) > 2026E 9.508; thay doi gia tri chu yeu do bien gop (r4b giu gia von Q3x4 co dinh tren DT da ha => bien 19,5% thay vi 23,6% do 9T bo du phong): +5.066 d/cp"
+ }
+}
