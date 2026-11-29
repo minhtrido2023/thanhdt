@@ -33,3 +33,6 @@
 - [2026-11-29T06:18:33Z] 29/11 topic DD cập nhật (1571131291649449984): đã trình phân nhóm agents/Mike/dd_update_triage_20261129.md, CHỜ user chọn nhóm; đề xuất pilot DGC mức Vừa. Chưa chạy gì.
 - [2026-11-29T06:23:21Z] 29/11 13:3x: user duyệt cập nhật DD nhóm 1 (topic 1571131291649449984). Đang chạy DGC (Taylor, dd_DGC_20261129) làm trước; xong trình user rồi mới VGS/FPT/NNC. Email chỉ khi user báo.
 - [2026-11-29T06:32:13Z] 29/11 13:30: user duyệt 1C/4A/5A/6/7. Xong: backup ca1f0c2f5, báo cáo tuần đã gửi (còn: bq_admin lấp AMY ticker), selfcheck. Wags đang làm 1A+5A+diff portfolio_status (topic 29.11). Chưa duyệt: CAPIT min3 5ba948ff8; login hết hạn 06/12 14:12 ICT user tự làm.
+- [2026-11-29T07:10:36Z] 29/11 14:1x DGC DD xong (sổ DGC rev5 tâm 40.127, FIXED_UNVERIFIED, PDF dry-run, CHƯA gửi email). Chờ user: gửi email? chấp nhận xác nhận cơ học? làm tiếp VGS/FPT/NNC? Topic 1571131291649449984.
+- [2026-11-29T07:22:22Z] 29/11 14:22 topic 1571131291649449984: đã gửi email DD DGC (nhãn sổ giữ FIXED_UNVERIFIED). Đang chạy song song DD: VGS Taylor_20261129_072212, FPT _072214, NNC _072216, SIP _072218. Xong: MIKE ghi sổ tuần tự từ LEDGER_PROPOSAL_<MÃ>.json + selfcheck, release claim, trình user; email chỉ khi user báo.
+- [2026-11-29T07:36:09Z] 29/11 14:4x: đã email user Google Sheet DCF DGC (agents/Mike/dgc_dcf_sheet_20261129, topic 1575677670962765895). Xong.

@@ -717,3 +717,170 @@
 - [2026-11-29T07:08:28Z] Taylor/heartbeat — Taylor_20261129_062320: {"status": "still_running", "elapsed_min": 45, "job_id": "Taylor_20261129_062320", "source": "watcher"}
 - [2026-11-29T07:09:21Z] Taylor/finding — dd-DGC-20261129: {"measured_by": "agents/Taylor/research/dd_DGC_20261129/calc/model_r4b_out.json + post_lock/liq_post_out.json + skeptic/r1.json", "center_old": {"r3b_post_ck": 41849, "rev": 4, "skeptic_final": "REFUTED_OPEN"}, "center_new": {"pre_ck": 40446, "post_ck": 40127, "zone_post_ck": [31923, 48003], "p50": 39745, "e15_ke12_3": 42039, "rev": 5, "skeptic_final": "FIXED_UNVERIFIED"}, "delta_vs_r3b_post_ck_pct": -4.1, "driver": "tru dong trich quy KTPL 6,07% tren NOPAT (r3b chi tru so du); khong co du kien A/B moi doi so kinh doanh", "price": {"px": 30000, "date": "2026-11-27", "src": "DNSE close_price G1", "label": "DUOI vung", "below_p10_pct": 6.0, "px_over_center": 0.748}, "model_integrity": "CONFIRMED", "disclosure_gap_tier": "HIGH", "items6": {"1_giay_phep_tru_luong": "khong_cong_bo -> giu cach B", "2_HTM": "DONG - khop TM4 PDF goc", "3_ngoai_tru_ton_kho": "DONG - da go o soat xet ban nien UHY 995/2026 (con ngoai tru vu an)", "4_capex_moi_truong": "MOT PHAN - du phong 200 ty = environmental restoration (da trong mo hinh); capex tuan thu rieng khong_cong_bo -> do nhay -255/100 ty", "5_NCC_quang_BLQ": "MOT PHAN - khong thay BLQ trong NCC cong bo; danh tinh NCC quang khong_cong_bo", "6_phap_ly": "DONG - khong tin moi toi 29/11, WARNING"}, "e16": "KHONG CHAC (proxy lech DD, k=0.27-0.59) + LOI NHUAN SUT? (ROE TTM/5Y=0.38)", "weak_points": ["nhan so FIXED_UNVERIFIED (dinh chinh -0,9% sau CONFIRMED) - CONFIRMED co hoc cho user", "du phong moi truong lap vinh vien chac chan -> 35617 truoc CK", "truc phap ly ngoai base 37495", "KTPL tren lai tien gui chua vao tam (-80..-632)", "giay phep/tru luong KT25 chua co van ban"], "pdf": "agents/Taylor/research/dd_DGC_20261129/investor_report/DGC_DD_investor_report_20261129.pdf", "pdf_md5": "e356a33d689e9206fbf5589fbf5f1ab1", "email": "chua gui (dry-run OK, 0 vi pham lint)", "commit": "5af36ba85", "needs_user": ["giu buoc tru dong trich KTPL (dinh chinh phuong phap)?", "chap nhan CONFIRMED-co-hoc?"]}
 - [2026-11-29T07:09:28Z] Taylor/heartbeat — Taylor_20261129_062320: {"status": "still_running", "elapsed_min": 46, "job_id": "Taylor_20261129_062320", "source": "watcher"}
+
+## Consolidation 2026-11-29T07:53:35Z
+- [2026-11-29T07:22:24Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "in_progress", "note": "VGS: bắt đầu, đọc SKILL.md"}
+- [2026-11-29T07:22:26Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "in_progress", "note": "FPT: doc SKILL + workspace"}
+- [2026-11-29T07:22:27Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "in_progress", "note": "NNC: doc SKILL.md + nguon tai dung"}
+- [2026-11-29T07:22:38Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "in_progress", "note": "SIP: đọc skill + nguồn tái dùng"}
+- [2026-11-29T07:23:12Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 1, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:23:14Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "in_progress", "note": "VGS: khôi phục PDF cũ, dò CBTT mới"}
+- [2026-11-29T07:23:14Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 1, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:23:16Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 1, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:23:19Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 1, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:23:27Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "in_progress", "note": "NNC: buoc 2 tai BCTC goc nuinho.vn"}
+- [2026-11-29T07:23:56Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "in_progress", "note": "FPT: buoc 2 tai van ban goc fpt.com"}
+- [2026-11-29T07:24:08Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "in_progress", "note": "VGS: đọc tài liệu ĐHĐCĐ 2026 (quỹ KTPL, Legend City)"}
+- [2026-11-29T07:24:12Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 2, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:24:14Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 2, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:24:17Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 2, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:24:19Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 2, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:24:33Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "in_progress", "note": "SIP: bước 2 đọc BCTC 6T soát xét (G16/VAT/NCI); NQ 5361 cổ tức 4.500 ĐKCC 20/11 trả 11/12"}
+- [2026-11-29T07:24:59Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "in_progress", "note": "NNC: doc NQ DHDCD 2026 (KTPL 5%+2%+2%, co tuc CP 50%, ESOP), QD 8284 thue 20/11"}
+- [2026-11-29T07:25:11Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "in_progress", "note": "VGS: đã lấy tỷ lệ quỹ KTPL + tờ trình Legend City; đọc LCTT capex"}
+- [2026-11-29T07:25:13Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 3, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:25:15Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 3, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:25:17Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 3, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:25:19Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 3, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:26:13Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 4, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:26:15Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 4, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:26:17Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 4, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:26:19Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 4, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:27:13Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 5, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:27:15Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 5, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:27:17Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 5, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:27:19Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 5, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:27:39Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "in_progress", "note": "SIP: xong đọc nguồn (6T soát xét EY: G16 cam kết thuê 375,6 tỷ; CTCK vay không phải BLQ; tạm ứng 635,5 tỷ là BLQ); viết ITEMS + brief mù"}
+- [2026-11-29T07:28:13Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 6, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:28:15Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 6, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:28:16Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "in_progress", "note": "VGS: chạy định giá mù (dd_blind_valuer_run) r3"}
+- [2026-11-29T07:28:17Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 6, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:28:19Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 6, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:29:13Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 7, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:29:15Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 7, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:29:17Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 7, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:29:19Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 7, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:29:41Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "in_progress", "note": "SIP: đã chạy dd_blind_valuer_run (opus medium), chờ phiên định giá mù"}
+- [2026-11-29T07:30:13Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 8, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:30:15Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 8, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:30:17Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 8, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:30:19Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 8, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:30:47Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "in_progress", "note": "FPT: trich xong van ban goc (KTPL, ESOP, cam ket von, phap ly); dung brief dinh gia mu"}
+- [2026-11-29T07:31:13Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 9, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:31:15Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 9, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:31:17Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 9, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:31:20Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 9, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:32:13Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 10, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:32:15Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 10, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:32:18Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 10, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:32:20Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 10, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:33:14Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 11, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:33:16Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 11, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:33:18Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 11, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:33:20Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 11, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:33:50Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "in_progress", "note": "FPT: chay dd_blind_valuer_run (dinh gia mu r4)"}
+- [2026-11-29T07:34:14Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 12, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:34:16Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 12, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:34:18Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 12, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:34:21Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 12, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:34:26Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "in_progress", "note": "NNC: chay blind valuer (buoc 5)"}
+- [2026-11-29T07:35:15Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 13, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:35:17Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 13, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:35:19Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 13, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:35:21Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 13, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:36:15Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 14, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:36:17Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 14, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:36:19Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 14, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:36:21Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 14, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:37:09Z] Taylor/status — VGS: khoá giả định r3: {"ticker": "VGS", "center_r2": 26778, "center_r3_pre_liq": 25768, "p10": 18866, "p90": 33511, "lock": "agents/Taylor/research/dd_VGS_20261129/calc/LOCK_r3_md5.txt", "lock_time": "2026-11-29 14:33 ICT", "measured_by": "agents/Taylor/research/dd_VGS_20261129/calc/model_out_r3.json"}
+- [2026-11-29T07:37:15Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 15, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:37:17Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 15, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:37:19Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 15, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:37:21Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 15, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:38:15Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 16, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:38:17Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 16, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:38:19Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 16, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:38:22Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 16, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:38:34Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "in_progress", "note": "VGS: sau khoá xong (giá 18.700, TRONG sát đáy); viết POST_LOCK + chạy skeptic"}
+- [2026-11-29T07:39:16Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 17, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:39:17Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 17, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:39:19Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 17, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:39:22Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 17, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:40:16Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 18, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:40:18Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 18, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:40:20Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 18, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:40:22Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 18, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:41:16Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 19, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:41:18Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 19, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:41:18Z] Taylor/status — SIP khoá giả định r4: {"ticker": "SIP", "lock": "calc/LOCK_r4_md5.txt 14:35:54 ICT", "center_pre_liq_ex_div": 51954, "center_pre_liq_cum_div": 56454, "r": 0.135, "measured_by": "agents/Taylor/research/dd_SIP_20261129/calc/r4_output.json"}
+- [2026-11-29T07:41:20Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 19, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:41:22Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 19, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:41:43Z] Taylor/status — FPT dd-20261129 khoa gia dinh r4: {"ticker": "FPT", "milestone": "lock", "center_pre_ck_r3": 57420, "center_pre_ck_r4": 51113, "p10_p90_pre": [40136, 61122], "bridge": {"div_1000": -1000, "ktpl_bal": -783, "ktpl_flow_k5.44": -2565, "esop": -2034, "q4_assoc_674": -324, "fox_frt_2711": 212, "cip_other": 188}, "gates": "reconcile strict 0, assumptions lint strict 0, rerun md5 trung", "measured_by": "agents/Taylor/research/dd_FPT_20261129/calc/model_r4_out.json + calc/LOCK_r4_md5.txt"}
+- [2026-11-29T07:42:16Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 20, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:42:18Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 20, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:42:20Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 20, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:42:22Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 20, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:43:17Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 21, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:43:18Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 21, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:43:20Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 21, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:43:23Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 21, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:43:24Z] Taylor/status — NNC: khoa gia dinh r4: {"ticker": "NNC", "center_pre_ck": 56311, "p10_pre": 27861, "p90_pre": 88361, "d_vs_r3_pre_pct": -11.45, "lock": "agents/Taylor/research/dd_NNC_20261129/calc/LOCK_r4_md5.txt", "measured_by": "agents/Taylor/research/dd_NNC_20261129/calc/model_r4_out.json"}
+- [2026-11-29T07:43:33Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "in_progress", "note": "FPT: post-lock xong, chay dd_skeptic_run DD_GENERAL"}
+- [2026-11-29T07:43:50Z] Taylor/status — VGS: kết quả skeptic r1: {"ticker": "VGS", "model_integrity": "REFUTED", "disclosure_gap_tier": "HIGH", "killer": "bỏ sót 71,5 tỷ bồi thường GPMB (TM7) + 59 tỷ trả trước nhà thầu (TM6) của Legend City ⇒ tâm thấp ~+1.870 đ/cp (+7,2%)", "next": "tự kiểm ảnh TM6/TM7, áp đính chính r3b, phản biện lại 1 vòng", "measured_by": "agents/Taylor/research/dd_VGS_20261129/skeptic/r1.json"}
+- [2026-11-29T07:44:17Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 22, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:44:18Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 22, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:44:20Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 22, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:44:23Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 22, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:45:17Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 23, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:45:19Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 23, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:45:21Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 23, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:45:23Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 23, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:45:24Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "in_progress", "note": "NNC: buoc 7 skeptic DD_GENERAL"}
+- [2026-11-29T07:45:30Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "in_progress", "note": "VGS attempt2: tiếp tục từ bước 8 (r3b đã áp đính chính skeptic r1), kiểm lint/reconcile r3b"}
+- [2026-11-29T07:46:17Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 24, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:46:19Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 24, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:46:21Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 24, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:46:23Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 24, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:46:30Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "in_progress", "note": "VGS r3b: lint+reconcile 0 lỗi, post-lock r3b chạy lại (tâm 27.637, nhãn DƯỚI); đang viết REPORT_r3b cho skeptic r2"}
+- [2026-11-29T07:47:17Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 25, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:47:19Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 25, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:47:21Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 25, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:47:23Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 25, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:47:51Z] Taylor/status — VGS dd-20261129 tiến độ: skeptic r1 REFUTED → r3b: {"ticker": "VGS", "r3_center": 25768, "r1": {"model_integrity": "REFUTED", "disclosure_gap_tier": "HIGH", "killer": "bỏ sót GPMB 71,7 (TM7) + trả trước nhà thầu 59,0 (TM6) trong vốn ròng dự án"}, "r3b_center": 27637, "shift_pct": 7.25, "next": "skeptic r2 (tâm dịch >5%, nhãn đổi TRONG→DƯỚI)", "measured_by": "agents/Taylor/research/dd_VGS_20261129/calc/model_out_r3b.json + skeptic/r1.json"}
+- [2026-11-29T07:47:58Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "in_progress", "note": "SIP: hậu khoá xong (giá 41.950, tâm sau CK 51.193, TRONG, luật4 đạt); viết REPORT post-lock rồi chạy skeptic"}
+- [2026-11-29T07:48:13Z] Taylor/status — FPT dd-20261129 ket qua skeptic r1: {"ticker": "FPT", "milestone": "skeptic", "model_integrity": "CONFIRMED", "disclosure_gap_tier": "MEDIUM", "cost_usd": 1.26, "open_fixes": ["dau tu khac 1.419,2 ty bo sot (+753 d/cp)", "dong tien ky le 30/09->29/11 (+400-550)", "du phong 322/343 793 ty (-420)"], "net_est": "tam hoi thap ~1-2%", "measured_by": "agents/Taylor/research/dd_FPT_20261129/skeptic/r1.json"}
+- [2026-11-29T07:48:17Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 26, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:48:19Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 26, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:48:21Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 26, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:48:23Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 26, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:48:54Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "in_progress", "note": "SIP attempt2: r4 da khoa 14:35, post-lock xong; skeptic r1 dang chay (pid 956459 tu 14:48)"}
+- [2026-11-29T07:49:03Z] Taylor/status — SIP dd-20261129 khoa gia dinh: {"ticker": "SIP", "lock": "calc/LOCK_r4_md5.txt 14:35:54 ICT", "center_post_right_pre_liq": 51954, "center_after_liq_5ty": 51193, "p10": 40006, "price_20261127": 41950, "price_over_center": 0.819, "measured_by": "agents/Taylor/research/dd_SIP_20261129/post_lock/post_lock_run.txt + calc/r4_output.json"}
+- [2026-11-29T07:49:07Z] Taylor/status — NNC: skeptic r1: {"ticker": "NNC", "model_integrity": "REFUTED", "disclosure_gap_tier": "MEDIUM", "killer": "G=10 double-counts prepaid amortisation; NHC line ~27,5 ty omitted", "net_effect_est_pct": "+2..+3,5 (skeptic estimate)", "measured_by": "agents/Taylor/research/dd_NNC_20261129/skeptic/r1.json"}
+- [2026-11-29T07:49:17Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 27, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:49:19Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 27, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:49:21Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 27, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:49:23Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 27, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:50:03Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "in_progress", "note": "SIP: POST_LOCK.md xong, cho skeptic r1"}
+- [2026-11-29T07:50:17Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 28, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:50:19Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 28, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:50:21Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 28, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:50:23Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 28, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:50:46Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "in_progress", "note": "FPT: r4b + LEDGER_PROPOSAL xong (selfcheck 0), dung bao cao NDT"}
+- [2026-11-29T07:51:18Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 29, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:51:19Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 29, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:51:21Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 29, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:51:24Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 29, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:51:34Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "in_progress", "note": "NNC: r4b xong, selfcheck LEDGER_PROPOSAL trên bản tạm"}
+- [2026-11-29T07:52:02Z] Taylor/status — NNC dd-NNC-20261129 tiến độ: {"ticker": "NNC", "milestone": "khoá+skeptic", "lock": "r4 14:43 ICT md5 calc/LOCK_r4_md5.txt", "skeptic_r1": "REFUTED medium; model_integrity REFUTED; disclosure_gap_tier MEDIUM", "fix": "E-1 G{0/2/5}, E-2 NHC -27,5 tỷ", "center_pre_ck": "56311->57525 (+2,16%)", "center_post_ck": 55394, "label": "FIXED_UNVERIFIED", "measured_by": "agents/Taylor/research/dd_NNC_20261129/calc/model_r4b_out.json + skeptic/r1.json"}
+- [2026-11-29T07:52:18Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 30, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:52:19Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 30, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:52:21Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 30, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:52:24Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 30, "job_id": "Taylor_20261129_072218", "source": "watcher"}
+- [2026-11-29T07:52:26Z] Taylor/status — SIP dd-20261129 skeptic r1: {"ticker": "SIP", "verdict": "CONFIRMED", "confidence": "medium", "model_integrity": "CONFIRMED", "disclosure_gap_tier": "HIGH", "report_md5": "23e528237b4c514e486d5ab0d721f14b", "note": "followups duoi nguong 5%, hai chieu bu tru (VAT -2,7% / +2 thang +2,1%) => khong ap dinh chinh, giu md5", "measured_by": "agents/Taylor/research/dd_SIP_20261129/skeptic/r1.json"}
+- [2026-11-29T07:52:51Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "in_progress", "note": "NNC: dựng báo cáo NĐT (sub-agent), commit checkpoint 426a341be"}
+- [2026-11-29T07:53:04Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "in_progress", "note": "SIP: LEDGER_PROPOSAL selfcheck 0 loi; bat dau bao cao NDT"}
+- [2026-11-29T07:53:16Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "in_progress", "note": "VGS r3c khoá (tâm 27.474, skeptic r2 INCONCLUSIVE/REFUTED-MEDIUM, đã áp followups); tiếp: ledger proposal + báo cáo NĐT"}
+- [2026-11-29T07:53:18Z] Taylor/heartbeat — Taylor_20261129_072212: {"status": "still_running", "elapsed_min": 31, "job_id": "Taylor_20261129_072212", "source": "watcher"}
+- [2026-11-29T07:53:20Z] Taylor/heartbeat — Taylor_20261129_072214: {"status": "still_running", "elapsed_min": 31, "job_id": "Taylor_20261129_072214", "source": "watcher"}
+- [2026-11-29T07:53:22Z] Taylor/heartbeat — Taylor_20261129_072216: {"status": "still_running", "elapsed_min": 31, "job_id": "Taylor_20261129_072216", "source": "watcher"}
+- [2026-11-29T07:53:24Z] Taylor/heartbeat — Taylor_20261129_072218: {"status": "still_running", "elapsed_min": 31, "job_id": "Taylor_20261129_072218", "source": "watcher"}
