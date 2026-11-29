@@ -2906,3 +2906,6 @@
 
 ## Archived 2026-11-29 (keep=12 days=0 require_done=False)
 - [2026-11-27T22:06:05Z] [annualize 28/11] DRI P2 đã đổi theo lịch (chưa commit, cổng/hạng không đổi); --scan còn đỏ vì capitsel engine copy — CHỜ Mike/user chọn A/B/C (question annualization-basis-capitsel-engine-copy-20261128), chưa đóng Wags/selfcheck-red
+
+## Archived 2026-11-29 (keep=12 days=0 require_done=False)
+- [2026-11-28T02:13:40Z] [weekly 28/11] Báo cáo tuần 23-27/11 CHƯA GỬI: G8 AMY chặn cả 2; draft + narrative đã sẵn (reports/v2). CHỜ user ack AMY (question weekly-report-20261127-g8-amy-ack) hoặc BQ lấp → build --promote + delivery gate.
