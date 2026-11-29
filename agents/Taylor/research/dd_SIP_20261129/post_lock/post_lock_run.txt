@@ -1,0 +1,12 @@
+Giá 41.950 (2026-11-27) | r 0.1350 | ADV120 3.95 tỷ ADV60 3.84 ADV250 9.39 | σ 0.0112 | CS 0.0041
+CK 5 tỷ (ADV120) 1.46% [126% ADV, 6.3–12.6 phiên] · ADV60 1.48% · sleeve 40tr 0.32%
+TRƯỚC CK: tâm 51.954 P10 40.600 P50 50.748 P90 67.423 min 29.916 max 76.708 | dưới giá 14.8%
+SAU CK 5 tỷ: tâm 51.193 P10 40.006 P50 50.005 P90 66.436 min 29.478 max 75.585 | dưới giá 17.4%
+SAU CK sleeve 40tr: tâm 51.789 P10 40.471 P50 50.587 P90 67.209 min 29.821 max 76.465 | dưới giá 15.4%
+Nhãn 5 tỷ: TRONG vùng · sleeve: TRONG vùng · giá/tâm 0.819 · luật4 (≤0,85×tâm=43.514) True
+E15 @Ke12,3% sau CK 54.289 | r ±: -100bp 53.739 -50bp 52.426 +50bp 50.034 +100bp 48.943
+V_mkt ICB4 8633 n=64 PE med 13.51 PB med 0.68 ⇒ V_PE 78.058 V_PB(ex) 11.490 mid 44.774 | ['AGG', 'BCM', 'BTH', 'CCL', 'CEO', 'CKG', 'CRE', 'D11', 'D2D', 'DIG', 'DIH', 'DTA', 'DTD', 'FIR', 'HAR', 'HD6', 'HDC', 'HKT', 'HLD', 'HPX']
+V_mkt ICB3 863 n=68 PE med 13.51 PB med 0.68 ⇒ V_PE 78.058 V_PB(ex) 11.490 mid 44.774 | ['AGG', 'BCM', 'BTH', 'CCL', 'CEO', 'CKG', 'CRE', 'D11', 'D2D', 'DIG', 'DIH', 'DTA', 'DTD', 'DXS', 'FIR', 'HAR', 'HD6', 'HDC', 'HKT', 'HLD']
+SIP @giá: P/E TTM 7.26 P/B(ex) 2.49 (EPS 5.778 BVPS ex 16.878)
+Ngược: tỷ/ha ×0.330 (cơ sở 3.96 tỷ/ha) | r 0.1858 | tâm sau CK nếu 937 ha = 0: 37.395
+V6 nội bộ: V_ngắn 40.547 V_dài 36.438 D 0.107

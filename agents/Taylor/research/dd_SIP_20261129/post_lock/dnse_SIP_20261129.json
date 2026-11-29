@@ -1,0 +1,294 @@
+{
+ "secdef": [
+  {
+   "marketId": "STO",
+   "boardId": "G1",
+   "isin": "VN000000SIP7",
+   "symbol": "SIP",
+   "productGrpId": "STO",
+   "securityGroupId": "ST",
+   "basicPrice": 41.95,
+   "ceilingPrice": 44.85,
+   "floorPrice": 39.05,
+   "openInterestQuantity": null,
+   "securityStatus": "UNSPECIFIED",
+   "symbolAdminStatusCode": "NRM",
+   "symbolTradingMethodStatusCode": "NRM",
+   "symbolTradingSanctionStatusCode": "NRM",
+   "finalTradeDate": null,
+   "listingDate": "2023-08-08T00:00:00Z",
+   "time": "2026-11-27 20:04:32.509"
+  },
+  {
+   "marketId": "STO",
+   "boardId": "G4",
+   "isin": "VN000000SIP7",
+   "symbol": "SIP",
+   "productGrpId": "STO",
+   "securityGroupId": "ST",
+   "basicPrice": 41.95,
+   "ceilingPrice": 44.85,
+   "floorPrice": 39.05,
+   "openInterestQuantity": null,
+   "securityStatus": "UNSPECIFIED",
+   "symbolAdminStatusCode": "NRM",
+   "symbolTradingMethodStatusCode": "NRM",
+   "symbolTradingSanctionStatusCode": "NRM",
+   "finalTradeDate": null,
+   "listingDate": "2023-08-08T00:00:00Z",
+   "time": "2026-11-27 20:04:32.509"
+  },
+  {
+   "marketId": "STO",
+   "boardId": "G7",
+   "isin": "VN000000SIP7",
+   "symbol": "SIP",
+   "productGrpId": "STO",
+   "securityGroupId": "ST",
+   "basicPrice": 41.95,
+   "ceilingPrice": 44.85,
+   "floorPrice": 39.05,
+   "openInterestQuantity": null,
+   "securityStatus": "UNSPECIFIED",
+   "symbolAdminStatusCode": "NRM",
+   "symbolTradingMethodStatusCode": "NRM",
+   "symbolTradingSanctionStatusCode": "NRM",
+   "finalTradeDate": null,
+   "listingDate": "2023-08-08T00:00:00Z",
+   "time": "2026-11-27 20:04:32.509"
+  },
+  {
+   "marketId": "STO",
+   "boardId": "T1",
+   "isin": "VN000000SIP7",
+   "symbol": "SIP",
+   "productGrpId": "STO",
+   "securityGroupId": "ST",
+   "basicPrice": 41.95,
+   "ceilingPrice": 44.85,
+   "floorPrice": 39.05,
+   "openInterestQuantity": null,
+   "securityStatus": "UNSPECIFIED",
+   "symbolAdminStatusCode": "NRM",
+   "symbolTradingMethodStatusCode": "NRM",
+   "symbolTradingSanctionStatusCode": "NRM",
+   "finalTradeDate": null,
+   "listingDate": "2023-08-08T00:00:00Z",
+   "time": "2026-11-27 20:04:32.509"
+  },
+  {
+   "marketId": "STO",
+   "boardId": "T3",
+   "isin": "VN000000SIP7",
+   "symbol": "SIP",
+   "productGrpId": "STO",
+   "securityGroupId": "ST",
+   "basicPrice": 41.95,
+   "ceilingPrice": 44.85,
+   "floorPrice": 39.05,
+   "openInterestQuantity": null,
+   "securityStatus": "UNSPECIFIED",
+   "symbolAdminStatusCode": "NRM",
+   "symbolTradingMethodStatusCode": "NRM",
+   "symbolTradingSanctionStatusCode": "NRM",
+   "finalTradeDate": null,
+   "listingDate": "2023-08-08T00:00:00Z",
+   "time": "2026-11-27 20:04:32.509"
+  },
+  {
+   "marketId": "STO",
+   "boardId": "T4",
+   "isin": "VN000000SIP7",
+   "symbol": "SIP",
+   "productGrpId": "STO",
+   "securityGroupId": "ST",
+   "basicPrice": 41.95,
+   "ceilingPrice": 44.85,
+   "floorPrice": 39.05,
+   "openInterestQuantity": null,
+   "securityStatus": "UNSPECIFIED",
+   "symbolAdminStatusCode": "NRM",
+   "symbolTradingMethodStatusCode": "NRM",
+   "symbolTradingSanctionStatusCode": "NRM",
+   "finalTradeDate": null,
+   "listingDate": "2023-08-08T00:00:00Z",
+   "time": "2026-11-27 20:04:32.509"
+  },
+  {
+   "marketId": "STO",
+   "boardId": "T6",
+   "isin": "VN000000SIP7",
+   "symbol": "SIP",
+   "productGrpId": "STO",
+   "securityGroupId": "ST",
+   "basicPrice": 41.95,
+   "ceilingPrice": 44.85,
+   "floorPrice": 39.05,
+   "openInterestQuantity": null,
+   "securityStatus": "UNSPECIFIED",
+   "symbolAdminStatusCode": "NRM",
+   "symbolTradingMethodStatusCode": "NRM",
+   "symbolTradingSanctionStatusCode": "NRM",
+   "finalTradeDate": null,
+   "listingDate": "2023-08-08T00:00:00Z",
+   "time": "2026-11-27 20:04:32.509"
+  }
+ ],
+ "close_price": {
+  "prices": [
+   {
+    "marketId": "STO",
+    "boardId": "G1",
+    "isin": "VN000000SIP7",
+    "symbol": "SIP",
+    "closePrice": 41.95,
+    "time": "2026-11-27 14:45:04.191"
+   },
+   {
+    "marketId": "STO",
+    "boardId": "G4",
+    "isin": "VN000000SIP7",
+    "symbol": "SIP",
+    "closePrice": 0,
+    "time": "2026-11-27 14:45:01.323"
+   },
+   {
+    "marketId": "STO",
+    "boardId": "G7",
+    "isin": "VN000000SIP7",
+    "symbol": "SIP",
+    "closePrice": 0,
+    "time": "2026-11-27 09:00:00.198"
+   },
+   {
+    "marketId": "STO",
+    "boardId": "T1",
+    "isin": "VN000000SIP7",
+    "symbol": "SIP",
+    "closePrice": 0,
+    "time": "2026-11-27 14:45:00.178"
+   },
+   {
+    "marketId": "STO",
+    "boardId": "T3",
+    "isin": "VN000000SIP7",
+    "symbol": "SIP",
+    "closePrice": 0,
+    "time": "2026-11-27 15:00:00.190"
+   },
+   {
+    "marketId": "STO",
+    "boardId": "T4",
+    "isin": "VN000000SIP7",
+    "symbol": "SIP",
+    "closePrice": 0,
+    "time": "2026-11-27 14:45:00.683"
+   },
+   {
+    "marketId": "STO",
+    "boardId": "T6",
+    "isin": "VN000000SIP7",
+    "symbol": "SIP",
+    "closePrice": 0,
+    "time": "2026-11-27 15:00:00.667"
+   }
+  ]
+ },
+ "latest_trade": {
+  "trades": [
+   {
+    "marketId": "STO",
+    "boardId": "G1",
+    "isin": "VN000000SIP7",
+    "symbol": "SIP",
+    "matchPrice": 41.95,
+    "matchQtty": 20,
+    "side": "BUY",
+    "avgPrice": 41.752,
+    "totalVolumeTraded": 10940,
+    "grossTradeAmount": 4.567645,
+    "highestPrice": 42.2,
+    "lowestPrice": 41.5,
+    "openPrice": 42,
+    "time": "2026-11-27 14:45:04.190"
+   },
+   {
+    "marketId": "STO",
+    "boardId": "G4",
+    "isin": "VN000000SIP7",
+    "symbol": "SIP",
+    "matchPrice": 41.65,
+    "matchQtty": 31,
+    "side": "BUY",
+    "avgPrice": 41.804,
+    "totalVolumeTraded": 658,
+    "grossTradeAmount": 0.0275072,
+    "highestPrice": 42.5,
+    "lowestPrice": 41.55,
+    "openPrice": 42.5,
+    "time": "2026-11-27 14:25:53.379"
+   },
+   {
+    "marketId": "STO",
+    "boardId": "T1",
+    "isin": "VN000000SIP7",
+    "symbol": "SIP",
+    "matchPrice": 47,
+    "matchQtty": 4000,
+    "side": "UNSPECIFIED",
+    "avgPrice": 47,
+    "totalVolumeTraded": 4000,
+    "grossTradeAmount": 1.88,
+    "highestPrice": 0,
+    "lowestPrice": 0,
+    "openPrice": 0,
+    "time": "2026-09-18 13:40:11.728"
+   }
+  ]
+ },
+ "ohlc": {
+  "t": [
+   1763949600,
+   1764036000,
+   1764122400,
+   1764208800,
+   1764295200
+  ],
+  "o": [
+   49.41,
+   47.96,
+   48.31,
+   48.9,
+   48.22
+  ],
+  "h": [
+   49.41,
+   48.98,
+   48.9,
+   48.9,
+   48.22
+  ],
+  "l": [
+   47.2,
+   47.12,
+   47.88,
+   47.96,
+   47.29
+  ],
+  "c": [
+   48.31,
+   48.31,
+   48.9,
+   48.31,
+   47.96
+  ],
+  "v": [
+   789200,
+   394600,
+   263900,
+   278800,
+   298800
+  ],
+  "nextTime": 0
+ }
+}

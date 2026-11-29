@@ -1,0 +1,6 @@
+LOCK SIP r4 — 2026-11-29 14:35:54 ICT
+38b74b3686108fc787da2438192b777b  calc/model_r4.py
+ee0eee84143c3a2816481ab728b4b6b9  calc/r4_output.json
+a726aa5ae629e081bc3462a816163451  calc/assumptions.json
+cb6b589d807d6b69d354cb3af6c98fbc  calc/reconcile.json
+23e528237b4c514e486d5ab0d721f14b  REPORT.md

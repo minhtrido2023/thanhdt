@@ -1,0 +1,25 @@
+{
+  "round": 1,
+  "mode": "DD_GENERAL",
+  "verdict": "CONFIRMED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_SIP_20261129/REPORT.md",
+  "report_md5": "23e528237b4c514e486d5ab0d721f14b",
+  "brief_md5": "c1fa1af98cdc05a3849a2cba7659f627",
+  "model": "opus",
+  "cost_usd": 1.1722526,
+  "started_at_ict": "2026-11-29T14:48:07+07:00",
+  "summary": "Mô hình r4 SIP đứng vững về mặt toàn vẹn: các con số then chốt (NOPAT, bước VAT, tài sản tài chính ròng mẹ/con, cổ tức 4.500 đ/cp, số CP) truy được tới BCTC/NQ và tính lại khớp; cầu vốn chủ lệch 0,2%; taxdef không trừ hai lần; không tìm thấy hạng mục đã công bố bị bỏ sót với tác động trên 5%. Chỗ yếu chiều đắt (VAT ghi theo mệnh giá −2,7%, tạm ứng bên liên quan 0% tổn thất, trần NCI 31%) và chiều rẻ (chưa cộng 2 tháng +2,1%, r cao hơn cả dải Ke tới +6%, upside giá đất chưa định lượng) gần như bù trừ. Rủi ro thông tin ở mức HIGH (bên vay CTCK chưa rõ danh tính, giá đất ròng bậc C, số ha cho thuê, nội dung lấy ý kiến cổ đông) nhưng đều đã được ghi nhận, đưa vào trục kịch bản và có trong bảng điều kiện đổi số.",
+  "verdict_raw_path": "agents/Taylor/research/dd_SIP_20261129/skeptic/r1_raw.md",
+  "model_integrity": "CONFIRMED",
+  "disclosure_gap_tier": "HIGH",
+  "disclosure_gap_items": [
+    "Danh tính/TSĐB các CTCK đi vay 4.223,4 tỷ (68,93% không TSĐB của bên vay) và tổ chức phát hành trái phiếu 1.792,4 tỷ — khong_cong_bo; trục tổn thất 0/10/30%, tail −4.123 đ/cp",
+    "Mức ròng/ha của 937,1 ha (giá thực thu, chi phí hạ tầng tương lai) — bậc C, ~36% tâm; trục ×0,75/1/1,25 ±3.501 đ/cp",
+    "Số ha cho thuê 9T/2026 — khong_cong_bo; trục 21,5/43 ha",
+    "Phân bổ tài sản tài chính ròng theo từng công ty con (cơ sở NCI) — khong_cong_bo; trục 9,9/20/31%",
+    "Nội dung lấy ý kiến cổ đông bằng văn bản 12/2026 — đã xác minh chưa công bố trong NQ 5361 Điều 2",
+    "Khả năng thu hồi tạm ứng bên liên quan cá nhân 635,5 tỷ — biến thể −2.659 đ/cp",
+    "Thời điểm thu hồi VAT khấu trừ 890,5 tỷ"
+  ]
+}

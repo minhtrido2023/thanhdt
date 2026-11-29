@@ -1,0 +1,231 @@
+{
+ "schema_version": "dd_assumptions_v1",
+ "ticker": "SIP",
+ "dd_date": "2026-11-29",
+ "rev": 4,
+ "loai_hinh": "bds_kcn",
+ "method_version": "M20261122",
+ "units": "tỷ đồng (giá trị/cp: đồng)",
+ "sources": {
+  "bctc_hn_q3": "src/20261030-sip-bao-cao-tai-chinh-hop-nhat-q3-2026.pdf (chưa soát xét, ký 29/10/2026; số trích ở inputs/notes_read_q3_2026.md)",
+  "bctc_hn_6t_soat_xet": "src/20260829-sip-bctc-hop-nhat-giua-nien-do-nam-2026-va-cong-van-giai-trinh.pdf (EY, 28/08/2026; ảnh pages/h1/)",
+  "nq_co_tuc": "src/20261104-sip-nq-hdqt-va-thong-bao-chot-ngay-dkcc-de-tam-ung-co-tuc-dot-1-2026-lay-y-kien-co-dong-bang-van-ban.pdf (pages/div1104/)",
+  "items_open": "inputs/ITEMS_OPEN_20261129.md",
+  "model_r3": "calc/base_r3/model_core.py + assumptions_r3_blind.json",
+  "model_r4": "calc/model_r4.py",
+  "five_forces": "inputs/5F_reuse_20261107.md",
+  "sector_read": "kb/data_registry/market-state/sector_read_kcn_cho_thue_dat_20261101.md (Bobby, 01/11/2026)"
+ },
+ "share_base": {
+  "shares_m": 242.112943,
+  "source": "TM24 BCTC HN Q3/2026 (242.112.943 CP, mệnh giá 10.000)",
+  "as_of_date": "2026-11-29",
+  "treasury_excluded": true,
+  "bonus_esop": {
+   "status": "none",
+   "source": "danh sách CBTT website quét 29/11/2026 14:23 ICT (src/quan-he-co-dong.html, src/thong-bao-co-dong.html): mới nhất NQ HĐQT 5361 04/11 — chỉ cổ tức TIỀN 4.500 đ/cp (GDKHQ 19/11/2026); không phát hành/thưởng/ESOP",
+   "note": "Cổ tức tiền không đổi số CP; mô hình trừ 4.500 đ/cp khỏi mọi kết cục (cơ sở sau quyền), in kèm số trước quyền."
+  }
+ },
+ "projects": {
+  "items": [
+   {
+    "name": "KCN Phước Đông–Bời Lời GĐ3",
+    "spent_bn": 3690.0,
+    "remaining_bn": {
+     "value": 234.0,
+     "source": "TM33 6T soát xét tr.59 (cam kết chung 3 KCN Đông Nam, Phước Đông–Bời Lời, Lộc An–Bình Sơn)"
+    },
+    "generates_revenue": true,
+    "mandatory": false,
+    "classification": "growth",
+    "treatment": "NPV0_BOOK",
+    "source": "TM10 Q3 XDCB 1.268,9 + TM7 tạm ứng đền bù 2.421,1; thu hồi theo giá vốn trong nhánh sunk (bậc A số dư)"
+   },
+   {
+    "name": "Đông Nam + Lộc An–Bình Sơn + Long Đức 2 + LMX3/Đông Nam tạm ứng DH",
+    "spent_bn": 767.3,
+    "remaining_bn": 0.0,
+    "generates_revenue": true,
+    "mandatory": false,
+    "classification": "growth",
+    "treatment": "NPV0_BOOK",
+    "source": "TM10 Q3 (204,7; 163,5), TM7 (108,5; 198,1; 92,5) — nằm trong spent_land 4.457,3"
+   },
+   {
+    "name": "CP phải trả DH hoàn thành hạ tầng đất đã cho thuê",
+    "spent_bn": 0.0,
+    "remaining_bn": 3262.8,
+    "generates_revenue": false,
+    "mandatory": true,
+    "classification": "compliance",
+    "treatment": "CASH_OUTFLOW",
+    "source": "TM20 Q3 3.262,8 (6T soát xét 3.143,4) — trừ ở mọi kết cục"
+   }
+  ]
+ },
+ "welfare_fund": {
+  "balance_deducted": {
+   "value": 638.8,
+   "source": "CĐKT Q3/2026 quỹ KTPL 638,8 (6T soát xét TM21 639,6)"
+  },
+  "annual_appropriation_pct_of_npat": {
+   "value": 0.0737,
+   "source": "ITEMS #8 (A): trích 9T/2026 97,5 (Q3; 6T soát xét TM21 tr.43: 92,752) / LNST mẹ 2025 kiểm toán 1.322,9 = 7,37%; trục 7,25% (2025, r3) / 7,37% đều"
+  },
+  "applied_to_cashflow": true,
+  "source": "Lõi vận hành (vĩnh viễn): khoản trừ = k × NOPAT/(r − g) cùng r, g của lõi, KHÔNG nhân (1−k) vào dòng sau tái đầu tư; nhánh đất + LN phân bổ DT chưa thực hiện (hữu hạn) giữ cách trừ r3; tồn quỹ 638,8 trừ riêng (nghĩa vụ đã có, không đếm hai lần). Biến thể 'không trừ dòng trích' +2.176 đ/cp."
+ },
+ "tax": {
+  "rate_path": [
+   {
+    "from_year": 2026,
+    "rate": 0.2
+   }
+  ],
+  "source": "TNDN phổ thông 20% (model_core TAX; TM34 Q3 thuế hiện hành mẹ 205,6, con 86,3)",
+  "note": "taxdef: PV đều 35 năm thuế trên LN phân bổ DT chưa thực hiện (×0,8/1/1,2); DTL 123,7 không trùng taxdef (thành phần TM31.3: LN chưa chịu thuế, chênh giá vốn, đánh giá lại) ⇒ trừ trong #2"
+ },
+ "working_capital": {
+  "method": "balance_sheet_point",
+  "nwc_bn": 766.8,
+  "source": "#2: thuế GTGT khấu trừ 890,5 − thuế TNDN hoãn lại phải trả 123,7 (CĐKT Q3; TM17/TM31.3 6T soát xét 878,4/125,1). Tồn tại bậc A (soát xét), thời điểm thu hồi bậc B ⇒ trục sổ p0,75 / 0 p0,25 (số dư quay vòng với capex có thể không bao giờ về), × (1 − NCI LN). Các khoản VLĐ khác: luật r3 (DT chưa thực hiện qua taxdef/kdef; CP phải trả DH trừ tiền)."
+ },
+ "scenarios": {
+  "items": [
+   {
+    "name": "đất xấu 6 tỷ/ha, 30 năm",
+    "side": "down",
+    "p": 0.25,
+    "basis": "r3 (đính chính #2 chấp nhận): 30 năm ≈ 31 ha/năm ≈ tốc độ 2025 28,6 ha (AR25)"
+   },
+   {
+    "name": "đất cơ sở 12 tỷ/ha, 22 năm",
+    "side": "base",
+    "p": 0.5,
+    "basis": "r3; #5 kiểm chéo bậc B không đủ cơ sở đổi (xem REPORT §4)"
+   },
+   {
+    "name": "đất tốt 18 tỷ/ha, 15 năm",
+    "side": "up",
+    "p": 0.25,
+    "basis": "r3; DT chưa thực hiện +1.701,8 9T26 (TM21)"
+   }
+  ],
+  "asymmetry_reason": "Đối xứng ở trục đất; các trục độc lập khác (perha ×0,75/1/1,25, g, tín dụng 0/10/30% p .6/.25/.15, NCI 9,9/20/31% p .4/.4/.2, taxdef, KTPL, ha 21,5/43, GPM, VAT) nhân Descartes — 11.664 kết cục, xem calc/model_r4.py axes(7)"
+ },
+ "discount_rate": {
+  "r": 0.135,
+  "deposit_rate_now": 0.074,
+  "deposit_rate_date": "2026-11-16",
+  "deposit_rate_source": "deposit_rate_vn.effective_deposit_rate('2026-11-29') = 7,40% [cctg_12m(2026-11-02), chuỗi cập nhật 16/11/2026]; Big-4 12M 6,8%; neo 03/11 7,40% ⇒ r = 13,5% + 1,0×0 = 13,5%",
+  "beta_passthrough": 1.0,
+  "sensitivity_bp": [
+   -100,
+   -50,
+   50,
+   100
+  ],
+  "band_ends_reported": true,
+  "finite_life_rate_note": "Cùng r cho nhánh hữu hạn (đất, taxdef, kdef, G16). Lưu ý: điểm CCTG 12M gốc ngày 02/11 (27 ngày) — chuỗi được làm mới 16/11 không đổi."
+ },
+ "terminal": {
+  "moat_tier": "NARROW",
+  "terminal_ronic": "EQUALS_KE",
+  "g": 0.03
+ },
+ "liquidity_discount": {
+  "basis": "computed_after_lock",
+  "pct": null,
+  "source": "bước sau (sau file khoá) — không dùng dữ liệu giao dịch trong file này"
+ },
+ "audit_opinion": {
+  "status": "unqualified",
+  "fy": 2025,
+  "auditor": "EY Việt Nam",
+  "interim_review": "reviewed_unqualified",
+  "source": "BCKT FY2025 ký 30/03/2026 chấp nhận toàn phần (notes_read); BC soát xét 6T/2026 ký 28/08/2026 không ngoại trừ/không nhấn mạnh (tr.5); Q3/2026 chưa soát xét"
+ },
+ "related_parties": {
+  "items": [
+   {
+    "desc": "Tạm ứng 'các cá nhân' là BÊN LIÊN QUAN 635,5 tỷ (TM32), trong tạm ứng nhân viên 643,7 'để tìm hiểu và mua đất' — base theo sổ, WARNING; biến thể mất trọn −2.659 đ/cp",
+    "amount_bn": 635.5,
+    "source": "TM8 tr.35 + TM32 tr.57 BCTC 6T soát xét"
+   },
+   {
+    "desc": "Cho CTCK vay 4.223,4 (68,93% không TSĐB của bên vay) + trái phiếu 1.792,4: KHÔNG có trong danh sách BLQ TM32; danh tính CTCK không công bố",
+    "amount_bn": 6015.8,
+    "source": "TM5.2 tr.31, TM32 tr.56–57 6T soát xét; TM4a/4b Q3"
+   },
+   {
+    "desc": "Cổ đông lớn An Lộc; liên kết NTC, FICO Tây Ninh; góp vốn BCC 667,0 với Thế Hệ Mới (góp vốn 18,89%)",
+    "amount_bn": 667.0,
+    "source": "TM32 6T soát xét; TM7 Q3"
+   }
+  ]
+ },
+ "one_offs": {
+  "items": [
+   {
+    "desc": "Lãi thanh lý BCC Thế Hệ Mới 67,8 tỷ (thu nhập khác 9T26) — loại khỏi lõi (lõi dựng từ LN gộp mảng − SG&A + LDLK)",
+    "amount_bn": 67.8,
+    "source": "TM32 KQKD Q3 (notes_read)"
+   }
+  ]
+ },
+ "capital_commitments_12m": {
+  "items": [
+   {
+    "desc": "Cam kết xây dựng/phát triển KCN Đông Nam, Phước Đông–Bời Lời, Lộc An–Bình Sơn (V4a NPV0)",
+    "amount_bn": 234.0,
+    "source": "TM33 tr.59 BCTC 6T soát xét"
+   },
+   {
+    "desc": "Cam kết thuê hoạt động (văn phòng): <1 năm 1,251; 1–5 năm 49,591; >5 năm 324,754 — PV vượt run-rate trừ base (N=30), độ nhạy 20/45 năm",
+    "amount_bn": 375.6,
+    "source": "TM33 tr.58 BCTC 6T soát xét"
+   },
+   {
+    "desc": "Cổ tức tiền đợt 1/2026 4.500 đ/cp, chi trả 11/12/2026",
+    "amount_bn": 1089.5,
+    "source": "NQ HĐQT 5361 03/11/2026"
+   }
+  ]
+ },
+ "sector": {
+  "type": "bds_kcn",
+  "land_bank": {
+   "value": "937,1 ha chưa cho thuê tại 31/12/2025 (2.441 ha thương phẩm, lấp đầy 61,6%); trừ 21,5/43 ha (đều) cho thuê 9T26",
+   "source": "AR25 qua inputs/5F_reuse_20261107.md; ITEMS #4"
+  },
+  "commitments": {
+   "value": "234,0 tỷ hạ tầng + 375,6 tỷ thuê văn phòng (danh nghĩa)",
+   "source": "TM33 BCTC 6T soát xét tr.58–59"
+  },
+  "ha_leased_9T26": {
+   "value": "khong_cong_bo",
+   "searched": [
+    "BCTC HN Q3/2026 TM21/TM25",
+    "BCTC HN 6T/2026 soát xét TM19/TM25",
+    "BC quản trị 6T/2026 (t1252/t1259)",
+    "danh sách CBTT website 29/11/2026"
+   ]
+  },
+  "nci_net_assets_by_sub": {
+   "value": "khong_cong_bo",
+   "searched": [
+    "BCTC HN 6T/2026 soát xét TM1, TM5, TM22",
+    "BCTC riêng Q3/2026"
+   ]
+  },
+  "net_margin_per_ha_future": {
+   "value": "khong_cong_bo",
+   "searched": [
+    "BCTC HN Q3/2026 TM25/27",
+    "AR2025",
+    "sector_read_kcn_cho_thue_dat_20261101.md §1c"
+   ]
+  }
+ }
+}

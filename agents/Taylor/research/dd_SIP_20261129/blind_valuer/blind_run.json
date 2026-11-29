@@ -1,0 +1,15 @@
+{
+  "ticker": "SIP",
+  "dd_dir": "agents/Taylor/research/dd_SIP_20261129",
+  "brief_md5": "33aa290f3e7a798ba6ade7bed29e0cbd",
+  "prompt_md5": "f6d2c5a80eac2db3a3cb6332af0b517f",
+  "model": "opus",
+  "effort": "medium",
+  "cost_usd": 1.8291312000000004,
+  "started_at_ict": "2026-11-29T14:29:41+07:00",
+  "workdir": "/home/trido/.cache/mike_isolated_rev",
+  "mike_skip": true,
+  "lint_mode": "valuation",
+  "lint_ticker": false,
+  "raw_path": "agents/Taylor/research/dd_SIP_20261129/blind_valuer/blind_run_raw.md"
+}
