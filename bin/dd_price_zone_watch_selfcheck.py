@@ -472,8 +472,8 @@ def cases(m):
         e2["skeptic_final"] = sk
         return {"ticker": t, "entry": e2, "close": close, "flags": list(flags), "frame_notes": list(notes)}
     CLEAN = ("CLEAN", [], "")
-    ADV = (1e9, None)            # vị thế 77,5tr / (10% × 1 tỷ) = 0,775 phiên
-    POS, PART = 1.55e9 * 0.05, 0.10
+    ADV = (1e9, None)            # vị thế 46,5tr / (10% × 1 tỷ) = 0,465 phiên
+    POS, PART = 1.55e9 * 0.03, 0.10
     ok("Bậc 1: dưới đáy ∧ CONFIRMED ∧ sạch cờ ∧ thoát ≤3 phiên", m.tier_of(trow(), CLEAN, ADV, POS, PART) == (1, []))
     ok("Bậc 2: giá = đáy vùng (chưa DƯỚI)", m.tier_of(trow(close=18000), CLEAN, ADV, POS, PART)[0] == 2)
     ok("Bậc 2: skeptic FIXED_UNVERIFIED nêu lý do", "skeptic FIXED_UNVERIFIED" in m.tier_of(trow(sk="FIXED_UNVERIFIED"), CLEAN, ADV, POS, PART)[1])
@@ -486,14 +486,14 @@ def cases(m):
     ok("Bậc 2: cờ tĩnh BANNED/forensic", m.tier_of(trow(flags=["BANNED"]), CLEAN, ADV, POS, PART)[0] == 2)
     ok("'đang giữ' không phải cờ DD", m.tier_of(trow(flags=["đang giữ ZaloPay 100"]), CLEAN, ADV, POS, PART)[0] == 1)
     ok("Bậc 2: sự kiện quyền sau DD (hệ giá lệch)", m.tier_of(trow(notes=["cổ tức"]), CLEAN, ADV, POS, PART)[0] == 2)
-    # biên thanh khoản: 77,5tr / (0,1×A) = 3 ⇒ A = 258,33tr; 3,0 phiên qua, >3 rớt
+    # biên thanh khoản: 46,5tr / (0,1×A) = 3 ⇒ A = 155tr; 3,0 phiên qua, >3 rớt
     ok("thoát đúng 3,0 phiên ⇒ Bậc 1; hơn một chút ⇒ Bậc 2",
        m.tier_of(trow(), CLEAN, (POS / (PART * 3), None), POS, PART)[0] == 1
        and m.tier_of(trow(), CLEAN, (POS / (PART * 3) * 0.99, None), POS, PART)[0] == 2)
     ok("Bậc 2: ADV không đo được (None/lỗi) KHÔNG im lặng Bậc 1",
        m.tier_of(trow(), CLEAN, (None, "no row"), POS, PART)[0] == 2 and m.tier_of(trow(), CLEAN, None, POS, PART)[0] == 2
        and m.tier_of(trow(), CLEAN, ADV, POS, None)[0] == 2)
-    ok("giả định vị thế = 5% × 1,55 tỷ = 77,5 triệu", abs(m.POS_NAV_VND * m.POS_PCT - 77.5e6) < 1 and m.TIER1_EXIT_SESSIONS == 3)
+    ok("giả định vị thế = 3% × 1,55 tỷ = 46,5 triệu (chuẩn V8)", abs(m.POS_NAV_VND * m.POS_PCT - 46.5e6) < 1 and m.TIER1_EXIT_SESSIONS == 3)
     # E17 (user 24/11): tâm kỳ vọng điều chỉnh thay nhãn CONFIRMED; chỉ SIẾT đáy, không nới
     def arow(sk="REFUTED_OPEN", adj=19000.0, close=17000, basis="a/adj.json", md5="x"):
         r = trow(close=close, sk=sk)
@@ -566,6 +566,42 @@ def cases(m):
        and blk.replace(" · BẬC 1", "").replace(" · BẬC 2 (thiếu: cờ: BANNED)", "").replace(" · ngành ?", "") == blk_before.replace(" · ngành ?", "").replace(" · ngành ICB?", ""))
     ok("sector_of: nhóm đá NNC/MVC/VLB cùng nhãn, mã lạ ⇒ '?'",
        {m.sector_of(t) for t in ("NNC", "MVC", "VLB")} == {"ICB2353·đá"} and m.sector_of("ZZZ") == "?")
+    # V4: tra cứu ICB động từ parquet + dịch hai chiều Tier-A có kiểm soát + cảnh báo tập trung ngành
+    with tempfile.TemporaryDirectory() as td_icb:
+        import pyarrow as pa, pyarrow.parquet as pq
+        pq_path = os.path.join(td_icb, "t1m.parquet")
+        pq.write_table(pa.table({"ticker": ["NEW1", "NEW2", "BAD1"], "ICB_Code": [533.0, 2353.0, None]}), pq_path)
+        sv_icb = os.environ.get("DDZ_ICB_PARQUET")
+        m._DYNAMIC_ICB_CACHE.clear()
+        os.environ["DDZ_ICB_PARQUET"] = pq_path
+        try:
+            ok("V4 ICB động: NEW1→ICB0533, NEW2→ICB2353, BAD1/ZZZ→'?'",
+               m.sector_of("NEW1") == "ICB0533" and m.sector_of("NEW2") == "ICB2353"
+               and m.sector_of("BAD1") == "?" and m.sector_of("ZZZ") == "?")
+            os.environ["DDZ_ICB_PARQUET"] = os.path.join(td_icb, "khong_ton_tai.parquet")
+            ok("V4 ICB động: lỗi thiếu file fallback an toàn không crash", m.sector_of("NEW1") == "?" and m.sector_of("FPT") == "ICB9537")
+        finally:
+            m._DYNAMIC_ICB_CACHE.clear()
+            if sv_icb is None:
+                os.environ.pop("DDZ_ICB_PARQUET", None)
+            else:
+                os.environ["DDZ_ICB_PARQUET"] = sv_icb
+    up_e = dict(arow(adj=25000.0)["entry"], center_adj_low=21000.0, center_adj_tier_a_up=True)
+    up_cap = dict(arow(adj=30000.0)["entry"], center_adj_low=26000.0, center_adj_tier_a_up=True)
+    dn_e = dict(arow(adj=15000.0)["entry"], center_adj_tier_a_up=True)
+    ok("V4 Tier-A hai chiều: center_adj_tier_a_up=True nâng đáy lên 21.000 và chặn bởi zone_high=24.000; chiều xuống vẫn siết 13.500",
+       m.zone_low_eff(up_e) == 21000.0 and m.zone_low_eff(up_cap) == 24000.0 and m.zone_low_eff(dn_e) == 13500.0)
+    ok("V4 Tier-A tắt mặc định: thiếu/False center_adj_tier_a_up vẫn giữ đáy 18.000",
+       m.zone_low_eff(dict(up_e, center_adj_tier_a_up=False)) == 18000.0)
+    sw_hit = m.sector_concentration_warnings(rws, held={"held": {"NNC": ["SpaceX"], "MVC": ["SpaceX"]}, "err": []},
+                                             cands=[{"ticker": "VLB"}])
+    sw_low = m.sector_concentration_warnings(rws, held={"held": {"NNC": ["SpaceX"]}, "err": []}, cands=[{"ticker": "VLB"}])
+    sw_unk = m.sector_concentration_warnings(rws, held={"held": {"ZZ1": ["SpaceX"], "ZZ2": ["SpaceX"]}, "err": []},
+                                             cands=[{"ticker": "ZZ3"}])
+    blk_sw = m.render_block(rws, exp2, D(2026, 11, 2), "t", "/tmp/x.md", [{"ticker": "VLB", "warnings": []}], [],
+                            held={"held": {"NNC": ["SpaceX"], "MVC": ["SpaceX"]}, "err": []})
+    ok("V4 cảnh báo tập trung ngành 8–10% NAV: ≥3 mã cùng ICB4 bắn (cả render_block), 2 mã hoặc '?' không bắn",
+       len(sw_hit) == 1 and "ICB2353·đá" in sw_hit[0] and not sw_low and not sw_unk and "Cảnh báo tập trung ngành" in blk_sw)
     ok("bảng đầy đủ có cột Ngành + Bậc", "| Ngành |" in m.render_table(rws, exp2, D(2026, 11, 2), "t") and "BẬC 1" in m.render_table(rws, exp2, D(2026, 11, 2), "t"))
     # 10. không đụng Notifier/Telegram/plan
     src = open(SRC, encoding="utf-8").read()
@@ -654,8 +690,11 @@ MUTANTS = [
     ("A7-10 mã có cờ bị ẩn khỏi khối", 'shown = al if cmap is None else [r for r in al if r["ticker"] in cmap]',
      'shown = [r for r in al if r["ticker"] in (cmap or {}) and not r["flags"]]'),
     ("A7-11 bỏ nhóm đá", 'ICB{c}·đá" if t.upper() in STONE_GROUP else', 'ICB{c}" if False else'),
-    ("A7-12 vị thế 5%→50% NAV", 'POS_PCT = 0.05 ', 'POS_PCT = 0.50 '),
+    ("A7-12 vị thế 3%→50% NAV", 'POS_PCT = 0.03 ', 'POS_PCT = 0.50 '),
     ("nit: bỏ câu tâm<đáy ở khối", 'e["center"] < e["zone_low"]:\n            notes', 'False:\n            notes'),
+    ("V4-1 bỏ hai chiều Tier-A", 'if e.get("center_adj_tier_a_up") is True and e["center_adj"] > e["center"]:', 'if False:'),
+    ("V4-2 bỏ tra cứu ICB động", 'c = SECTOR_ICB.get(tu) or _dynamic_icb().get(tu)', 'c = SECTOR_ICB.get(tu)'),
+    ("V4-3 bỏ cảnh báo tập trung ngành", 'if len(ts) * pos_pct >= cap_pct - 1e-9:', 'if False:'),
 ]
 
 
@@ -664,6 +703,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mutants", action="store_true")
     a = ap.parse_args()
+    # Module đọc DDZ_* lúc nạp; mutant gỡ cổng "không ghi" sẽ đè file thật mà bản tin 08:00 đọc (sự cố 26–27/11).
+    td = tempfile.TemporaryDirectory(prefix="ddz_sc_")
+    os.environ["DDZ_CANDIDATES"] = os.path.join(td.name, "cand.json")
+    os.environ["DDZ_STATE"] = os.path.join(td.name, "state.json")
     base = open(SRC, encoding="utf-8").read()
     R = cases(load(base))
     for n, r in R:

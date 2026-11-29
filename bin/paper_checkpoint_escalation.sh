@@ -119,7 +119,7 @@ for a in json.load(sys.stdin):
   # ${OWNER}", question bị hạ xuống WARN-ONLY nên không wags_autofix nào đi triage, và
   # cooldown chặn escalate lại — đúng cái detector mà chính commit này vừa gỡ đi
   # (arch-reviewer NEEDS_CHANGES high, coord-2026-08-05; pattern monitoring-fix-creates-silence).
-  DISPATCH_OUT="$("$ROOT/bin/dispatch.sh" Taylor "$PROMPT" --thread "$TRADING_REPORT_THREAD" --bg --model opus --effort high --timeout 2400 2>&1)"
+  DISPATCH_OUT="$("$ROOT/bin/dispatch.sh" Taylor "$PROMPT" --thread "$TRADING_REPORT_THREAD" --bg --model sonnet --effort medium --timeout 2400 2>&1)"
   DRC=$?
   printf '%s\n' "$DISPATCH_OUT" | tail -5
 

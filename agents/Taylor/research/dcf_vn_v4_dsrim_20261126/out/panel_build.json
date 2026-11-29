@@ -1,0 +1,395 @@
+{
+ "vintage_overlap_2013_01": {
+  "n": 13834,
+  "share_abs_dlog_gt_0.5pct": 0.011131993638860778
+ },
+ "dead": {
+  "tickers_with_px": 640,
+  "tickers_ever_in_universe": 92,
+  "in_universe_rows_daily_2014plus": 62899
+ },
+ "gate_check_vs_universe_pit": {
+  "n": 512948,
+  "agree": 0.9967462588800424,
+  "recall_of_pit": 0.9928372274742643,
+  "precision_vs_pit": 0.9972707488494333
+ },
+ "release_date_fix": {
+  "total_bq_fin_raw": 68804,
+  "rel_gt_time_raw": 719,
+  "rel_gt_time_filtered": 636,
+  "dup_ticker_known_dropped": 9
+ },
+ "fix1_vintage": {
+  "n": 58716,
+  "share_abs_gt_2pct": 0.24782001498739697,
+  "tickers_gt_2pct": 385,
+  "p50_abs": 0.0,
+  "p95_abs": 0.10664586287849016
+ },
+ "fix2_basis": {
+  "n": 58716,
+  "rows_N_from_E_over_BVPS": 1458,
+  "rows_OS_kept_despite_mismatch": 4674,
+  "share_abs_dlogBP_gt_15pct": 0.04741467402411608,
+  "rows_abs_dlogBP_gt_15pct": 2784,
+  "E_src_counts": {
+   "TA-L": 58580,
+   "MC/PB": 1133
+  }
+ },
+ "fix2_HPG": [
+  {
+   "time": "2018-10-30",
+   "q": "2018Q3",
+   "BVPS/Price_cu": 0.4749,
+   "E/MC_moi": 0.4749,
+   "N_how": "OS",
+   "N_trieu": 2123.9,
+   "OShares_trieu": 2123.9
+  },
+  {
+   "time": "2019-01-30",
+   "q": "2018Q4",
+   "BVPS/Price_cu": 0.6593,
+   "E/MC_moi": 0.6593,
+   "N_how": "OS",
+   "N_trieu": 2123.9,
+   "OShares_trieu": 2123.9
+  },
+  {
+   "time": "2019-04-25",
+   "q": "2019Q1",
+   "BVPS/Price_cu": 0.4619,
+   "E/MC_moi": 0.6004,
+   "N_how": "OS*",
+   "N_trieu": 2123.9,
+   "OShares_trieu": 2123.9
+  },
+  {
+   "time": "2019-08-01",
+   "q": "2019Q2",
+   "BVPS/Price_cu": 0.7092,
+   "E/MC_moi": 0.7092,
+   "N_how": "OS",
+   "N_trieu": 2761.1,
+   "OShares_trieu": 2761.1
+  },
+  {
+   "time": "2019-10-28",
+   "q": "2019Q3",
+   "BVPS/Price_cu": 0.7513,
+   "E/MC_moi": 0.7513,
+   "N_how": "OS",
+   "N_trieu": 2761.1,
+   "OShares_trieu": 2761.1
+  }
+ ],
+ "div_cash_xcheck": {
+  "n_both_pos": 32760,
+  "ratio_p05": 1.0,
+  "ratio_p50": 1.0000000000000004,
+  "ratio_p95": 1.000000000000003,
+  "n_outside_0.8_1.2": 13,
+  "n_div1y_pos_dy_na": 6,
+  "n_div1y_na_dy_pos": 2,
+  "split_mismatch_guard_triggered": 0
+ },
+ "vnd_n_fix31": {
+  "rows": 4490,
+  "step_applied": 41,
+  "step_candidate_pf_fq_minus_pf_gt_15pct": 41
+ },
+ "jump_VND": {
+  "v2_N_vongop_cuoi_quy": {
+   "n": 4192,
+   "share_gt15": 0.046994274809160304
+  },
+  "v3_hieu_chinh_su_kien": {
+   "n": 4192,
+   "share_gt15": 0.039837786259541985
+  },
+  "rows_changed_gt5pct": 41,
+  "rows": 4490
+ },
+ "jump_BQ": {
+  "n": 58445,
+  "share_gt15": 0.03635896997176833,
+  "by_how": {
+   "E/BVPS": [
+    1458,
+    0.08024691358024691
+   ],
+   "OS": [
+    52313,
+    0.03482881884044119
+   ],
+   "OS*": [
+    4674,
+    0.03979460847240052
+   ]
+  }
+ },
+ "jump_BQ_OShares_only": {
+  "n": 58445,
+  "share_gt15": 0.037761998460090686
+ },
+ "mc_fix31": {
+  "rows": 188933,
+  "price_missing_fallback": 159,
+  "tier1_osh_pit_rows": 3546,
+  "tier2_corp_actions_rows": 1,
+  "tier3_dpf_fallback_rows": 1554,
+  "p50_abs_dlog_mc_new_vs_old_in_univ": 0.00015998504270351297,
+  "share_abs_dlog_gt_0.2pct_in_univ": 0.15209177016791772,
+  "share_abs_dlog_gt_10pct_in_univ": 0.017520375485029736
+ },
+ "mc_fix31_VNM_2019": [
+  {
+   "ym": "2019-04",
+   "mc_old_tyVND": 226031,
+   "mc_new_tyVND": 226031,
+   "dlog": 0.0
+  },
+  {
+   "ym": "2019-05",
+   "mc_old_tyVND": 225520,
+   "mc_new_tyVND": 225508,
+   "dlog": -0.0
+  },
+  {
+   "ym": "2019-06",
+   "mc_old_tyVND": 216733,
+   "mc_new_tyVND": 214190,
+   "dlog": -0.0118
+  },
+  {
+   "ym": "2019-07",
+   "mc_old_tyVND": 214555,
+   "mc_new_tyVND": 214538,
+   "dlog": -0.0001
+  },
+  {
+   "ym": "2019-08",
+   "mc_old_tyVND": 214207,
+   "mc_new_tyVND": 214189,
+   "dlog": -0.0001
+  }
+ ],
+ "panel": {
+  "rows": 188933,
+  "tickers": 1556,
+  "in_universe_rows_2014plus": 56880,
+  "by_src": {
+   "BQ": 54025,
+   "VND": 2855
+  },
+  "tickers_in_universe_by_src": {
+   "BQ": 759,
+   "VND": 79
+  },
+  "ended36_rows_in_universe_asof<=2023-10": {
+   "BQ": 74,
+   "VND": 1035
+  },
+  "ended48_rows_in_universe_asof<=2022-10": {
+   "BQ": 85,
+   "VND": 1175
+  },
+  "ended60_rows_in_universe_asof<=2021-10": {
+   "BQ": 77,
+   "VND": 1175
+  },
+  "rows_in_universe_asof<=2023-10": {
+   "BQ": 38846,
+   "VND": 2741
+  }
+ },
+ "icb_coverage": {
+  "all_rows_icb4_nonnull_share": 0.9325422239629921,
+  "u2014_all_icb4_nonnull_share": 0.9498066104078763,
+  "u2014_bq_icb4_nonnull_share": 1.0,
+  "u2014_distinct_icb4": 79,
+  "u2014_distinct_icb3": 37,
+  "u2014_distinct_icb2": 20
+ },
+ "bank_ratios_coverage": {
+  "u2014_bank_rows_icb8355": 2621,
+  "u2014_bank_tickers_icb8355": 28,
+  "u2014_bank_with_any_ratio": 2620,
+  "u2014_npl_nonnull_share_in_icb8355": 0.995803128576879,
+  "u2014_nim_nonnull_share_in_icb8355": 0.9996184662342618,
+  "u2014_casa_nonnull_share_in_icb8355": 0.9946585272796642,
+  "u2014_llr_nonnull_share_in_icb8355": 0.9946585272796642,
+  "kd_q": 45,
+  "kd_y": 90
+ },
+ "lam_cs_stats": {
+  "u2014_nonnull_share": 0.9107946554149086,
+  "p10": 0.0,
+  "p25": 0.0,
+  "p50": 0.03419916963724574,
+  "p75": 0.14048677851844488,
+  "p90": 0.34800008486028394,
+  "mean": 0.08974479113284609
+ },
+ "dil_pit_stats": {
+  "u2014_nonnull_share": 0.9569620253164557,
+  "p50": 0.010940221649512366,
+  "p75": 0.077477913730044,
+  "p90": 0.20105068046788693,
+  "p95": 0.28172356461604164,
+  "mean": 0.05586319690186359
+ },
+ "osh_pit_stats": {
+  "u2014_nonnull_share": 0.9302566807313642,
+  "u2014_bq_nonnull_share": 0.9794169366034243
+ },
+ "deposit_rate_stats": {
+  "u2014_nonnull_share": 1.0,
+  "min": 0.047,
+  "max": 0.075,
+  "latest": 0.07400000000000001
+ },
+ "forensic_excl_pit_stats": {
+  "u2014_flagged_rows": 48,
+  "u2014_flagged_tickers": [
+   "BFC",
+   "DIG",
+   "HHS",
+   "KLB",
+   "KSF",
+   "L40",
+   "PC1",
+   "VVS"
+  ]
+ },
+ "dead_named_in_universe": [
+  "AMD",
+  "ART",
+  "FLC",
+  "GTN",
+  "HAI",
+  "HVG",
+  "KSA",
+  "ROS",
+  "TGG"
+ ],
+ "spot_checks": {
+  "VCB": {
+   "ym": "2026-11",
+   "time": "2026-11-26",
+   "known": "2026-11-02",
+   "quarter": "2026Q3",
+   "icb4": "8355",
+   "route": "BANK",
+   "E_bn": 253761.15,
+   "mc_bn": 409010.3,
+   "N_m": 8355.68,
+   "N_pit_m": 8355.68,
+   "osh_pit_m": 8355.68,
+   "lam_cs": 0.0866,
+   "dil_pit": 0.0,
+   "hi52": -0.4316,
+   "deposit_rate": 0.074,
+   "npl_pct": 0.621,
+   "nim_pct": 2.731,
+   "casa_pct": 32.345,
+   "llr_pct": 279.278,
+   "Dividend_1Y": 450.0,
+   "Dividend_Min3Y": 0.0
+  },
+  "FPT": {
+   "ym": "2026-11",
+   "time": "2026-11-26",
+   "known": "2026-10-29",
+   "quarter": "2026Q3",
+   "icb4": "9537",
+   "route": "COMPOUNDER",
+   "E_bn": 44039.38,
+   "mc_bn": 83914.88,
+   "N_m": 1885.73,
+   "N_pit_m": 1885.73,
+   "osh_pit_m": 1714.33,
+   "lam_cs": 0.0,
+   "dil_pit": 0.0,
+   "hi52": -0.7599,
+   "deposit_rate": 0.074,
+   "npl_pct": null,
+   "nim_pct": null,
+   "casa_pct": null,
+   "llr_pct": null,
+   "Dividend_1Y": 2000.0,
+   "Dividend_Min3Y": 1000.0
+  },
+  "MBB": {
+   "ym": "2026-11",
+   "time": "2026-11-26",
+   "known": "2026-11-02",
+   "quarter": "2026Q3",
+   "icb4": "8355",
+   "route": "BANK",
+   "E_bn": 164141.61,
+   "mc_bn": 178216.87,
+   "N_m": 10068.75,
+   "N_pit_m": 10068.75,
+   "osh_pit_m": 10068.75,
+   "lam_cs": 0.0224,
+   "dil_pit": 0.0001,
+   "hi52": -0.2719,
+   "deposit_rate": 0.074,
+   "npl_pct": 1.47,
+   "nim_pct": 3.875,
+   "casa_pct": 33.621,
+   "llr_pct": 93.626,
+   "Dividend_1Y": 1000.0,
+   "Dividend_Min3Y": 300.0
+  },
+  "BMP": {
+   "ym": "2026-11",
+   "time": "2026-11-26",
+   "known": "2026-10-19",
+   "quarter": "2026Q3",
+   "icb4": "2353",
+   "route": "COMPOUNDER",
+   "E_bn": 3171.3,
+   "mc_bn": 10731.97,
+   "N_m": 81.86,
+   "N_pit_m": 81.86,
+   "osh_pit_m": 81.86,
+   "lam_cs": 0.0057,
+   "dil_pit": 0.0,
+   "hi52": -0.2608,
+   "deposit_rate": 0.074,
+   "npl_pct": null,
+   "nim_pct": null,
+   "casa_pct": null,
+   "llr_pct": null,
+   "Dividend_1Y": 14860.0,
+   "Dividend_Min3Y": 11990.0
+  },
+  "HPG": {
+   "ym": "2026-11",
+   "time": "2026-11-26",
+   "known": "2026-10-29",
+   "quarter": "2026Q3",
+   "icb4": "1757",
+   "route": "CYCLICAL",
+   "E_bn": 149568.35,
+   "mc_bn": 165482.1,
+   "N_m": 8442.96,
+   "N_pit_m": 8442.96,
+   "osh_pit_m": 8442.96,
+   "lam_cs": 0.0198,
+   "dil_pit": 0.0003,
+   "hi52": -0.2918,
+   "deposit_rate": 0.074,
+   "npl_pct": null,
+   "nim_pct": null,
+   "casa_pct": null,
+   "llr_pct": null,
+   "Dividend_1Y": 500.0,
+   "Dividend_Min3Y": 0.0
+  }
+ }
+}

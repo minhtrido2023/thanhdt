@@ -1,0 +1,57 @@
+{
+ "headline": "Tuần 23/11–27/11 −0,92%, hơn VN-Index −2,07%; DGC chiếm 33,5% NAV",
+ "key_points": [
+  "NAV cuối tuần 896,65 tr, hiệu suất −0,92% so với VN-Index −2,07%.",
+  "Từ đầu tháng −4,08%; từ khi bắt đầu −10,49% so với VN-Index −10,29%.",
+  "Tỷ trọng cổ phiếu tăng từ 48,8% lên 60,0% sau khi mua bốn mã."
+ ],
+ "sections": {
+  "performance": [
+   "Bảng hiệu suất lũy kế tách riêng phần bot quản lý (không gồm DGC)."
+  ],
+  "attribution": [
+   "DGC là phần đóng góp âm lớn nhất vào biến động giá trong tuần."
+  ],
+  "trades": [
+   "Mua GAS, PVT, VNM, QNS; không bán."
+  ],
+  "portfolio": [
+   "Mười ba mã cổ phiếu; nợ ký quỹ bằng 0."
+  ],
+  "market": [
+   "VN-Index đóng cửa 1.653,90, nằm dưới cả MA20, MA50 và MA200.",
+   "Mốc gần bên dưới 1.629,68; phía trên 1.706,16. Độ rộng còn 15,0%.",
+   "Định giá tham khảo: P/E 9,46, P/B 1,65; không phải tín hiệu mua bán."
+  ]
+ },
+ "outlook": [
+  {
+   "scenario": "Tiếp tục điều chỉnh, kiểm định lại mốc 1.629,68",
+   "condition": "Chỉ số vẫn dưới MA20, độ rộng yếu",
+   "invalidation": "Đóng cửa trên 1.706,16",
+   "prob": "trung bình"
+  },
+  {
+   "scenario": "Hồi phục kỹ thuật về vùng 1.706,16",
+   "condition": "Giữ được 1.629,68, độ rộng cải thiện",
+   "invalidation": "Thủng 1.629,68",
+   "prob": "trung bình"
+  }
+ ],
+ "internal": [
+  {
+   "title": "VN-Index có cổ tức chưa có số",
+   "bullets": [
+    "Cổng G8 chặn: AMY niêm yết HOSE từ 2026-11-20 nhưng bảng `ticker` không có dòng nào.",
+    "Không tự tính thay; chờ BQ lấp dữ liệu hoặc người có thẩm quyền xác nhận."
+   ]
+  },
+  {
+   "title": "Đối soát",
+   "bullets": [
+    "Cầu NAV khớp 0 đồng; giá trị cổ phiếu đầu và cuối kỳ khớp định giá CTCK.",
+    "Phần còn lại +984.764 trong cầu NAV chưa phân rã từng khoản trong kỳ này."
+   ]
+  }
+ ]
+}

@@ -806,7 +806,7 @@ mandate user 2026-08-19: mặc định tách, KHÔNG cần hỏi lại): ngoài 
 tác dụng tách. Nếu \`$ext\` đã tồn tại, \`$ext_proposed\` phải chứa TOÀN BỘ nội dung cũ của nó
 CỘNG phần mới (gate cơ học so core+ext cũ với core+ext mới; thiếu = REJECT).
 Tiền lệ: kb/coding_guidelines_ext.md (2026-08-14), MIKE_ext.md (2026-08-19)." \
-        --model opus --effort high --timeout 900 >> "$LOG" 2>&1 || true
+        --model opus --effort medium --timeout 900 >> "$LOG" 2>&1 || true
 
     if [ ! -s "$proposed" ]; then
         log "AUTO-FIX FAILED: $label — dispatch không tạo được $proposed (rỗng/thiếu)."

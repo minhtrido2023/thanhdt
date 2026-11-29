@@ -1,0 +1,33 @@
+PASS | NAV S1_D0_f1 | diff=0.000519 VND on 270,074,309,269
+PASS | NAV S1_V4_a100_L1_f1 | diff=0.000183 VND on 209,342,724,887
+PASS | NAV S1_V4_a080_L1_f1 | diff=0.000275 VND on 172,773,730,387
+PASS | NAV S1_V4_BAND_f1 | diff=0.000244 VND on 172,992,032,826
+PASS | NAV S1_V4_a080_L1_f1_seccap10 | diff=0.000305 VND on 149,530,352,109
+PASS | NAV S3f_D0_f1 | diff=0.000305 VND on 217,164,734,111
+PASS | NAV S3f_V4_a080_L1_f1 | diff=0.000397 VND on 132,322,788,154
+PASS | NAV EW_f1 | diff=0.000366 VND on 104,033,395,708
+PASS | T+1 & delisting return check (EW_f1) | max_err=9.71e-17, dead_rows=40
+PASS | Pure-Python D0 (100 rows) | max_err=4.27e-15
+PASS | Pure-Python DSRIM_a080 (100 rows) | max_err=5.11e-15
+PASS | Pure-Python 4F r_i L1 (100 rows) | max_err=5.55e-17
+PASS | Pure-Python 4F r_band (100 rows) | max_err=0.00e+00
+PASS | Pure-Python V4_a080_L1 (100 rows) | max_err=4.22e-15
+PASS | PIT known <= time | rows=188933
+PASS | PIT bank_known <= time | rows=3084
+PASS | PIT Release_Date <= known | rows=176188
+PASS | PIT osh_date <= known | rows=87339
+PASS | PIT osh_date_t <= time | rows=87683
+PASS | PIT rat_time <= time | rows=141488
+PASS | Zero TZ-aware datetime cols | tz_cols=0
+PASS | Zero shift(-1) look-ahead & no N_next | N_next_in_cols=False, shift_m1_in_p1=False
+PASS | Bank E continuity & ABW/MBB/TPB spot checks | bk_drops=0, MBB_07_E=156.76T, MBB_08_N=10.07B, ABW_01_mc=1.123T, TPB_10_N=3.19B
+PASS | Embargo fit_max_ym <= 2017-12 | fit_max_ym=2017-12
+PASS | Embargo hed_freeze_ym <= 2020-12 | hed_freeze_ym=2020-12
+PASS | N_trials <= 12 | N_trials=12
+PASS | Zero price/ADV/mc in r4f | overlap=[]
+PASS | r_i bounds [0.100, 0.155] | checked r4f_L1, r4f_L10, r4f_band
+PASS | Hedonic frozen 2020-12 beta recompute | max_diff=4.94e-07
+PASS | Between-ticker variance share recompute | max_err=2.22e-16
+PASS | IC36 scipy.stats.spearmanr recompute | max_err=8.33e-17
+PASS | Sector cap ICB4 <= 10% (S1_V4_a080_L1_f1_seccap10) | max_sec_w=0.100000
+SELFCHECK SUMMARY: PASS

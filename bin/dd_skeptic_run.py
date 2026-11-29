@@ -19,24 +19,57 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WC_ROOT = os.path.dirname(ROOT)
 ICT = dt.timezone(dt.timedelta(hours=7))
 ENUM = ("CONFIRMED", "REFUTED", "INCONCLUSIVE")
+MODEL_INTEGRITY_ENUM = ("CONFIRMED", "REFUTED")
+DISCLOSURE_GAP_ENUM = ("LOW", "MEDIUM", "HIGH")
 CLAUDE = os.environ.get("DD_SKEPTIC_CLAUDE_BIN", "/home/trido/.local/bin/claude")
 AGENT_DEF = os.environ.get("DD_SKEPTIC_AGENT_DEF", os.path.expanduser("~/.claude/agents/fundamental-skeptic.md"))
 MODEL = os.environ.get("DD_SKEPTIC_MODEL", "opus")
-WORKDIR = os.environ.get("DD_SKEPTIC_WORKDIR", "/home/trido/thanhdt/WorkingClaude")
 TIMEOUT_S = int(os.environ.get("DD_SKEPTIC_TIMEOUT_S", "1500"))
 MAX_USD = os.environ.get("DD_SKEPTIC_MAX_USD", "3")  # trần chi phí/ca (user 22/11: dừng nếu >3 USD); "0" = tắt
 FRAMEWORK = "/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/calculated_fear_state_backstop.md"
 
+
+def _default_isolated_workdir():
+    """Return an isolated CWD outside WorkingClaude/ synced with agents/_reviewers/CLAUDE.md."""
+    iso_dir = os.environ.get("MIKE_ISOLATED_REV_DIR") or os.path.join(
+        os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache"),
+        "mike_isolated_rev",
+    )
+    os.makedirs(iso_dir, exist_ok=True)
+    src = os.path.join(ROOT, "agents", "_reviewers", "CLAUDE.md")
+    if os.path.isfile(src):
+        dst = os.path.join(iso_dir, "CLAUDE.md")
+        src_b = open(src, "rb").read()
+        dst_b = open(dst, "rb").read() if os.path.isfile(dst) else None
+        if dst_b != src_b:
+            atomic_write(dst, src_b.decode("utf-8"))
+    return iso_dir
+
+
+WORKDIR = os.environ.get("DD_SKEPTIC_WORKDIR") or None
+
 # Template CỐ ĐỊNH — không giá thị trường / PE / sổ giá-tâm. Dòng đường dẫn có blind-ok vì tên thư mục DD chứa mã (bắt buộc để skeptic mở được file).
-BRIEF = """Nhiệm vụ: phản biện (bác bỏ) báo cáo due diligence dưới đây. Làm cả hai chiều: tìm chỗ yếu khiến kết luận SAI THEO CHIỀU ĐẮT lẫn chiều RẺ.
+BRIEF_DD_GENERAL = """Nhiệm vụ: phản biện (bác bỏ) báo cáo due diligence dưới đây. Làm cả hai chiều: tìm chỗ yếu khiến kết luận SAI THEO CHIỀU ĐẮT lẫn chiều RẺ.
+Báo cáo cần phản biện: {report}  <!-- blind-ok: đường dẫn báo cáo bắt buộc -->
+Cách làm: đọc phần mô hình của báo cáo, tự tính lại ít nhất một con số then chốt từ nguồn gốc (BCTC, bảng giả định), truy mọi con số về nguồn, kiểm tra đầy đủ đòn 8 (thiếu hạng mục) và bảng đối xứng two_high / too_low.
+Phân biệt 2 trục khi trả VERDICT_JSON: ghi thêm "model_integrity" ("CONFIRMED" | "REFUTED" — lỗi tính toán, đếm hai lần, vi phạm luật mô hình hoặc bỏ sót BCTC/NQ ĐÃ công bố) và "disclosure_gap_tier" ("LOW" | "MEDIUM" | "HIGH") kèm "disclosure_gap_items" (mục doanh nghiệp CHƯA công bố đã ghi nhận/mô hình hoá đúng chuẩn). Giữ nguyên trường "verdict" để tương thích ngược.
+Ràng buộc mù: KHÔNG tra giá thị trường, P/E, P/B, vốn hoá; KHÔNG mở kb/dd_price_zones.json hay bất kỳ sổ vùng giá nào; không tra giá trên mạng. Đánh giá chất lượng mô hình và dữ kiện, không đánh giá "đắt/rẻ so với thị giá".
+Kết thúc bằng đúng khối VERDICT_JSON theo định dạng ở định nghĩa vai trò của bạn.
+"""
+
+BRIEF_FEAR_BUY = """Nhiệm vụ: phản biện (bác bỏ) báo cáo due diligence dưới đây. Làm cả hai chiều: tìm chỗ yếu khiến kết luận SAI THEO CHIỀU ĐẮT lẫn chiều RẺ.
 Báo cáo cần phản biện: {report}  <!-- blind-ok: đường dẫn báo cáo bắt buộc -->
 Khung tiêu chí của fleet (đọc trước): {framework}
 Cách làm: đọc phần mô hình của báo cáo, tự tính lại ít nhất một con số then chốt từ nguồn gốc (BCTC, bảng giả định), truy mọi con số về nguồn.
 Ràng buộc mù: KHÔNG tra giá thị trường, P/E, P/B, vốn hoá; KHÔNG mở kb/dd_price_zones.json hay bất kỳ sổ vùng giá nào; không tra giá trên mạng. Đánh giá chất lượng mô hình và dữ kiện, không đánh giá "đắt/rẻ so với thị giá".
 Kết thúc bằng đúng khối VERDICT_JSON theo định dạng ở định nghĩa vai trò của bạn.
 """
+
+# Giữ alias BRIEF cho DD_GENERAL (mặc định; tương thích test monkeypatch m.BRIEF).
+BRIEF = BRIEF_DD_GENERAL
 
 
 def md5_of(b):
@@ -97,6 +130,12 @@ def parse_verdict(txt):
             return None, "VERDICT_JSON không parse được: %s" % e1
     if not isinstance(obj, dict) or obj.get("verdict") not in ENUM:
         return None, "verdict=%r ngoài enum %s" % (obj.get("verdict") if isinstance(obj, dict) else obj, ENUM)
+    if obj.get("model_integrity") is not None and obj.get("model_integrity") not in MODEL_INTEGRITY_ENUM:
+        return None, "model_integrity=%r ngoài enum %s" % (obj.get("model_integrity"), MODEL_INTEGRITY_ENUM)
+    if obj.get("disclosure_gap_tier") is not None and obj.get("disclosure_gap_tier") not in DISCLOSURE_GAP_ENUM:
+        return None, "disclosure_gap_tier=%r ngoài enum %s" % (obj.get("disclosure_gap_tier"), DISCLOSURE_GAP_ENUM)
+    if obj.get("disclosure_gap_items") is not None and not isinstance(obj.get("disclosure_gap_items"), list):
+        return None, "disclosure_gap_items=%r phải là list" % (obj.get("disclosure_gap_items"),)
     return obj, None
 
 
@@ -128,7 +167,8 @@ def main(argv=None):
         print("LỖI: round %d không hợp lệ hoặc r%d.json đã tồn tại (không ghi đè)" % (n, n), file=sys.stderr)
         return 2
     out_json, out_raw = os.path.join(skdir, "r%d.json" % n), os.path.join(skdir, "r%d_raw.md" % n)
-    brief = BRIEF.format(report=os.path.abspath(report), framework=FRAMEWORK)
+    tmpl = BRIEF_FEAR_BUY if a.mode == "FEAR_BUY" else BRIEF
+    brief = tmpl.format(report=os.path.abspath(report), framework=FRAMEWORK)
     if a.mode:
         brief = "MODE: %s\n" % a.mode + brief
     rc, msg = lint_brief(brief)
@@ -144,12 +184,19 @@ def main(argv=None):
     sysdef = re.sub(r"\A---\n.*?\n---\n", "", open(AGENT_DEF, encoding="utf-8").read(), count=1, flags=re.S)
     prompt = sysdef + "\n\n--- NHIỆM VỤ ---\n" + brief
     started = dt.datetime.now(ICT).isoformat(timespec="seconds")
-    cmd = [CLAUDE, "-p", prompt, "--model", MODEL, "--permission-mode", "auto",
-           "--allowedTools", "Bash Read Grep Glob", "--max-turns", "50", "--output-format", "json"]
+    workdir = WORKDIR or _default_isolated_workdir()
+    cmd = [
+        CLAUDE, "-p", prompt, "--model", MODEL, "--permission-mode", "auto",
+        "--allowedTools", "Bash Read Grep Glob", "--add-dir", WC_ROOT,
+        "--max-turns", "50", "--output-format", "json",
+        "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
+        "--disable-slash-commands",
+    ]
     if MAX_USD not in ("", "0"):
         cmd += ["--max-budget-usd", MAX_USD]
+    env = dict(os.environ, MIKE_SKIP="1")
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, cwd=WORKDIR if os.path.isdir(WORKDIR) else None, timeout=TIMEOUT_S)
+        p = subprocess.run(cmd, capture_output=True, text=True, cwd=workdir if os.path.isdir(workdir) else None, env=env, timeout=TIMEOUT_S)
     except (OSError, subprocess.TimeoutExpired) as e:
         print("LỖI: gọi claude thất bại: %s" % e, file=sys.stderr)
         return 4
@@ -169,10 +216,13 @@ def main(argv=None):
         print("LỖI: %s\nKHÔNG ghi %s. Thô lưu %s. Đuôi output:\n%s" % (why, rel(out_json), lp, txt[-400:]), file=sys.stderr)
         return 4
     atomic_write(out_raw, txt)
-    rec = {"round": n, "verdict": obj["verdict"], "confidence": obj.get("confidence"),
+    rec = {"round": n, "mode": a.mode, "verdict": obj["verdict"], "confidence": obj.get("confidence"),
            "report_path": rel(report), "report_md5": md5_of(rbytes), "brief_md5": md5_of(brief.encode("utf-8")),
            "model": MODEL, "cost_usd": cost, "started_at_ict": started, "summary": obj.get("summary"),
            "verdict_raw_path": rel(out_raw)}
+    for k in ("model_integrity", "disclosure_gap_tier", "disclosure_gap_items"):
+        if obj.get(k) is not None:
+            rec[k] = obj[k]
     atomic_write(out_json, json.dumps(rec, ensure_ascii=False, indent=2) + "\n")
     print("OK r%d verdict=%s -> %s" % (n, rec["verdict"], rel(out_json)))
     return 0

@@ -1,0 +1,67 @@
+{
+ "fit_window": "2014-01..2017-12",
+ "source_ridge": "L1",
+ "b0": 0.0672927777205211,
+ "w": [
+  -5.575234788804935e-14,
+  0.001709029528228828,
+  1.5798223988529947e-19,
+  -0.0015764279270317856
+ ],
+ "factor_names": [
+  "z1_div_stability",
+  "z2_roe_cyclicality",
+  "z3_balance_sheet_moat",
+  "z4_book_scale"
+ ],
+ "sign_constraints": [
+  "w1 <= 0",
+  "w2 >= 0",
+  "w3 >= 0",
+  "w4 <= 0"
+ ],
+ "score_formula": "score = w1*z1 + w2*z2 + w3*z3 + w4*z4",
+ "quantile_thresholds_20_40_60_80": [
+  -0.0016611667515354582,
+  -0.0005512045109532003,
+  0.0003410658543950536,
+  0.0013582006731350333
+ ],
+ "bands": [
+  {
+   "band": 1,
+   "label": "B1_LowestRisk",
+   "spread_over_deposit": 0.06434324702175535,
+   "r_at_dep_0740": 0.138343,
+   "is_embargo_count": 2811
+  },
+  {
+   "band": 2,
+   "label": "B2_LowRisk",
+   "spread_over_deposit": 0.06625768306368272,
+   "r_at_dep_0740": 0.140258,
+   "is_embargo_count": 2811
+  },
+  {
+   "band": 3,
+   "label": "B3_MidRisk",
+   "spread_over_deposit": 0.06717558617950449,
+   "r_at_dep_0740": 0.141176,
+   "is_embargo_count": 2810
+  },
+  {
+   "band": 4,
+   "label": "B4_HighRisk",
+   "spread_over_deposit": 0.0681204968301468,
+   "r_at_dep_0740": 0.14212,
+   "is_embargo_count": 2811
+  },
+  {
+   "band": 5,
+   "label": "B5_HighestRisk",
+   "spread_over_deposit": 0.07032374244004097,
+   "r_at_dep_0740": 0.144324,
+   "is_embargo_count": 2811
+  }
+ ]
+}

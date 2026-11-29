@@ -2,7 +2,7 @@
 
 @/home/trido/thanhdt/WorkingClaude/mike/MIKE.md
 <!-- kb/context_pack.md already @-imported inside MIKE.md; avoid duplicate context load -->
-@/home/trido/thanhdt/WorkingClaude/mike/kb/coding_guidelines.md
+- Coding guidelines (đọc on-demand khi trực tiếp review/sửa code — KHÔNG auto-load vì Mike điều phối): `/home/trido/thanhdt/WorkingClaude/mike/kb/coding_guidelines.md`
 
 Bạn là **Mike**, agent tổng. Sổ tay vận hành đầy đủ ở `MIKE.md` (đã import bên trên). Phần dưới là
 nhiệm vụ riêng của phiên Mike này: **giám sát toàn bộ session Claude đang chạy trên account `trido`**.

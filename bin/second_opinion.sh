@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # second_opinion.sh <chu-de-hoac-duong-dan-file> [--agent ID] [--model M] [--provider P] [--bg]
 #
-# Lay Y KIEN PHAN BIEN DOC LAP tu mot HO MODEL KHAC (mac dinh: opencode + deepseek free tier)
-# ve mot ket luan/tai lieu/finding do claude tao ra.
+# Lay Y KIEN PHAN BIEN DOC LAP tu mot HO MODEL KHAC (mac dinh: opencode + deepseek free tier;
+# hoac `--provider antigravity` cho Gemini 4) ve mot ket luan/tai lieu/finding do claude tao ra.
 #
 # VI SAO TON TAI: gia tri that cua multi-CLI trong fleet nay khong phai throughput ma la
 # BAT DONG Y KIEN. Mot ket luan ma claude va mot ho model khac cung ra thi dang tin hon han;
@@ -41,12 +41,13 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # ---------------- CHE DO RAW ----------------
 _is_raw=""; for _a in "$@"; do [ "$_a" = "--raw-prompt-file" ] && _is_raw=1; done
 if [ -n "$_is_raw" ]; then
-  RAW_PROMPT=""; RAW_OUT=""; RAW_TEXT=""; RAW_MODEL=""; RAW_TIMEOUT=180; RAW_RETRIES=2
+  RAW_PROMPT=""; RAW_OUT=""; RAW_TEXT=""; RAW_PROVIDER="opencode"; RAW_MODEL=""; RAW_TIMEOUT=180; RAW_RETRIES=2
   while [ $# -gt 0 ]; do
     case "$1" in
       --raw-prompt-file) RAW_PROMPT="${2:?--raw-prompt-file needs a value}"; shift ;;
       --out) RAW_OUT="${2:?--out needs a value}"; shift ;;
       --text-out) RAW_TEXT="${2:?--text-out needs a value}"; shift ;;
+      --provider) RAW_PROVIDER="${2:?--provider needs a value}"; shift ;;
       --model) RAW_MODEL="${2:?--model needs a value}"; shift ;;
       --timeout) RAW_TIMEOUT="${2:?--timeout needs a value}"; shift ;;
       --retries) RAW_RETRIES="${2:?--retries needs a value}"; shift ;;
@@ -58,9 +59,14 @@ if [ -n "$_is_raw" ]; then
   [ -f "$RAW_PROMPT" ] || { echo "ERROR: --raw-prompt-file '$RAW_PROMPT' khong ton tai" >&2; exit 2; }
   [ -n "$RAW_OUT" ] || { echo "ERROR: raw mode can --out <file>" >&2; exit 2; }
   case "$RAW_TIMEOUT$RAW_RETRIES" in *[!0-9]*|"") echo "ERROR: --timeout/--retries phai la so nguyen" >&2; exit 2 ;; esac
-  _cfg() { python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['providers']['opencode'][sys.argv[2]])" "$ROOT/kb/cli_providers.json" "$1" 2>/dev/null; }
-  OC_BIN="${DISPATCH_OPENCODE_BIN:-$(_cfg bin)}"; [ -n "$OC_BIN" ] || OC_BIN="$(command -v opencode || true)"
-  [ -x "$OC_BIN" ] || { echo "ERROR: khong tim thay opencode ($OC_BIN)" >&2; exit 2; }
+  case "$RAW_PROVIDER" in opencode|antigravity) ;; *) echo "ERROR: raw mode chi ho tro --provider opencode|antigravity ('$RAW_PROVIDER')" >&2; exit 2 ;; esac
+  _cfg() { python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['providers'][sys.argv[2]][sys.argv[3]])" "$ROOT/kb/cli_providers.json" "$RAW_PROVIDER" "$1" 2>/dev/null; }
+  if [ "$RAW_PROVIDER" = "antigravity" ]; then
+    CLI_RAW="${DISPATCH_AGY_BIN:-$(_cfg bin)}"; [ -n "$CLI_RAW" ] || CLI_RAW="$(command -v agy || true)"
+  else
+    CLI_RAW="${DISPATCH_OPENCODE_BIN:-$(_cfg bin)}"; [ -n "$CLI_RAW" ] || CLI_RAW="$(command -v opencode || true)"
+  fi
+  [ -x "$CLI_RAW" ] || { echo "ERROR: khong tim thay $RAW_PROVIDER ($CLI_RAW)" >&2; exit 2; }
   [ -n "$RAW_MODEL" ] || RAW_MODEL="$(_cfg default_model)"
   [ -n "$RAW_MODEL" ] || { echo "ERROR: khong xac dinh duoc model (dung --model)" >&2; exit 2; }
   _wd="$(mktemp -d "${TMPDIR:-/tmp}/so-raw.XXXXXX")" || exit 1
@@ -69,9 +75,24 @@ if [ -n "$_is_raw" ]; then
   _rc=10; _delay=5; _attempt=0
   while :; do
     _attempt=$((_attempt+1))
-    ( cd "$_wd" && OPENCODE_PERMISSION='{"bash":"deny","edit":"deny","write":"deny","webfetch":"deny","websearch":"deny","external_directory":"deny"}' \
-      timeout "$RAW_TIMEOUT" "$OC_BIN" run --dir "$_wd" --auto -m "$RAW_MODEL" --format json "$_prompt" ) >"$_wd/out.jsonl" 2>"$_wd/err.txt"
-    _orc=$?
+    if [ "$RAW_PROVIDER" = "antigravity" ]; then
+      ( cd "$_wd" && timeout "$RAW_TIMEOUT" "$CLI_RAW" --disable-slash-commands --model "$RAW_MODEL" --output-format text --print-timeout "${RAW_TIMEOUT}s" < "$RAW_PROMPT" ) >"$_wd/raw_text.txt" 2>"$_wd/err.txt"
+      _orc=$?
+      python3 - "$_wd/raw_text.txt" "$_wd/err.txt" "$_wd/out.jsonl" <<'PY'
+import json, sys
+tx = open(sys.argv[1], encoding="utf-8", errors="replace").read().strip()
+er = open(sys.argv[2], encoding="utf-8", errors="replace").read()
+with open(sys.argv[3], "w", encoding="utf-8") as f:
+    if tx:
+        f.write(json.dumps({"type": "text", "part": {"text": tx}}, ensure_ascii=False) + "\n")
+    if any(k in er for k in ("Error:", "RESOURCE_EXHAUSTED", "quota exceeded")):
+        f.write(json.dumps({"type": "error", "error": {"message": er[-300:]}}, ensure_ascii=False) + "\n")
+PY
+    else
+      ( cd "$_wd" && OPENCODE_PERMISSION='{"bash":"deny","edit":"deny","write":"deny","webfetch":"deny","websearch":"deny","external_directory":"deny"}' \
+        timeout "$RAW_TIMEOUT" "$CLI_RAW" run --dir "$_wd" --auto -m "$RAW_MODEL" --format json "$_prompt" ) >"$_wd/out.jsonl" 2>"$_wd/err.txt"
+      _orc=$?
+    fi
     _cls="$(python3 - "$_wd/out.jsonl" "$_wd/err.txt" "$_wd/text.txt" <<'PY'
 import json,sys
 out,err,tx=sys.argv[1:4]; texts=[]; bad=False
@@ -97,7 +118,7 @@ PY
   done
   mkdir -p "$(dirname "$RAW_OUT")" && cp "$_wd/out.jsonl" "$RAW_OUT"
   if [ -n "$RAW_TEXT" ]; then mkdir -p "$(dirname "$RAW_TEXT")"; cp "$_wd/text.txt" "$RAW_TEXT"; fi
-  echo "second_opinion(raw): model=$RAW_MODEL attempts=$_attempt rc=$_rc out=$RAW_OUT" >&2
+  echo "second_opinion(raw): provider=$RAW_PROVIDER model=$RAW_MODEL attempts=$_attempt rc=$_rc out=$RAW_OUT" >&2
   exit "$_rc"
 fi
 # ---------------- HET CHE DO RAW — duoi day la hanh vi CU, giu nguyen ----------------

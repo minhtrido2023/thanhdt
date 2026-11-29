@@ -7,10 +7,20 @@ SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/second_opinion.sh"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/bin" "$T/kb"
 cp "$SRC" "$T/bin/second_opinion.sh"
-echo '{"providers":{"opencode":{"bin":"'"$T"'/fakeoc","default_model":"opencode/test-default"}}}' > "$T/kb/cli_providers.json"
+echo '{"providers":{"opencode":{"bin":"'"$T"'/fakeoc","default_model":"opencode/test-default"},"antigravity":{"bin":"'"$T"'/fakeagy","default_model":"gemini-4-hydrogen-medium"}}}' > "$T/kb/cli_providers.json"
 for s in dispatch.sh append_event.sh; do
   printf '#!/usr/bin/env bash\necho "$0 $*" >> "%s/calls.log"\n' "$T" > "$T/bin/$s"; chmod +x "$T/bin/$s"
 done
+cat > "$T/fakeagy" <<'FA'
+#!/usr/bin/env bash
+echo "AGY_ARGS $*" >> "$(dirname "$0")/agy_calls.log"
+cat >> "$(dirname "$0")/agy_stdin.log"
+case "${FAKE_MODE:-ok}" in
+  ok) echo '{"blind_driver":"AGY_OK"}'; exit 0 ;;
+  err) echo "Error: quota exceeded" >&2; exit 1 ;;
+esac
+FA
+chmod +x "$T/fakeagy"
 cat > "$T/fakeoc" <<'FO'
 #!/usr/bin/env bash
 echo "ARGS $*" >> "$(dirname "$0")/oc_calls.log"
@@ -48,6 +58,13 @@ rc=$(FAKE_MODE=flaky run --raw-prompt-file "$T/p.md" --out "$T/o/r2.jsonl" --ret
 rc=$(run --raw-prompt-file "$T/khongco.md" --out "$T/o/x"); [ "$rc" = 2 ] && ok "raw thieu file rc=2" || bad "raw thieu file rc=$rc"
 rc=$(run --raw-prompt-file "$T/p.md"); [ "$rc" = 2 ] && ok "raw thieu --out rc=2" || bad "raw thieu out rc=$rc"
 rc=$(FAKE_MODE=ok run "${RAW[@]}" --no-bus); [ "$rc" = 0 ] && ok "raw chap nhan --no-bus" || bad "--no-bus rc=$rc"
+
+: > "$T/agy_calls.log"; : > "$T/agy_stdin.log"
+rc=$(FAKE_MODE=ok run --raw-prompt-file "$T/p.md" --provider antigravity --out "$T/o/ra.jsonl" --text-out "$T/o/ta.txt" --retries 0)
+[ "$rc" = 0 ] && grep -q "gemini-4-hydrogen-medium" "$T/agy_calls.log" && grep -q "PROMPT-GOC dong 1" "$T/agy_stdin.log" && grep -q "AGY_OK" "$T/o/ta.txt" \
+  && ok "raw --provider antigravity: stdin + model mac dinh + jsonl/text" || bad "raw antigravity rc=$rc"
+rc=$(FAKE_MODE=err run --raw-prompt-file "$T/p.md" --provider antigravity --out "$T/o/ra_err.jsonl" --retries 0)
+[ "$rc" = 10 ] && ok "raw --provider antigravity loi -> rc=10" || bad "raw antigravity err rc=$rc"
 
 # Hanh vi CU: van exec dispatch.sh voi khung 3-diem + topic bus trong prompt.
 rc=$(run "chu de thu nghiem" --agent Spyros)

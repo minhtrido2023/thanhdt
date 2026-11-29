@@ -36,7 +36,7 @@ def wc(plans=(), asof="2026-11-23", broken=False, raw=None):
     d = Path(tempfile.mkdtemp(prefix="ddps_")); TMP.append(d)
     (d / "trading_bot").mkdir()
     (d / "trading_bot" / "__init__.py").write_text("")
-    for m in ("plan.py", "no_chase_ceiling.py"):
+    for m in ("plan.py", "no_chase_ceiling.py", "hnx_transfer.py"):
         shutil.copy(REAL_TB / m, d / "trading_bot" / m)
     (d / "trading_bot" / "config.py").write_text(
         "raise ImportError('conflict marker')\n" if broken else

@@ -34,6 +34,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import math
 import os
 import subprocess
 import sys
@@ -76,7 +77,8 @@ BASIS_VN = {"center": "tâm", "zone_low": "đáy vùng"}
 # --- A7 (22/11): phân BẬC hiển thị — CHỈ NHÃN, không lọc/xếp hạng/đổi ngưỡng/payload. Mã có cờ KHÔNG bị ẩn (user 03/11).
 TIER1_EXIT_SESSIONS = 3          # Bậc 1 cần thoát ≤3 phiên ở tỷ lệ tham gia 10% ADV (luật user 03/11)
 POS_NAV_VND = 1.55e9             # GIẢ ĐỊNH: NAV account nhỏ nhất ~1,55 tỷ (số KB, chưa đọc nav_history)
-POS_PCT = 0.05                   # GIẢ ĐỊNH: khối lượng vị thế = 5% NAV (≈77,5 triệu)
+POS_PCT = 0.03                   # GIẢ ĐỊNH: khối lượng vị thế = 3% NAV (chuẩn V8 2–4% NAV; ≈46,5 triệu)
+SECTOR_CAP_PCT = 0.09            # Cảnh báo tập trung ngành hẹp ICB4 khi tổng vị thế đang giữ + ứng viên ≥ 9% NAV (dải 8–10%)
 # Tỷ lệ tham gia lấy từ trading_bot.due_diligence.ORDER_ADV_WARN (=0,10) lúc chạy; ADV = due_diligence.adv_vnd
 # (trung vị 3 tháng × giá thô) — KHÔNG viết lại công thức ADV ở đây.
 # Ngành: sổ DD chưa có trường ngành ⇒ bảng ánh xạ tường minh = ICB_Code (bq_cache/ticker) tại 2026-11-20, đo bằng
@@ -91,11 +93,37 @@ SECTOR_ICB = {
     "VLB": "2353",
 }
 STONE_GROUP = {"NNC", "MVC", "VLB"}
+_DYNAMIC_ICB_CACHE = {}
+
+
+def _dynamic_icb():
+    """Lazy-load {TICKER: ICB4} từ ticker_1m.parquet cục bộ (offline, cache theo đường dẫn; lỗi trả {})."""
+    p = os.environ.get("DDZ_ICB_PARQUET") or os.path.join(WC, "data", "bq_cache", "ticker_1m.parquet")
+    if p in _DYNAMIC_ICB_CACHE:
+        return _DYNAMIC_ICB_CACHE[p]
+    out = {}
+    try:
+        import pyarrow.parquet as pq
+        tbl = pq.read_table(p, columns=["ticker", "ICB_Code"])
+        for t, c in zip(tbl["ticker"].to_pylist(), tbl["ICB_Code"].to_pylist()):
+            if not t or c is None:
+                continue
+            try:
+                cf = float(c)
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(cf) and cf > 0:
+                out[str(t).strip().upper()] = f"{int(round(cf)):04d}"
+    except Exception:  # noqa: BLE001 — fallback an toàn về SECTOR_ICB / '?'
+        out = {}
+    _DYNAMIC_ICB_CACHE[p] = out
+    return out
 
 
 def sector_of(t):
     """'ICB2353·đá' (nhóm NNC–MVC–VLB) | 'ICB1357' | '?'."""
-    c = SECTOR_ICB.get(t.upper())
+    tu = t.upper()
+    c = SECTOR_ICB.get(tu) or _dynamic_icb().get(tu)
     if not c:
         return "?"
     return f"ICB{c}·đá" if t.upper() in STONE_GROUP else f"ICB{c}"
@@ -133,11 +161,21 @@ def adj_basis_problem(e, root=None):
 
 
 def zone_low_eff(e):
-    """Đáy vùng DÙNG CHO BẬC 1 = min(zone_low, zone_low×center_adj/center, center_adj_low) khi tâm điều chỉnh hợp lệ — CHỈ SIẾT
-    (phương án A): tâm điều chỉnh cao hơn tâm base KHÔNG nới đáy. Không hợp lệ ⇒ zone_low."""
+    """Đáy vùng DÙNG CHO BẬC 1 = min(zone_low, zone_low×center_adj/center, center_adj_low) khi tâm điều chỉnh hợp lệ — mặc định CHỈ SIẾT
+    (phương án A): tâm điều chỉnh cao hơn tâm base KHÔNG nới đáy, TRỪ KHI center_adj_tier_a_up=True (chỉ mục Bậc A đã xác minh)
+    — khi đó cho phép dịch hai chiều nhưng không vượt zone_high và center_adj_low. Không hợp lệ ⇒ zone_low."""
     lo = e.get("zone_low")
     if lo is None or not adj_center_ok(e):
         return lo
+    if e.get("center_adj_tier_a_up") is True and e["center_adj"] > e["center"]:
+        scaled = lo * e["center_adj"] / e["center"]
+        hi = e.get("zone_high")
+        if _num(hi):
+            scaled = min(scaled, hi)
+        adj_lo = e["center_adj_low"]
+        if adj_lo >= lo:
+            scaled = min(scaled, adj_lo)
+        return max(lo, scaled)
     return min(lo, lo * e["center_adj"] / e["center"], e["center_adj_low"])
 
 
@@ -551,7 +589,29 @@ def render_table(rows, expired, asof, src):
     return "\n".join(L) + "\n"
 
 
-def render_block(rows, expired, asof, src, table_path, cands=None, excl=None):
+def sector_concentration_warnings(rows, held=None, cands=None, cap_pct=SECTOR_CAP_PCT, pos_pct=POS_PCT):
+    """Cảnh báo tập trung ngành hẹp ICB4 (8–10% NAV): gộp mã đang giữ + ứng viên theo sector_of (bỏ '?')."""
+    held_t = {t.upper() for t in ((held or {}).get("held") or {})}
+    cand_t = {c["ticker"].upper() for c in (cands or [])}
+    groups = {}
+    for t in sorted(held_t | cand_t):
+        sec = sector_of(t)
+        if sec == "?":
+            continue
+        groups.setdefault(sec, []).append(t)
+    out = []
+    for sec, ts in sorted(groups.items()):
+        if len(ts) * pos_pct >= cap_pct - 1e-9:
+            h_n = sum(1 for t in ts if t in held_t)
+            c_n = sum(1 for t in ts if t in cand_t)
+            out.append(
+                f"⚠️ Tập trung ngành {sec}: {len(ts)} mã ({', '.join(ts)}; giữ {h_n}, ứng viên {c_n}) "
+                f"≈ {len(ts) * pos_pct * 100:.0f}% NAV ≥ trần {cap_pct * 100:.0f}% (chỉ cảnh báo)"
+            )
+    return out
+
+
+def render_block(rows, expired, asof, src, table_path, cands=None, excl=None, held=None):
     """Khối NGẮN cho báo cáo plan / Discord. KHÔNG bao giờ khẳng định 'không mã nào' khi có mã không kiểm được.
     cands/excl (build_candidates) ⇒ mục cảnh báo chỉ liệt kê ỨNG VIÊN + cờ cảnh báo, mã bị loại nêu riêng."""
     bv = BASIS_VN[DD_ALERT_BASIS]
@@ -612,6 +672,10 @@ def render_block(rows, expired, asof, src, table_path, cands=None, excl=None):
         L.append("  Ghi chú hệ giá (cổ tức tiền sau DD): " + " | ".join(cn))
     if expired:
         L.append("  Cần DD lại (BCTC mới hơn/quá hạn): " + ", ".join(x["ticker"] for x in expired) + ".")
+    sw = sector_concentration_warnings(rows, held=held, cands=cands)
+    if sw:
+        L.append("  Cảnh báo tập trung ngành (8–10% NAV / nhóm ICB4):")
+        L += [f"  • {w}" for w in sw]
     L.append(f"  Bảng đầy đủ: {table_path}")
     return "\n".join(L)
 
@@ -858,7 +922,7 @@ def run(args, now=None):
         for d in sorted(state["days"])[:-60]:          # giữ 60 phiên gần nhất
             del state["days"][d]
         _atomic_write(args.state, json.dumps(state, ensure_ascii=False, indent=1))
-    print(render_block(rows, expired, asof, src, tpath, cands, excl) if args.report_block
+    print(render_block(rows, expired, asof, src, tpath, cands, excl, held=held) if args.report_block
           else open(tpath, encoding="utf-8").read())
     return 0
 

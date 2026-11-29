@@ -1,0 +1,137 @@
+{
+ "status": "PASS",
+ "kind": "weekly",
+ "period_end": "2026-11-27",
+ "as_of": "2026-11-27",
+ "md": "/home/trido/thanhdt/WorkingClaude/mike/data/livermore/report_block_2026-11-27_weekly.md",
+ "sha256": "4e0be098fdb517d29666122f37915383217ef47780bb9f53b656a97bbd40d174",
+ "forecast": {
+  "mode": "NONE",
+  "entry_as_of": null,
+  "due": null,
+  "gap": 26,
+  "fields": null,
+  "result": null,
+  "why": "role narrowed 2026-11-14: dự báo hướng VNINDEX H20 đã TẮT (bật lại = đặt LIVERMORE_VNINDEX_FORECAST=1 VÀ khôi phục agent def cũ md5 c3c0d7a9, xem livermore-divergence-nogo-20261114.md)"
+ },
+ "attempts": 1,
+ "facts": [
+  [
+   "Đóng cửa 27/11/2026",
+   "1.653,90 điểm"
+  ],
+  [
+   "Đóng cửa 20/11/2026 (cuối kỳ trước)",
+   "1.688,79 điểm"
+  ],
+  [
+   "Thay đổi trong kỳ",
+   "−2,07%"
+  ],
+  [
+   "Chuỗi phiên tăng liên tiếp tính đến 27/11/2026",
+   "1 phiên"
+  ],
+  [
+   "MA20 ngày 27/11/2026",
+   "1.711,91 (cuối kỳ trước 1.730,89)"
+  ],
+  [
+   "Đóng cửa so với MA20",
+   "−3,39%"
+  ],
+  [
+   "MA50 ngày 27/11/2026",
+   "1.736,77 (cuối kỳ trước 1.748,05)"
+  ],
+  [
+   "Đóng cửa so với MA50",
+   "−4,77%"
+  ],
+  [
+   "MA200 ngày 27/11/2026",
+   "1.781,30 (cuối kỳ trước 1.784,16)"
+  ],
+  [
+   "Đóng cửa so với MA200",
+   "−7,15%"
+  ],
+  [
+   "RSI(14)",
+   "35,5 (cuối kỳ trước 37,1)"
+  ],
+  [
+   "MACD trừ đường tín hiệu",
+   "−7,73 (cuối kỳ trước −3,81)"
+  ],
+  [
+   "Dòng tiền CMF",
+   "+0,01 (cuối kỳ trước +0,01)"
+  ],
+  [
+   "Cao nhất trong kỳ (giá trong phiên)",
+   "1.706,16 ngày 25/11/2026"
+  ],
+  [
+   "Thấp nhất trong kỳ (giá trong phiên)",
+   "1.629,68 ngày 26/11/2026"
+  ],
+  [
+   "Đóng cửa thấp nhất trong kỳ",
+   "1.629,68 ngày 26/11/2026"
+  ],
+  [
+   "Đỉnh 60 phiên (~3 tháng)",
+   "1.874,48 ngày 07/09/2026"
+  ],
+  [
+   "Đáy 60 phiên (~3 tháng)",
+   "1.629,68 ngày 26/11/2026"
+  ],
+  [
+   "Đỉnh 250 phiên (~1 năm)",
+   "1.933,11 ngày 19/05/2026"
+  ],
+  [
+   "Đáy 250 phiên (~1 năm)",
+   "1.586,44 ngày 23/03/2026"
+  ],
+  [
+   "Khối lượng khớp trung bình phiên trong kỳ (4 phiên)",
+   "644 triệu cp"
+  ],
+  [
+   "Khối lượng khớp trung bình phiên kỳ trước (5 phiên)",
+   "665 triệu cp"
+  ],
+  [
+   "Chênh lệch khối lượng trung bình so với kỳ trước",
+   "−3,1%"
+  ],
+  [
+   "Phiên khối lượng lớn nhất trong kỳ",
+   "26/11/2026: 809 triệu cp, đóng cửa −3,42%"
+  ],
+  [
+   "Khối lượng trung bình 20 phiên",
+   "714 triệu cp"
+  ],
+  [
+   "Tỷ lệ cổ phiếu đóng cửa trên MA50 ngày 27/11/2026",
+   "15,0% (333 mã trong rổ)"
+  ],
+  [
+   "Tỷ lệ cổ phiếu đóng cửa trên MA50 ngày 20/11/2026",
+   "25,4% (338 mã trong rổ)"
+  ],
+  [
+   "Tỷ lệ trên MA50 cao nhất trong kỳ",
+   "25,2% ngày 23/11/2026"
+  ],
+  [
+   "Tỷ lệ trên MA50 thấp nhất trong kỳ",
+   "13,0% ngày 26/11/2026"
+  ]
+ ],
+ "created": "2026-11-28T09:00:28+07:00"
+}

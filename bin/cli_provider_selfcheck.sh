@@ -84,6 +84,7 @@ run() {
   # co bien => 15/21 FAIL, khong co bien => 21/21 PASS.
   ( cd "$MK" && env -u DISCORD_THREAD_ID DISPATCH_CGROUP_DETACH=0 \
       DISPATCH_CLAUDE_BIN="$SB/cli_stub.sh" DISPATCH_OPENCODE_BIN="$SB/cli_stub.sh" \
+      DISPATCH_AGY_BIN="$SB/cli_stub.sh" \
       DISPATCH_FROM=Mike \
       bash "$MK/bin/dispatch.sh" "$@" ) > "$SB/out" 2> "$SB/err"
   return $?
@@ -243,7 +244,7 @@ chk "prompt co khoi identity"       "$(echo "$_pin"|sed -n 1p)" "yes"
 chk "prompt co CLAUDE.md cua agent"  "$(echo "$_pin"|sed -n 2p)" "yes"
 chk "prompt co @import DA EXPAND"    "$(echo "$_pin"|sed -n 3p)" "yes"
 
-echo "== CA 13: provider antigravity (agy) — argv + prompt-inline"
+echo "== CA 13: provider antigravity (agy) — argv + stdin prompt-inline"
 python3 - "$MK/kb/cli_providers.json" "$SB/cli_stub.sh" <<'PY'
 import json, sys
 p, stub = sys.argv[1], sys.argv[2]
@@ -254,14 +255,14 @@ a["bin"] = stub
 json.dump(reg, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 PY
 run Taylor "viec test" --provider antigravity
-argv_is "argv agy (--add-dir, -p o cuoi)" --add-dir "$MK/agents/Taylor" -p "<PROMPT>"
+argv_is "argv agy (--add-dir x2, --disable-slash-commands, --model, --effort, prompt qua stdin)" \
+  --add-dir "$MK/agents/Taylor" --add-dir "$SB" --dangerously-skip-permissions --disable-slash-commands \
+  --output-format text --model gemini-4-hydrogen-medium --effort medium
 _agyp="$(python3 -c '
-import sys
-raw = open(sys.argv[1],"rb").read().split(b"\0")[:-1]
-args=[a.decode("utf-8","replace") for a in raw]
-hits=[a for a in args if "[DISPATCH" in a]
-print("yes" if hits and "BOI CANH THUONG TRUC" in hits[0] else "no")' "$SB/argv.bin" 2>/dev/null)"
-chk "agy cung duoc bom identity (prompt-inline)" "$_agyp" "yes"
+import sys, os
+sin = open(sys.argv[1],"rb").read().decode("utf-8","replace") if os.path.exists(sys.argv[1]) else ""
+print("yes" if "[DISPATCH" in sin and "BOI CANH THUONG TRUC" in sin else "no")' "$SB/stdin.bin" 2>/dev/null)"
+chk "agy nhan identity + task qua stdin (tranh tran 128KiB)" "$_agyp" "yes"
 
 echo
 if [ "$FAIL" -eq 0 ]; then

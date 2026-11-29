@@ -104,7 +104,7 @@ PROMPT_EOF
 $ITEMS"
   log "$OWNER: $N câu mở → dispatch"
   if [ "$DRY" -eq 1 ]; then printf '%s\n----\n' "$PROMPT"; continue; fi
-  if OUT="$("$ROOT/bin/dispatch.sh" "$OWNER" "$PROMPT" --bg --model opus --effort high --timeout 5400 --thread "$ARCH_THREAD" 2>&1)"; then
+  if OUT="$("$ROOT/bin/dispatch.sh" "$OWNER" "$PROMPT" --bg --model sonnet --effort medium --timeout 5400 --thread "$ARCH_THREAD" 2>&1)"; then
     JOB="$(printf '%s' "$OUT" | grep -oE 'job=[A-Za-z]+_[0-9]{8}_[0-9]{6}' | head -n1 | cut -d= -f2)"
     if [ -n "$JOB" ]; then
       printf '%s\n' "$JOB" >"$STAMP.tmp" && mv "$STAMP.tmp" "$STAMP"

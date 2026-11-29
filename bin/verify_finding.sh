@@ -136,7 +136,7 @@ if [ -n "$bg" ]; then
     dispatcher_pid="$$" prompt_summary="VERIFY: $finding_topic" >/dev/null
 fi
 
-_REV_DIR="$ROOT/agents/_reviewers"
+_REV_DIR="$("$ROOT/bin/isolated_reviewer_dir.sh" 2>/dev/null || echo "$ROOT/agents/_reviewers")"
 [ -d "$_REV_DIR" ] || _REV_DIR="$WORKDIR"
 _vf_sid="$(cat /proc/sys/kernel/random/uuid 2>/dev/null || python3 -c 'import uuid; print(uuid.uuid4())' 2>/dev/null || true)"
 if ! [[ "$_vf_sid" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
@@ -149,10 +149,14 @@ run_and_record() {
   local -a _cmd=(
     "$CLAUDE" -p "$prompt"
     --model opus
+    --effort "${VERIFY_FINDING_EFFORT:-high}"
     --permission-mode auto
     --allowedTools "Bash Read Grep Glob"
     --add-dir "$WORKDIR"
     --max-turns 50
+    --strict-mcp-config
+    --mcp-config '{"mcpServers":{}}'
+    --disable-slash-commands
   )
   [ -n "$_vf_sid" ] && _cmd+=( --session-id "$_vf_sid" )
   MIKE_SKIP=1 "${_cmd[@]}" > "$log" 2>"$log.err"

@@ -9,22 +9,20 @@ Luật đầy đủ + lịch sử: `kb/mike_model_routing.md` (đọc khi cần 
 Skill này là checklist 1 phút TRƯỚC mỗi dispatch. `dispatch.sh` cũng tự in nhắc stderr
 (`bin/dispatch_loop_hint.py`) khi thấy vòng ≥3 — thấy nhắc đó thì đọc lại mục 3.
 
-## 1. Provider: mặc định `claude`. Mafee/DollarBill/Mike chỉ claude.
-opencode chỉ còn cho `bin/second_opinion.sh` hoặc khi user chỉ định (từ 2026-10-11 không còn là đích của việc tra cứu). Chính sách codex 2026-08-16 không đổi (xem `kb/mike_model_routing.md`).
+## 1. Provider: mặc định `claude`. Mafee/DollarBill/Mike CHỈ `claude`.
+- **`--provider antigravity`** (Gemini 4, bật 2026-11-27; mặc định `gemini-4-hydrogen-medium`): ưu tiên offload cho đọc BCTC/tài liệu DD lớn, research read-only, phản biện chéo họ model (`second_opinion.sh --provider antigravity`), scan đọc nhiều file. Chặn cứng `DollarBill`/`Mafee`/`Mike`. Hết quota tự fallback `claude`.
+- `opencode`: `second_opinion.sh` hoặc khi user chỉ định. Chính sách `codex` 2026-08-16 giữ nguyên (xem `kb/mike_model_routing.md`).
 
-## 1b. Bốn tầng đời 5.5 (user duyệt 2026-10-11) — chỉnh effort trước, đổi model sau
+## 1b. Bốn tầng đời 5.5 (CHỐT CHÍNH THỨC 2026-11-27 — `opus` mặc định `medium`)
 | Tầng | Cờ | Việc |
 |---|---|---|
-| **0 Haiku** | native `Agent(...)` (fleet-scout đã ghim haiku); `dispatch.sh --model haiku` chỉ khi việc thật ngắn | CHỈ ĐỌC + ngắn (dưới ~30 lượt) + đầu ra kiểm được: trạng thái job/session, phân loại log/bus, smoke test, tra KB. KHÔNG: ghi code/KB, query BQ, phản biện, việc mà bỏ sót im lặng sẽ lọt. Qua `dispatch.sh` ngữ cảnh ≥ ~85K token/lượt nên Haiku chỉ rẻ hơn Sonnet ~4 lần, không phải 20 |
-| **1 Sonnet** | omit (= sonnet 5.5, medium) | Việc thường ngày: báo cáo ngày/tuần/tháng, plan T+1, data-ops, query BQ, sửa đã biết đúng chỗ, áp `required_change`. Không hạ `low` |
-| **2 Opus medium** | `--model opus` (trần lượt tự = 80) | Việc khó: R&D/backtest theo khuôn có sẵn, due diligence, tổng hợp nhiều nguồn, lỗi chưa rõ nguyên nhân |
-| **2+ Opus high** | `--model opus --effort high` | Phản biện, chạm tiền/cổng an toàn, thiết kế backtest MỚI, lượt review toàn nhánh |
-Không chắc → tầng 1.
-**Siết 2026-10-18 (user duyệt, đo 86% chi phí tuần = Opus):** Opus CHỈ khi ≥1 dấu hiệu — phản biện/review toàn nhánh · chạm tiền/cổng an toàn · thiết kế MỚI chưa có đặc tả · lỗi chưa rõ nguyên nhân. Dựng tính năng THEO ĐẶC TẢ đã duyệt, vòng 2 áp `required_change`, sửa lỗi đã định vị, cron autofix/sweep, checkpoint paper, kiểm toán chỉ-đọc ⇒ **Sonnet/medium (omit)**. Opus/high CHỈ cho phản biện, chạm tiền/cổng an toàn, review toàn nhánh; Opus còn lại = medium. Thử tới 2026-10-25; luật + ngưỡng quay lại: `kb/mike_model_routing.md` mục "SIẾT LUẬT OPUS".
-Từ 2026-10-11 11:50 ICT (user chốt) cả 8 agent ghi alias `sonnet` trong settings ⇒ omit ≡ `--model sonnet`, kể cả DollarBill / Mafee.
-Native agent đã ghim model trong frontmatter (fleet-scout=haiku; bq-analyst/corp-scanner/data-ops/memo-optimizer=sonnet; còn lại=opus) — chỉ truyền `model` ở `Agent(...)` khi cần KHÁC tầng đã ghim.
-🧪 "Opus mặc định medium" đang THỬ tới 2026-10-25 (số nền + ngưỡng quay về `high`: đầu file `kb/mike_model_routing.md`).
-`ops_autofix.sh` và mọi cron ghim Opus: KHÔNG đổi.
+| **0 Haiku** | `bin/run_subagent.sh --model haiku` hoặc `Agent(subagent_type="fleet-scout")` | CHỈ ĐỌC + ngắn (<30 lượt) + kiểm được: trạng thái job/session, phân loại log/bus, smoke test, tra KB. KHÔNG: ghi code/KB, query BQ, phản biện |
+| **1 Sonnet** | omit (= sonnet 5.5, `medium`) | Báo cáo ngày/tuần/tháng, plan T+1, data-ops, query BQ, sửa đã biết đúng chỗ, vòng 2 áp `required_change`, **DD Phase 1 / đóng gói** (thu BCTC, rebuild REV theo khuôn, đóng gói investor report/HTML/PDF), cron `wags_autofix` (phần điều phối) / `selfcheck_red_owner_sweep` / `paper_checkpoint_escalation` |
+| **2 Opus medium** | `--model opus` (mặc định `medium`, trần 80) | Việc khó: DD Phase 2 (giả định mô hình mới chưa có template), lỗi chưa rõ nguyên nhân, thiết kế MỚI, `ops_autofix.sh`, `kb_nightly` ctxbloat |
+| **2+ Opus high** | `--model opus --effort high` | Phản biện độc lập (`verify_finding.sh`, `dd_skeptic_run.py`, `dd_blind_valuer_run.py`, `arch-reviewer`), chạm tiền/cổng an toàn, review toàn nhánh (Chế độ B) |
+Không chắc → tầng 1. **CẤM dùng `fable` cho subagent review/audit thường.**
+**Cô lập subagent (bắt buộc):** `arch-reviewer`, `quant-skeptic`, `fundamental-skeptic`, search/audit KHÔNG gọi `Agent()` thô từ phiên Mike chính (sẽ kế thừa 54–83K context/MCP/skills) — phải gọi qua `bin/verify_finding.sh`, `bin/dd_skeptic_run.py`, `bin/dd_blind_valuer_run.py`, `bin/run_subagent.sh` (external isolated CWD + `--strict-mcp-config --disable-slash-commands`).
+Native agent frontmatter: `fleet-scout`=haiku; `bq-analyst`/`corp-scanner`/`data-ops`/`memo-optimizer`/`livermore`/`risk-auditor`/`legal-vn`=sonnet; `quant-skeptic`/`fundamental-skeptic`/`macro-strategist`/`arch-reviewer`/`code-reviewer`=opus. `ops_autofix.sh` GIỮ Opus/medium.
 
 ## 2. Phân loại ĐỘ KHÓ (user chỉ đạo 2026-10-02)
 | Chế độ | Dấu hiệu | Dispatch |

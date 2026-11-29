@@ -58,9 +58,28 @@ with tempfile.TemporaryDirectory() as td:
     r = run(["--dir", d, "--report", rep, "--dry-run"], os.path.join(td, "khong_ton_tai"))
     chk("--dry-run không gọi claude (bin không tồn tại vẫn rc=0), không ghi", r.returncode == 0 and "BRIEF" in r.stdout and sorted(os.listdir(os.path.join(d, "skeptic"))) == before)
     r = run(["--dir", d, "--report", rep, "--dry-run"], os.path.join(td, "khong_ton_tai"))
-    chk("mặc định --mode = DD_GENERAL (dòng đầu brief)", r.returncode == 0 and r.stdout.split("=== BRIEF ===\n", 1)[1].startswith("MODE: DD_GENERAL\n"))
+    chk("mặc định --mode = DD_GENERAL (dòng đầu brief) và KHÔNG chèn calculated_fear_state_backstop.md",
+        r.returncode == 0 and r.stdout.split("=== BRIEF ===\n", 1)[1].startswith("MODE: DD_GENERAL\n")
+        and "calculated_fear_state_backstop.md" not in r.stdout)
     r = run(["--dir", d, "--report", rep, "--dry-run", "--mode", "FEAR_BUY"], os.path.join(td, "khong_ton_tai"))
-    chk("--mode FEAR_BUY tường minh ⇒ MODE: FEAR_BUY", r.returncode == 0 and r.stdout.split("=== BRIEF ===\n", 1)[1].startswith("MODE: FEAR_BUY\n"))
+    chk("--mode FEAR_BUY tường minh ⇒ MODE: FEAR_BUY + có calculated_fear_state_backstop.md",
+        r.returncode == 0 and r.stdout.split("=== BRIEF ===\n", 1)[1].startswith("MODE: FEAR_BUY\n")
+        and "calculated_fear_state_backstop.md" in r.stdout)
+    # 2-axis VERDICT_JSON persistence & validation
+    two_axis = stub(td, "two_axis.sh", 'cat <<\'X\'\n<<<VERDICT_JSON>>>\n{"verdict":"CONFIRMED","confidence":"high","model_integrity":"CONFIRMED","disclosure_gap_tier":"HIGH","disclosure_gap_items":["chua cong bo tien do XDCB"],"summary":"mo hinh hop le"}\n<<<END_VERDICT>>>\nX\n')
+    r = run(["--dir", d, "--report", rep, "--round", "8"], two_axis)
+    r8 = json.load(open(os.path.join(d, "skeptic", "r8.json"))) if os.path.isfile(os.path.join(d, "skeptic", "r8.json")) else {}
+    chk("2-trục model_integrity + disclosure_gap_tier lưu đúng vào r8.json",
+        r.returncode == 0 and r8.get("mode") == "DD_GENERAL" and r8.get("model_integrity") == "CONFIRMED"
+        and r8.get("disclosure_gap_tier") == "HIGH" and r8.get("disclosure_gap_items") == ["chua cong bo tien do XDCB"])
+    chk("verdict legacy không có 2 trục vẫn giữ mode=DD_GENERAL và không bịa 2 trường mới",
+        rec.get("mode") == "DD_GENERAL" and "model_integrity" not in rec and "disclosure_gap_tier" not in rec)
+    os.remove(os.path.join(d, "skeptic", "r8.json")); os.remove(os.path.join(d, "skeptic", "r8_raw.md"))
+    for nm, body in (("bad_mi", 'echo \'<<<VERDICT_JSON>>>{"verdict":"CONFIRMED","model_integrity":"MAYBE"}<<<END_VERDICT>>>\'\n'),
+                     ("bad_dg", 'echo \'<<<VERDICT_JSON>>>{"verdict":"CONFIRMED","disclosure_gap_tier":"EXTREME"}<<<END_VERDICT>>>\'\n'),
+                     ("bad_dgi", 'echo \'<<<VERDICT_JSON>>>{"verdict":"CONFIRMED","disclosure_gap_items":"not_a_list"}<<<END_VERDICT>>>\'\n')):
+        r = run(["--dir", d, "--report", rep], stub(td, nm + ".sh", body))
+        chk("%s ⇒ rc=4, không ghi file" % nm, r.returncode == 4 and sorted(os.listdir(os.path.join(d, "skeptic"))) == before)
     # brief chứa giá ⇒ lint chặn
     sys.path.insert(0, HERE)
     import importlib; m = importlib.import_module("dd_skeptic_run")

@@ -1,0 +1,8 @@
+8c483d8be6b36f1d68a7c2c3ce55d47f  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dcf_vn_v4_dsrim_20261126/out/vp_v4.parquet
+68a897979c1cc70f6a7bf2fd7f3d84e5  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dcf_vn_v4_dsrim_20261126/out/triad_summary.json
+57554c9b1390eba1caafa973ed219ad0  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dcf_vn_v4_dsrim_20261126/out/bt_v4_summary.csv
+75d7b09afab49991a4384730fcc26475  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dcf_vn_v4_dsrim_20261126/out/metrics_v4.csv
+e5d5a971e9c25a70ad23af05f58ec2ea  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dcf_vn_v4_dsrim_20261126/out/models_v4_fit.json
+b46801985e57c6570f18c4df378f79b7  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dcf_vn_v4_dsrim_20261126/out/r4f_scoring_table.json
+b7a8422363f2f68ceaedf02ef7b8e5cd  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dcf_vn_v4_dsrim_20261126/out/catalyst_overlay.json
+bd52612763720fc3c9318d76920e143d  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dcf_vn_v4_dsrim_20261126/out/sensitivity_v4.json

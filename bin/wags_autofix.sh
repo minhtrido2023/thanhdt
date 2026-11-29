@@ -75,7 +75,7 @@ PY
 
   local sys_prompt log verdict_json rev_dir
   sys_prompt="$(awk 'NR==1&&/^---$/{f=1;next} f&&/^---$/{f=0;next} !f' "$AGENT_DEF")"
-  rev_dir="$ROOT/agents/_reviewers"
+  rev_dir="$("$ROOT/bin/isolated_reviewer_dir.sh" 2>/dev/null || echo "$ROOT/agents/_reviewers")"
   [ -d "$rev_dir" ] || rev_dir="$WC_ROOT"
   mkdir -p "$ROOT/logs"
   log="$ROOT/logs/arch_review_$(date -u +%Y%m%d_%H%M%S).log"
@@ -87,7 +87,9 @@ $finding
 Codebase: $WC_ROOT (fleet tooling ở $ROOT). Mở artifact thật finding trích dẫn (file/commit/
 log/bus event), chạy đủ 7 hướng tấn công, rồi in ĐÚNG khối VERDICT_JSON." \
       --permission-mode auto --allowedTools "Bash Read Grep Glob" \
-      --add-dir "$WC_ROOT" --model opus --max-turns 40 > "$log" 2>"$log.err" ) || true
+      --add-dir "$WC_ROOT" --model opus --effort "${ARCH_REVIEW_EFFORT:-high}" \
+      --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disable-slash-commands \
+      --max-turns 40 > "$log" 2>"$log.err" ) || true
 
   # Parser tách ra file riêng (2026-08-12) để CÓ selfcheck: bin/wags_verdict_parse_selfcheck.py.
   # Nó vá được khối JSON thiếu dấu đóng ở cuối — sự cố thật 08-11: arch-reviewer kết luận
@@ -215,7 +217,7 @@ $KNOWN_ISSUE
 ${COMMIT_HINT:+
 $COMMIT_HINT
 }
-Quy trình: (1) chẩn đoán từ artifact thật (jobs.sh list cột HB_AGE, trace.sh, bus, log) — đọc kb/ops_runbook.md + working memory của bạn trước (nếu có mục \"khớp từ khoá\" ở trên, tự xác nhận có thực sự cùng root cause không trước khi áp lại cách sửa cũ); (2) SỬA trong ranh giới: được sửa tooling điều phối (dispatch.sh/jobs.sh/mike_json.py/ops_autofix/wags_autofix/checker) sau khi test, TUYỆT ĐỐI không đụng trading (plan/executor/cron thực thi/trading_rules); (3) verify artifact sau sửa (chạy lại lệnh lỗi, xác nhận hết); (3b) COMMIT AN TOÀN: chạy git status TRƯỚC git add — CHỈ git add đúng các file bạn thực sự sửa (liệt kê tường minh), TUYỆT ĐỐI không git add -A / git add . ; và \`git add <files>\` CHƯA ĐỦ: index là TÀI SẢN DÙNG CHUNG của repo, phiên khác stage trước thì \`git commit\` cuốn cả phần của họ (sự cố thật 2026-09-29: commit a9c4a421 cuốn 2 file WIP của Taylor) ⇒ LUÔN commit bằng \`git commit -o <file1> <file2> -m ...\` (hoặc \`git commit <files>\`) để giới hạn phạm vi ở đúng file bạn liệt kê; có thể có phiên Wags/Mike KHÁC đang sửa file khác CÙNG LÚC, add rộng sẽ cuốn thay đổi CHƯA XONG của người khác vào commit của bạn (sự cố thật 2026-08-02: 2 job Wags cùng sửa ops_health_check.sh); nếu git status cho thấy file đã modify mà KHÔNG phải do bạn sửa, đừng add file đó, ghi rõ trong finding; (4) ghi bus finding topic bắt đầu bằng '"'"'wags-fix: $LABEL'"'"' kèm root_cause/fix/verify/commit + field \"files_changed\": [danh sách ĐẦY ĐỦ đường dẫn tương đối bạn đã sửa, vd [\"bin/dispatch.sh\",\"MIKE.md\"]] — field này quyết định fix có cần arch-reviewer audit đầy đủ hay không, KHÔNG được bỏ trống hay báo thiếu file." --timeout 1500 --retries 0 --model opus 2>&1)" && dispatch_rc=0 || dispatch_rc=$?
+Quy trình: (1) chẩn đoán từ artifact thật (jobs.sh list cột HB_AGE, trace.sh, bus, log) — đọc kb/ops_runbook.md + working memory của bạn trước (nếu có mục \"khớp từ khoá\" ở trên, tự xác nhận có thực sự cùng root cause không trước khi áp lại cách sửa cũ); (2) SỬA trong ranh giới: được sửa tooling điều phối (dispatch.sh/jobs.sh/mike_json.py/ops_autofix/wags_autofix/checker) sau khi test, TUYỆT ĐỐI không đụng trading (plan/executor/cron thực thi/trading_rules); (3) verify artifact sau sửa (chạy lại lệnh lỗi, xác nhận hết); (3b) COMMIT AN TOÀN: chạy git status TRƯỚC git add — CHỈ git add đúng các file bạn thực sự sửa (liệt kê tường minh), TUYỆT ĐỐI không git add -A / git add . ; và \`git add <files>\` CHƯA ĐỦ: index là TÀI SẢN DÙNG CHUNG của repo, phiên khác stage trước thì \`git commit\` cuốn cả phần của họ (sự cố thật 2026-09-29: commit a9c4a421 cuốn 2 file WIP của Taylor) ⇒ LUÔN commit bằng \`git commit -o <file1> <file2> -m ...\` (hoặc \`git commit <files>\`) để giới hạn phạm vi ở đúng file bạn liệt kê; có thể có phiên Wags/Mike KHÁC đang sửa file khác CÙNG LÚC, add rộng sẽ cuốn thay đổi CHƯA XONG của người khác vào commit của bạn (sự cố thật 2026-08-02: 2 job Wags cùng sửa ops_health_check.sh); tôi thấy file đã modify mà KHÔNG phải do bạn sửa, đừng add file đó, ghi rõ trong finding; (4) ghi bus finding topic bắt đầu bằng '"'"'wags-fix: $LABEL'"'"' kèm root_cause/fix/verify/commit + field \"files_changed\": [danh sách ĐẦY ĐỦ đường dẫn tương đối bạn đã sửa, vd [\"bin/dispatch.sh\",\"MIKE.md\"]] — field này quyết định fix có cần arch-reviewer audit đầy đủ hay không, KHÔNG được bỏ trống hay báo thiếu file." --timeout 1500 --retries 0 --model sonnet 2>&1)" && dispatch_rc=0 || dispatch_rc=$?
   echo "$out" >> "'"$PIPELOG"'"
   echo "[wags-autofix] dispatch Wags exit=$dispatch_rc" >> "'"$PIPELOG"'"
 

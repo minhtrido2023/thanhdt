@@ -328,6 +328,18 @@ if [ "$MODEL" = "opus" ] || [ "$MODEL" = "fable" ]; then
   fi
 fi
 
+# Soft nudge (2026-11-27, routing audit): Opus cho viec DD phase-1 / vong 2 / dong goi bao cao
+# / ap required_change thuong bi dung qua muc. Khong chan (fail-open), chi nhac sonnet medium.
+if [ "$PROVIDER" = "claude" ] && [ "$MODEL" = "opus" ]; then
+  _phead="$(printf '%s' "$prompt" | head -c 500 || true)"
+  if printf '%s' "$_phead" | grep -qiE 'vòng 2|vong 2|required_change|đóng gói báo cáo|dong goi bao cao|investor report|rà lại dd|ra lai dd|cập nhật rev|cap nhat rev|apply verdict|test-only' \
+     && ! printf '%s' "$_phead" | grep -qiE 'thiết kế mới|thiet ke moi|giả thuyết mới|gia thuyet moi|chưa rõ nguyên nhân|chua ro nguyen nhan|tiền thật|tien that|cổng an toàn|cong an toan|skeptic|blind'; then
+    echo "NOTE: --model opus cho '$id' nhung prompt co dau hieu viec phase-1 / vong 2 / dong goi —" >&2
+    echo "  Sonnet --effort medium la mac dinh theo kb/mike_model_routing.md (chi giu Opus neu co" >&2
+    echo "  thiet ke moi, cham tien/cong an toan, phan bien, hoac loi chua ro nguyen nhan)." >&2
+  fi
+fi
+
 # --- Effort policy (2026-07-14, user) ------------------------------------------
 # Reasoning-effort per dispatch. Mặc định 'medium' (task thường lệ). Task phức tạp:
 # truyền --effort high. Chính sách CỨNG của user: model 'fable' chỉ được tối đa 'high'
@@ -1193,17 +1205,14 @@ _build_argv() {
       CLI_ARGV+=( - )
       ;;
     antigravity)
-      # `agy -p` = headless print mode (giong `claude -p`). Contract lay tu src/adapter.rs
-      # :611-634 cua agy-acp.zip — nguon co tham quyen, khong doan.
-      # KHONG di qua agy-acp (ACP adapter): xem notes trong kb/cli_providers.json.
-      # agy KHONG co duong stdin nao duoc xac nhan tu nguon co tham quyen => van noi profile
-      # vao `-p` nhu truoc. Chua kiem chung duoc (agy CHUA CAI, enabled=false): neu profile cua
-      # agent >128KiB thi execvp se fail LON TIENG y het codex truoc khi sua — khong am tham
-      # mat identity. Khi nao cai agy that: do lai va chuyen sang stdin neu no ho tro.
-      local _agy_p; _agy_p="$(_emit_full_prompt "$_p")" || return 1
-      CLI_ARGV=( "$CLI_BIN" --add-dir "$AGENT_DIR" )
+      # agy v1.5.18 (verified 2026-11-27): reads prompt cleanly from stdin when -p is omitted,
+      # avoiding Linux MAX_ARG_STRLEN (128KiB) on Taylor's ~149KB prompt-inline profile.
+      # Do NOT pass --mode auto (emits "not available for this account" warning).
+      CLI_STDIN_FILE="$(mktemp "${TMPDIR:-/tmp}/mike-agy-prompt.XXXXXX")" || return 1
+      _emit_full_prompt "$_p" > "$CLI_STDIN_FILE" || return 1
+      CLI_ARGV=( "$CLI_BIN" --add-dir "$AGENT_DIR" --add-dir "$WC_ROOT" --dangerously-skip-permissions --disable-slash-commands --output-format text )
       if [ -n "$MODEL" ]; then CLI_ARGV+=( --model "$MODEL" ); fi
-      CLI_ARGV+=( -p "$_agy_p" )
+      if [ -n "$EFFORT" ]; then CLI_ARGV+=( --effort "$EFFORT" ); fi
       ;;
     *)
       echo "dispatch: provider '$PROVIDER' chua co bo dung argv trong _build_argv()." >&2

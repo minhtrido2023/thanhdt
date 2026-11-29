@@ -1,0 +1,9 @@
+**Kỹ thuật (VN-Index, dữ liệu đóng cửa 27/11/2026) — nhận định độc lập của Livermore:**
+- *Xu hướng:* Chỉ số đóng cửa 27/11/2026 tại 1.653,90 điểm, thay đổi trong kỳ −2,07%, nằm dưới cả MA20 (1.711,91), MA50 (1.736,77) và MA200 (1.781,30), cả ba đường đều thấp hơn cuối kỳ trước. Cấu trúc này nghiêng về pha giảm; chuỗi phiên tăng liên tiếp mới là 1 phiên, chưa đủ để cho thấy cấu trúc đã thay đổi.
+- *Hỗ trợ/kháng cự:* Mốc gần nhất bên dưới là 1.629,68 ngày 26/11/2026, đồng thời là đáy 60 phiên; xa hơn là đáy 250 phiên 1.586,44 ngày 23/03/2026. Phía trên, 1.706,16 ngày 25/11/2026 cùng MA20 và MA50 là các vùng cản, nơi lượng mua ở giá cao hơn có thể đang bị kẹt và tạo áp lực cung khi giá hồi lên.
+- *Động lượng:* RSI(14) ở 35,5 so với 37,1 cuối kỳ trước, còn MACD trừ đường tín hiệu ở −7,73 so với −3,81, cho thấy đà giảm chưa dịu lại. Dòng tiền CMF giữ ở +0,01, chưa nghiêng rõ về bên mua hay bên bán.
+- *Thanh khoản:* Khối lượng khớp trung bình phiên trong kỳ đạt 644 triệu cp, chênh lệch −3,1% so với kỳ trước và thấp hơn mức trung bình 20 phiên là 714 triệu cp. Phiên lớn nhất là 26/11/2026 với 809 triệu cp, đóng cửa −3,42%, cho thấy áp lực bán tập trung khi giá xuống đáy 60 phiên; riêng phiên này chưa đủ để kết luận lực cung đã cạn.
+- *Độ rộng:* Tỷ lệ cổ phiếu đóng cửa trên MA50 giảm từ 25,4% ngày 20/11/2026 xuống 15,0% ngày 27/11/2026, sau khi chạm mức thấp nhất trong kỳ 13,0% ngày 26/11/2026. Sự suy yếu diễn ra trên diện rộng, phần lớn cổ phiếu trong rổ vẫn nằm dưới đường trung bình này.
+- *Dự báo đang mở:* không có dự báo được lập cho kỳ này.
+
+*Nguồn số liệu: HOSE, tính toán nội bộ; mọi con số do hệ thống tính và được kiểm tra tự động trước khi đưa vào nhận định. Khối này chỉ mô tả cấu trúc giá và khối lượng đã xảy ra, không dự báo hướng thị trường. Đây là nhận định tham khảo, không phải khuyến nghị đầu tư.*

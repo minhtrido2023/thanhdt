@@ -347,6 +347,9 @@ def _iter_agent_project_dirs():
         return
     agents = set(AGENT_CATEGORY) | {"Mike", "_reviewers"}
     for name in sorted(os.listdir(proj_root)):
+        if name.endswith("-mike-isolated-rev"):
+            yield "_reviewers", os.path.join(proj_root, name)
+            continue
         if not (
             name.startswith("-home-trido-thanhdt-WorkingClaude-mike-agents-")
             or name.startswith("-home-trido-mike-lite-")
@@ -356,6 +359,9 @@ def _iter_agent_project_dirs():
             suffix = name.rsplit("-agents-", 1)[-1]
         else:
             suffix = name.rsplit("-", 1)[-1]
+        # Claude replaces `_` with `-` in encoded project path: `agents/_reviewers` -> `-reviewers`
+        if suffix == "-reviewers":
+            suffix = "_reviewers"
         if suffix not in agents:
             continue
         yield suffix, os.path.join(proj_root, name)
@@ -378,10 +384,62 @@ _WAKEUP_POLL_RE = re.compile(r"claim-reply|ScheduleWakeup|jobs\.sh\s+status")
 
 def _short_model_name(model_id):
     m = (model_id or "").lower()
-    for tier in ("opus", "sonnet", "haiku"):
+    for tier in ("opus", "sonnet", "haiku", "fable"):
         if tier in m:
             return tier
     return (model_id or "?").split("-")[0] or "?"
+
+
+# Per-MTok USD (input, output, cache_read, cache_write_5m, cache_write_1h) verified from CLI cost-state
+_RATES_MTOK = {
+    "sonnet-5-5": (2.0, 10.0, 0.10, 2.50, 4.00),
+    "opus-5-5": (4.0, 20.0, 0.20, 5.00, 8.00),
+    "haiku-5-5-short": (0.10, 0.50, 0.005, 0.125, 0.20),
+    "haiku-5-5-long": (0.50, 2.50, 0.025, 0.625, 1.00),
+    "fable-5-2": (8.0, 40.0, 0.20, 10.00, 16.00),
+    "fable-5-1": (10.0, 50.0, 0.25, 12.50, 20.00),
+    "opus-legacy": (15.0, 75.0, 1.50, 18.75, 30.0),
+    "opus-std": (5.0, 25.0, 0.50, 6.25, 10.0),
+    "sonnet-std": (3.0, 15.0, 0.30, 3.75, 6.0),
+    "haiku-std": (1.0, 5.0, 0.10, 1.25, 2.0),
+}
+
+
+def _estimate_msg_cost_usd(model_id, usage):
+    """Estimate message USD from transcript usage dict using verified CLI rates."""
+    m = (model_id or "").lower()
+    inp = int(usage.get("input_tokens") or 0)
+    out = int(usage.get("output_tokens") or 0)
+    cr = int(usage.get("cache_read_input_tokens") or 0)
+    cw = int(usage.get("cache_creation_input_tokens") or 0)
+    cc = usage.get("cache_creation")
+    if isinstance(cc, dict) and ("ephemeral_5m_input_tokens" in cc or "ephemeral_1h_input_tokens" in cc):
+        cw_5m = int(cc.get("ephemeral_5m_input_tokens") or 0)
+        cw_1h = int(cc.get("ephemeral_1h_input_tokens") or 0)
+    else:
+        cw_5m, cw_1h = cw, 0
+
+    if "sonnet-5-5" in m:
+        rates = _RATES_MTOK["sonnet-5-5"]
+    elif "opus-5-5" in m:
+        rates = _RATES_MTOK["opus-5-5"]
+    elif "haiku-5-5" in m:
+        rates = _RATES_MTOK["haiku-5-5-long"] if (inp + cr + cw) > 100_000 else _RATES_MTOK["haiku-5-5-short"]
+    elif "fable-5-2" in m:
+        rates = _RATES_MTOK["fable-5-2"]
+    elif "fable" in m:
+        rates = _RATES_MTOK["fable-5-1"]
+    elif "opus-4-0" in m or "opus-4-1" in m:
+        rates = _RATES_MTOK["opus-legacy"]
+    elif "opus" in m:
+        rates = _RATES_MTOK["opus-std"]
+    elif "haiku" in m:
+        rates = _RATES_MTOK["haiku-std"]
+    else:
+        rates = _RATES_MTOK["sonnet-std"]
+
+    r_in, r_out, r_cr, r_5m, r_1h = rates
+    return (inp * r_in + out * r_out + cr * r_cr + cw_5m * r_5m + cw_1h * r_1h) / 1e6
 
 
 def _extract_user_text(msg):
@@ -399,12 +457,13 @@ def _extract_user_text(msg):
 
 
 def _scan_transcript_attribution(since_ts):
-    """Attribute full Claude transcript tokens across Mike human/wakeup, subagents, and headless."""
+    """Attribute full Claude transcript tokens and estimated USD across 5 buckets."""
     buckets = {
-        "mike_interactive_human": {"tokens": 0, "messages": 0},
-        "mike_interactive_wakeup_poll": {"tokens": 0, "messages": 0},
-        "native_subagents": {"tokens": 0, "messages": 0},
-        "headless_and_other_main": {"tokens": 0, "messages": 0},
+        "mike_interactive_human": {"tokens": 0, "messages": 0, "cost_usd": 0.0},
+        "mike_interactive_wakeup_poll": {"tokens": 0, "messages": 0, "cost_usd": 0.0},
+        "native_subagents": {"tokens": 0, "messages": 0, "cost_usd": 0.0},
+        "isolated_reviewers": {"tokens": 0, "messages": 0, "cost_usd": 0.0},
+        "headless_and_other_main": {"tokens": 0, "messages": 0, "cost_usd": 0.0},
     }
     subagents = {}
     seen = set()
@@ -455,25 +514,32 @@ def _scan_transcript_attribution(since_ts):
                             + int(usage.get("cache_creation_input_tokens") or 0)
                             + int(usage.get("output_tokens") or 0)
                         )
+                        cost = _estimate_msg_cost_usd(msg.get("model"), usage)
                         if is_sub:
                             bkey = "native_subagents"
                             skey = f"{suffix}/{_short_model_name(msg.get('model'))}"
-                            sb = subagents.setdefault(skey, {"tokens": 0, "messages": 0})
+                            sb = subagents.setdefault(skey, {"tokens": 0, "messages": 0, "cost_usd": 0.0})
                             sb["tokens"] += tok
                             sb["messages"] += 1
+                            sb["cost_usd"] += cost
+                        elif suffix == "_reviewers":
+                            bkey = "isolated_reviewers"
                         elif suffix == "Mike":
                             bkey = "mike_interactive_wakeup_poll" if turn_kind == "wakeup_poll" else "mike_interactive_human"
                         else:
                             bkey = "headless_and_other_main"
                         buckets[bkey]["tokens"] += tok
                         buckets[bkey]["messages"] += 1
+                        buckets[bkey]["cost_usd"] += cost
             except Exception:
                 continue
 
     total_tokens = sum(v["tokens"] for v in buckets.values())
-    sub_ranked = sorted(subagents.items(), key=lambda kv: -kv[1]["tokens"])
+    total_cost = sum(v["cost_usd"] for v in buckets.values())
+    sub_ranked = sorted(subagents.items(), key=lambda kv: (-kv[1]["cost_usd"], -kv[1]["tokens"]))
     return {
         "total_tokens": total_tokens,
+        "total_cost_usd": total_cost,
         "buckets": buckets,
         "subagents": sub_ranked,
     }
@@ -714,22 +780,29 @@ def main():
         print("  no transcript usage found in window")
     print()
     attr = _scan_transcript_attribution(since_ts)
-    print("Transcript token attribution (full ~/.claude/projects window, incl. interactive & subagents):")
+    print("Transcript token & USD attribution (full ~/.claude/projects window, incl. interactive, isolated reviewers & subagents):")
     if attr["total_tokens"]:
         tot_a = attr["total_tokens"]
+        tot_c = attr.get("total_cost_usd") or 0.0
         labels = [
             ("headless_and_other_main", "headless/agent main"),
             ("mike_interactive_human", "Mike interactive human"),
             ("mike_interactive_wakeup_poll", "Mike wakeup_poll"),
+            ("isolated_reviewers", "isolated reviewers"),
             ("native_subagents", "native subagents"),
         ]
-        print(f"  total={tot_a / 1e6:,.1f}M tokens across 4 buckets:")
+        print(f"  total={tot_a / 1e6:,.1f}M tokens (${tot_c:,.2f} est.) across 5 buckets:")
         for key, lbl in labels:
             b = attr["buckets"][key]
             pct = 100.0 * b["tokens"] / tot_a
-            print(f"    {lbl:25s} {b['tokens'] / 1e6:8.1f}M ({pct:4.1f}%)  [{b['messages']} msgs]")
+            cost_b = b.get("cost_usd", 0.0)
+            cpct = (100.0 * cost_b / tot_c) if tot_c else 0.0
+            print(f"    {lbl:25s} ${cost_b:7.2f} ({cpct:4.1f}%)  {b['tokens'] / 1e6:8.1f}M ({pct:4.1f}%)  [{b['messages']} msgs]")
         if attr["subagents"]:
-            top_sub = ", ".join(f"{k}:{v['tokens'] / 1e6:.1f}M({v['messages']}m)" for k, v in attr["subagents"][:5])
+            top_sub = ", ".join(
+                f"{k}:${v.get('cost_usd', 0.0):.1f}/{v['tokens'] / 1e6:.1f}M({v['messages']}m)"
+                for k, v in attr["subagents"][:6]
+            )
             print(f"  subagents by parent/model: {top_sub}")
     else:
         print("  no attributed transcript tokens found in window")

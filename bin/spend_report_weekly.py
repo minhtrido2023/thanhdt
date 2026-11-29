@@ -530,20 +530,33 @@ def build_report(report_date, summary, previous, charts):
     tattr = summary.get("transcript_attribution") or {}
     if tattr.get("total_tokens", 0) > 0:
         tot_t = tattr["total_tokens"]
+        tot_c = tattr.get("total_cost_usd") or 0.0
         bk = tattr.get("buckets", {})
         parts = []
         for k, lbl in (
             ("headless_and_other_main", "Headless/agents"),
             ("mike_interactive_human", "Mike human"),
             ("mike_interactive_wakeup_poll", "Mike wakeup"),
+            ("isolated_reviewers", "Isolated reviewers"),
             ("native_subagents", "Subagents"),
         ):
-            tok = bk.get(k, {}).get("tokens", 0)
-            parts.append(f"{lbl} {tok / 1e6:,.1f}M ({100.0 * tok / tot_t:.0f}%)")
+            b = bk.get(k, {})
+            tok = b.get("tokens", 0)
+            cost_b = b.get("cost_usd", 0.0)
+            cpct = (100.0 * cost_b / tot_c) if tot_c else (100.0 * tok / tot_t)
+            parts.append(f"{lbl} ${cost_b:.1f} ({cpct:.0f}%, {tok / 1e6:,.1f}M)")
         lines.append(
-            f"- Toàn cảnh `~/.claude/projects` (gồm interactive & subagent): **{tot_t / 1e6:,.1f}M tok** — "
+            f"- Toàn cảnh `~/.claude/projects` (5 nhóm, ~$**{tot_c:,.1f}** / **{tot_t / 1e6:,.1f}M tok**): "
             + ", ".join(parts) + "."
         )
+        sub_list = tattr.get("subagents") or []
+        sub_parts = [
+            f"{k}: ${v.get('cost_usd', 0.0):.1f}"
+            for k, v in sub_list[:5]
+            if v.get("cost_usd", 0.0) >= 0.50
+        ]
+        if sub_parts:
+            lines.append("- Subagents (USD ước tính): " + ", ".join(sub_parts) + ".")
     lines.append("")
 
     lines.append("## Cảnh báo effort / model / retry")

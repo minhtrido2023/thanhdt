@@ -278,11 +278,11 @@ nên nó chỉ tốn tài nguyên + rủi ro vận hành (sự cố Taylor 2026-
 | **quant-skeptic** (phản biện R&D — công tố) | native | `bin/verify_finding.sh` / `Agent(subagent_type="quant-skeptic")` | Sau finding quan trọng, TRƯỚC khi wire |
 | **fundamental-skeptic** (phản biện due-diligence cơ bản — công tố, thêm 2026-08-23) | native | `Agent(subagent_type="fundamental-skeptic")` | Trước khi chốt QUALIFY/NON case fear-buy/special-situation mới (sleeve discretionary DGC/TV1-style) |
 | **macro-strategist** (đọc vĩ mô VN độc lập — gọi là **Bobby**, KHÔNG phải công tố, thêm 2026-08-24) | native | `Agent(subagent_type="macro-strategist")` | Trước khi Taylor phân loại nguyên nhân vĩ mô một episode/khủng hoảng — dispatch Bobby TRƯỚC, KHÔNG cho biết forward-return/giả thuyết đang test (tránh đồng thuận sớm giữa người đọc vĩ mô và người chạy backtest, cùng lỗi đã cắn ở `margin-valuation-spread-20260823.md` §Đính chính) |
-| **livermore** (đọc kỹ thuật VNINDEX độc lập tại điểm chuyển trạng thái — **Livermore**, thêm 2026-10-22, user đặt tên; DISPLAY-ONLY) | native (nạp sau restart; trước đó `general-purpose` đọc `~/.claude/agents/livermore.md`) | `Agent(subagent_type="livermore")` | **VAI THU HẸP 2026-11-14 (user duyệt; phân kỳ RSI NO-GO 0/48, `kb/projects/livermore-divergence-nogo-20261114.md`):** chỉ 3 việc cơ học — (a) ENTRY_VERDICT theo MÃ cho deal discretionary (vùng limit/trần đuổi/điểm huỷ/cửa sổ chờ, field cơ học), (b) khối "Kỹ thuật" weekly/monthly chỉ MÔ TẢ vùng/khối lượng (script tính số), (c) INVALIDATION từng deal. **KHÔNG còn gọi Livermore dự báo hướng VNINDEX H20** (cò 19:45/`livermore_run.sh`/REPORT_BLOCK mặc định TẮT). Vẫn đọc MÙ, display-only, không sizing/gate. Entry VNINDEX cũ chấm đến hết (LVR-2026-10-21 due 18/11) |
-| **data-ops** (was Winston: DT5G/BQ freshness, pipeline health, feeds) | native | `Agent(subagent_type="data-ops")` / `dispatch.sh Winston "..."` | Check freshness/pipeline/corp-action |
-| **corp-scanner** (corp-action scan hẹp) | native | `Agent(subagent_type="corp-scanner")` | Quét tách/cổ tức một phiên |
-| **risk-auditor** (was Spyros: DD/concentration/leverage/recon, read-only) | native | `Agent(subagent_type="risk-auditor")` / `dispatch.sh Spyros "..."` | Review rủi ro, audit EOD, recon fill↔plan |
-| **legal-vn** (was Wendy: luật CK/thuế/DN VN, có trích nguồn) | native | `Agent(subagent_type="legal-vn")` / `dispatch.sh Wendy "..."` | Câu hỏi pháp lý/thuế/compliance |
+| **livermore** (tape-reading VNINDEX/entry — **Livermore**, display-only, `sonnet`) | `Agent(subagent_type="livermore")` / `bin/run_subagent.sh livermore` | 3 việc cơ học: (a) ENTRY_VERDICT theo MÃ (limit/trần đuổi/huỷ), (b) khối "Kỹ thuật" weekly/monthly, (c) INVALIDATION từng deal. **KHÔNG dự báo hướng VNINDEX H20** (`kb/projects/livermore-divergence-nogo-20261114.md`). Đọc mù, không sizing/gate |
+| **data-ops** (was Winston: DT5G/BQ freshness, pipeline) | `Agent(subagent_type="data-ops")` / `dispatch.sh Winston` | Check freshness/pipeline/corp-action |
+| **corp-scanner** (`sonnet`) | `Agent(subagent_type="corp-scanner")` | Quét tách/cổ tức một phiên |
+| **risk-auditor** (was Spyros, `sonnet`) | `bin/run_subagent.sh risk-auditor` / `dispatch.sh Spyros` | Review rủi ro, audit EOD, recon fill↔plan (read-only) |
+| **legal-vn** (was Wendy, `sonnet`) | `bin/run_subagent.sh legal-vn` / `dispatch.sh Wendy` | Câu hỏi pháp lý/thuế/compliance có trích nguồn |
 | **fleet-scout** ("agent X đang làm gì") | native | `Agent(subagent_type="fleet-scout")` | Tra trạng thái session nhanh |
 | **Wags** (Fleet Ops Coordinator: triage job treo/sống qua HB_AGE, pattern độ tin cậy dispatch, escalation tồn đọng) | headless on-demand | `dispatch.sh Wags "..."` | Job nghi treo, dispatch fail lặp, audit chuỗi điều phối |
 
@@ -294,24 +294,19 @@ nên nó chỉ tốn tài nguyên + rủi ro vận hành (sự cố Taylor 2026-
 > đọc — ĐỪNG coi đó là gate đang chạy. Monitor thay thế (chỉ cảnh báo, giá chốt, user duyệt
 > 2026-10-12) ĐÃ LIVE từ 2026-10-13 (`bin/nav_loss_brake_monitor.py`, cron 22:05+00:20 ICT; dòng ops_health đã merge 16/10).
 
-**Khi nào dùng native / isolated subagent vs headless dispatch:**
-- **Tìm kiếm / grep / audit read-only ngắn** (`search`, `grep`, `audit`, Haiku) → ưu tiên `bin/run_subagent.sh <name> "<prompt>"` (chạy từ `agents/_reviewers/` với `--add-dir`, **rẻ hơn ~85-90% context turn đầu** so với `Agent(...)` kế thừa full Mike context) hoặc `Agent(subagent_type="search"|"grep"|"audit")` cho việc 1 lượt nhỏ. Không giữ Mike context khi việc không cần context Mike.
-- **Phản biện DD / quant / arch-review** → dùng `bin/dd_skeptic_run.py` (DD), `bin/verify_finding.sh` (quant-skeptic, tự cô lập ở `agents/_reviewers/`), `bin/wags_autofix.sh` (arch-reviewer) thay vì tự gọi `Agent(...)` thô.
-- **Việc cần working memory (`kb/memory/<id>.md`), sửa code dài, chạy backtest, hay thao tác trading thật (plan-bound)** → dùng headless `bin/dispatch.sh <id> ...` (`Taylor`, `DollarBill`, `Mafee`, `Wags`, `Winston`, `data-ops`). KHÔNG cần daemon; `dispatch.sh` tự inject KB + working memory theo đúng role.
+**Khi nào dùng isolated subagent vs headless dispatch (bắt buộc 2026-11-27):**
+- **Tìm kiếm / grep / audit read-only (`search`, `grep`, `audit`, `risk-auditor`, `legal-vn`)** → gọi `bin/run_subagent.sh <name> "<prompt>"` (CWD ngoài `WorkingClaude/`, `--strict-mcp-config --disable-slash-commands`, **rẻ hơn ~50–85% context turn đầu**). CẤM Mike gọi `Agent()` thô cho `arch-reviewer`/`quant-skeptic`/`fundamental-skeptic`/`search`/`grep`/`audit`.
+- **Phản biện DD / quant / arch-review** → bắt buộc qua wrapper cô lập `bin/dd_skeptic_run.py`, `bin/dd_blind_valuer_run.py`, `bin/verify_finding.sh`, `bin/wags_autofix.sh`. CẤM `fable` trong subagent review.
+- **Việc cần working memory (`kb/memory/<id>.md`), sửa code dài, backtest, hay trading thật** → `bin/dispatch.sh <id> ...` (DD Phase 1/đóng gói dùng Sonnet `medium`; nghiên cứu đọc nhiều file có thể offload `--provider antigravity`).
 
-Native agent definitions: `~/.claude/agents/` (`search`, `grep`, `audit` Haiku; `bq-analyst`, `data-ops`, `corp-scanner`, `risk-auditor`, `legal-vn`, `fleet-scout`, `quant-skeptic`, `fundamental-skeptic`, `macro-strategist`, `arch-reviewer`, `code-reviewer`). Minimal KB: `agents/_reviewers/CLAUDE.md` (~1.5KB) và `kb/context_mini.md`.
-
-Lịch sử gỡ daemon + bảng 2-tier cũ (nguyên văn): `MIKE_ext.md` § Dọn instructions 2026-10-09 → routing 2-tier.
+Native agents: `~/.claude/agents/` (`fleet-scout`/`search`/`grep`/`audit` Haiku; `bq-analyst`/`corp-scanner`/`data-ops`/`memo-optimizer`/`livermore`/`risk-auditor`/`legal-vn` Sonnet; `quant-skeptic`/`fundamental-skeptic`/`macro-strategist`/`arch-reviewer`/`code-reviewer` Opus).
 
 ## Model/provider routing (OKF)
 
-Quy trình đầy đủ đã tách sang `kb/mike_model_routing.md` để core này luôn dưới ngưỡng 40KB.
-Mỗi lần dispatch gọi skill `dispatch-routing` (checklist 1 phút, `~/.claude/skills/`; `dispatch.sh` tự nhắc vòng ≥3 qua `bin/dispatch_loop_hint.py`), chi tiết đọc file đó: chọn provider trước, rồi model/effort theo độ phức tạp
-của task; không gắn model cố định theo agent. Tóm tắt (đời 5.5, user duyệt 2026-10-11): chỉ-đọc
-ngắn kiểm được → haiku; việc thường ngày (kể cả dựng theo đặc tả đã duyệt, vòng 2 áp required_change)
-→ sonnet/medium (omit); Opus CHỈ khi phản biện / chạm tiền / thiết kế mới / lỗi chưa rõ nguyên nhân
-(medium; `high` chỉ phản biện, chạm tiền, review toàn nhánh) — siết 2026-10-18, user duyệt; Q3 hiếm →
-fable/high (chỉ lên kế hoạch).
+Chi tiết ở `kb/mike_model_routing.md` + skill `dispatch-routing` (`dispatch.sh` tự nhắc khi `--model opus` trên task phase-1/vòng 2 và khi lặp vòng ≥3). Chốt chính thức (2026-11-27):
+- Chỉ-đọc ngắn kiểm được → `haiku` (`bin/run_subagent.sh`); đọc BCTC/research lớn/code-quality scan → cân nhắc `--provider antigravity` (Gemini 4; chặn `DollarBill`/`Mafee`/`Mike`).
+- Thường ngày (báo cáo, DD Phase 1 thu BCTC/rebuild REV/đóng gói, dựng theo đặc tả, vòng 2 áp `required_change`, cron điều phối) → `sonnet`/`medium` (omit).
+- `opus`: mặc định `medium` cho lỗi chưa rõ nguyên nhân / thiết kế mới / DD Phase 2 (`ops_autofix.sh` giữ `opus/medium`); `--effort high` CHỈ phản biện, chạm tiền/cổng an toàn, review toàn nhánh. Q3 hiếm → `fable/high` (chỉ lên kế hoạch).
 
 ## Tier phản biện — verify finding của Taylor (bắt buộc trước khi wire)
 Mọi finding R&D quan trọng (backtest, đổi config production, claim CAGR/Sharpe) phải qua một

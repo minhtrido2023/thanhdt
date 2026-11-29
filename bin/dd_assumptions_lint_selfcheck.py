@@ -148,6 +148,26 @@ def main():
     v, _, p = run_doc(d)
     check(v == [], f"dien_ppa đủ (ppa_price khong_cong_bo có nguồn đã tìm) ⇒ 0 vi phạm {v[:2]}; ppa_price không bị L9")
     os.unlink(p)
+    # holding_sotp (v4): thiếu trường bắt buộc / sai kiểu boolean ⇒ S; đủ trường ⇒ 0 vi phạm
+    d_h0 = good()
+    d_h0.update(loai_hinh="holding_sotp", sector={"listed_subs_nav_pct": 0.72, "look_through_debt_bn": 1200.0, "cross_ownership_checked": True})
+    v, _, p = run_doc(d_h0)
+    check(any("holding_discount_pct" in x for x in v), f"holding_sotp thiếu holding_discount_pct ⇒ S {v[:2]}")
+    os.unlink(p)
+    d_h1 = good()
+    d_h1.update(loai_hinh="holding_sotp", sector={"listed_subs_nav_pct": 0.72, "holding_discount_pct": 0.15, "look_through_debt_bn": 1200.0, "cross_ownership_checked": "yes"})
+    v, _, p = run_doc(d_h1)
+    check("S:" in codes(v), f"holding_sotp cross_ownership_checked không phải boolean ⇒ S {v[:2]}")
+    os.unlink(p)
+    d_h2 = good()
+    d_h2.update(loai_hinh="holding_sotp", sector={"listed_subs_nav_pct": {"value": 0.72, "source": "BCTC Q3 TM14"},
+                                                 "holding_discount_pct": {"value": 0.15, "source": "ck_holding_vn v5"},
+                                                 "look_through_debt_bn": {"value": 1200.0, "source": "BCTC HN Q3"},
+                                                 "cross_ownership_checked": True,
+                                                 "parent_overhead_bn_yr": 45.0, "source": SRC})
+    v, _, p = run_doc(d_h2)
+    check(v == [], f"holding_sotp đủ trường ⇒ 0 vi phạm {v[:2]}")
+    os.unlink(p)
 
     # override_reason hợp lệ tắt L3
     d = good()

@@ -1,0 +1,41 @@
+{
+ "headline": "Tuần 23/11–27/11 +0,28%, hơn VN-Index −2,07%; giải ngân thêm khi thị trường giảm sâu",
+ "key_points": [
+  "NAV cuối tuần 942,76 tr, hiệu suất +0,28% so với VN-Index −2,07%.",
+  "Từ đầu tháng −0,78% so với −5,04%; từ khi bắt đầu −4,44% so với −11,08%.",
+  "Tỷ trọng cổ phiếu tăng từ 20,5% lên 38,7% sau khi mua bốn mã."
+ ],
+ "sections": {
+  "performance": [
+   "Sụt giảm sâu nhất trong tuần −0,64%, nhẹ hơn mức −3,97% của VN-Index."
+  ],
+  "trades": [
+   "Mua PVT, QNS, VNM, GAS; không bán."
+  ],
+  "portfolio": [
+   "Cuối tuần có nợ ký quỹ 78.574.559 VND, song song tiền gửi Trứng vàng 655.873.520 VND."
+  ],
+  "risk": [
+   "Tỷ trọng cổ phiếu cao hơn đầu tuần làm tăng độ nhạy với biến động thị trường."
+  ],
+  "market": [
+   "VN-Index đóng cửa 1.653,90, nằm dưới cả MA20, MA50 và MA200.",
+   "Mốc gần bên dưới 1.629,68; phía trên 1.706,16. Độ rộng còn 15,0%.",
+   "Định giá tham khảo: P/E 9,46, P/B 1,65; không phải tín hiệu mua bán."
+  ]
+ },
+ "outlook": [
+  {
+   "scenario": "Tiếp tục điều chỉnh, kiểm định lại mốc 1.629,68",
+   "condition": "Chỉ số vẫn dưới MA20, độ rộng yếu",
+   "invalidation": "Đóng cửa trên 1.706,16",
+   "prob": "trung bình"
+  },
+  {
+   "scenario": "Hồi phục kỹ thuật về vùng 1.706,16",
+   "condition": "Giữ được 1.629,68, độ rộng cải thiện",
+   "invalidation": "Thủng 1.629,68",
+   "prob": "trung bình"
+  }
+ ]
+}

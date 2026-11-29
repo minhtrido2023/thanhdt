@@ -18,6 +18,15 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WORKDIR="$(cd "$ROOT/.." && pwd)"  # = /home/trido/thanhdt/WorkingClaude; suy từ ROOT để selfcheck dựng sandbox
 CLAUDE="${CQ_CLAUDE:-/home/trido/.local/bin/claude}"  # override CHỈ để selfcheck chặn gọi LLM thật
+CQ_SCAN_PROVIDER="${CQ_SCAN_PROVIDER:-antigravity}"
+CQ_AGY="${CQ_AGY:-/home/trido/.local/bin/agy}"
+CQ_AGY_MODEL="${CQ_AGY_MODEL:-gemini-4-hydrogen-medium}"
+CQ_MODEL="${CQ_MODEL:-sonnet}"
+CQ_EFFORT="${CQ_EFFORT:-medium}"
+CQ_VERIFY_MODEL="${CQ_VERIFY_MODEL:-sonnet}"
+CQ_VERIFY_EFFORT="${CQ_VERIFY_EFFORT:-medium}"
+REV_DIR="$("$ROOT/bin/isolated_reviewer_dir.sh" 2>/dev/null || echo "$WORKDIR")"
+[ -d "$REV_DIR" ] || REV_DIR="$WORKDIR"
 AGENT_DEF="$HOME/.claude/agents/code-reviewer.md"
 REVIEWER_ID="code-reviewer"
 ROTATION_STATE="$ROOT/state/code_quality_weekly_rotation.json"
@@ -216,16 +225,43 @@ if [ -n "$dry" ]; then
   exit 0
 fi
 
-# --- 4. Gọi code-reviewer (headless, giống verify_finding.sh gọi quant-skeptic) ---
+# --- 4. Gọi code-reviewer (headless, Pass 1 ưu tiên antigravity Gemini để tiết kiệm quota Claude; tự fallback Claude nếu lỗi) ---
 ts="$(date -u +%Y%m%d_%H%M%S)"
 review_log="$ROOT/logs/code_quality_review_${ts}.log"
+_run_pass1_claude() {
+  ( cd "$REV_DIR" && MIKE_SKIP=1 "$CLAUDE" -p "$prompt" \
+    --model "$CQ_MODEL" \
+    --effort "$CQ_EFFORT" \
+    --permission-mode auto \
+    --allowedTools "Bash Read Grep Glob" \
+    --add-dir "$WORKDIR" \
+    --strict-mcp-config --mcp-config '{"mcpServers":{}}' \
+    --disable-slash-commands \
+    --max-turns 80 ) \
+    > "$review_log" 2>"$review_log.err"
+}
 set +e
-"$CLAUDE" -p "$prompt" \
-  --permission-mode auto \
-  --allowedTools "Bash Read Grep Glob" \
-  --max-turns 80 \
-  > "$review_log" 2>"$review_log.err"
-_rc=$?
+if [ -z "${CQ_CLAUDE:-}" ] && [ "$CQ_SCAN_PROVIDER" = "antigravity" ] && [ -x "$CQ_AGY" ]; then
+  log "Pass 1: chạy antigravity ($CQ_AGY_MODEL, effort=$CQ_EFFORT) từ $REV_DIR..."
+  ( cd "$REV_DIR" && printf '%s\n' "$prompt" | timeout 600 "$CQ_AGY" \
+    --add-dir "$WORKDIR" \
+    --dangerously-skip-permissions \
+    --disable-slash-commands \
+    --model "$CQ_AGY_MODEL" \
+    --effort "$CQ_EFFORT" \
+    --output-format text \
+    --print-timeout 600s ) \
+    > "$review_log" 2>"$review_log.err"
+  _rc=$?
+  if [ "$_rc" -ne 0 ] || ! grep -q "<<<FINDINGS_JSON>>>" "$review_log" 2>/dev/null; then
+    log "WARN: Pass 1 antigravity thất bại (rc=$_rc hoặc thiếu FINDINGS_JSON) — fallback sang Claude ($CQ_MODEL/$CQ_EFFORT)..."
+    _run_pass1_claude
+    _rc=$?
+  fi
+else
+  _run_pass1_claude
+  _rc=$?
+fi
 set -e
 log "code-reviewer xong, rc=$_rc, log=$review_log"
 
@@ -294,10 +330,15 @@ Trả JSON duy nhất giữa 2 dòng đánh dấu:
 VERIFY_EOF
 )"
   set +e
-  "$CLAUDE" -p "$verify_prompt" \
+  ( cd "$REV_DIR" && MIKE_SKIP=1 "$CLAUDE" -p "$verify_prompt" \
+    --model "$CQ_VERIFY_MODEL" \
+    --effort "$CQ_VERIFY_EFFORT" \
     --permission-mode auto \
     --allowedTools "Bash Read Grep Glob" \
-    --max-turns 40 \
+    --add-dir "$WORKDIR" \
+    --strict-mcp-config --mcp-config '{"mcpServers":{}}' \
+    --disable-slash-commands \
+    --max-turns 40 ) \
     > "$review_log.verify" 2>"$review_log.verify.err"
   set -e
   verify_result_f="$TMPDIR_CQ/verify_result.json"

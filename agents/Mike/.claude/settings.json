@@ -51,7 +51,7 @@
     ]
   },
   "model": "sonnet",
-  "effortLevel": "high",
+  "effortLevel": "medium",
   "permissions": {
     "allow": [
       "Bash(git push --force*)",
