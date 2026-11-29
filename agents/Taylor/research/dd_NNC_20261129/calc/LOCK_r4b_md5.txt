@@ -1,0 +1,10 @@
+# LOCK r4b NNC — 2026-11-29T14:50:48+0700 — sau skeptic r1 (REFUTED) + đính chính E-1/E-2 (Phụ lục E REPORT_r4b.md)
+94474907a2db5c2b056f7aec163c92e9  agents/Taylor/research/dd_NNC_20261129/calc/LOCK_r4_md5.txt
+4f9a581096fb21a38ef5f7e80dbc5876  agents/Taylor/research/dd_NNC_20261129/calc/model_r4b.py
+b28b65b9e3586eca432181d16628f905  agents/Taylor/research/dd_NNC_20261129/calc/model_r4b_out.json
+ccbd49583e08f2fe47b6c8d64622fb73  agents/Taylor/research/dd_NNC_20261129/calc/assumptions.json
+ac3b58a13841797ffb2d9a4c5c3dacaf  agents/Taylor/research/dd_NNC_20261129/REPORT.md
+015d5318a4e3c696c3f45c1ca3d76caa  agents/Taylor/research/dd_NNC_20261129/REPORT_r4b.md
+c0a1cbdc7d3820fb663d6eda0c3616de  agents/Taylor/research/dd_NNC_20261129/skeptic/r1.json
+6feb50b2acc6e33096c82495c2f62866  agents/Taylor/research/dd_NNC_20261129/post_lock/liq_post_out.json
+36153f3b3c2d11d97aad9b512e38dac9  agents/Taylor/research/dd_NNC_20261129/post_lock/vmkt_out.json

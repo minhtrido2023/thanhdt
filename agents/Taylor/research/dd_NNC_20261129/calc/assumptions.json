@@ -1,0 +1,214 @@
+{
+ "schema_version": "dd_assumptions_v1",
+ "ticker": "NNC",
+ "dd_date": "2026-11-29",
+ "rev": 4,
+ "loai_hinh": "mo_giay_phep",
+ "method_version": "M20261122",
+ "units": "ty dong; dau ra dong/co phieu truoc chiet khau thanh khoan",
+ "sources": {
+  "bctc_q3_2026": "src/20261020_BCTC_Q3_2026.pdf (BCTC rieng, tu lap 19/10/2026; pages/q3/p02-p31)",
+  "kiem_toan_2025": "src/20260305_BCTC_2025_kiemtoan.pdf (AASCs 48/BCKT/TC/2026/AASCs 26/02/2026, chap nhan toan phan)",
+  "soat_xet_6t_2026": "src/20260814_BCTC_06T_2026_soatxet.pdf (AASCs 664/BCSX/TC/2026 12/08/2026, khong ngoai tru)",
+  "nq_dhdcd_2026": "src/20260417_BB_NQ_DHDCD_2026.pdf (pages/.../p03: PP LN 2026 40/5/2,5/2,5/50)",
+  "nq_hdqt_0306": "src/20260731_NQ_HDQT_03-06.pdf",
+  "qd_2082": "src/20260413_QD2082_daugia_KTKS.pdf",
+  "qd_8284": "src/20261120_QD8284_xuphat_thue.pdf (pages/.../p04: cong 5.669.128.432)",
+  "ar_2025": "src/20260324_AR2025_EN.pdf",
+  "items": "inputs/ITEMS_20261129.md",
+  "legal": "inputs/legal_scan_20261129.md",
+  "model": "calc/model_r4.py -> calc/base_r3/run_pre.py (goi r3 khoa 08/11/2026, khong sua)",
+  "reconcile": "calc/reconcile.json"
+ },
+ "share_base": {
+  "shares_m": 21.92,
+  "source": "BCTC Q3/2026 B p23 (V22): 21.920.000 cp luu hanh, CP quy 0; von gop 411 219,2 ty (pages/q3/p04) [A]",
+  "as_of_date": "2026-09-30",
+  "treasury_excluded": true,
+  "bonus_esop": {
+   "status": "none",
+   "source": "NQ DHDCD 17/04/2026 (BB p2-19) chinh thuc KHONG co phat hanh CP tra co tuc/ESOP (chi du thao D07/D08); NQ HDQT 03 (31/07) chi co tuc tien 10%; khong su kien quyen moi 30/09-29/11 (legal_scan) [A]"
+  }
+ },
+ "projects": {
+  "items": [
+   {
+    "name": "Mo da Tam Lap 1 khu II (DXD.TL1_PG(TL1-2))",
+    "total_bn": {
+     "value": 710.0,
+     "source": "NQ DHDCD 03/2026 (BB p8-9): TMDT tam tinh 710 ty, vay toi da 500 ty/70%, phat sinh <=30% [A]"
+    },
+    "spent_bn": {
+     "value": 83.506,
+     "source": "BCTC Q3/2026 V10a (B p19): den bu QSDĐ 79,475 + dat truoc tien CQKTKS 4,030 trong XDCB [A]"
+    },
+    "remaining_bn": {
+     "value": 626.494,
+     "source": "[tinh] 710 - 83,506; han muc vay VietinBank 400 + BIDV 100 ty (NQ HDQT 04/06) chua giai ngan KHONG tru"
+    },
+    "generates_revenue": true,
+    "mandatory": false,
+    "classification": "growth",
+    "treatment": "NPV0_BOOK",
+    "source": "V4a: base NPV=0 o gia so (CIP 83,51 tai 30/09 da nam trong tai san, vay 74,89 da tru trong cau tien rong) [A du an]. Vuot du toan 15%/30% TMDT (-106,5/-213 ty) = -5.090/-10.179 d/cp; upside +106,5 ty = +5.090 d/cp: chi do nhay [C]. Cong suat/thoi han GP: khong_cong_bo (QD 2082 p1-3, NQ 03)."
+   },
+   {
+    "name": "Capex duy tri mo hien huu vuot khau hao (gom day chuyen 350T/h mua cua NHC 24,50 ty)",
+    "total_bn": {
+     "value": 10.0,
+     "source": "tam G ty/nam 2027-2043 [B]"
+    },
+    "spent_bn": {
+     "value": 24.496,
+     "source": "XDCB V10a: may nghien NHC 21,287 + lap dat 3,209 [A]"
+    },
+    "remaining_bn": {
+     "value": 0.0,
+     "source": "dong tien tuong lai mo hinh qua hook G (khong cong them)"
+    },
+    "generates_revenue": true,
+    "mandatory": false,
+    "classification": "maintenance",
+    "treatment": "CASH_OUTFLOW",
+    "source": "Capex (LCTT dong 21) vs khau hao: 2024 22,88 vs 10,12 (+12,8); 2025 76,62 vs 13,57 (gom day chuyen 750T/h tang truong, chi phi rieng khong_cong_bo); 9T/2026 131,06 - Tam Lap 83,51 - NHC 24,50 = 23,05 vs KH 15,34 (+7,7 => ~+10/nam) [A so; B phep tinh]. Phan bo CP tra truoc DH (den bu dat dang khai thac, tien CQ) ~11 ty/nam da vao gia von nen mot phan chenh khong phai them. G {5/10/15} w{.25/.5/.25} => -3.262 d/cp; G=0/20 = +/-3.262 [B]."
+   }
+  ]
+ },
+ "welfare_fund": {
+  "balance_deducted": {
+   "value": 16.776,
+   "source": "BCTC Q3/2026 B01 ma 323 16.775.907.076 (pages/q3/p04, no ngan han) — tru o tien rong (reconcile ev_bridge); gom ca quy thuong BDH/thu lao HDQT-BKS (TK 3534; VCSH 400 chi co 411/412/418/420, cong khop 655,732) => KHONG tru them [A]"
+  },
+  "annual_appropriation_pct_of_npat": {
+   "value": 0.1,
+   "source": "NQ DHDCD 17/04/2026 muc 2.2 (BB p3, pages/20260417_BB_NQ_DHDCD_2026/p03): KTPL 5% + thu lao HDQT/BKS 2,5% + thuong BQL dieu hanh 2,5% = 10% [A]; thuc te 9T/2026 8,004+8,004/160,075 = 10,0% (B V22); lich su 2024 8,0%, 2025 8,4% => do nhay k=8% +849 d/cp"
+  },
+  "applied_to_cashflow": true,
+  "source": "run_pre hook KT: tru k x NOPAT moi nam 2027-2043 cung r (khong nhan (1-k) vao dong tien sau capex); NPU=0 vi LN 9T/2026 da trich trong ky; chi tru k x LN Q4/2026. Ton (16,78) va luong (k) khong dem hai lan."
+ },
+ "tax": {
+  "rate_path": [
+   {
+    "from_year": 2026,
+    "rate": 0.2
+   }
+  ],
+  "source": "Thue TNDN 20% (B VI.10 Q3/2026 thue suat 20%) [A]; giu r3",
+  "note": "QD 8284 truy thu 2019-2023 xu ly mot lan qua CASH (one_offs)"
+ },
+ "working_capital": {
+  "method": "zero_change_base",
+  "source": "giu r3 (mo hinh mang mo + cho thue, khong tang VLD); phai thu KH 30/09 21,29 (thanh toan nua dau thang sau, B V3) [A]"
+ },
+ "scenarios": {
+  "items": [
+   {
+    "name": "xau: capex G 15 ty/nam; LNST Q4/2026 55 ty (Q4/Q3 0,79)",
+    "side": "down",
+    "p": 0.25,
+    "basis": "Q4/Q3 thap hon min lich su 0,92 (2023) — Bobby 22/11: Long Thanh/VD3 rut, nha thau cham tra [B]; G cao = 9T/2026 ex-Tam Lap annualized +7,7 cong day chuyen NHC thu 2 (<=52 ty tong) [B]"
+   },
+   {
+    "name": "co so: G 10; LNST Q4 69,29 (=Q3/2026, Q4/Q3 1,0)",
+    "side": "base",
+    "p": 0.5,
+    "basis": "Q4/Q3 lich su 0,92/1,28/1,27 (2023-2025) => giu 1,0 (than trong vs median 1,27) [B]"
+   },
+   {
+    "name": "tot: G 5; LNST Q4 88 ty (Q4/Q3 1,27 median lich su)",
+    "side": "up",
+    "p": 0.25,
+    "basis": "Q4/Q3 2024-2025 [A lich su]; G 5 = gan dai 2024 tru phan bo CPTT [B]"
+   }
+  ],
+  "asymmetry_reason": "Luoi G x Q4 doc lap 3x3 (w .25/.5/.25 moi chieu), ket hop voi 5.832 ket cuc r3 (STRUCTURAL/ADMIN_GATED/CYCLICAL giu r3). Q4 lech len (+10,4 ty ky vong vs 60) vi Q3/2026 da 69,29; G lech xuong (ky vong -10 ty/nam)."
+ },
+ "discount_rate": {
+  "r": 0.135,
+  "deposit_rate_now": 0.07400000000000001,
+  "deposit_rate_date": "2026-11-16",
+  "deposit_rate_source": "run_pre ASOF_R=2026-11-29 => deposit_rate_vn.effective_deposit_rate = max(Big-4 12M online 6,8% [data/deposit_rate_vn_events.csv cap nhat 16/11], CCTG 12M BIDV/VietinBank 7,4% [data/cctg_rate_vn_events.csv 02/11, chua co diem moi]) = 7,40% (dep_src cctg_12m(2026-11-02)) => r = 13,5% + 1,0 x (7,40% - 7,40%) = 13,50% (neo dd_ke_bands 03/11)",
+  "beta_passthrough": 1.0,
+  "sensitivity_bp": [
+   -100,
+   -50,
+   50,
+   100
+  ],
+  "band_ends_reported": true,
+  "finite_life_rate_note": "mo Mui Tau GP den 2043 (AR p3): dong tien huu han 2027-2043, cung r; r nhay thap (+/-100bp = +3,07%/-2,80%)"
+ },
+ "terminal": {
+  "moat_tier": "NARROW",
+  "terminal_ronic": "NOT_APPLICABLE_FINITE_LIFE",
+  "g": 0.0
+ },
+ "liquidity_discount": {
+  "basis": "computed_after_lock",
+  "pct": null,
+  "source": "buoc rieng sau khoa (khong nam trong file mu)"
+ },
+ "audit_opinion": {
+  "status": "unqualified",
+  "fy": 2025,
+  "auditor": "AASCs (bao cao 48/BCKT/TC/2026/AASCs, 26/02/2026)",
+  "emphasis_or_basis": "chap nhan toan phan, khong nhan manh",
+  "interim_review": "reviewed_unqualified",
+  "source": "A p7-8; C p7 (soat xet 6T/2026 12/08/2026 khong ngoai tru); Q3/2026 chua soat xet [A]"
+ },
+ "related_parties": {
+  "items": [
+   {
+    "desc": "CTCP VL&XD Binh Duong (MVC) co dong lon 43,55% (AR 2025) <-> NNC giu 10,3% MVC (103 ty gia goc); MVC la nha phan phoi + cung ung nhien lieu + thue mat bang; co phan cheo giai dong thoi giu r3",
+    "amount_bn": 103.0,
+    "source": "A p30; B V11 p20; AR p18-19; NQ DHDCD 2026 van de 4 [A]"
+   },
+   {
+    "desc": "CTCP Gach Ngoi Nhi Hiep (NHC) lien ket 23,35%: mua 02 day chuyen nghien <=52 ty theo gia so sach (da ghi 21,29 vao XDCB); phai thu NHC 12,92 tai 30/09",
+    "amount_bn": 21.287,
+    "source": "NQ DHDCD 2026 (BB p4); B V10a p19, B p28 [A]"
+   }
+  ]
+ },
+ "one_offs": {
+  "items": [
+   {
+    "desc": "QD 8284/QD-XPHC 20/11/2026: truy thu TNDN 2,505 + GTGT 0,813 + phat 0,066 + cham nop 2,285 = 5,669 ty (ky 2019-2023), nop trong 10 ngay; chua co trong BCDKT 30/09 => CASH -5,669 (-271 d/cp)",
+    "amount_bn": -5.669,
+    "source": "src/20261120_QD8284_xuphat_thue.pdf tr.3-4 (pages/.../p04) [A]"
+   },
+   {
+    "desc": "Chi phi khac 9T/2026 22,0 ty (du phong tien CQ Nui Nho 15,58 + thue dat bo sung 2019 5,95) — mot lan, da tru LNST 9T; du phong 22,373 la no, khong tru them (hang muc #3 dong)",
+    "amount_bn": 21.531,
+    "source": "B p5; B V19a p22 (pages/q3/p22) [A]"
+   }
+  ]
+ },
+ "capital_commitments_12m": {
+  "items": [
+   {
+    "desc": "Tam Lap 1 khu II: TMDT tam tinh 710 ty (con ~626,5), vay toi da 500 ty; han muc VietinBank 590 (400 TDH), BIDV 100, Public Bank 60 ty",
+    "amount_bn": 626.494,
+    "source": "NQ DHDCD 03 (BB p8-9); NQ HDQT 04/05/06 31/07/2026 [A]; NPV0_BOOK"
+   },
+   {
+    "desc": "Day chuyen nghien thu 2 tu NHC (tran tong 52 ty, da ghi 21,29): phan con lai toi da ~30,7 ty",
+    "amount_bn": 30.713,
+    "source": "NQ DHDCD 2026 van de 4a (BB p4) [A]; [tinh] 52,0 - 21,287; thuoc dai G"
+   }
+  ]
+ },
+ "sector": {
+  "nganh": "khai thac & che bien da xay dung DNB (mo Mui Tau/Tan Lap, Dong Nai moi) + cho thue mat bang Nui Nho (TP.HCM)",
+  "reserves": {
+   "value": "Mui Tau 22,509 trieu m3 cap phep 2019, cong suat 1,0 trieu m3/nam nguyen khoi (con lai tai 31/12/2025 khong_cong_bo); Tam Lap 1 khu II tru luong huy dong 11.243.880 m3 den cote -20m",
+   "source": "AR 2025 p3, p6; NQ DHDCD 03/2026 (BB p8-9) [A]"
+  },
+  "license_expiry": {
+   "value": "Mui Tau den 2043; Tam Lap 1 khu II: thoi han GP khong_cong_bo (QD 2082 p1-3, NQ 03)",
+   "source": "AR 2025 p3 [A]"
+  },
+  "five_forces": "tai dung NARROW · LOCATION (r3 08/11/2026, <12 thang); kiem nhanh 29/11: Bobby 22/11 — cung gan do thi khoa boi dat + dau gia (ADMIN_GATED 0,45 12T), STRUCTURAL 36T 0,40 => moat LOCATION giu; rui ro kenh hanh chinh (khu khong dau gia cho nha thau) chia to => khong nang WIDE",
+  "sector_reads": "Bobby sector_read_da_xay_dung_dnb_20261122 (12T ADMIN 0,45/CYC 0,30/STR 0,25; 36T STR 0,40/ADMIN 0,40/CYC 0,20) + sector_read_da_xay_dung_nam_bo_20261030 (F1-F10 giu); trong so nhanh r3 giu nguyen"
+ }
+}

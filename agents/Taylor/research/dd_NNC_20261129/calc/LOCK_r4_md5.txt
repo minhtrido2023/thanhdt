@@ -1,0 +1,6 @@
+# LOCK r4 NNC — 2026-11-29 14:43 ICT
+3639dbb7c70c1f5318db22810866d482  calc/model_r4.py
+8d2bd0f8666057b759d54f03e3bc7c09  calc/model_r4_out.json
+ccbd49583e08f2fe47b6c8d64622fb73  calc/assumptions.json
+e74ad900352a073ed13da6fb1912466d  calc/reconcile.json
+ac3b58a13841797ffb2d9a4c5c3dacaf  REPORT.md

@@ -1,0 +1,46 @@
+{
+ "ticker": "NNC",
+ "asof_date": "2026-11-29",
+ "_note": "Don vi ty dong. Nguon: BCTC rieng Q3/2026 src/20261020_BCTC_Q3_2026.pdf (pages/q3/p03-p04 CDKT; p22-p24 V19a/V22). NNC khong co cong ty con (BCTC rieng = toan bo). Quy KTPL TK 353 o MA 323 (no phai tra), gom ca quy thuong BDH/thu lao HDQT-BKS (TK 3534); VCSH 400 chi co 411/412/418/420.",
+ "equity_bridge": {
+  "_basis": "VCSH 01/01/2026 534,467284193 + LNST 9T 160,075314821 - co tuc tien 2025 21,92 - trich quy (KTPL 8,003765741 + thuong BDH/HDQT/BKS 8,003765741 tu LN 2026; bo sung 2025 KTPL 0,490469065 + thuong 0,392375252) 16,890375799 = 655,732223215 = VCSH 30/09/2026 (B V22, p22-p24). Quy DTPT chuyen noi bo VCSH (khong anh huong tong).",
+  "equity_start_bn": 534.467284193,
+  "equity_end_bn": 655.732223215,
+  "npat_parent_bn": 160.075314821,
+  "cash_dividends_bn": 21.92,
+  "net_paid_in_bn": 0.0,
+  "ktpl_appropriation_bn": 16.890375799,
+  "other_equity_outflows_bn": 0.0,
+  "tol_pct": 0.02
+ },
+ "ev_bridge": {
+  "cash_bn": 25.474457404,
+  "htm_123_bn": 322.439747164,
+  "st_debt_bn": 4.999999995,
+  "lt_debt_bn": 69.8896409,
+  "ktpl_balance_353_bn": 16.775907076,
+  "restricted_advances_bn": 0.0,
+  "net_cash_used_bn": 256.248,
+  "income_basis": "parent_only",
+  "nci_deducted_in_bridge": false,
+  "nci_bn": 0.0,
+  "_model": "Tien 25,474 + HTM 322,440 - vay NH 5,000 - vay DH 69,890 - KTPL ma 323 16,776 = 256,248 (theo cau r3, tai dung qua run_pre). Tien gui cam co 30 ty (VietinBank) + 52,13 ty (Public Bank) bao lanh chinh cac khoan vay da tru o tren (khong dem hai lan). QD 8284 (20/11/2026) -5,669 tru them qua hook CASH trong model_r4. Du phong phai tra NH 22,373 (V19a) la no ngoai vay, da ghi chi phi 9T, khong tru them (hang muc #3 dong). Dau tu MVC 103 / NHC 16,315 dinh gia rieng trong mo hinh cheo giai dong thoi r3."
+ },
+ "projects": [
+  {"name": "Mo da Tam Lap 1 khu II (QD 2082; NQ DHDCD 03/2026, TMDT tam tinh 710 ty)", "classification": "growth", "treatment": "NPV0_BOOK", "spent_bn": 83.505576741, "remaining_bn": 626.494423259, "cip_or_npv0_accounted": true,
+   "_src": "XDCB V10a (B p19): den bu QSDĐ 79,475489052 + dat truoc tien CQKTKS 4,030087689 = 83,506 theo gia goc (NPV=0, V4a). Phan con lai 626,5 = 710 - 83,5 tai tro bang von vay (han muc 400+100 ty) + VCSH; NPV=0 => trung tinh; han muc chua giai ngan KHONG tru. Vuot du toan/upside = do nhay C."},
+  {"name": "Day chuyen nghien 350T/h mua cua NHC + lap dat (thay day chuyen 250T/h cu)", "classification": "maintenance", "treatment": "CASH_OUTFLOW", "spent_bn": 24.495852463, "remaining_bn": 0.0,
+   "_src": "XDCB V10a: 21,286962368 + 3,208890095; da chi (nam trong LCTT dong 21 9T/2026), tran NQ DHDCD 2026 <=52 ty cho 02 day chuyen; day chuyen thu 2 khong_cong_bo => thuoc dai G (capex duy tri > KH)."},
+  {"name": "Capex duy tri mo Mui Tau/Tan Lap vuot khau hao", "classification": "maintenance", "treatment": "CASH_OUTFLOW", "spent_bn": 0.0, "remaining_bn": 0.0,
+   "_src": "Hook G {5/10/15} ty/nam 2027-2043, w {0,25/0,5/0,25} [B]; tru PV cung r."}
+ ],
+ "share_continuity": {
+  "bctc_date": "2026-09-30",
+  "asof_date": "2026-11-29",
+  "shares_bctc_m": 21.92,
+  "shares_used_m": 21.92,
+  "tol_pct": 0.01,
+  "ca_events": [],
+  "_note": "Von gop 411 = 219.200.000.000 / 10.000 = 21.920.000 cp; co phieu quy 0 (B p23). Co tuc tien 2025 10% GDKHQ 25/08, chi 15/09/2026 (truoc 30/09, khong dieu chinh so CP). NQ DHDCD 17/04/2026 chinh thuc KHONG co phat hanh CP tra co tuc/ESOP (chi o du thao D07/D08). Khong su kien quyen moi 30/09 -> 29/11."
+ }
+}

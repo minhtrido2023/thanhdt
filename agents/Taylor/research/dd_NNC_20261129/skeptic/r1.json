@@ -1,0 +1,23 @@
+{
+  "round": 1,
+  "mode": "DD_GENERAL",
+  "verdict": "REFUTED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_NNC_20261129/REPORT.md",
+  "report_md5": "ac3b58a13841797ffb2d9a4c5c3dacaf",
+  "brief_md5": "640599b17c4f5428918e0d5a44b857af",
+  "model": "opus",
+  "cost_usd": 0.9128922,
+  "started_at_ict": "2026-11-29T14:45:27+07:00",
+  "summary": "The NNC r4 model is clean on accounting: the equity bridge, net cash, debt, share base (draft stock dividend/ESOP not passed), the 10% fund rate and the QĐ 8284 cross-holding factor all recompute exactly. Disclosure gaps (Mũi Tàu reserves, Tam Lập licence/capacity) are logged, bounded and on the change-condition table (MEDIUM). But the largest judgement step, maintenance capex above depreciation G=10 (−3.262 đ/cp), has no basis: cash-flow line 21 includes prepaid-asset additions whose amortisation (~11 tỷ/yr) is already in COGS, and once netted, 9T/2026 shows no excess, so the centre is too low by about 4,9–5,8%. Going the other way, about 27,5 tỷ of the AGM-approved NHC crushing-line purchase is classified as maintenance but not deducted (−2,3%). Net corrected centre ≈ +2–3,5% (~57.500–58.300 đ/cp); model_integrity REFUTED because of the double count and the omitted published commitment, both easy to fix.",
+  "verdict_raw_path": "agents/Taylor/research/dd_NNC_20261129/skeptic/r1_raw.md",
+  "model_integrity": "REFUTED",
+  "disclosure_gap_tier": "MEDIUM",
+  "disclosure_gap_items": [
+    "Trữ lượng còn lại mỏ Mũi Tàu 31/12/2025 (khong_cong_bo; giấy phép đến 2043 chặn trên đời mỏ)",
+    "Tam Lập 1 khu II: công suất, thời hạn GP, tiền cấp quyền bằng VND (QĐ 2082/NQ 03) — độ nhạy C ±5.090/−10.179",
+    "Chi phí riêng dây chuyền 750T/h năm 2025 (khong_cong_bo)",
+    "Chi tiết CP trả trước DH 9T/2026 theo cấu phần (chỉ có tổng)",
+    "Lệch phân loại số đầu kỳ BCTC 2025 vs Q3 và chênh 13,30 tỷ 7.10 vs 6.20.1 (≈ tổng quỹ 2025 7,39+2,96+2,96=13,31 — nhiều khả năng là trích quỹ 2025)"
+  ]
+}
