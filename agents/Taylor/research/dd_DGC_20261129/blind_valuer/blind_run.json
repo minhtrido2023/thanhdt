@@ -1,0 +1,15 @@
+{
+  "ticker": "DGC",
+  "dd_dir": "agents/Taylor/research/dd_DGC_20261129",
+  "brief_md5": "ab2d763f24033167a8a647bea634503b",
+  "prompt_md5": "3791fb1fbd0a8816730b1c9724306524",
+  "model": "opus",
+  "effort": "medium",
+  "cost_usd": 2.5897172000000004,
+  "started_at_ict": "2026-11-29T13:34:34+07:00",
+  "workdir": "/home/trido/.cache/mike_isolated_rev",
+  "mike_skip": true,
+  "lint_mode": "valuation",
+  "lint_ticker": false,
+  "raw_path": "agents/Taylor/research/dd_DGC_20261129/blind_valuer/blind_run_raw.md"
+}

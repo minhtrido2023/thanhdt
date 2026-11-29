@@ -1,0 +1,7 @@
+# LOCK r4 DGC — 2026-11-29 13:40:27 ICT
+# as-of 2026-11-29, moc du lieu 2026-09-30; reconcile --strict rc=0; lint --strict rc=0
+163289848a2c66955db2500659539d72  calc/model_r4.py
+7b43a8048f53b205093173f46181c893  calc/model_r4_out.json
+8764f4991de383ac31b817714049b25f  calc/assumptions.json
+9d8f25f8a1dab4511aeeace9fcea41a5  calc/reconcile.json
+ebdcc77c7bd90897f475559084788cc1  REPORT.md

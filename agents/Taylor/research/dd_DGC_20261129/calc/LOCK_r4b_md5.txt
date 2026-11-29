@@ -1,0 +1,9 @@
+# LOCK r4b DGC — 2026-11-29T13:56:08+0700 — sau skeptic r1 (CONFIRMED) + dinh chinh KTPL (Phu luc E REPORT_r4b.md)
+156198af3511205b00739a2c76e9e721  agents/Taylor/research/dd_DGC_20261129/calc/LOCK_r4_md5.txt
+ed40bceea4adc4aa8324c82dc915b66a  agents/Taylor/research/dd_DGC_20261129/calc/model_r4b.py
+aaba68146e40b1d2c8ff3574a01a6eb0  agents/Taylor/research/dd_DGC_20261129/calc/model_r4b_out.json
+8764f4991de383ac31b817714049b25f  agents/Taylor/research/dd_DGC_20261129/calc/assumptions.json
+ebdcc77c7bd90897f475559084788cc1  agents/Taylor/research/dd_DGC_20261129/REPORT.md
+9ce6f32c8383e071c81e055042aebf2c  agents/Taylor/research/dd_DGC_20261129/REPORT_r4b.md
+4aed1e0165251a3475b4807abc65be13  agents/Taylor/research/dd_DGC_20261129/skeptic/r1.json
+b8b224bee73a4c611ea0b3ae78831cc9  agents/Taylor/research/dd_DGC_20261129/post_lock/liq_post_out.json

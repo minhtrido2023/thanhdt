@@ -1,0 +1,23 @@
+{
+  "round": 1,
+  "mode": "DD_GENERAL",
+  "verdict": "CONFIRMED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_DGC_20261129/REPORT.md",
+  "report_md5": "ebdcc77c7bd90897f475559084788cc1",
+  "brief_md5": "421f9e2b7d4704927cccba4f12ab88f9",
+  "model": "opus",
+  "cost_usd": 0.9308822000000001,
+  "started_at_ict": "2026-11-29T13:45:19+07:00",
+  "summary": "Tái lập đúng tâm 40.814 đ/cp; số nguồn then chốt (KTPL, LNST mẹ 2025, cổ tức, cầu VCSH, tiền ròng) khớp ảnh BCTC và NQ ĐHĐCĐ. Lỗi phương pháp ở bước KTPL mới: quỹ trích trên LNST nhưng mô hình nhân hệ số vào dòng tiền sau tái đầu tư (−383 đ/cp) và bỏ phần lợi nhuận từ lãi tiền gửi (−385 đến −500), bù một phần do tỷ lệ chính thức thấp hơn (+79). Tổng khoảng −1,8%, dưới ngưỡng 5%, nên model_integrity vẫn CONFIRMED. Chiều rẻ: r ở trên đỉnh dải Ke (+4,1% @12,3%) và khả năng trừ hai lần dự phòng môi trường vĩnh viễn. Các khoảng trống công bố (giấy phép/trữ lượng mỏ, capex tuân thủ, hậu quả vụ án) đã được ghi nguồn tìm, chặn biên bằng kịch bản và có trigger, nhưng chạm tài sản lõi nên disclosure_gap_tier HIGH.",
+  "verdict_raw_path": "agents/Taylor/research/dd_DGC_20261129/skeptic/r1_raw.md",
+  "model_integrity": "CONFIRMED",
+  "disclosure_gap_tier": "HIGH",
+  "disclosure_gap_items": [
+    "Thời hạn giấy phép + trữ lượng KT25/19B (khong_cong_bo, searched; mở lại w=0,5 cách B, độ nhạy 5 năm +2.509)",
+    "Capex tuân thủ môi trường D3 sau vụ án (khong_cong_bo; độ nhạy −255 đ/cp mỗi 100 tỷ)",
+    "Bản chất/độ lặp của dự phòng phục hồi môi trường 100 tỷ/quý (nhánh vĩnh viễn −7.228 đ/cp, trọng số 1/3)",
+    "Hậu quả tài chính vụ án với pháp nhân (trục pháp lý 37.863 ngoài base, WARNING)",
+    "Giá/bên mua Nhà máy Cồn Đức Giang (NQ HĐQT 16) và số tiền 7 hạng mục đầu tư 2026"
+  ]
+}

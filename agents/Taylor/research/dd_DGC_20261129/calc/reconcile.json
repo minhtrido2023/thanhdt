@@ -1,0 +1,44 @@
+{
+ "ticker": "DGC",
+ "asof_date": "2026-11-29",
+ "_note": "Don vi ty dong. Nguon: BCTC HN Q3/2026 (src/20261028-DGC-Q3-2026-Consolidated-Financial-statements.pdf) p05 (CDKT tai san), p06 (nguon von), p30 (TM11 XDCB), p35 (TM18 KTPL, TM19 co phieu), p37 (TM20 bien dong VCSH). Quy KTPL tren B01 HN cua DGC nam o MA 323 (khong phai 353) — dien vao truong ktpl_balance_353_bn.",
+ "equity_bridge": {
+  "_basis": "phan CO DONG CONG TY ME (tong VCSH tru loi ich CDKKS), 01/01/2026 -> 30/09/2026, TM20 p37",
+  "equity_start_bn": 15026.587384312,
+  "equity_end_bn": 13073.874811821,
+  "npat_parent_bn": 1267.099873183,
+  "cash_dividends_bn": 3038.227304,
+  "net_paid_in_bn": 0.0,
+  "ktpl_appropriation_bn": 181.585141762,
+  "other_equity_outflows_bn": 0.0,
+  "tol_pct": 0.02
+ },
+ "ev_bridge": {
+  "cash_bn": 230.184410499,
+  "htm_123_bn": 9530.985968806,
+  "st_debt_bn": 1390.995453742,
+  "lt_debt_bn": 0.0,
+  "ktpl_balance_353_bn": 592.812225405,
+  "restricted_advances_bn": 0.0,
+  "net_cash_used_bn": 7777.4,
+  "income_basis": "consolidated_total",
+  "nci_deducted_in_bridge": true,
+  "nci_bn": 400.740026856,
+  "_model": "model.py: CASH_DEP 9.761,2 - DEBT 1.391,0 - FUND_KTPL 592,8 = 7.777,4; du phong phai tra 200 tru rieng (nghia vu ghi so). Loi (EBIT HN) x (1 - S_NP), tien rong x (1 - S_EQ) => NCI da tru theo ty trong."
+ },
+ "projects": [
+  {"name": "To hop hoa chat Duc Giang Nghi Son", "classification": "growth", "treatment": "NPV0_BOOK", "spent_bn": 1408.815059071, "remaining_bn": 991.184940929, "cip_or_npv0_accounted": true,
+   "_src": "TM11 p30 (XDCB 1.408,8; tong von 2.400 QD 2152/QD-UBND 11/06/2020); NQ HDQT 34 15/10/2026: van hanh toan bo Q1/2027. Base: cong XDCB theo gia von (NPV=0); phan con lai 991,2 cung NPV=0 nen khong tru; truc -500/0/+500 ngoai tam."},
+  {"name": "Du phong phuc hoi moi truong da ghi so (ma 322)", "classification": "compliance", "treatment": "CASH_OUTFLOW", "spent_bn": 0.0, "remaining_bn": 200.0,
+   "_src": "p06 ma 322 = 200 ty; TM19 soat xet ban nien p33 'Provision for environmental restoration costs'. Tru 200 khoi tien rong o moi ket cuc + truc du phong lap 100 ty/quy."}
+ ],
+ "share_continuity": {
+  "bctc_date": "2026-09-30",
+  "asof_date": "2026-11-29",
+  "shares_bctc_m": 379.779286,
+  "shares_used_m": 379.779286,
+  "tol_pct": 0.01,
+  "ca_events": [],
+  "_note": "TM19 p35: phat hanh 379.779.286, quy 873 cp (luu hanh 379.778.413, lech 0,0002% — khong trong yeu; mo hinh dung so phat hanh nhu r3b). Khong co CBTT phat hanh/thuong/chia tach sau 30/09 (danh sach CBTT cong ty moi nhat 29/10, ITEMS_6 #6)."
+ }
+}

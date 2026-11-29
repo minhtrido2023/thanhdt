@@ -9734,6 +9734,62 @@
    "center_adj_high": 18678,
    "center_adj_basis": "agents/Taylor/research/dd_MBB_agm_20261125/adj.json",
    "center_adj_md5": "ae0a4786166f36ca9fd6643aa229ae52"
+  },
+  {
+   "ticker": "DGC",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_DGC_20261129/skeptic/r1.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-10-30",
+   "rev": 5,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 31923,
+   "center": 40127,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 810 kết cục r4b (kịch bản 0,25/0,5/0,25 × mở lại khai trường w=0,5 cách B × dự phòng 1/3 × Nghi Sơn ±500 × m 0,8–1,2 × r ±50bp; trừ dòng trích KTPL 6,07% trên NOPAT), sau CK 0,79% @5 tỷ (ADV250 69,3 tỷ)",
+   "zone_high": 48003,
+   "center_range": null,
+   "center_alt": 40446,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 30000,
+   "price_date": "2026-11-27",
+   "verdict_label": "DƯỚI vùng: giá 30.000 (DNSE 27/11) thấp hơn P10 sau CK 31.923 6,0%; 5,3% trọng số kết cục dưới giá; giá/tâm 0,748 (< 0,85×tâm). DGC KHÔNG đủ điều kiện sleeve fear-buy (§2: DN tư nhân ⇒ NON) và đang EXCLUDED ở ZaloPay. Nhãn bền hơn r3b (DƯỚI mỏng 0,8%) do giá giảm 9,1%",
+   "skeptic_status": "DD cập nhật 29/11 (job Taylor_20261129_062320): định giá mù qua dd_blind_valuer_run (khoá r4 13:40, reconcile+lint strict 0), dd_skeptic_run DD_GENERAL r1 = CONFIRMED medium · model_integrity CONFIRMED · disclosure_gap_tier HIGH (giấy phép/trữ lượng KT25/19B, capex tuân thủ D3, độ lặp dự phòng môi trường, hậu quả vụ án, giá bán Nhà máy Cồn). Áp đính chính KTPL (E-1 cơ sở NOPAT, −368 trước CK); E-2 giữ 6,07%; E-3 độ nhạy; tâm dịch −0,9% so bản skeptic đọc, nhãn không đổi ⇒ xác nhận cơ học, giữ FIXED_UNVERIFIED (CONFIRMED-cơ-học chờ user)",
+   "source_file": "agents/Taylor/research/dd_DGC_20261129/REPORT_r4b.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_DGC_20261129/REPORT_r4b.md",
+     "quote": "| **Tâm kỳ vọng trọng số r4b** | **40.446** | **40.127** |",
+     "fields": [
+      "center",
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_DGC_20261129/REPORT_r4b.md",
+     "quote": "| P10 / P50 / P90 (n = 810) | 32.176 / 40.061 / 48.384 | **31.923 / 39.745 / 48.003** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_DGC_20261129/REPORT_r4b.md",
+     "quote": "- Sau khoá: giá DNSE **30.000** (27/11) < P10 sau CK 31.923 ⇒ **DƯỚI vùng** (thấp hơn P10 6,0%; 5,3% trọng số kết cục dưới giá; giá/tâm = 0,748).",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_DGC_20261129/calc/LOCK_r4b_md5.txt",
+   "assumptions_md5": "965377890ac56e14895316321e2c77f3",
+   "expires_on": "2027-02-27",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-11-29T13:56:29+07:00",
+   "supersedes": "DGC@2026-10-30#4",
+   "correction_reason": "rev mới DD cập nhật 29/11 theo skill v4: đối chiếu văn bản gốc 6 hạng mục (HTM khớp; ngoại trừ tồn kho đã gỡ ở soát xét bán niên; giấy phép/trữ lượng khong_cong_bo ⇒ giữ cách B), đính chính phương pháp trừ dòng trích quỹ KTPL (r3b chỉ trừ số dư), skeptic r1 CONFIRMED; tâm adj E17 cũ (41132) HẾT HIỆU LỰC — v4 gộp bậc A/B vào kịch bản, không còn adj.json",
+   "report_md5": "9ce6f32c8383e071c81e055042aebf2c"
   }
  ],
  "center_kinds": [
