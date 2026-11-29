@@ -2903,3 +2903,6 @@
 
 ## Archived 2026-11-29 (keep=12 days=0 require_done=False)
 - [2026-11-27T18:18:10Z] CAPIT-Select v2: quant-skeptic NEEDS_CHANGES 27/11 — C1 tăng giải ngân CAPIT 13-85%, OOS sleeve lãi ít hơn trên nhiều vốn hơn; KHÔNG wire. Chờ user duyệt 5 re-run (REPORT_P2.md mục ⚠️).
+
+## Archived 2026-11-29 (keep=12 days=0 require_done=False)
+- [2026-11-27T22:06:05Z] [annualize 28/11] DRI P2 đã đổi theo lịch (chưa commit, cổng/hạng không đổi); --scan còn đỏ vì capitsel engine copy — CHỜ Mike/user chọn A/B/C (question annualization-basis-capitsel-engine-copy-20261128), chưa đóng Wags/selfcheck-red

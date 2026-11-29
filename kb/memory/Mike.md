@@ -40,3 +40,5 @@
 - [2026-11-29T11:36:07Z] 29/11 18:4x: DD 29/11 XONG cả 5 mã (DGC đã email; VGS/FPT/NNC/SIP đã ghi sổ + PDF dry-run, CHƯA email). Chờ user 'gửi email' / quyết tiếp. Topic 1571131291649449984. Không còn wakeup.
 - [2026-11-29T11:46:29Z] 29/11 18:50: đã áp diff portfolio_status (cq), đóng cq-hard-boundary. Còn từ topic 29.11: CAPIT min3 5ba948ff8 chờ 'bắt đầu'; login Claude hết hạn 06/12 14:12 ICT.
 - [2026-11-29T15:01:23Z] 29/11 22:05 topic 1575677670962765895: user 'bắt đầu' dựng lại doanh thu 2027 DGC + Nghi Sơn (Taylor, rev_r5). Xong -> skeptic (dd_skeptic_run.py) -> trình user -> mới sửa sổ/Sheet; email chỉ khi user báo.
+- [2026-11-29T15:16:23Z] 29/11 22:2x topic 1575677670962765895: DGC rev_r5 xong (DT 2027 10.046, tâm 45.078 vs 40.127), skeptic r2 CONFIRMED medium/gap MEDIUM, Mike tái lập khớp. CHỜ user: áp sửa nhỏ (bỏ +1pp 2028, ns_full_own, nhạy thuế 20%) rồi ghi sổ + sửa Sheet + báo cáo NĐT; chưa sửa gì; email chỉ khi user báo.
+- [2026-11-29T16:31:41Z] 29/11 23:3x: DGC r5b + vá skill DD đã BÀN GIAO sang topic 1576636771675017388 (brief agents/Mike/handoff_dgc_r5b_20261129.md). Topic 1575677670962765895 DỪNG.

@@ -15,7 +15,6 @@
   không nuôi riêng trong file này.
 - Quá 12 entry thì phần cũ tự sang `kb/memory/archive/Taylor_history.md` — không mất, không auto-load.
 
-- [2026-11-27T22:06:05Z] [annualize 28/11] DRI P2 đã đổi theo lịch (chưa commit, cổng/hạng không đổi); --scan còn đỏ vì capitsel engine copy — CHỜ Mike/user chọn A/B/C (question annualization-basis-capitsel-engine-copy-20261128), chưa đóng Wags/selfcheck-red
 - [2026-11-28T02:13:40Z] [weekly 28/11] Báo cáo tuần 23-27/11 CHƯA GỬI: G8 AMY chặn cả 2; draft + narrative đã sẵn (reports/v2). CHỜ user ack AMY (question weekly-report-20261127-g8-amy-ack) hoặc BQ lấp → build --promote + delivery gate.
 - [2026-11-28T05:32:13Z] CAPIT-Select v2 ĐÓNG nghiên cứu 28/11 (agents/Taylor/research/capit_select_v2_20261127/REPORT_P2X.md): giữ golden C0, không wire C1/C2T. Mở: chờ user chốt có làm Reserve Bench (C2T) + bảng Tầng 3 + paper-track không (cần plan + arch-review, chạm golive_recommend_v23).
 - [2026-11-28T10:28:25Z] [8L forward corr 28/11] Phương án đính chính sổ forward XONG (agents/Taylor/research/rating_8l_forward_correction_20261128/PROPOSAL.md), CHƯA ÁP — CHỜ Mike/user duyệt Addendum 2 + tracker.diff + chọn (a)/(b) cho 17 PENDING_VENDOR
@@ -27,3 +26,4 @@
 - [2026-11-29T11:33:20Z] [DD SIP 29/11] XONG 62920b7a6: tâm 54.466→51.193 (sau quyền+CK), LEDGER_PROPOSAL rev6 CHỜ Mike ghi sổ; sau đó chạy lại dry-run email (lint đang báo lệch sổ cũ) — chưa gửi
 - [2026-11-29T11:35:03Z] [DD VGS 29/11] XONG 0f699e957: LEDGER_PROPOSAL rev5 (tâm 27.206, DƯỚI vùng) — CHỜ Mike ghi sổ rồi chạy lại dry-run (đang exit 3 vì sổ còn rev4); PDF chưa gửi
 - [2026-11-29T15:12:22Z] [DD DGC r5 29/11] XONG job Taylor_20261129_150122 (rev_r5/, chua commit): tam 40.127->45.078 (+12,3%, chu yeu bien 9T) — CHO phan bien doc lap; Nghi Son NPV=0 can bien 42% la co do
+- [2026-11-29T16:34:38Z] [DD DGC r5b 29/11] XONG job Taylor_20261129_163234 (rev_r5b/, chua commit): tam 45.078->44.166, LEDGER_PROPOSAL rev6 FIXED_UNVERIFIED cho Mike kiem + ghi so, sua Sheet, bao cao NDT; chua email
