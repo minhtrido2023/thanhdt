@@ -61,33 +61,13 @@
       "ack_pending": false,
       "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
     },
-    "anomaly_gate_prod_parity_selfcheck.py": {
+    "mike/bin/daily_decision_plan_status_selfcheck.py": {
       "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
-      "since": "2026-11-27T21:26:01Z",
+      "since": "2026-11-28T23:32:59Z",
       "status": "FAIL",
       "auto": true,
-      "topic": "selfcheck-red: anomaly_gate_prod_parity_selfcheck.py",
-      "escalated_utc": "2026-11-27T21:26:01Z",
-      "ack_pending": false,
-      "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
-    },
-    "mike/bin/annualization_basis_selfcheck.py": {
-      "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
-      "since": "2026-11-27T21:26:01Z",
-      "status": "FAIL",
-      "auto": true,
-      "topic": "selfcheck-red: mike/bin/annualization_basis_selfcheck.py",
-      "escalated_utc": "2026-11-27T21:26:01Z",
-      "ack_pending": false,
-      "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
-    },
-    "oshares_dcf_selfcheck.py": {
-      "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
-      "since": "2026-11-27T23:48:18Z",
-      "status": "TIMEOUT",
-      "auto": true,
-      "topic": "selfcheck-red: oshares_dcf_selfcheck.py",
-      "escalated_utc": "2026-11-27T23:48:18Z",
+      "topic": "selfcheck-red: mike/bin/daily_decision_plan_status_selfcheck.py",
+      "escalated_utc": "2026-11-28T23:32:59Z",
       "ack_pending": false,
       "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
     }
