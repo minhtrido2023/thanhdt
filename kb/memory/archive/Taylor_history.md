@@ -2912,3 +2912,6 @@
 
 ## Archived 2026-11-30 (keep=12 days=0 require_done=False)
 - [2026-11-28T05:32:13Z] CAPIT-Select v2 ĐÓNG nghiên cứu 28/11 (agents/Taylor/research/capit_select_v2_20261127/REPORT_P2X.md): giữ golden C0, không wire C1/C2T. Mở: chờ user chốt có làm Reserve Bench (C2T) + bảng Tầng 3 + paper-track không (cần plan + arch-review, chạm golive_recommend_v23).
+
+## Archived 2026-11-30 (keep=12 days=0 require_done=False)
+- [2026-11-28T10:28:25Z] [8L forward corr 28/11] Phương án đính chính sổ forward XONG (agents/Taylor/research/rating_8l_forward_correction_20261128/PROPOSAL.md), CHƯA ÁP — CHỜ Mike/user duyệt Addendum 2 + tracker.diff + chọn (a)/(b) cho 17 PENDING_VENDOR

@@ -15,7 +15,6 @@
   không nuôi riêng trong file này.
 - Quá 12 entry thì phần cũ tự sang `kb/memory/archive/Taylor_history.md` — không mất, không auto-load.
 
-- [2026-11-28T10:28:25Z] [8L forward corr 28/11] Phương án đính chính sổ forward XONG (agents/Taylor/research/rating_8l_forward_correction_20261128/PROPOSAL.md), CHƯA ÁP — CHỜ Mike/user duyệt Addendum 2 + tracker.diff + chọn (a)/(b) cho 17 PENDING_VENDOR
 - [2026-11-28T11:56:09Z] [RD rootcause 28/11] XONG điều tra (agents/Taylor/research/release_date_rootcause_20261128/REPORT.md), CHƯA sửa gì — CHỜ user duyệt: gửi văn bản C1 cho bq_admin + làm view tav2_mike.ticker_financial_clean (C2) + vintage/probe (C3); sổ forward làm sau theo tf_status.
 - [2026-11-29T03:12:16Z] [cq 29/11] CAPIT pool<3: patch 5ba948ff8 (nhánh cq/capit-min3-20261129, wt-capit-min3-20261129), 2 reviewer pass, CHƯA merge — CHỜ user 'bắt đầu' (question capit-min3-merge-approval-20261129)
 - [2026-11-29T07:09:21Z] [DD DGC 29/11] XONG job Taylor_20261129_062320 (5af36ba85): sổ DGC rev5 FIXED_UNVERIFIED, PDF NĐT chưa gửi — CHỜ user: giữ trừ KTPL? CONFIRMED-cơ-học? 'gửi email'?
@@ -27,3 +26,4 @@
 - [2026-11-29T16:34:38Z] [DD DGC r5b 29/11] XONG job Taylor_20261129_163234 (rev_r5b/, chua commit): tam 45.078->44.166, LEDGER_PROPOSAL rev6 FIXED_UNVERIFIED cho Mike kiem + ghi so, sua Sheet, bao cao NDT; chua email
 - [2026-11-29T16:47:13Z] [DD DGC dong goi r5b 29/11] XONG job Taylor_20261129_163603: xlsx r5b + investor_report_r5b/ (chua commit, chua email) — CHO Mike kiem + user 'gui email'
 - [2026-11-30T16:38:21Z] [DD V10 reval 30/11] Pha 1 + pilot VGS XONG (research/dd_v10_reval_20261130/). 8 ma CHUA lam - CHO user/Mike: MVC dung lai nhe? PVP EBITDA duoi run-rate? FPT dung theo mang?
+- [2026-11-30T17:24:15Z] [DD V10 dot 2, 01/12] XONG MVC (14.734, REFUTED_OPEN) PVP (22.820 CONFIRMED) FPT (49.438 CONFIRMED), commit 74d7620a1+83651a2f9, chua email. CHO user quyet: quy uoc NPV0 mo moi MVC (phan bien tinh co_so ~-2.400 d/cp, chua kiem lai)
