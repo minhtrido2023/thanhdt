@@ -20,7 +20,7 @@ KHÉP KÍN: mọi ghi ở tempdir; không broker, không BQ. Đọc (không ghi)
   G. read_derivative_positions (client giả) + cổng live derivative_margin.live_gate + dây nối live
      (G10-G13 daily_nav_snapshot.live_derivative_positions với trading_bot.brokers giả; G14 AST chỗ gọi).
   F. reconcile_equity: raw thật 16/11 + bơm ký quỹ X + flow nạp X ⇒ residual y hệt bản gốc (±1đ).
-  --mutations: 14 mutant trên bản sao bin/ ở tempdir — mỗi mutant PHẢI làm selfcheck đỏ.
+  --mutations: 21 mutant trên bản sao bin/ ở tempdir — mỗi mutant PHẢI làm selfcheck đỏ.
 """
 import csv
 import datetime
@@ -81,6 +81,77 @@ def group_a():
               f"{v} {r}")
     v, r = DM.derivative_assets({"derivative": deriv(remainSecure="abc")}, [])
     check("A8 remainSecure không phải số ⇒ từ chối", v is None and r, f"{v} {r}")
+    # Số thật 30/11 SpaceX (orb_futures_raw watch 14:42 + probe 14:32).
+    day = datetime.date(2026, 11, 30)
+    row = {"symbol": "41I1GC000", "status": "CLOSED", "side": "NB", "openQuantity": 0,
+           "closedQuantity": 1, "overNightQuantity": 0, "costPrice": 1766,
+           "averageClosePrice": 1755.9, "modifiedDate": "2026-11-30T07:29:03.299508Z"}
+    pl = {"derivative": deriv(remainSecure=98_947_563, usedSecure=1_052_437)}
+
+    def run(rows, payload=pl, **kw):
+        kw.setdefault("balance_ts", f"{day}T19:10:00")
+        return DM.derivative_assets(payload, rows, **kw)
+
+    def rejects(name, got):
+        check(name, got[0] is None and got[1], got)
+
+    v, r = run([row])
+    check("A9 30/11: đóng lỗ, used = lỗ + phí ⇒ nhận remainSecure", v == 98_947_563 and r is None, f"{v} {r}")
+    v, r = run([dict(row, side="NS", averageClosePrice=1776.1)])
+    check("A9b short đóng lỗ ⇒ nhận", v == 98_947_563 and r is None, f"{v} {r}")
+    rejects("A10 used≠0, vị thế rỗng ⇒ từ chối", run([]))
+    rejects("A11 used≠0, không có positions (backfill) ⇒ từ chối", run(None, positions_required=False))
+    rejects("A12 status CLOSED nhưng openQuantity>0 ⇒ coi là mở", run([dict(row, openQuantity=1)]))
+    rejects("A12b status OPEN, openQuantity 0 ⇒ coi là mở", run([dict(row, status="OPEN")]))
+    rejects("A12c dòng đã đóng + dòng mở ⇒ từ chối", run([row, dict(row, status="OPEN", openQuantity=1)]))
+    rejects("A13 used vượt lỗ + trần phí ⇒ từ chối",
+            run([row], {"derivative": deriv(remainSecure=9e7, usedSecure=1_200_000)}))
+    rejects("A14 used nhỏ hơn lỗ ⇒ từ chối",
+            run([row], {"derivative": deriv(remainSecure=9e7, usedSecure=900_000)}))
+    win = dict(row, averageClosePrice=1776.1)
+    rejects("A15 đóng LÃI, used = phí ⇒ từ chối",
+            run([win], {"derivative": deriv(remainSecure=1e8, usedSecure=42_437)}))
+    rejects("A15b đóng LÃI, used = 0 ⇒ từ chối", run([win], {"derivative": deriv(remainSecure=1e8)}))
+    rejects("A16 dòng đóng của hôm trước không giải thích được used hôm nay",
+            run([dict(row, modifiedDate="2026-11-27T07:29:03Z")]))
+    v, r = run([dict(win, modifiedDate="2026-11-27T07:29:03Z")], {"derivative": deriv(remainSecure=1e8)})
+    check("A16b dòng lãi hôm trước còn trong list, used=0 ⇒ nhận", v == 1e8 and r is None, f"{v} {r}")
+    rejects("A17 dòng đóng thiếu giá ⇒ từ chối",
+            run([{k: x for k, x in row.items() if k != "averageClosePrice"}]))
+    rejects("A17b qua đêm ⇒ từ chối", run([dict(row, overNightQuantity=1)]))
+    rejects("A18 used âm ⇒ từ chối", run([row], {"derivative": deriv(remainSecure=1e8, usedSecure=-1)}))
+    flat = {"derivative": deriv(remainSecure=1e8)}
+    rejects("A20 balance chụp TRƯỚC lúc đóng, used=0 + dòng lỗ hôm nay ⇒ từ chối",
+            run([row], flat, balance_ts="2026-11-30T09:00:00"))
+    v, r = run([row], flat)
+    check("A20b balance SAU lúc đóng, used=0 (đã thanh toán) ⇒ nhận", v == 1e8 and r is None, f"{v} {r}")
+    rejects("A20c dòng đóng thiếu modifiedDate ⇒ từ chối",
+            run([{k: x for k, x in row.items() if k != "modifiedDate"}]))
+    nowz = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rejects("A20d có dòng đóng hôm nay mà thiếu balance_ts ⇒ từ chối",
+            run([dict(row, modifiedDate=nowz)], flat, balance_ts=None))
+    rejects("A21 một lệnh lãi + một lệnh lỗ lớn hơn ⇒ vẫn từ chối",
+            run([row, dict(row, averageClosePrice=1767)]))
+
+    def orb(recs, payload=pl):
+        with tempfile.TemporaryDirectory() as t:
+            if recs is not None:
+                with open(os.path.join(t, f"orb_futures_raw_{day}.jsonl"), "w") as f:
+                    f.writelines(json.dumps(dict(rc, account_no="A", mode="LIVE")) + "\n" for rc in recs)
+            return DM.live_gate(payload, lambda: None, True, balance_ts=f"{day}T19:10:00",
+                                account_no="A", orb_dir=t)
+    order = {"kind": "place_order", "payload": {}}
+    watch = {"kind": "watch", "payload": {"positions": [row]}}
+    v, r = orb([order, watch])
+    check("A22 from-raw ngày lỗ: lấy vị thế từ orb raw ⇒ nhận", v == 98_947_563 and r is None, f"{v} {r}")
+    winw = {"kind": "watch", "payload": {"positions": [win]}}
+    rejects("A23 from-raw ngày lãi, used=0 ⇒ từ chối", orb([order, winw], flat))
+    rejects("A24 from-raw không có bản chụp vị thế SAU lệnh cuối ⇒ từ chối", orb([watch, order], flat))
+    v, r = orb(None, flat)
+    check("A25 from-raw ngày không có file ORB, used=0 ⇒ nhận (như cũ)", v == 1e8 and r is None, f"{v} {r}")
+    called = []
+    v, r = DM.live_gate({"derivative": deriv(usedSecure=1_052_437)}, lambda: called.append(1) or None, False)
+    check("A19 live: chỉ used≠0 (remain 0) vẫn đọc vị thế và từ chối", v is None and called, f"{v} {r}")
 
 
 # ───────────────────────────── B ─────────────────────────────
@@ -393,7 +464,9 @@ def group_g():
              and n.func.attr == "live_gate" and isinstance(n.func.value, ast.Name)
              and n.func.value.id == "derivative_margin"]
     ok_shape = False
-    if len(calls) == 1 and len(calls[0].args) == 3 and not calls[0].keywords:
+    kws = {k.arg: ast.unparse(k.value) for k in calls[0].keywords} if len(calls) == 1 else {}
+    if len(calls) == 1 and len(calls[0].args) == 3 \
+            and kws == {"balance_ts": "bal.get('ts')", "account_no": "account_no"}:
         _, lam, fr = calls[0].args
         lam_ok = (isinstance(lam, ast.Lambda) and not lam.args.args
                   and isinstance(lam.body, ast.Call) and isinstance(lam.body.func, ast.Name)
@@ -412,11 +485,18 @@ MUTANTS = [
     ("daily_nav_snapshot.py", "nav = mtm_stock + cash - debt + offbook + egg_value + derivative_value",
      "nav = mtm_stock + cash - debt + offbook + egg_value"),
     ("derivative_margin.py", "    if nonzero:\n", "    if False:\n"),
-    ("derivative_margin.py", "    if positions:\n", "    if False:\n"),
+    ("derivative_margin.py", "    if open_rows:\n", "    if False:\n"),
+    ("derivative_margin.py", "    if wins:\n", "    if False:\n"),
+    ("derivative_margin.py", "    if bal <= closed:\n", "    if False:\n"),
+    ("derivative_margin.py", "positions_required=traded,", "positions_required=False,"),
+    ("derivative_margin.py", "                traded, pos = True, None\n            elif", "                traded = True\n            elif"),
+    ("derivative_margin.py", "    if used != 0 and not (", "    if False and not ("),
+    ("derivative_margin.py", "and float(row[\"openQuantity\"]) == 0", ""),
+    ("derivative_margin.py", "if _closed_today(p, day)]", "]"),
     ("derivative_margin.py", "    if positions is None and remain > 0 and positions_required:",
      "    if False:"),
-    ("derivative_margin.py", "    return derivative_assets(payload, pos, positions_required=not from_raw)",
-     "    return derivative_assets(payload, pos, positions_required=False)"),
+    ("derivative_margin.py", "    return derivative_assets(payload, pos, balance_ts=balance_ts)",
+     "    return derivative_assets(payload, pos, positions_required=False, balance_ts=balance_ts)"),
     ("derivative_margin.py", "        pos = read_positions()", "        pos = []"),
     ("derivative_margin.py", "    if isinstance(r, dict) and isinstance(r.get(\"positions\"), list):\n        return r[\"positions\"]\n    return None",
      "    return []"),
@@ -426,10 +506,10 @@ MUTANTS = [
      "args.starting_capital + unrealized_pnl"),
     ("reconcile_equity.py", "           + derivative_value)\n", "           )\n"),
     # X1/X2/X4 — dây nối live trong daily_nav_snapshot (arch-review vòng 2)
-    ("daily_nav_snapshot.py", "lambda: live_derivative_positions(account_no), args.from_raw)",
-     "lambda: live_derivative_positions(account_no), True)"),
-    ("daily_nav_snapshot.py", "lambda: live_derivative_positions(account_no), args.from_raw)",
-     "lambda: [], args.from_raw)"),
+    ("daily_nav_snapshot.py", "lambda: live_derivative_positions(account_no), args.from_raw,",
+     "lambda: live_derivative_positions(account_no), True,"),
+    ("daily_nav_snapshot.py", "lambda: live_derivative_positions(account_no), args.from_raw,",
+     "lambda: [], args.from_raw,"),
     ("daily_nav_snapshot.py", "        return derivative_margin.read_derivative_positions(get_dnse_client(None), account_no)",
      "        return []"),
 ]

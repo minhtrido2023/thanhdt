@@ -1463,7 +1463,8 @@ def main():
     # không đọc được vị thế khi đang có ký quỹ ⇒ KHÔNG ghi NAV (rc=2, lượt retry/escalate sẵn có).
     import derivative_margin
     derivative_value, _dreject = derivative_margin.live_gate(
-        bal.get("payload"), lambda: live_derivative_positions(account_no), args.from_raw)
+        bal.get("payload"), lambda: live_derivative_positions(account_no), args.from_raw,
+        balance_ts=bal.get("ts"), account_no=account_no)
     if _dreject:
         print(f"❌ [{args.date}] Tài sản phái sinh ({bal.get('ts')}) KHÔNG định giá được: {_dreject}. "
               f"KHÔNG tính NAV (thiếu khoản này NAV sẽ tụt giả đúng bằng tiền ký quỹ).", file=sys.stderr)

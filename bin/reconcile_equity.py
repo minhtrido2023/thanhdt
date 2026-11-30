@@ -257,8 +257,8 @@ def main():
     # Đối soát LỊCH SỬ: không đọc vị thế live ⇒ positions_required=False (dựa usedSecure==0);
     # field chưa xác minh ≠ 0 ⇒ thoát 2, không đoán.
     import derivative_margin
-    derivative_value, _dreject = derivative_margin.derivative_assets(
-        bal_rec.get("payload"), None, positions_required=False)
+    derivative_value, _dreject = derivative_margin.raw_gate(
+        bal_rec.get("payload"), bal_ts, args.account_no)
     if _dreject:
         print(f"❌ Tài sản phái sinh không định giá được ({bal_ts}): {_dreject}", file=sys.stderr)
         sys.exit(2)

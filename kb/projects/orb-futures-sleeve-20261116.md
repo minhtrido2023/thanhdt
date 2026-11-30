@@ -226,4 +226,5 @@ Phiên 1: long 1 HĐ 41I1GC000, vào 1766,0 (09:31), thoát 1755,9 (14:29, TIME)
 - Sau đóng 14:32: remain 98.947.563 · used 1.052.437 = lỗ 1.010.000 + 42.437 (suy ra: phí/thuế, chưa đối chiếu sao kê) · holdTaxAndFee = pendingSecure = totalLoanDebt = 0.
 - Suy luận (chưa xác minh bằng ngày thanh toán): sau đóng, used là khoản sẽ bị trừ ⇒ vốn thật = remainSecure.
 - Positions: dòng đã đóng giữ `status=CLOSED, openQuantity=0, closedQuantity, averageClosePrice`.
-- `derivative_margin` còn coi usedSecure là chưa xác minh ⇒ usedSecure≠0 lúc chạy NAV thì rc=2.
+- NAV (sửa 30/11, user duyệt; arch-review vòng 2 APPROVED): đóng lỗ, used = lỗ + phí, balance chụp sau lần đóng ⇒ tài sản = remainSecure. **Ngày đóng LÃI ⇒ rc=2 (cố ý)** cho tới khi xác minh khoản lãi chờ nhận. Chi tiết: runbook § NAV rc=2 phái sinh.
+- Còn phải đo: tối ngày đóng (used còn hay về 0), D+1 đối chiếu remain(D+1) = remain(D) − used(D), phiên lãi đầu tiên. `orb_futures.funding_status` vẫn cộng used (thừa lỗ chưa thanh toán, không đáng kể với sàn 55tr).
