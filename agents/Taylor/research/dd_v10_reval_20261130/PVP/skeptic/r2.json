@@ -1,0 +1,23 @@
+{
+  "round": 2,
+  "mode": "DD_GENERAL",
+  "verdict": "CONFIRMED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT.md",
+  "report_md5": "e3775a52c653a278a7f5e813a2ba6498",
+  "brief_md5": "6c40277a109632b687f6d69b69c9147c",
+  "model": "opus",
+  "cost_usd": 0.8851692,
+  "started_at_ict": "2026-12-01T00:18:23+07:00",
+  "summary": "Price-blind, two-sided review of PVP r6. The load-bearing numbers trace to the BCTC Q3/2026 and 9M/25 citations and recompute exactly (fleet EBITDA paths 452.5/406.4/332.0, cost fit, clean-surplus bridge, share count), and the model reproduces 23.263. Costs flex with revenue in every branch, implied margins are shown per year, and the new-ship NPV0 hurdle is tested and labelled optimistic. No published-filing omission or rule violation above 5% of the centre was found, so model integrity is CONFIRMED. The weakest link: from year 2 the base case reverts to the 2025 cost structure (60.8% margin vs ~50% in 2026; −1.515 if not, disclosed), partly resting on an undisclosed inference that the 9M25 53.1 provision was fleet dry-dock (−739 if not). The r6 table also dropped the downside-skewed weight sensitivity (−1.592). On the low side, the bad case double-penalises, scrap = 0, the dry-dock overlap is possible and the discount rate sits above the Ke band (together roughly +1k to +2k). Information gaps (charter mix, EGM resolution, FSO 177, scrap LDT) are disclosed and bounded with triggers: disclosure gap MEDIUM.",
+  "verdict_raw_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r2_raw.md",
+  "model_integrity": "CONFIRMED",
+  "disclosure_gap_tier": "MEDIUM",
+  "disclosure_gap_items": [
+    "Fleet contract mix (time charter / spot / pool) and per-vessel charter expiry not disclosed (khong_cong_bo); drives the yr2+ base margin choice — bounded by sensitivity −1.515 and change trigger (Q4/26–Q2/27 fleet margin)",
+    "EGM 30/11/2026 signed resolution not yet retrievable; 80m USD one-ship branch −170 and any share issuance → rebuild trigger listed",
+    "FSO year-1 commitment 177 bn above run-rate unreconciled; 50/50 weighted (≈±652)",
+    "Vessel LDT / scrap price unsourced; scrap = 0 in centre, sensitivity +955/+1.552/+1.910",
+    "Attribution of the 53.1 bn 9M/25 general provision to fleet dry-dock accrual is an inference (BCTC does not split)"
+  ]
+}

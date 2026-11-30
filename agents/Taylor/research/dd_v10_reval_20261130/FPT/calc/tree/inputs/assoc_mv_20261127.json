@@ -1,0 +1,17 @@
+{
+ "FOX": {
+  "close_vnd": 54000,
+  "date": "2026-11-27 15:00:01.541",
+  "oshares": 738763463.0,
+  "stake_pct": 0.4566,
+  "stake_value_bn": 18215.2
+ },
+ "FRT": {
+  "close_vnd": 146000,
+  "date": "2026-11-27 14:45:02.652",
+  "oshares": 178815054.0,
+  "stake_pct": 0.4654,
+  "stake_value_bn": 12150.2
+ },
+ "_src": "DNSE close_price G1 27/11/2026 (inputs/dnse_assoc_raw_20261129.json); OShares tav2_bq.ticker_financial 2026Q3 (cache); ty le so huu Q3HN p14 / BCTN25. Gia FOX/FRT la CUM quyen co tuc FOX 2.000d (chot 10/12) + thuong 100:15 FOX (chot 10/12) => nhat quan voi so co phan hien tai."
+}

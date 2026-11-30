@@ -10347,6 +10347,266 @@
    "center_alt": 16174,
    "center_alt_kind": "expected_weighted",
    "model_md5": "accb5b9dae626898bec7214b7305938b"
+  },
+  {
+   "ticker": "PVP",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r2.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-10-29",
+   "rev": 6,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 13088,
+   "center": 22820,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 270 kết cục r6 (V10: EBITDA đội tàu dựng từ doanh thu vận tải, chi phí co giãn, thuế theo khấu hao, quỹ 6 tỷ/năm), sau CK 1,90% @5 tỷ",
+   "zone_high": 28574,
+   "price_ref": 16950,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 16.950 (30/11) trong [13.088; 28.574], giá/tâm 0,743; luật 0,85×tâm=19.397 ĐẠT. Rủi ro số 1: biên đội tàu năm 2+ (60,8% đo 9T/25 so ~50% năm 2026; −1.515 nếu giữ chi phí 2026) và dự án mua tàu NPV 0 (−4.248 nếu NPV −30% mọi nhánh)",
+   "skeptic_status": "r6 V10: skeptic r1 REFUTED (chiều thấp: lá chắn thuế, phế liệu) → sửa thuế → r2 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM (bước 1/2 ghi sổ)",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "| Tâm | 23.263 | **22.820** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 13.342 / 24.837 / 29.128 | **13.088 / 24.364 / 28.574** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **16.950** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.743; luật 0,85×tâm = 19.397 ĐẠT; 19,28% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT.md",
+     "quote": "| Tâm kỳ vọng trọng số (270 kết cục) | 23.566 | **23.263** (−1,3%) |",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/calc/LOCK_r6b_pre.txt",
+   "assumptions_md5": "d4024c48c14a45bb3bb0d63f67e1fff1",
+   "notes": "Trước CK 23.263; Ke 12,3% 23.735. Độ nhạy: thanh lý tàu 8/13/16 tr USD +955/+1.552/+1.910 (không nguồn, ngoài tâm). Skeptic r2 nêu thêm (chưa có trong bảng báo cáo): nếu 53,1 tỷ không phải sửa chữa tàu −739; trọng số lệch xuống −1.592. NQ gốc ĐHĐCĐ 30/11 chưa thấy. Chưa gửi email.",
+   "expires_on": "2027-02-26",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-01T00:24:05+07:00",
+   "supersedes": "PVP@2026-10-29#5",
+   "correction_reason": "V10 (user duyệt 01/12): EBITDA đội tàu đặt tay 300/400/550 → dựng từ doanh thu, quỹ khen thưởng theo NQ ĐHĐCĐ, thuế theo khấu hao BCTC; bỏ center_adj cũ (lên đà đã vào base; nhánh 80 triệu USD chờ NQ gốc). Tâm sau CK 23.099 → 22.820 (−1,2%)",
+   "report_md5": "e3775a52c653a278a7f5e813a2ba6498",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 23263,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "2fc3428d3501fbefd05fdcd6948cf82f"
+  },
+  {
+   "ticker": "PVP",
+   "skeptic_final": "CONFIRMED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r2.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-10-29",
+   "rev": 7,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 13088,
+   "center": 22820,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 270 kết cục r6 (V10: EBITDA đội tàu dựng từ doanh thu vận tải, chi phí co giãn, thuế theo khấu hao, quỹ 6 tỷ/năm), sau CK 1,90% @5 tỷ",
+   "zone_high": 28574,
+   "price_ref": 16950,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 16.950 (30/11) trong [13.088; 28.574], giá/tâm 0,743; luật 0,85×tâm=19.397 ĐẠT. Rủi ro số 1: biên đội tàu năm 2+ (60,8% đo 9T/25 so ~50% năm 2026; −1.515 nếu giữ chi phí 2026) và dự án mua tàu NPV 0 (−4.248 nếu NPV −30% mọi nhánh)",
+   "skeptic_status": "CONFIRMED (phản biện lại 01/12/2026, agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r2.json); lịch sử: r6 V10: skeptic r1 REFUTED (chiều thấp: lá chắn thuế, phế liệu) → sửa thuế → r2 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM (bước 1/2 ghi sổ)",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "| Tâm | 23.263 | **22.820** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 13.342 / 24.837 / 29.128 | **13.088 / 24.364 / 28.574** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **16.950** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.743; luật 0,85×tâm = 19.397 ĐẠT; 19,28% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT.md",
+     "quote": "| Tâm kỳ vọng trọng số (270 kết cục) | 23.566 | **23.263** (−1,3%) |",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/calc/LOCK_r6b_pre.txt",
+   "assumptions_md5": "d4024c48c14a45bb3bb0d63f67e1fff1",
+   "notes": "Trước CK 23.263; Ke 12,3% 23.735. Độ nhạy: thanh lý tàu 8/13/16 tr USD +955/+1.552/+1.910 (không nguồn, ngoài tâm). Skeptic r2 nêu thêm (chưa có trong bảng báo cáo): nếu 53,1 tỷ không phải sửa chữa tàu −739; trọng số lệch xuống −1.592. NQ gốc ĐHĐCĐ 30/11 chưa thấy. Chưa gửi email.",
+   "expires_on": "2027-02-26",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-01T00:24:05+07:00",
+   "supersedes": "PVP@2026-10-29#6",
+   "correction_reason": "phản biện lại 01/12/2026: CONFIRMED",
+   "report_md5": "e3775a52c653a278a7f5e813a2ba6498",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 23263,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "2fc3428d3501fbefd05fdcd6948cf82f"
+  },
+  {
+   "ticker": "FPT",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/FPT/skeptic/r1.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-01",
+   "rev": 7,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 37914,
+   "center": 49438,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số 1.080 kết cục r7 (V10: lợi nhuận lõi theo doanh thu × biên 3 mảng), sau quyền cổ tức 1.000 đ, sau CK 0,19% @5 tỷ",
+   "zone_high": 58348,
+   "price_ref": 46300,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 46.300 (30/11, sau quyền cổ tức) trong [37.914; 58.348], giá/tâm 0,937; luật 0,85×tâm=42.022 KHÔNG đạt. Rủi ro số 1: hiệu quả tái đầu tư/tăng trưởng CNTT nước ngoài (chặn bằng chi phí vốn −10,3%)",
+   "skeptic_status": "r7 V10: skeptic r1 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM (bước 1/2 ghi sổ)",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/REPORT.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/post_lock/POST_LOCK.md",
+     "quote": "| Tâm | 49.532 | **49.438** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/post_lock/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 37.986 / 51.166 / 58.459 | **37.914 / 51.068 / 58.348** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/post_lock/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **46.300** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.937; luật 0,85×tâm = 42.022 KHÔNG đạt; 29,41% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/REPORT.md",
+     "quote": "| Tâm kỳ vọng trọng số (1.080 kết cục) | 52.043 | **49.532** (−4,8%) |",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/calc/LOCK_r7_pre.txt",
+   "assumptions_md5": "3ffcca9a170673aac154fec04f424faf",
+   "expires_on": "2027-03-01",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-01T00:24:06+07:00",
+   "supersedes": "FPT@2026-11-01#6",
+   "correction_reason": "V10 (user bắt dựng 01/12): thay g1 NOPAT 9% đồng loạt bằng doanh thu × biên từng mảng (CAGR lợi nhuận hoạt động cơ sở 7,6%, tốt 11,1%, xấu −0,4%). Tâm sau CK 51.944 → 49.438 (−4,8%)",
+   "report_md5": "1f5141f2c48e4ec4359e8e18a614d984",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 49532,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "c6ea19a7d3189d1793b1cad7920e8c31",
+   "notes": "Trước CK 49.532; Ke 12,3% 52.260. Độ nhạy: biên CNTT ngoài ±1đ ±1.419; DT ±10% ±2.721; không quỹ +2.261. Skeptic: chặn RONIC ở ROIC5Y ước −6…−7% (chưa chạy trên r7); conv kế thừa. Chưa gửi email."
+  },
+  {
+   "ticker": "FPT",
+   "skeptic_final": "CONFIRMED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/FPT/skeptic/r1.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-01",
+   "rev": 8,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 37914,
+   "center": 49438,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số 1.080 kết cục r7 (V10: lợi nhuận lõi theo doanh thu × biên 3 mảng), sau quyền cổ tức 1.000 đ, sau CK 0,19% @5 tỷ",
+   "zone_high": 58348,
+   "price_ref": 46300,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 46.300 (30/11, sau quyền cổ tức) trong [37.914; 58.348], giá/tâm 0,937; luật 0,85×tâm=42.022 KHÔNG đạt. Rủi ro số 1: hiệu quả tái đầu tư/tăng trưởng CNTT nước ngoài (chặn bằng chi phí vốn −10,3%)",
+   "skeptic_status": "CONFIRMED (phản biện lại 01/12/2026, agents/Taylor/research/dd_v10_reval_20261130/FPT/skeptic/r1.json); lịch sử: r7 V10: skeptic r1 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM (bước 1/2 ghi sổ)",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/REPORT.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/post_lock/POST_LOCK.md",
+     "quote": "| Tâm | 49.532 | **49.438** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/post_lock/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 37.986 / 51.166 / 58.459 | **37.914 / 51.068 / 58.348** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/post_lock/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **46.300** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.937; luật 0,85×tâm = 42.022 KHÔNG đạt; 29,41% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/REPORT.md",
+     "quote": "| Tâm kỳ vọng trọng số (1.080 kết cục) | 52.043 | **49.532** (−4,8%) |",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/FPT/calc/LOCK_r7_pre.txt",
+   "assumptions_md5": "3ffcca9a170673aac154fec04f424faf",
+   "expires_on": "2027-03-01",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-01T00:24:06+07:00",
+   "supersedes": "FPT@2026-11-01#7",
+   "correction_reason": "phản biện lại 01/12/2026: CONFIRMED",
+   "report_md5": "1f5141f2c48e4ec4359e8e18a614d984",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 49532,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "c6ea19a7d3189d1793b1cad7920e8c31",
+   "notes": "Trước CK 49.532; Ke 12,3% 52.260. Độ nhạy: biên CNTT ngoài ±1đ ±1.419; DT ±10% ±2.721; không quỹ +2.261. Skeptic: chặn RONIC ở ROIC5Y ước −6…−7% (chưa chạy trên r7); conv kế thừa. Chưa gửi email."
   }
  ],
  "center_kinds": [

@@ -1,0 +1,46 @@
+{
+ "ticker": "FPT",
+ "asof_date": "2026-11-29",
+ "_note": "Don vi ty dong. Nguon: BCTC HN Q3/2026 (src/20261028_FPT_BCTC_hop_nhat_Quy_3_nam_2026_5cc2369cdd.pdf): p03-p05 (BCDKT), p37 (TM13 XDCB), p43 (TM22a bien dong VCSH), p44 (co phieu). Da kiem lai tren anh p05, p37, p43 (29/11). Quy KTPL HN nam o MA 323 (khong phai 353) — dien vao truong ktpl_balance_353_bn.",
+ "equity_bridge": {
+  "_basis": "phan CO DONG CONG TY ME (cot Cong, TM22a p43), 01/01/2026 -> 30/09/2026. Tang von tu nguon VCSH (+1.714,0 von gop +381,8 von khac -2.095,8 LNCPP) = 0 (chuyen noi bo); bien dong do doi phuong phap hop nhat FTEL (-2.838,2 von khac -265,1 quy DTPT +3.103,3 LNCPP) = 0 (chuyen noi bo). Khong co dong trich KTPL 9T/2026 (p43; EPS p46 '-'). other_equity_outflows = -(237,79 trich & su dung quy DTPT [cot Cong +] - 29,91 bien dong khac [chenh lech ty gia -25,03; LNCPP -4,87]) = -207,88 (am = dong vao).",
+  "equity_start_bn": 36482.943944772,
+  "equity_end_bn": 42873.590121322,
+  "npat_parent_bn": 7778.081180761,
+  "cash_dividends_bn": 1703.507121,
+  "net_paid_in_bn": 108.19301,
+  "ktpl_appropriation_bn": 0.0,
+  "other_equity_outflows_bn": -207.879106789,
+  "tol_pct": 0.02
+ },
+ "ev_bridge": {
+  "cash_bn": 7377.342139505,
+  "htm_123_bn": 21452.155998333,
+  "st_debt_bn": 14316.470885927,
+  "lt_debt_bn": 2279.969178159,
+  "ktpl_balance_353_bn": 1476.946474828,
+  "restricted_advances_bn": 0.0,
+  "net_cash_used_bn": 10755.6535,
+  "income_basis": "consolidated_total",
+  "nci_deducted_in_bridge": true,
+  "nci_bn": 1165.791218519,
+  "_model": "model_r4.py: fpt_r3_core.NC = tien 7.377,3 + HTM ma 120 (rong du phong) 21.449,7 + HTM dai han 2,5 - vay NH 14.316,5 - vay DH (ma 339) 2.280,0 = 12.232,5; tru KTPL_BAL 1.476,9 (s4) = 10.755,6. Co tuc phai tra 1.885,7 (A4, GDKHQ 27/11) tru RIENG o s3 (khong co truong rieng; chua ghi so tai 30/09: ma 313 = 20,5). Dong loi = LNST hop nhat tru lai LK va lai tien gui rong (gom phan CDKKS) => tru NCI ma 429 1.165,8 o cau EV->Equity. Tien khach ung truoc (312/319/337) KHONG tru o base (do nhay)."
+ },
+ "projects": [
+  {"name": "XDCB khuon vien GD (Hoa Lac 246,6; Binh Duong 415,4; Long An 36,9; Quy Nhon 61,0)", "classification": "growth", "treatment": "NPV0_BOOK", "spent_bn": 759.887540743, "remaining_bn": 0.0, "cip_or_npv0_accounted": true,
+   "_src": "TM13 p37. r3 cong 760 (CIP_EDU). Ke hoach dau tu 2026 GD/DT/Khac 3.000 ty (AGM p31-32) — phan con phai chi NPV 0 nen khong tru (V4a, ITEMS #1); tong von tung du an khong cong bo (remaining ghi 0 vi NPV0 khong anh huong gia tri)."},
+  {"name": "XDCB cac cong trinh khac", "classification": "growth", "treatment": "NPV0_BOOK", "spent_bn": 371.099447553, "remaining_bn": 0.0, "cip_or_npv0_accounted": true,
+   "_src": "TM13 p37; s8 r4 cong theo so (V4a, ITEMS #8)."},
+  {"name": "Khoi Cong nghe: to hop van phong HN/HCM/Binh Dinh + Trung tam AI - Do thi phu tro (>4.300 ty) + Cty TNHH Ha tang CN so FPT (gop 1.000 ty)", "classification": "growth", "treatment": "NPV0_BOOK", "spent_bn": 0.0, "remaining_bn": 4200.0, "cip_or_npv0_accounted": true,
+   "_src": "AGM p31-32 (ke hoach dau tu Cong nghe 4.200 ty 2026); NQ HDQT 02.01-2026. Phan da chi nam trong XDCB/TSCD theo so; con lai NPV 0 => khong tru. Cam ket von da ky 755,7 ty (BN TM36 p59, 30/06/2026)."}
+ ],
+ "share_continuity": {
+  "bctc_date": "2026-09-30",
+  "asof_date": "2026-11-29",
+  "shares_bctc_m": 1885.727648,
+  "shares_used_m": 1885.727648,
+  "tol_pct": 0.01,
+  "ca_events": [],
+  "_note": "Q3HN p44: phat hanh = luu hanh 1.885.727.648, co phieu quy 0 (GCNDKKD lan 62 ngay 20/10/2026 von dieu le 18.857.276.480.000). Thuong 10:1 (GDKHQ 21/09) va ESOP 24/06 da nam trong so 30/09. Su kien sau 30/09: co tuc TIEN 1.000 d GDKHQ 27/11 (khong doi so cp; tru tien o s3). ESOP dot 2027+ chua phat hanh => xu ly bang cong thuc chuyen giao gia tri trong model (khong doi shares_used)."
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "round": 1,
+  "mode": "DD_GENERAL",
+  "verdict": "CONFIRMED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_v10_reval_20261130/FPT/REPORT.md",
+  "report_md5": "1f5141f2c48e4ec4359e8e18a614d984",
+  "brief_md5": "efdb8e826708d43f58ac3be54d4c2573",
+  "model": "opus",
+  "cost_usd": 1.1831208000000002,
+  "started_at_ict": "2026-12-01T00:19:27+07:00",
+  "summary": "r7 replaces r4b's uniform 9% growth with a segment build: segment revenue × measured segment margin, costs scaling with revenue. I traced every input to the Q3/2026 segment note and P&L and reproduced the margins, base EBIT, core profit, implied tax and the full 5-year path to the unit. Cost-of-goods and margin handling is clean: no fixed-cost trap, no margin steps, implied gross margin ≈31.6% vs measured 31.95%/31.00%, and revenue reconciled against 9T, Q3×4 and plan, with the below-plan choice quantified. No published filing item is omitted: capex is NPV-0 at book and disclosed, and the share basis, welfare fund, NCI, provisions, dividend and audit status are all handled. The remaining weaknesses run both ways and are each under 5% of centre, except the inherited conv/growth (RONIC) pairing, which could cut ≈6–7% if incremental returns were capped at historical ROIC. That is a modelling judgment shown partly in sensitivities, not a rule breach, so model_integrity stays CONFIRMED at medium confidence. Unpublished items (FY25 segment restatement, AI-centre economics, associate book split, provision nature) are disclosed and bounded: disclosure gap MEDIUM.",
+  "verdict_raw_path": "agents/Taylor/research/dd_v10_reval_20261130/FPT/skeptic/r1_raw.md",
+  "model_integrity": "CONFIRMED",
+  "disclosure_gap_tier": "MEDIUM",
+  "disclosure_gap_items": [
+    "FY2025 segment revenue after FTEL scope change: khong_cong_bo (searched 9T release, AGM, Q3 FS) — model anchors on 9T segment data instead",
+    "Revenue/margin of >4,300bn AI centre and campus capex: khong_cong_bo — booked NPV=0 at book (CIP 1,131bn), required ~631bn/yr CF stated",
+    "Split of associate book value (10,753bn single line, note 6b p32) — OTHER_ASSOC_BOOK 1,500 is an estimate bounded by OTH axis",
+    "Nature of accrued provisions 322+343 (793bn) not itemised in notes — deducted in full, sensitivity disclosed",
+    "Compliance capex / land-lease restoration contingent liability: no figure published (FY25 note 38)"
+  ]
+}

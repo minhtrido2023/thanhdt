@@ -1,0 +1,14 @@
+{
+ "prev_rev": 6,
+ "verdict": "r1.json",
+ "center_pre": 49532,
+ "model": "calc/model_r7.py",
+ "lock": "calc/LOCK_r7_pre.txt",
+ "alt_quote_key": "| Tâm kỳ vọng trọng số (1.080",
+ "skeptic_final": "FIXED_UNVERIFIED",
+ "center_desc": "kỳ vọng trọng số 1.080 kết cục r7 (V10: lợi nhuận lõi theo doanh thu × biên 3 mảng), sau quyền cổ tức 1.000 đ, sau CK 0,19% @5 tỷ",
+ "verdict_label": "TRONG vùng: giá 46.300 (30/11, sau quyền cổ tức) trong [37.914; 58.348], giá/tâm 0,937; luật 0,85×tâm=42.022 KHÔNG đạt. Rủi ro số 1: hiệu quả tái đầu tư/tăng trưởng CNTT nước ngoài (chặn bằng chi phí vốn −10,3%)",
+ "correction_reason": "V10 (user bắt dựng 01/12): thay g1 NOPAT 9% đồng loạt bằng doanh thu × biên từng mảng (CAGR lợi nhuận hoạt động cơ sở 7,6%, tốt 11,1%, xấu −0,4%). Tâm sau CK 51.944 → 49.438 (−4,8%)",
+ "skeptic_status": "r7 V10: skeptic r1 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM (bước 1/2 ghi sổ)",
+ "notes": "Trước CK 49.532; Ke 12,3% 52.260. Độ nhạy: biên CNTT ngoài ±1đ ±1.419; DT ±10% ±2.721; không quỹ +2.261. Skeptic: chặn RONIC ở ROIC5Y ước −6…−7% (chưa chạy trên r7); conv kế thừa. Chưa gửi email."
+}

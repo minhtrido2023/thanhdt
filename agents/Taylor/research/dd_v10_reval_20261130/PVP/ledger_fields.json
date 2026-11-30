@@ -1,0 +1,14 @@
+{
+ "prev_rev": 5,
+ "verdict": "r2.json",
+ "center_pre": 23263,
+ "model": "calc/model_r6.py",
+ "lock": "calc/LOCK_r6b_pre.txt",
+ "alt_quote_key": "| Tâm kỳ vọng trọng số (270",
+ "skeptic_final": "FIXED_UNVERIFIED",
+ "center_desc": "kỳ vọng trọng số lưới 270 kết cục r6 (V10: EBITDA đội tàu dựng từ doanh thu vận tải, chi phí co giãn, thuế theo khấu hao, quỹ 6 tỷ/năm), sau CK 1,90% @5 tỷ",
+ "verdict_label": "TRONG vùng: giá 16.950 (30/11) trong [13.088; 28.574], giá/tâm 0,743; luật 0,85×tâm=19.397 ĐẠT. Rủi ro số 1: biên đội tàu năm 2+ (60,8% đo 9T/25 so ~50% năm 2026; −1.515 nếu giữ chi phí 2026) và dự án mua tàu NPV 0 (−4.248 nếu NPV −30% mọi nhánh)",
+ "correction_reason": "V10 (user duyệt 01/12): EBITDA đội tàu đặt tay 300/400/550 → dựng từ doanh thu, quỹ khen thưởng theo NQ ĐHĐCĐ, thuế theo khấu hao BCTC; bỏ center_adj cũ (lên đà đã vào base; nhánh 80 triệu USD chờ NQ gốc). Tâm sau CK 23.099 → 22.820 (−1,2%)",
+ "skeptic_status": "r6 V10: skeptic r1 REFUTED (chiều thấp: lá chắn thuế, phế liệu) → sửa thuế → r2 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM (bước 1/2 ghi sổ)",
+ "notes": "Trước CK 23.263; Ke 12,3% 23.735. Độ nhạy: thanh lý tàu 8/13/16 tr USD +955/+1.552/+1.910 (không nguồn, ngoài tâm). Skeptic r2 nêu thêm (chưa có trong bảng báo cáo): nếu 53,1 tỷ không phải sửa chữa tàu −739; trọng số lệch xuống −1.592. NQ gốc ĐHĐCĐ 30/11 chưa thấy. Chưa gửi email."
+}

@@ -1,0 +1,12 @@
+b00b225a2156625a8c9ad48b1d7d7c8c  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dd_v10_reval_20261130/PVP/calc/V10_assumptions.md
+108908508a39c65b1254645118853cd5  tree/dd_redo_20261105/PVP/calc/5f/addendum_5f.py
+069c7936b700d4159c5c58a87ed5e839  tree/dd_redo_20261105/PVP/calc/5f/addendum_5f_ext.py
+4e89831fad57543af5990bc2e8c33658  tree/dd_redo_20261105/PVP/calc/model.py
+b3bd80f351d3778ab567e68325368d8a  tree/dd_redo_20261105/PVP/calc/model_r2.py
+c7b2bf794ca4a8f523b962a942addbaa  tree/dd_redo_20261105/PVP/calc/model_r2_out.json
+1d0b7c672690f6aa729126d70851f1b9  tree/dd_redo_20261105/PVP/calc_r3/assumptions_r3.json
+ea8c9944b846b6fa5ac1a35468ec674a  tree/dd_redo_20261105/PVP/calc_r3/pvp_r3.py
+099defe343558cd091c5b51e05109e43  tree/dd_redo_20261105/PVP/calc_r3/pvp_r3_compare.py
+3e9fc88cf203cd3f0d0b2bd47770358d  tree/dd_redo_20261105/PVP/calc_r3/pvp_r3_out.json
+2026-12-01T00:11:59+07:00
+24943cb1a1d35d91bee6ca1fab9d7202  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dd_v10_reval_20261130/PVP/calc/tree/dd_redo_20261105/_common_014127/common.py

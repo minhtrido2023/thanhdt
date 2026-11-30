@@ -1,0 +1,23 @@
+{
+  "round": 1,
+  "mode": "DD_GENERAL",
+  "verdict": "REFUTED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT.md",
+  "report_md5": "e75c36000539bd0cc4a8872be3ea0c17",
+  "brief_md5": "6c40277a109632b687f6d69b69c9147c",
+  "model": "opus",
+  "cost_usd": 0.9487300000000001,
+  "started_at_ict": "2026-12-01T00:14:13+07:00",
+  "summary": "PVP r6's rebuild is careful: the centre reproduces (22.921), the welfare-fund adjustment (−308) and equity bridge verify exactly, cost moves with revenue in every branch and sensitivity, implied margins are shown per year against 9T/26 and Q3, and the main downside risks (base year-2+ margin, new-ship NPV, FSO addendum, AGM 30/11) are disclosed, quantified and tied to change-condition triggers. The weakness is on the upside: owned-fleet residual/scrap value is set to zero (realistic after-tax values add +4% to +8%), and the inherited 25% tax shield contradicts r6's own depreciation data (+1–2%). Together they bias the centre low by roughly 5–10%, above materiality, so model_integrity is REFUTED in the cheap direction. The disclosure gaps (contract mix, unsigned AGM resolution, FSO addendum) are properly bounded (MEDIUM tier).",
+  "verdict_raw_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r1_raw.md",
+  "model_integrity": "REFUTED",
+  "disclosure_gap_tier": "MEDIUM",
+  "disclosure_gap_items": [
+    "Cơ cấu hợp đồng định hạn/giao ngay theo tàu (khong_cong_bo) — đã ghi, bounded bằng 3 nhánh + bảng điều kiện",
+    "Nghị quyết gốc ĐHĐCĐ bất thường 30/11/2026 chưa công bố bản ký — chỉ độ nhạy −170",
+    "Phụ lục gia hạn FSO tới 2036 chưa ký — độ nhạy −623",
+    "Tuổi tàu/hợp đồng Apollo 70k USD/ngày chỉ từ web",
+    "Phần 177 tỷ FSO năm 1 chưa hoá giải (trục 0,5/0,5)"
+  ]
+}
