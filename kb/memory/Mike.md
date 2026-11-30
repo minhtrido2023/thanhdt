@@ -35,3 +35,5 @@
 
 - [2026-11-30T02:06:31Z] ORB VN30F SpaceX LIVE BẬT 30/11 09:0x (user duyệt), ký quỹ 100tr đã xác nhận, cron funding-alert đã cài. SAU PHIÊN trước 19:00: probe balances.derivative + positions (phí/thuế, NAV rc=2?), verify lệnh/phí thật, cập nhật spec orb-futures-sleeve + current_ops.
 - [2026-11-30T02:33:27Z] ORB LIVE 30/11: long 1 HĐ 41I1GC000 @1766.0, stop 1721.8, bot đang giữ. Probe 09:33 có vị thế: remainSecure 67.343.059 + usedSecure 32.656.941 = 100tr (used NẰM NGOÀI remain) ⇒ cần cho công thức NAV.
+- [2026-11-30T07:32:38Z] ORB 30/11 phiên LIVE 1 xong: -1,01tr gộp; 14:32 remain 98.947.563 + used 1.052.437 (lỗ+phí 42.437), hold=0. Tối 19:50 NAV SpaceX nhiều khả năng rc=2 nếu used chưa về 0; sửa derivative_margin cần user duyệt. Spec §11 đã ghi, CHƯA commit.
+- [2026-11-30T07:42:38Z] 30/11 14:4x: việc ORB/derivative_margin CHUYỂN sang topic mới 1576866025214054440 (user đóng topic 1575315280035315874). Topic cũ không làm tiếp.

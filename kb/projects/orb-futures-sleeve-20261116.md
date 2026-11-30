@@ -216,3 +216,14 @@ Sửa (1)+(2) cần: probe 1 lần SAU khi nộp ký quỹ để biết field n�
 3. **Vốn: user TỰ nạp ký quỹ phái sinh** (nộp thử nhỏ trước để probe field `balances.derivative`, rồi đủ 100tr sau khi NAV sửa).
 4. **Tin [DRY] vào Trading Daily: duyệt** (2 tin/ngày: vào và thoát lệnh dự kiến).
 Còn lại trước LIVE: sửa NAV (mục 7) · fix chốt probe field · user duyệt bật cờ.
+
+## 11. LIVE từ 2026-11-30 + probe phiên đầu
+Nộp thử 5tr ngày 17/11 (xác minh `remainSecure`, xem `bin/derivative_margin.py`). 30/11 user nộp 100tr và duyệt bật LIVE (cờ bật 09:07; cron funding-alert đã cài).
+Mục "chưa merge / cờ TẮT" ở đầu file là lịch sử. Status project: LIVE.
+Phiên 1: long 1 HĐ 41I1GC000, vào 1766,0 (09:31), thoát 1755,9 (14:29, TIME), gộp −10,1 điểm = −1.010.000đ. Lệnh vào/ra LO giá trần/sàn khớp trong 5s.
+`balances.derivative` (probe read-only, tổng remain+used = 100.000.000 ở mọi lần đo):
+- Có vị thế: usedSecure = ký quỹ đang giữ (09:33: 32.656.941; 10:33 giá giảm: 34.506.941), remain = phần còn lại.
+- Sau đóng 14:32: remain 98.947.563 · used 1.052.437 = lỗ 1.010.000 + 42.437 (suy ra: phí/thuế, chưa đối chiếu sao kê) · holdTaxAndFee = pendingSecure = totalLoanDebt = 0.
+- Suy luận (chưa xác minh bằng ngày thanh toán): sau đóng, used là khoản sẽ bị trừ ⇒ vốn thật = remainSecure.
+- Positions: dòng đã đóng giữ `status=CLOSED, openQuantity=0, closedQuantity, averageClosePrice`.
+- `derivative_margin` còn coi usedSecure là chưa xác minh ⇒ usedSecure≠0 lúc chạy NAV thì rc=2.

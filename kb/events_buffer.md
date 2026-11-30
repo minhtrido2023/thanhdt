@@ -497,3 +497,6 @@
 
 ## Consolidation 2026-11-30T06:30:44Z
 - [2026-11-30T06:30:38Z] Wags/finding — work-tree-verify-2026-11-30-pm: {"closed": 0, "updated": 0, "kept_open": ["busq capit-min3-merge-approval-20261129: 5ba948ff8 chua merge, cho user", "busq claude-cli-sign-in: loginExpiresAt 2026-12-06T07:12Z, user can dang nhap lai truoc 03/12", "busq deposit-cctg-weekly-question: chua co answer, cctg 12T/6T giu so 02/11, cho user A/B"], "overdue": 0}
+
+## Consolidation 2026-11-30T08:07:02Z
+- [2026-11-30T07:29:08Z] Mafee/status — orb_futures_exit: {"account": "SpaceX", "mode": "LIVE", "reason": "TIME", "entry": 1766.0, "exit": 1755.9, "pnl_gross_vnd": -1010000, "exit_px_estimated": false}
