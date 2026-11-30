@@ -16,7 +16,6 @@
 
 ### Chờ user
 - V10 (topic 1576998024327069816): VGS 28.068, PVP 22.820, FPT 49.438 CONFIRMED; MVC 14.734 REFUTED_OPEN; không email. Hỏi: MVC mỏ mới giữ NPV0 hay kịch bản; PVP chờ NQ ĐHĐCĐ gốc.
-- Hiện mã đang giữ kèm % so tâm trong khối E: topic 1576998024327069816 đã làm mục E (71fad4165).
 - DGC r5b (topic 1576636771675017388, ĐÓNG): chưa email bản mới. POW: skeptic r4 REFUTED (≈8.549), chờ duyệt rev5; bản NĐT không gửi (topic 1575064839301365845).
 - DD VGS/FPT/NNC/SIP PDF dry-run chưa email (topic 1571131291649449984).
 - CAPIT min3 5ba948ff8 chờ 'bắt đầu' (capit-min3-merge-approval-20261129).
