@@ -228,3 +228,5 @@ Phiên 1: long 1 HĐ 41I1GC000, vào 1766,0 (09:31), thoát 1755,9 (14:29, TIME)
 - Positions: dòng đã đóng giữ `status=CLOSED, openQuantity=0, closedQuantity, averageClosePrice`.
 - NAV (sửa 30/11, user duyệt; arch-review vòng 2 APPROVED): đóng lỗ, used = lỗ + phí, balance chụp sau lần đóng ⇒ tài sản = remainSecure. **Ngày đóng LÃI ⇒ rc=2 (cố ý)** cho tới khi xác minh khoản lãi chờ nhận. Chi tiết: runbook § NAV rc=2 phái sinh.
 - Còn phải đo: tối ngày đóng (used còn hay về 0), D+1 đối chiếu remain(D+1) = remain(D) − used(D), phiên lãi đầu tiên. `orb_futures.funding_status` vẫn cộng used (thừa lỗ chưa thanh toán, không đáng kể với sàn 55tr).
+- 30/11 tối: `balances.derivative` về 0 toàn bộ trước 19:03, tiền nằm lại ở tiền cơ sở (nguyên nhân chưa xác nhận). User 01/12 00:03: **nạp ký quỹ bằng TAY, chưa có API tự nạp**; cron funding-alert 08:30–09:15 nhắc.
+- 01/12 (user duyệt): `cash_identity` + báo cáo NAV ngày tính lãi/lỗ + phí ORB (`derivative_margin.orb_realized`, phí 42.437đ/HĐ là ước tính đo một lần).

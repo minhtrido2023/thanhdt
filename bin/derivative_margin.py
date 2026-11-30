@@ -40,6 +40,7 @@ USED_FIELD = "usedSecure"
 UNVERIFIED_FIELDS = ("pendingSecure", "holdTaxAndFee", "totalLoanDebt", "pendingDepositWithdraw")
 CONTRACT_MULTIPLIER = 100_000          # VN30F: đồng/điểm
 FEE_CAP_PER_CONTRACT = 100_000         # trần phí+thuế 1 vòng/HĐ; đo 30/11: 42.437đ
+ORB_FEE_ROUNDTRIP_EST = 42_437         # phí+thuế 1 vòng/HĐ: đo MỘT lần 30/11, chưa đối chiếu sao kê
 ICT = timezone(timedelta(hours=7))
 
 
@@ -147,6 +148,55 @@ def raw_gate(payload, balance_ts, account_no, orb_dir=None):
     traded, pos = orb_raw_evidence(balance_ts, account_no, orb_dir)
     return derivative_assets(payload, pos if traded else None, positions_required=traded,
                              balance_ts=balance_ts)
+
+
+def orb_realized(account_no, snap0, snap1, orb_dir):
+    """Lãi/lỗ ĐÃ CHỐT của lệnh bot ORB khớp trong (snap0, snap1] — datetime ICT không tz.
+
+    → None nếu không có lệnh khớp LIVE; ngược lại {"flat", "pnl_gross", "contracts", "fee_est"}.
+    flat=False (mua ≠ bán, lệnh khớp không biết chiều/giá, hoặc có dòng raw không đọc được)
+    ⇒ pnl/fee = None, caller KHÔNG cộng.
+    Nguồn: data/orb_futures/orb_futures_raw_<ngày>.jsonl — không thấy lệnh tay. Phí là ƯỚC TÍNH.
+    """
+    sides, fills, unreadable = {}, {}, False
+    day = snap0.date()
+    while day <= snap1.date():
+        path = os.path.join(orb_dir, f"orb_futures_raw_{day.isoformat()}.jsonl")
+        day += timedelta(days=1)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                try:
+                    rec = json.loads(line)
+                    if str(rec.get("account_no")) != str(account_no) or rec.get("mode") != "LIVE":
+                        continue
+                    p = rec.get("payload") or {}
+                    date = str(rec.get("ts"))[:10]
+                    if rec.get("kind") == "place_order":
+                        sides[date, str((p.get("resp") or {}).get("id"))] = p.get("side")
+                    elif rec.get("kind") == "order_detail" and float(p.get("filled") or 0) > 0:
+                        # `filled`/`avg` LUỸ KẾ ⇒ giữ bản cuối mỗi lệnh, mốc = lần đầu thấy khớp.
+                        key = date, str(p.get("oid"))
+                        ts = (fills[key][2] if key in fills
+                              else datetime.fromisoformat(str(rec["ts"])[:19]))
+                        # Bot ghi avg=null khi broker không trả giá khớp ⇒ 0 = chưa biết giá.
+                        fills[key] = float(p["filled"]), float(p.get("avg") or 0), ts
+                except (ValueError, TypeError, AttributeError, KeyError):
+                    unreadable = True       # không biết dòng đó là gì ⇒ không dám chốt lãi/lỗ
+    unknown = {"flat": False, "pnl_gross": None, "contracts": None, "fee_est": None}
+    if unreadable:
+        return unknown
+    inside = [(sides.get(k), q, px) for k, (q, px, ts) in fills.items() if snap0 < ts <= snap1]
+    if not inside:
+        return None
+    buy = sum(q for s, q, _ in inside if s == "buy")
+    sell = sum(q for s, q, _ in inside if s == "sell")
+    if buy != sell or any(s not in ("buy", "sell") or px <= 0 for s, _, px in inside):
+        return unknown
+    pnl = sum((px if s == "sell" else -px) * q for s, q, px in inside) * CONTRACT_MULTIPLIER
+    return {"flat": True, "pnl_gross": round(pnl), "contracts": sell,
+            "fee_est": round(sell * ORB_FEE_ROUNDTRIP_EST)}
 
 
 def derivative_assets(payload, positions=None, positions_required=True, balance_ts=None):

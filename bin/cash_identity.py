@@ -99,6 +99,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from account_cash_flows import SESSION_CLOSE_ICT, flow_moment, load_flows  # noqa: E402
 from corp_actions import load_corp_actions  # noqa: E402
+import derivative_margin  # noqa: E402
 from dnse_fee_rates import FEE_RATE_BUY_PCT, FEE_RATE_SELL_PCT, SELL_TAX_RATE  # noqa: E402
 from wc_paths import find_wc_root  # noqa: E402
 
@@ -721,7 +722,22 @@ def build_windows(rows, raw, flows, extra_fills=(), threshold_pct=THRESHOLD_PCT,
             egg_out = 0.0                                            # = sai số lãi suất, không phải rút
         egg_cost = egg_out * EGG_WITHDRAW_COST
         delta_k = cur["k"] - prev["k"]
-        residual = delta_k - (sell - buy - fees + dividend + egg_interest - egg_cost)
+        # Lãi/lỗ phái sinh (bot ORB) là tiền sinh/mất NỘI BỘ, không phải nạp/rút.
+        orb_net, orb = 0.0, None
+        try:
+            orb = derivative_margin.orb_realized(raw.account_no, snap0, snap1,
+                                                 os.path.join(raw.raw_dir, os.pardir, "orb_futures"))
+        except Exception as exc:                # một nguồn hỏng không được làm chết cả đẳng thức
+            win["notes"].append(f"không đọc được raw ORB ({_err(exc)}) ⇒ lãi/lỗ phái sinh KHÔNG tính")
+        if orb and orb["flat"]:
+            orb_net = orb["pnl_gross"] - orb["fee_est"]
+            win["notes"].append(
+                f"phái sinh ORB {orb['contracts']:g} HĐ: lãi/lỗ gộp {_sd(orb['pnl_gross'])}, phí+thuế "
+                f"ước tính {_d(orb['fee_est'])} — đã tính vào đẳng thức")
+        elif orb:
+            win["notes"].append("phái sinh ORB: lệnh khớp chưa đóng hết, thiếu giá khớp, hoặc raw có "
+                                "dòng không đọc được ⇒ lãi/lỗ KHÔNG được tính vào đẳng thức")
+        residual = delta_k - (sell - buy - fees + dividend + egg_interest - egg_cost + orb_net)
         declared = [f for at, f in money if snap0 < at <= snap1]
         declared_vnd = sum(f["amount_vnd"] for f in declared)
         unexplained = residual - declared_vnd

@@ -1664,10 +1664,71 @@ def run_checks(tmp):
     return digest
 
 
+def orb_checks(tmp):
+    """Lãi/lỗ + phí phái sinh ORB là khoản nội bộ (số thật SpaceX 30/11/2026)."""
+    import derivative_margin as dm
+    account_no = ACCOUNTS["SpaceX"]
+    pnl, fee = -1_010_000, dm.ORB_FEE_ROUNDTRIP_EST
+
+    def world(name, recs):
+        w = World(tmp, name).add("SpaceX", at(10, "16:00"), "external", pnl - fee).build()
+        if recs:
+            d = w.dir / "orb_futures"
+            d.mkdir()
+            (d / "orb_futures_raw_2026-03-10.jsonl").write_text("".join(
+                json.dumps({"ts": f"2026-03-10T{t}+07:00", "account_no": a, "mode": m,
+                            "kind": k, "payload": p}) + "\n" for t, a, m, k, p in recs), encoding="utf-8")
+        return w
+
+    def order(t, oid, side, px, a=account_no, m="LIVE"):
+        return [(t, a, m, "place_order", {"side": side, "resp": {"id": oid}}),
+                (t, a, m, "order_detail", {"oid": str(oid), "filled": 0, "avg": 0.0}),
+                (t, a, m, "order_detail", {"oid": str(oid), "filled": 1, "avg": px})]
+    both = order("09:31:07", 1, "buy", 1766.0) + order("14:29:03", 2, "sell", 1755.9)
+    none = world("orb_none", []).check("SpaceX")
+    ok(len(none["suspects"]) == 1, f"ORB đối chứng: không có raw ⇒ 1 cửa sổ mở, được {len(none['suspects'])}")
+    res = world("orb_ok", both).check("SpaceX")
+    w = [x for x in res["windows"] if x["date1"].day == 10][0]
+    ok(not res["suspects"] and abs(w["unexplained"]) < 500,
+       f"ORB: lãi/lỗ + phí khép cửa sổ, được {w['unexplained']:,.0f}")
+    ok(any("phái sinh ORB 1 HĐ" in n for n in w["notes"]), f"ORB: có ghi chú, được {w['notes']}")
+    for label, recs in (("chỉ có lệnh mua", order("09:31:07", 1, "buy", 1766.0)),
+                        ("lệnh DRY", order("09:31:07", 1, "buy", 1766.0, m="DRY")
+                         + order("14:29:03", 2, "sell", 1755.9, m="DRY")),
+                        ("tài khoản khác", order("09:31:07", 1, "buy", 1766.0, a="x")
+                         + order("14:29:03", 2, "sell", 1755.9, a="x"))):
+        got = world("orb_neg", recs).check("SpaceX")
+        ok(len(got["suspects"]) == 1, f"ORB {label} ⇒ KHÔNG được khép cửa sổ")
+    # ORB + dòng tiền THẬT cùng cửa sổ: ORB không được nuốt khoản nạp/rút.
+    for real in (-5_000_000, 3_000_000):
+        w = world("orb_real", both)
+        w.add("SpaceX", at(10, "16:30"), "external", real).build()
+        got = w.check("SpaceX")
+        ok(len(got["suspects"]) == 1 and abs(got["suspects"][0]["unexplained"] - real) < 500,
+           f"ORB + dòng tiền thật {real:,} ⇒ phải còn mở đúng số, được "
+           f"{[s['unexplained'] for s in got['suspects']]}")
+    # Raw hỏng: không ném, không tính ORB, cửa sổ vẫn mở.
+    null_avg = order("09:31:07", 1, "buy", 1766.0) + order("14:29:03", 2, "sell", None)
+    for label, recs, tail in (("avg null", null_avg, ""), ("dòng cụt", both, '{"ts": "2026-03-10T1')):
+        w = world("orb_bad", recs)
+        if tail:
+            with open(w.dir / "orb_futures" / "orb_futures_raw_2026-03-10.jsonl", "a", encoding="utf-8") as f:
+                f.write(tail)
+        got = w.check("SpaceX")
+        ok(len(got["suspects"]) == 1 and any("KHÔNG được tính" in n for n in got["suspects"][0]["notes"]),
+           f"ORB {label} ⇒ cửa sổ vẫn mở kèm ghi chú, được {got['suspects']}")
+    import daily_nav_snapshot as dns
+    line = dns.orb_report_lines(account_no, "2026-03-10", str(world("orb_line", both).dir / "orb_futures"))
+    ok(len(line) == 1 and "-1,010,000" in line[0] and f"{pnl - fee:+,.0f}" in line[0], f"ORB dòng báo cáo: {line}")
+    ok(dns.orb_report_lines(account_no, "2026-03-11", str(world("orb_line2", both).dir / "orb_futures")) == [],
+       "ORB: ngày không giao dịch ⇒ không có dòng")
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="cash_identity_selfcheck_")
     try:
         digest = run_checks(tmp)
+        orb_checks(tmp)
     except AssertionError as exc:
         print(f"ASSERT-FAIL (sau {N} assertion PASS): {exc}", file=sys.stderr)
         return 1

@@ -1103,6 +1103,26 @@ def unit_price_performance(account, date, hist_rows, inception=None, flows=None)
         return None, f"{type(exc).__name__}: {exc}"
 
 
+def orb_report_lines(account_no, date, orb_dir=None):
+    """Dòng báo cáo giải thích lãi/lỗ phái sinh ORB trong ngày; [] nếu không có lệnh khớp."""
+    import derivative_margin
+    day = datetime.date.fromisoformat(date)
+    try:
+        orb = derivative_margin.orb_realized(
+            account_no, datetime.datetime.combine(day, datetime.time.min),
+            datetime.datetime.combine(day, datetime.time.max),
+            orb_dir or os.path.join(EXEC_DIR, os.pardir, "orb_futures"))
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        return [f"   ⚠️ Phái sinh VN30F: không đọc được lệnh khớp trong ngày ({_exc_text(e)})"]
+    if not orb:
+        return []
+    if not orb["flat"]:
+        return ["   ⚠️ Phái sinh VN30F: chưa tính được lãi/lỗ trong ngày (lệnh chưa đóng hết hoặc dữ liệu khớp chưa đủ)"]
+    net = orb["pnl_gross"] - orb["fee_est"]
+    return [f"   Phái sinh VN30F ({orb['contracts']:g} hợp đồng, đóng trong ngày): lãi/lỗ {orb['pnl_gross']:+,.0f} "
+            f"· phí+thuế ước tính {orb['fee_est']:,.0f} · ròng {net:+,.0f} VND (đã nằm trong NAV)"]
+
+
 def nav_performance_lines(day_change, perf, perf_err):
     """`(đoạn trong ngoặc của dòng 💰 NAV, các dòng 'Từ go-live' + cảnh báo)`.
 
@@ -1889,6 +1909,7 @@ def main():
         + (f" · Trứng vàng {egg_value:,.0f}" if egg_value else "")
         + (f" · Ký quỹ phái sinh {derivative_value:,.0f}" if derivative_value else "")
         + (f" · Off-book {offbook:,.0f}" if offbook else ""),
+        *orb_report_lines(account_no, args.date),
     ] + perf_lines
     # Đọc CHÍNH thư mục mà lần chụp này vừa ghi nav_history và đọc dnse_raw. Báo cáo chỉ nhận MỘT
     # dòng trung tính; chi tiết nằm ở nav_snapshot JSON bên dưới và kênh vận hành.
