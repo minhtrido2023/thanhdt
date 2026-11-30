@@ -1,0 +1,23 @@
+{
+  "round": 2,
+  "mode": "DD_GENERAL",
+  "verdict": "REFUTED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_v10_reval_20261130/MVC/REPORT.md",
+  "report_md5": "e874e074afba78bc5dab32c48b2e49db",
+  "brief_md5": "b2aa1a22d7b9a112fc85b2722f006e5e",
+  "model": "opus",
+  "cost_usd": 1.0664984,
+  "started_at_ict": "2026-12-01T00:12:49+07:00",
+  "summary": "Các số liệu kế toán chính (NETFIN, cầu nối vốn chủ, biên 9T/Q3, biên Tân Lập 2027, cơ chế trích quỹ 11%) đều tái lập khớp, và báo cáo xử lý quỹ phúc lợi đúng chuẩn. Nhưng chân mỏ mới (1.500 tỷ) giữ NPV0 dựa trên phép thử biên so sai đại lượng: biên gộp 2027 của Tân Lập đặt cạnh biên EBIT cần cho mỏ mới từ 2028. Chạy lại bằng chính đường giá cơ sở của mô hình, biên EBIT mỏ mới chỉ 41–51%, NPV toàn dự án −90 đến −372 tỷ, tức khoảng −945 đến −3.900 đ/cp. Dòng độ nhạy 'hai phía −2.078' lại bỏ qua kịch bản co_so 50%. Vì vậy tâm 16.174 nhiều khả năng quá cao trên 5%. Phụ thêm: hạn BOT có thể đã hết theo kế toán (hao mòn hết) mà không có nhánh 0 năm; ký quỹ phục hồi môi trường chưa đọc; quét pháp lý chưa làm. Các điểm chiều thấp (quỹ trừ trên NOPAT, r ở trần dải Ke, BOT run-rate) cộng lại nhỏ hơn nhiều so với lỗi chiều cao. Không tra giá thị trường; các giá cũ lọt vào file giả định r3 đã được bỏ qua.",
+  "verdict_raw_path": "agents/Taylor/research/dd_v10_reval_20261130/MVC/skeptic/r2_raw.md",
+  "model_integrity": "REFUTED",
+  "disclosure_gap_tier": "MEDIUM",
+  "disclosure_gap_items": [
+    "Hạn giấy phép + sản lượng Tân Lập (khong_cong_bo, searched BCTN25/BCTC Q3/ĐHĐCĐ26; bounded 2035/W/2045 + bảng điều kiện)",
+    "Hạn thu phí BOT ĐT743 (chưa công bố theo các vòng trước; nhưng quyền thu phí hao mòn hết 200,25/200,25 gợi ý hạn kế toán đã hết — nhánh 0 năm vắng)",
+    "Tỷ lệ cổ tức NNC về MVC (f 0/0,5/1 bounded)",
+    "Giấy phép khai thác 2 mỏ mới (bounded bằng trễ)",
+    "Kế hoạch vốn cụm công nghiệp ≤500 tỷ"
+  ]
+}

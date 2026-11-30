@@ -10282,6 +10282,71 @@
    "notes": "Ke 12,3%/13,4% trước CK 30.196/28.486. Độ nhạy trước CK: GPM cơ sở 3,86/4,07/4,60% +1.025/+1.838/+3.936; DT ±10% ±1.555; SG&A 1,65% −1.134; phải thu tổn thất 10% −783; đất 100 tỷ −1.625; CK holding 20/30% −2.825/−4.238. Skeptic nêu thêm: thuê đất tới 2051 (≈−2,3% tâm), chất lượng doanh thu gắn phải thu (≈−3,5% nếu ~400 tỷ không lặp lại). V8: ngoại lệ 5% NAV đã duyệt riêng. Chưa gửi email.",
    "report_md5": "d17f1da8c7561964d02a7e782cb5ec0b",
    "model_md5": "4bb3bd34656927027c055ed731d0d564"
+  },
+  {
+   "ticker": "MVC",
+   "skeptic_final": "REFUTED_OPEN",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/MVC/skeptic/r2.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-03",
+   "rev": 12,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 8994,
+   "center": 14734,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới r4 (NNC r4b, Tân Lập 1,30 phẳng, quỹ MVC 11%), sau CK 8,90% @5 tỷ",
+   "zone_high": 20835,
+   "price_ref": 13100,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 13.100 (30/11) trong [8.994; 20.835], giá/tâm 0,889; luật 0,85×tâm=12.524 KHÔNG đạt @5 tỷ. Rủi ro số 1: mỏ mới đặt NPV 0 — phản biện r2 tính NPV âm ~−2.400 đ/cp ở kịch bản cơ sở (chưa vào tâm, chưa kiểm lại) ⇒ tâm có thể QUÁ CAO",
+   "skeptic_status": "r4 V10: skeptic r1 REFUTED (neo lãi gộp — sai dữ kiện, bác; quỹ trên mỏ mới; thiếu độ nhạy mỏ) → bổ sung báo cáo → r2 REFUTED medium (phép thử NPV0 mỏ mới so biên gộp với biên EBIT; co_so NPV −90…−372 tỷ; BOT thiếu nhánh hạn 0; ký quỹ phục hồi chưa đọc). Dừng sau 1 lượt sửa; nhãn REFUTED_OPEN",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/REPORT.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/post_lock/POST_LOCK.md",
+     "quote": "| Tâm | 16.174 | **14.734** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/post_lock/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 9.873 / 15.640 / 22.871 | **8.994 / 14.248 / 20.835** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/post_lock/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **13.100** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.889; luật 0,85×tâm = 12.524 KHÔNG đạt; 36,67% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/REPORT.md",
+     "quote": "| Tâm kỳ vọng trọng số | 17.759 | **16.174** (−8,9%) |",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/calc/LOCK_r4_pre.txt",
+   "assumptions_md5": "e1ca0e54190360856d71b6122696a362",
+   "notes": "Trước CK 16.174; Ke 12,3% 16.684. Độ nhạy: mỏ mới hai phía (tham số trung tâm) −2.078; quỹ trên mỏ đã chi/toàn dự án −505/−1.728; CK holding 20% −1.157; SL TL 1,20/1,40 −265/+263. REPORT §5 so biên gộp Tân Lập với biên EBIT cần cho mỏ mới là SAI đại lượng (phản biện đúng). Chưa gửi email.",
+   "expires_on": "2027-03-03",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn",
+   "recorded_at": "2026-12-01T00:18:37+07:00",
+   "supersedes": "MVC@2026-11-03#11",
+   "correction_reason": "V10 (user duyệt 01/12): NNC r3→r4b, sản lượng Tân Lập có cơ sở riêng, quỹ 11% LNST theo NQ ĐHĐCĐ 2026; bỏ center_adj cũ (2 hạng mục đã vào base, tránh đếm đôi). Tâm sau CK 16.241 → 14.734 (−9,3%)",
+   "report_md5": "e874e074afba78bc5dab32c48b2e49db",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 16174,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "accb5b9dae626898bec7214b7305938b"
   }
  ],
  "center_kinds": [

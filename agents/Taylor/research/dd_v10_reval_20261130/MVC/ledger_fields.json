@@ -1,0 +1,14 @@
+{
+ "prev_rev": 11,
+ "verdict": "r2.json",
+ "center_pre": 16174,
+ "model": "calc/model_r4.py",
+ "lock": "calc/LOCK_r4_pre.txt",
+ "alt_quote_key": "| Tâm kỳ vọng trọng số |",
+ "skeptic_final": "REFUTED_OPEN",
+ "center_desc": "kỳ vọng trọng số lưới r4 (NNC r4b, Tân Lập 1,30 phẳng, quỹ MVC 11%), sau CK 8,90% @5 tỷ",
+ "verdict_label": "TRONG vùng: giá 13.100 (30/11) trong [8.994; 20.835], giá/tâm 0,889; luật 0,85×tâm=12.524 KHÔNG đạt @5 tỷ. Rủi ro số 1: mỏ mới đặt NPV 0 — phản biện r2 tính NPV âm ~−2.400 đ/cp ở kịch bản cơ sở (chưa vào tâm, chưa kiểm lại) ⇒ tâm có thể QUÁ CAO",
+ "correction_reason": "V10 (user duyệt 01/12): NNC r3→r4b, sản lượng Tân Lập có cơ sở riêng, quỹ 11% LNST theo NQ ĐHĐCĐ 2026; bỏ center_adj cũ (2 hạng mục đã vào base, tránh đếm đôi). Tâm sau CK 16.241 → 14.734 (−9,3%)",
+ "skeptic_status": "r4 V10: skeptic r1 REFUTED (neo lãi gộp — sai dữ kiện, bác; quỹ trên mỏ mới; thiếu độ nhạy mỏ) → bổ sung báo cáo → r2 REFUTED medium (phép thử NPV0 mỏ mới so biên gộp với biên EBIT; co_so NPV −90…−372 tỷ; BOT thiếu nhánh hạn 0; ký quỹ phục hồi chưa đọc). Dừng sau 1 lượt sửa; nhãn REFUTED_OPEN",
+ "notes": "Trước CK 16.174; Ke 12,3% 16.684. Độ nhạy: mỏ mới hai phía (tham số trung tâm) −2.078; quỹ trên mỏ đã chi/toàn dự án −505/−1.728; CK holding 20% −1.157; SL TL 1,20/1,40 −265/+263. REPORT §5 so biên gộp Tân Lập với biên EBIT cần cho mỏ mới là SAI đại lượng (phản biện đúng). Chưa gửi email."
+}

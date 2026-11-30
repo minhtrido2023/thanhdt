@@ -1,0 +1,56 @@
+{
+ "ticker": "MVC",
+ "asof_date": "2026-11-30",
+ "_note": "Don vi ty dong. BCTC HN Q3/2026 (dd_MVC_20261103/src) tr.6-9, 17 (doc bang anh trang 01/12).",
+ "equity_bridge": {
+  "equity_start_bn": 1389.169149423,
+  "equity_end_bn": 1545.995025171,
+  "npat_parent_bn": 231.767152211,
+  "cash_dividends_bn": 60.0,
+  "net_paid_in_bn": 0.0,
+  "ktpl_appropriation_bn": 12.252379494,
+  "other_equity_outflows_bn": 2.688896969,
+  "tol_pct": 0.02
+ },
+ "ev_bridge": {
+  "cash_bn": 117.395,
+  "htm_123_bn": 294.416,
+  "st_debt_bn": 461.848,
+  "lt_debt_bn": 0.0,
+  "ktpl_balance_353_bn": 6.524,
+  "restricted_advances_bn": 60.0,
+  "net_cash_used_bn": -116.561,
+  "income_basis": "consolidated_total",
+  "nci_deducted_in_bridge": true,
+  "nci_bn": 0.0,
+  "_model": "NETFIN = tien + HTM ngan/dai han - vay ngan han - co tuc phai tra 60 (khai o restricted_advances) - KTPL 6,524; trich quy 11% LNST rieng 9T chua hach toan duoc tru rieng trong model_r4."
+ },
+ "projects": [
+  {
+   "name": "2 mo da moi Tam Lap 1 khu 1 + Minh Hoa",
+   "classification": "growth",
+   "treatment": "NPV0_BOOK",
+   "spent_bn": 438.4,
+   "remaining_bn": 1061.6,
+   "cip_or_npv0_accounted": true,
+   "_src": "XDCB 431,857 + tien cap quyen 6,56; tong 1.500 theo NQ DHDCD 2026"
+  },
+  {
+   "name": "Cum cong nghiep <= 500 ty",
+   "classification": "growth",
+   "treatment": "NPV0_BOOK",
+   "spent_bn": 0.0,
+   "remaining_bn": 0.0,
+   "cip_or_npv0_accounted": true,
+   "_src": "NQ DHDCD 2026; chua co chi"
+  }
+ ],
+ "share_continuity": {
+  "bctc_date": "2026-09-30",
+  "asof_date": "2026-11-30",
+  "shares_bctc_m": 100.0,
+  "shares_used_m": 100.0,
+  "tol_pct": 0.01,
+  "ca_events": []
+ }
+}
