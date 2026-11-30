@@ -433,3 +433,6 @@
 
 ## Archived 2026-11-27 (keep=6 days=5 require_done=True)
 - [2026-11-20T12:04:45Z] [2026-11-20 19:xx ICT] Plan SpaceX 11-23 XONG HOLD ALL 0 lenh; FPT -12% STOP se duoc injector chen SELL 20:40, user quyet; cho duyet truoc 08:45 23/11 (job DollarBill_20261120_120327)
+
+## Archived 2026-11-30 (keep=6 days=5 require_done=True)
+- [2026-11-24T17:23:07Z] [2026-11-25 00:3x ICT] Plan ZaloPay 11-25 XONG HOLD ALL 0 lenh (chay tay sang); cho user duyet truoc 08:45 (job DollarBill_20261124_172231)

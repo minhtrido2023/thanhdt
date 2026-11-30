@@ -41,3 +41,4 @@
 - Guard-by-proxy: ca mới sau checklist mục 8 thì escalate lại.
 
 - [2026-11-30T17:42:33Z] 01/12 00:4x user chốt: NPV=0 mặc định (MVC). Đề xuất vá brief skeptic + fundamental-skeptic.md + V10(d) rồi phản biện lại MVC — chờ 'bắt đầu', CHƯA sửa file.
+- [2026-11-30T18:04:29Z] 01/12 01:0x topic 1576998024327069816: MVC r5 CONFIRMED tâm 14.734 (7c7f5726d), brief skeptic V4 (796913d03); PVP NOTE_V4. Chờ user: PVP nhánh xấu tàu mới -30% giữ hay NPV0 (+1.611 trước CK; đề xuất giữ vì IRR công ty 7,67%<11%). VGS/PVP/FPT CONFIRMED, không email.
