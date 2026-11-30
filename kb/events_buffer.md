@@ -512,3 +512,7 @@
 ## Consolidation 2026-11-30T12:04:37Z
 - [2026-11-30T12:04:30Z] DollarBill/decision — plan-SpaceX-2026-12-01: {"decision": "HOLD 0 lệnh", "state": "NEUTRAL", "active_nav_vnd": 943503011, "egg_needed_vnd": 0, "capit": "giữ GAS/PVT/QNS/VNM phiên 2/60", "lag": "0 ứng viên; HT1/VPB đủ 25 phiên hết 01/12, đề xuất bán dự kiến plan 02/12", "file": "data/trade_plans/plan_SpaceX_2026-12-01.json", "approval": "chờ user duyệt", "decided_by": "agent"}
 - [2026-11-30T12:04:30Z] DollarBill/finding — plan-SpaceX-2026-12-01-done: {"orders": 0, "checks": "lag_calendar ok, load_plan ok, park NO_TRIM, jit NO_TRIGGER, auto_exit dry-run no candidate", "note": "sổ lô gắn UNVERIFIED mã phái sinh 41I1GC000 (mua+bán 1 HĐ 30/11); reconcile cổ phiếu ok"}
+
+## Consolidation 2026-11-30T13:07:02Z
+- [2026-11-30T12:10:47Z] Mafee/status — eod-trading-report: {"account": "ZaloPay", "plan_date": "2026-11-30", "delivered_via": "report_delivery_gate", "artifact": "ZaloPay_daily_report_2026-11-30.md"}
+- [2026-11-30T12:11:16Z] Mafee/status — eod-trading-report: {"account": "SpaceX", "plan_date": "2026-11-30", "delivered_via": "report_delivery_gate", "artifact": "SpaceX_daily_report_2026-11-30.md"}
