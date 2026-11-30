@@ -1378,6 +1378,17 @@ def _vnd(x):
     return "?" if x is None else f"{x:,.0f}".replace(",", ".")
 
 
+def _signed_pct(x):
+    return "—" if x is None else f"{x:+.1f}%".replace(".", ",")
+
+
+def _dd_zone_held_line(x):
+    w = f" · {'; '.join(x['warnings'])}" if x.get("warnings") else ""
+    return (f"  • {x['ticker']} {_vnd(x.get('close'))} ({_signed_pct(x.get('pct_center'))} so tâm {_vnd(x.get('center'))}; "
+            f"{_signed_pct(x.get('pct_low'))} so đáy {_vnd(x.get('zone_low'))}; DD {x.get('dd_date')}; "
+            f"{x.get('review')}){' (giữ do trễ)' if x.get('hold_band') else ''} · {x['why']}{w}")
+
+
 def format_dd_zone_lines(payload, today):
     """Khối ỨNG VIÊN sleeve từ sổ DD (quy tắc 4 user 02/11: giá ≤ tâm −15% ⇒ ĐƯỢC XÉT). CHỈ HIỂN THỊ —
     không vào state/log funnel, không sinh lệnh. payload=None ⇒ thiếu file (nói rõ, không im lặng)."""
@@ -1409,7 +1420,14 @@ def format_dd_zone_lines(payload, today):
     elif n < m:
         lines.append(f"  ⚠️ chỉ kiểm được {n}/{m} mã có giá.")
     if payload.get("excluded"):
-        lines.append("  Không xét: " + "; ".join(f"{x['ticker']} ({x['why']})" for x in payload["excluded"]))
+        ex = payload["excluded"]
+        brief = [x for x in ex if "close" not in x]
+        if brief:
+            lines.append("  Không xét: " + "; ".join(f"{x['ticker']} ({x['why']})" for x in brief))
+        held = [x for x in ex if "close" in x]
+        if held:
+            lines.append("  Đang giữ, trong diện cảnh báo (chỉ theo dõi, KHÔNG phải ứng viên):")
+            lines += [_dd_zone_held_line(x) for x in held]
     return "\n".join(lines)
 
 

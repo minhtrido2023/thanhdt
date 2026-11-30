@@ -459,6 +459,17 @@ def _checked(rows):
     return len(ok), len(rows)
 
 
+def _dd_flag_warns(t, dd_flags):
+    df = (dd_flags or {}).get(t)
+    if df is None:
+        return ["⚠️ cờ DD (chất lượng/🔴) chưa kiểm"]
+    if df[0] == "FLAGGED":
+        return [f"⚠ cờ DD {', '.join(df[1])} (sleeve discretionary: chỉ cảnh báo)"]
+    if df[0] == "UNKNOWN":
+        return [f"⚠️ cờ DD không kết luận được: {df[2]}"]
+    return []
+
+
 def build_candidates(rows, held, dd_flags):
     """→ (candidates, excluded). Ứng viên = dòng đang CẢNH BÁO (giá ≤ tâm −15%, trễ tắt −10%) và không bị
     chặn hệ giá; LOẠI: user đã chốt không giữ (USER_NO_HOLD, DD chưa mới hơn ngày chốt) + đang giữ.
@@ -473,19 +484,19 @@ def build_candidates(rows, held, dd_flags):
         if nh and e["dd_date"] <= nh[0]:
             excl.append({"ticker": t, "why": f"đã có quyết định không giữ ({nh[1]})"})
             continue
-        if held["held"].get(t):
-            excl.append({"ticker": t, "why": "đang giữ " + ", ".join(held["held"][t])})
-            continue
         warns = [f for f in r["flags"] if not f.startswith("đang giữ")] + list(r.get("frame_notes", []))
+        if held["held"].get(t):
+            # chỉ THÊM trường để hiển thị — mã đang giữ vẫn KHÔNG phải ứng viên
+            excl.append({"ticker": t, "why": "đang giữ " + ", ".join(held["held"][t]),
+                         "close": r["close"], "center": e.get("center"), "zone_low": e.get("zone_low"),
+                         "zone_high": e.get("zone_high"), "pct_center": r.get("pct_center"),
+                         "pct_low": r.get("pct_low"), "hold_band": bool(r.get("hold_band")), "dd_date": e["dd_date"], "review": _sk(e),
+                         "warnings": warns + _dd_flag_warns(t, dd_flags)})
+            continue
         if held["err"]:
             warns.append(f"⚠️ chưa kiểm được vị thế ({', '.join(held['err'])}) — có thể đang giữ")
         df = (dd_flags or {}).get(t)
-        if df is None:
-            warns.append("⚠️ cờ DD (chất lượng/🔴) chưa kiểm")
-        elif df[0] == "FLAGGED":
-            warns.append(f"⚠ cờ DD {', '.join(df[1])} (sleeve discretionary: chỉ cảnh báo)")
-        elif df[0] == "UNKNOWN":
-            warns.append(f"⚠️ cờ DD không kết luận được: {df[2]}")
+        warns += _dd_flag_warns(t, dd_flags)
         cands.append({"ticker": t, "close": r["close"], "center": e.get("center"),
                       "center_kind": e.get("center_kind"), "zone_low": e.get("zone_low"),
                       "zone_high": e.get("zone_high"), "pct_center": r.get("pct_center"),

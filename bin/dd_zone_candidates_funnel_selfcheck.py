@@ -58,6 +58,13 @@ def cases(F, W):
     ok("có ứng viên nhưng kiểm thiếu ⇒ cảnh báo n/m", "chỉ kiểm được 2/3" in F.format_dd_zone_lines(dict(base, checked=2), today))
     ok("mã bị loại nêu ở 'Không xét'", "Không xét: TV1 (đã có quyết định không giữ)" in
        F.format_dd_zone_lines(dict(base, excluded=[{"ticker": "TV1", "why": "đã có quyết định không giữ"}]), today))
+    _h = F.format_dd_zone_lines(dict(base, excluded=[
+        {"ticker": "HLD", "why": "đang giữ SpaceX", "close": 9000.0, "center": 10000, "zone_low": 8000,
+         "pct_center": -10.0, "pct_low": 12.5, "hold_band": True, "dd_date": "2026-10-30",
+         "review": "skeptic X r2", "warnings": ["excluded_tickers SpaceX"]}]), today)
+    ok("mã đang giữ: giá, % so tâm/đáy, phản biện, trễ, cảnh báo — dưới mục riêng 'KHÔNG phải ứng viên'",
+       "KHÔNG phải ứng viên" in _h and "• HLD 9.000 (-10,0% so tâm 10.000; +12,5% so đáy 8.000; DD 2026-10-30; "
+       "skeptic X r2) (giữ do trễ) · đang giữ SpaceX · excluded_tickers SpaceX" in _h and "Không xét:" not in _h)
     _hb = [dict(c, hold_band=(i == 0)) for i, c in enumerate(base["candidates"])]
     _txt = F.format_dd_zone_lines(dict(base, candidates=_hb), today)
     ok("hold_band ⇒ ứng viên đó in '(giữ do trễ)', ứng viên khác không",

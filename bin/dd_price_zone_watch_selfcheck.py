@@ -354,6 +354,10 @@ def cases(m):
        m.USER_NO_HOLD.get("TV1", ("",))[0] < "2026-11-10" and
        [c["ticker"] for c in m.build_candidates(m.evaluate({"entries": [ent("TV1", dd="2026-11-10")]}, D(2026, 11, 12),
                                                           {"TV1": {"close": 16000.0}}, {}, None, {})[0], h30, {})[0]] == ["TV1"])
+    xh = next(x for x in x30 if x["ticker"] == "HHH")
+    ok("mã đang giữ bị loại mang thêm giá/tâm/%/phản biện/cảnh báo, vẫn không là ứng viên",
+       xh["close"] == pr30["HHH"]["close"] and xh["pct_center"] is not None and "skeptic" in xh["review"]
+       and any("cờ DD" in w for w in xh["warnings"]) and "HHH" not in ct)
     cA = c30[0]
     ok("cờ DD FLAGGED đi kèm dạng CẢNH BÁO, KHÔNG loại", "QF:FLOOR_FAIL" in " ".join(cA["warnings"])
        and "chỉ cảnh báo" in " ".join(cA["warnings"]) and cA["dd_flag_codes"] == ["QF:FLOOR_FAIL"])
