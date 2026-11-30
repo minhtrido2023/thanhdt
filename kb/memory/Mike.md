@@ -40,3 +40,4 @@
 - DRI bán hết/TV1 không giữ; 4 quy tắc 02/11; park 0%. Email DD chỉ khi user báo.
 - Guard-by-proxy: ca mới sau checklist mục 8 thì escalate lại.
 
+- [2026-11-30T17:42:33Z] 01/12 00:4x user chốt: NPV=0 mặc định (MVC). Đề xuất vá brief skeptic + fundamental-skeptic.md + V10(d) rồi phản biện lại MVC — chờ 'bắt đầu', CHƯA sửa file.

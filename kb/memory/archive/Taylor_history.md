@@ -2915,3 +2915,6 @@
 
 ## Archived 2026-11-30 (keep=12 days=0 require_done=False)
 - [2026-11-28T10:28:25Z] [8L forward corr 28/11] Phương án đính chính sổ forward XONG (agents/Taylor/research/rating_8l_forward_correction_20261128/PROPOSAL.md), CHƯA ÁP — CHỜ Mike/user duyệt Addendum 2 + tracker.diff + chọn (a)/(b) cho 17 PENDING_VENDOR
+
+## Archived 2026-11-30 (keep=12 days=0 require_done=False)
+- [2026-11-28T11:56:09Z] [RD rootcause 28/11] XONG điều tra (agents/Taylor/research/release_date_rootcause_20261128/REPORT.md), CHƯA sửa gì — CHỜ user duyệt: gửi văn bản C1 cho bq_admin + làm view tav2_mike.ticker_financial_clean (C2) + vintage/probe (C3); sổ forward làm sau theo tf_status.

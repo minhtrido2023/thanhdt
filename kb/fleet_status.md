@@ -1,9 +1,9 @@
-# Fleet status — 2026-11-30T17:35:01 UTC
+# Fleet status — 2026-11-30T17:35:17 UTC
 
 | agent | title (desktop) | kind | status | last_heartbeat | age(min) | current_task |
 |---|---|---|---|---|---|---|
 | DollarBill | DollarBill | child | dead | 2026-11-30T12:04:34Z | 330 |  |
-| Mike | Mike | child | working | 2026-11-30T17:32:26Z | 2 |  |
+| Mike | Mike | child | working | 2026-11-30T17:35:11Z | 0 |  |
 | Spyros | Spyros | child | dead | 2026-11-30T01:21:22Z | 973 |  |
 | Taylor | Taylor | child | working | 2026-11-30T17:24:32Z | 10 |  |
 | Taylor_1068765 | taylor-2d | child | dead | 2026-11-29T11:30:01Z | 1805 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
