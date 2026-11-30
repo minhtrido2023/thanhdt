@@ -2909,3 +2909,6 @@
 
 ## Archived 2026-11-29 (keep=12 days=0 require_done=False)
 - [2026-11-28T02:13:40Z] [weekly 28/11] Báo cáo tuần 23-27/11 CHƯA GỬI: G8 AMY chặn cả 2; draft + narrative đã sẵn (reports/v2). CHỜ user ack AMY (question weekly-report-20261127-g8-amy-ack) hoặc BQ lấp → build --promote + delivery gate.
+
+## Archived 2026-11-30 (keep=12 days=0 require_done=False)
+- [2026-11-28T05:32:13Z] CAPIT-Select v2 ĐÓNG nghiên cứu 28/11 (agents/Taylor/research/capit_select_v2_20261127/REPORT_P2X.md): giữ golden C0, không wire C1/C2T. Mở: chờ user chốt có làm Reserve Bench (C2T) + bảng Tầng 3 + paper-track không (cần plan + arch-review, chạm golive_recommend_v23).

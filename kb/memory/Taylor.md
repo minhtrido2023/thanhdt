@@ -15,7 +15,6 @@
   không nuôi riêng trong file này.
 - Quá 12 entry thì phần cũ tự sang `kb/memory/archive/Taylor_history.md` — không mất, không auto-load.
 
-- [2026-11-28T05:32:13Z] CAPIT-Select v2 ĐÓNG nghiên cứu 28/11 (agents/Taylor/research/capit_select_v2_20261127/REPORT_P2X.md): giữ golden C0, không wire C1/C2T. Mở: chờ user chốt có làm Reserve Bench (C2T) + bảng Tầng 3 + paper-track không (cần plan + arch-review, chạm golive_recommend_v23).
 - [2026-11-28T10:28:25Z] [8L forward corr 28/11] Phương án đính chính sổ forward XONG (agents/Taylor/research/rating_8l_forward_correction_20261128/PROPOSAL.md), CHƯA ÁP — CHỜ Mike/user duyệt Addendum 2 + tracker.diff + chọn (a)/(b) cho 17 PENDING_VENDOR
 - [2026-11-28T11:56:09Z] [RD rootcause 28/11] XONG điều tra (agents/Taylor/research/release_date_rootcause_20261128/REPORT.md), CHƯA sửa gì — CHỜ user duyệt: gửi văn bản C1 cho bq_admin + làm view tav2_mike.ticker_financial_clean (C2) + vintage/probe (C3); sổ forward làm sau theo tf_status.
 - [2026-11-29T03:12:16Z] [cq 29/11] CAPIT pool<3: patch 5ba948ff8 (nhánh cq/capit-min3-20261129, wt-capit-min3-20261129), 2 reviewer pass, CHƯA merge — CHỜ user 'bắt đầu' (question capit-min3-merge-approval-20261129)
@@ -27,3 +26,4 @@
 - [2026-11-29T15:12:22Z] [DD DGC r5 29/11] XONG job Taylor_20261129_150122 (rev_r5/, chua commit): tam 40.127->45.078 (+12,3%, chu yeu bien 9T) — CHO phan bien doc lap; Nghi Son NPV=0 can bien 42% la co do
 - [2026-11-29T16:34:38Z] [DD DGC r5b 29/11] XONG job Taylor_20261129_163234 (rev_r5b/, chua commit): tam 45.078->44.166, LEDGER_PROPOSAL rev6 FIXED_UNVERIFIED cho Mike kiem + ghi so, sua Sheet, bao cao NDT; chua email
 - [2026-11-29T16:47:13Z] [DD DGC dong goi r5b 29/11] XONG job Taylor_20261129_163603: xlsx r5b + investor_report_r5b/ (chua commit, chua email) — CHO Mike kiem + user 'gui email'
+- [2026-11-30T16:38:21Z] [DD V10 reval 30/11] Pha 1 + pilot VGS XONG (research/dd_v10_reval_20261130/). 8 ma CHUA lam - CHO user/Mike: MVC dung lai nhe? PVP EBITDA duoi run-rate? FPT dung theo mang?

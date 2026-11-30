@@ -38,3 +38,5 @@
 - [2026-11-30T07:32:38Z] ORB 30/11 phiên LIVE 1 xong: -1,01tr gộp; 14:32 remain 98.947.563 + used 1.052.437 (lỗ+phí 42.437), hold=0. Tối 19:50 NAV SpaceX nhiều khả năng rc=2 nếu used chưa về 0; sửa derivative_margin cần user duyệt. Spec §11 đã ghi, CHƯA commit.
 - [2026-11-30T07:42:38Z] 30/11 14:4x: việc ORB/derivative_margin CHUYỂN sang topic mới 1576866025214054440 (user đóng topic 1575315280035315874). Topic cũ không làm tiếp.
 - [2026-11-30T10:30:41Z] 30/11 17:3x: derivative_margin ĐÃ ÁP + commit (user duyệt), topic 1576866025214054440. Còn: 19:55 kiểm NAV SpaceX; D+1 đối chiếu remain; phiên lãi đầu tiên sẽ rc=2.
+- [2026-11-30T16:00:03Z] 30/11 23:0x topic 1576636771675017388: user duyệt đề xuất 1+2 (đòn 9 vào dd_skeptic_run brief + fundamental-skeptic.md) — XONG; DGC KHÔNG gửi email. Chờ user: có hiện mã đang giữ (DGC/VGS/FPT/NNC kèm % so tâm) trong khối ứng viên E không (sửa code, chưa làm). Cổng code giá vốn (đề xuất 3) không làm.
+- [2026-11-30T16:27:10Z] 30/11 23:3x: topic 1576636771675017388 ĐÓNG; mục E (mã đang giữ) + định giá lại 9 mã theo V10 chuyển sang topic 1576998024327069816 (brief agents/Mike/handoff_ddE_20261130.md). Topic cũ không làm tiếp.
