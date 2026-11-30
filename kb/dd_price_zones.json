@@ -10154,6 +10154,134 @@
    "recorded_at": "2026-11-29T23:35:42+07:00",
    "supersedes": "DGC@2026-10-30#5",
    "correction_reason": "Phản biện user 29/11: r4b giữ giá vốn tuyệt đối trên doanh thu đã hạ; r5 dựng lại doanh thu/biên theo dòng, r5b bỏ bước biên 2028 thừa kế và tính Nghi Sơn sở hữu 100%: tâm 40.127 → 44.166"
+  },
+  {
+   "ticker": "VGS",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/VGS/skeptic/r1.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-10",
+   "rev": 6,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 20341,
+   "center": 28068,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 18 kết cục r4 (V10: doanh thu lõi 6.700/8.274/8.555 tỷ theo dòng, giá vốn co giãn, GPM 2,5/3,6/4,3%; các khối khác như r3c), r 13,5%, sau CK 0,97% @1 tỷ",
+   "zone_high": 36588,
+   "center_range": null,
+   "center_alt": 28345,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 18700,
+   "price_date": "2026-11-30",
+   "verdict_label": "DƯỚI vùng: giá 18.700 (DNSE 30/11) thấp hơn P10 sau CK 20.341 8,1%; giá/tâm 0,666 (< 0,85×tâm 23.858). Rủi ro số 1: biên gộp cơ sở 3,6% (qua chu kỳ) so với 9T 4,07%; phải thu 481,2 tỷ tập trung 2 khách hàng chưa giới hạn; moat NONE",
+   "skeptic_status": "r4 V10: skeptic r1 DD_GENERAL = CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM (bước 1/2 ghi sổ; nhãn CONFIRMED ghi bằng dd_ledger_append_confirmed)",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/REPORT.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/post_lock/POST_LOCK_r4.md",
+     "quote": "| Tâm | 28.345 | **28.068** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/post_lock/POST_LOCK_r4.md",
+     "quote": "| P10 / P50 / P90 | 20.541 / 30.692 / 36.948 | **20.341 / 30.393 / 36.588** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/post_lock/POST_LOCK_r4.md",
+     "quote": "- Giá DNSE **18.700** (đóng cửa 30/11) < P10 sau CK 20.341 ⇒ **DƯỚI vùng** (thấp hơn P10 8,1%; giá/tâm sau CK = 0,666; luật 4: giá ≤ 0,85×tâm = 23.858 đạt; 11,25% trọng số kết cục dưới giá).",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/REPORT.md",
+     "quote": "- **Tâm kỳ vọng trọng số (trước CK thanh khoản): 28.345** (r3c 27.474, **+871 / +3,2%**).",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/calc/LOCK_r4_md5.txt",
+   "assumptions_md5": "86fdf689d623eb45aa9d66603bd09e8e",
+   "expires_on": "2027-02-26",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-11-30T23:38:07+07:00",
+   "supersedes": "VGS@2026-11-10#5",
+   "correction_reason": "V10 (user duyệt 30/11): doanh thu lõi cũ 7.000/7.700/8.000 kế thừa từ 10/11, thấp hơn run-rate ⇒ dựng lại theo 3 dòng BCTC (6.700/8.274/8.555); biên và mọi khối khác giữ nguyên. Tâm sau CK 27.206 → 28.068 (+3,2%)",
+   "notes": "Ke 12,3%/13,4% trước CK 30.196/28.486. Độ nhạy trước CK: GPM cơ sở 3,86/4,07/4,60% +1.025/+1.838/+3.936; DT ±10% ±1.555; SG&A 1,65% −1.134; phải thu tổn thất 10% −783; đất 100 tỷ −1.625; CK holding 20/30% −2.825/−4.238. Skeptic nêu thêm: thuê đất tới 2051 (≈−2,3% tâm), chất lượng doanh thu gắn phải thu (≈−3,5% nếu ~400 tỷ không lặp lại). V8: ngoại lệ 5% NAV đã duyệt riêng. Chưa gửi email.",
+   "report_md5": "d17f1da8c7561964d02a7e782cb5ec0b",
+   "model_md5": "4bb3bd34656927027c055ed731d0d564"
+  },
+  {
+   "ticker": "VGS",
+   "skeptic_final": "CONFIRMED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/VGS/skeptic/r1.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-10",
+   "rev": 7,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 20341,
+   "center": 28068,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 18 kết cục r4 (V10: doanh thu lõi 6.700/8.274/8.555 tỷ theo dòng, giá vốn co giãn, GPM 2,5/3,6/4,3%; các khối khác như r3c), r 13,5%, sau CK 0,97% @1 tỷ",
+   "zone_high": 36588,
+   "center_range": null,
+   "center_alt": 28345,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 18700,
+   "price_date": "2026-11-30",
+   "verdict_label": "DƯỚI vùng: giá 18.700 (DNSE 30/11) thấp hơn P10 sau CK 20.341 8,1%; giá/tâm 0,666 (< 0,85×tâm 23.858). Rủi ro số 1: biên gộp cơ sở 3,6% (qua chu kỳ) so với 9T 4,07%; phải thu 481,2 tỷ tập trung 2 khách hàng chưa giới hạn; moat NONE",
+   "skeptic_status": "CONFIRMED (phản biện lại 30/11/2026, agents/Taylor/research/dd_v10_reval_20261130/VGS/skeptic/r1.json); lịch sử: r4 V10: skeptic r1 DD_GENERAL = CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM (bước 1/2 ghi sổ; nhãn CONFIRMED ghi bằng dd_ledger_append_confirmed)",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/REPORT.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/post_lock/POST_LOCK_r4.md",
+     "quote": "| Tâm | 28.345 | **28.068** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/post_lock/POST_LOCK_r4.md",
+     "quote": "| P10 / P50 / P90 | 20.541 / 30.692 / 36.948 | **20.341 / 30.393 / 36.588** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/post_lock/POST_LOCK_r4.md",
+     "quote": "- Giá DNSE **18.700** (đóng cửa 30/11) < P10 sau CK 20.341 ⇒ **DƯỚI vùng** (thấp hơn P10 8,1%; giá/tâm sau CK = 0,666; luật 4: giá ≤ 0,85×tâm = 23.858 đạt; 11,25% trọng số kết cục dưới giá).",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/REPORT.md",
+     "quote": "- **Tâm kỳ vọng trọng số (trước CK thanh khoản): 28.345** (r3c 27.474, **+871 / +3,2%**).",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/VGS/calc/LOCK_r4_md5.txt",
+   "assumptions_md5": "86fdf689d623eb45aa9d66603bd09e8e",
+   "expires_on": "2027-02-26",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-11-30T23:38:12+07:00",
+   "supersedes": "VGS@2026-11-10#6",
+   "correction_reason": "phản biện lại 30/11/2026: CONFIRMED",
+   "notes": "Ke 12,3%/13,4% trước CK 30.196/28.486. Độ nhạy trước CK: GPM cơ sở 3,86/4,07/4,60% +1.025/+1.838/+3.936; DT ±10% ±1.555; SG&A 1,65% −1.134; phải thu tổn thất 10% −783; đất 100 tỷ −1.625; CK holding 20/30% −2.825/−4.238. Skeptic nêu thêm: thuê đất tới 2051 (≈−2,3% tâm), chất lượng doanh thu gắn phải thu (≈−3,5% nếu ~400 tỷ không lặp lại). V8: ngoại lệ 5% NAV đã duyệt riêng. Chưa gửi email.",
+   "report_md5": "d17f1da8c7561964d02a7e782cb5ec0b",
+   "model_md5": "4bb3bd34656927027c055ed731d0d564"
   }
  ],
  "center_kinds": [

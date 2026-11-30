@@ -1,0 +1,7 @@
+{"units":"ty dong",
+ "FY24":{"goods":[2630.850,2612.777],"product":[4660.497,4463.177],"service":[14.405,13.819],"property":[46.268,10.102],"deductions":30.153,"src":"BCTC HN kiem toan 2025 TM22-24 (src_prev/bctc-2025-hop-nhat-TV.pdf trang file 37)"},
+ "FY25":{"goods":[1711.092,1696.844],"product":[5656.317,5321.222],"service":[12.550,14.845],"deductions":61.368,"src":"nhu tren"},
+ "9M25":{"goods":[1304.436,1293.186],"product":[4404.841,4171.816],"service":[9.764,9.921],"deductions":44.786,"src":"BCTC HN Q3/2026 TM23-25 (src_prev/BCTC-Q3-HN.pdf trang file 33)"},
+ "9M26":{"goods":[852.580,846.269],"product":[5383.777,5099.238],"service":[7.874,7.370],"deductions":38.977,"src":"nhu tren"},
+ "H1_26":{"goods":[621.248,618.880],"product":[3466.043,3287.385],"service":[5.321,6.301],"deductions":26.059,"src":"BCTC HN soat xet 6T/2026 TM23-25 (src_prev/27.8-BCTC-giua-nien-do-trang.pdf trang file 37-38)"},
+ "format":"[doanh thu gop, gia von]; giam tru gan het vao thanh pham (uoc luong)"}

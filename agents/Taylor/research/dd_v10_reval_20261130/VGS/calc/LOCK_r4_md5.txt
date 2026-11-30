@@ -1,0 +1,6 @@
+44e189034a319bcfbab68fb7337ac392  calc/V10_assumptions.json
+5dcc11bc17d2153f4b08282cdbabe8e4  calc/lines.json
+4bb3bd34656927027c055ed731d0d564  calc/model_r4.py
+9e9a4038e6ca55068f093f8106721c05  calc/model_out_r4.json
+831ed9c48d09b6367eab5fc7b3dbd26d  calc/assumptions_r4.json
+d17f1da8c7561964d02a7e782cb5ec0b  REPORT.md

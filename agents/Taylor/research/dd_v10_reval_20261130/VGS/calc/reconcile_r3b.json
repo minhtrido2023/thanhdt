@@ -1,0 +1,66 @@
+{
+ "ticker": "VGS",
+ "asof_date": "2026-11-29",
+ "_note": "Don vi ty dong. Nguon: BCTC HN Q3/2026 src_prev/BCTC-Q3-HN.pdf tr.1 (pages/BCTC-Q3-HN/p002.png, CDKT tai san) va tr.2 (p003.png, nguon von). Quy KTPL nam o MA 323 (nhap vao truong ktpl_balance_353_bn).",
+ "equity_bridge": {
+  "_basis": "Phan CO DONG CONG TY ME = VCSH 400 - CDKKS 429. 01/01/2026: 1.295,742 - 0,159 = 1.295,583; 30/09/2026: 1.433,519 - 0,179 = 1.433,341. LNST me 9T 420b = 199,282; co tuc tien 2025 (10%) 61,524 (420a 491,157 -> 429,633). Trich KTPL/DTPT 2025 (tong 5,505) CHUA hach toan toi 30/09 (418 khong doi 59,766; 323 chi giam do chi 0,558) => ktpl_appropriation 0.",
+  "equity_start_bn": 1295.582863826,
+  "equity_end_bn": 1433.340613052,
+  "npat_parent_bn": 199.281904226,
+  "cash_dividends_bn": 61.524155,
+  "net_paid_in_bn": 0.0,
+  "ktpl_appropriation_bn": 0.0,
+  "other_equity_outflows_bn": 0.0,
+  "tol_pct": 0.02
+ },
+ "ev_bridge": {
+  "cash_bn": 71.652585426,
+  "htm_123_bn": 1096.6,
+  "st_debt_bn": 1201.601249603,
+  "lt_debt_bn": 0.0,
+  "ktpl_balance_353_bn": 38.307301461,
+  "restricted_advances_bn": 0.0,
+  "net_cash_used_bn": -71.653,
+  "income_basis": "consolidated_total",
+  "nci_deducted_in_bridge": true,
+  "nci_bn": 0.178535157,
+  "_model": "model_r3.py: tien 71,653 + HTM 1.096,6 - vay NH 1.201,601 - KTPL (ma 323 36,105 + trich 2025 da nghi quyet chua ghi so 2,202 = 38,307) = -71,653; NCI 0,179 tru rieng. Phai tra dai han khac 502,151 (ma 338) gom 498,739 gop von Vinaconex BCC da tru trong phan von rong du an do thi (khong phai no vay). Loi = LN loi hop nhat (cong ty con 99,94%) => tru NCI toan phan (ton that do lam tron < 3 d/cp)."
+ },
+ "projects": [
+  {
+   "name": "Khu do thi Legend City GD1 (BCC 50:50 Vinaconex) + CC4 Van Canh",
+   "classification": "growth",
+   "treatment": "NPV0_BOOK",
+   "spent_bn": 1030.745,
+   "remaining_bn": 0.0,
+   "cip_or_npv0_accounted": true,
+   "_src": "XDCB 252 = 900,121 (891,547 LGC + 8,575 CC4; TM10). Phan von rong VGS = 900,122 - 498,739 gop Vinaconex = 401,4 cong theo gia goc (NPV=0, V4a); nhanh xau x0,7 w 0,4. Tong muc/von con lai: khong_cong_bo (remaining_bn=0 = chua co so, KHONG phai uoc tinh; NPV=0 nen trung tinh gia tri).",
+   "note_r3b": "cong boi thuong GPMB 71,659 (A) + tra truoc nha thau 58,964 (B) theo skeptic r1"
+  },
+  {
+   "name": "Capex duy tri day chuyen ong/ton",
+   "classification": "maintenance",
+   "treatment": "CASH_OUTFLOW",
+   "spent_bn": 0.0,
+   "remaining_bn": 0.0,
+   "_src": "Base capex duy tri = khau hao ~12 ty/nam (da nam trong EPV: NOPAT = LN loi, KH = capex). Do nhay 1,5x/2x KH."
+  },
+  {
+   "name": "Capex tuan thu moi truong (GPMT 1656/GPMT-UBND)",
+   "classification": "compliance",
+   "treatment": "CASH_OUTFLOW",
+   "spent_bn": 0.0,
+   "remaining_bn": 0.0,
+   "_src": "khong_cong_bo (BCTN 2025 ~tr.70, KQ quan trac khi thai Q2/2026): dong tien ra base = 0; do nhay mot lan 10/50 ty = -163/-813 d/cp."
+  }
+ ],
+ "share_continuity": {
+  "bctc_date": "2026-09-30",
+  "asof_date": "2026-11-29",
+  "shares_bctc_m": 61.524155,
+  "shares_used_m": 61.524155,
+  "tol_pct": 0.01,
+  "ca_events": [],
+  "_note": "Von gop 411 = 615.241.550.000 d / 10.000 = 61.524.155 cp (BCTC Q3 tr.2; to trinh 02/2026 tr.84). Khong co su kien quyen moi 30/09 -> 29/11 (NQ 02 ngay 23/11/2026 chi sua nganh nghe; co tuc 2025 bang tien, da tra truoc 30/09)."
+ }
+}

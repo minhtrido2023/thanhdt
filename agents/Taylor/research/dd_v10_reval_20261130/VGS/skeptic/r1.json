@@ -1,0 +1,23 @@
+{
+  "round": 1,
+  "mode": "DD_GENERAL",
+  "verdict": "CONFIRMED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_v10_reval_20261130/VGS/REPORT.md",
+  "report_md5": "d17f1da8c7561964d02a7e782cb5ec0b",
+  "brief_md5": "d458a3a724981418c6f211261cf30e13",
+  "model": "opus",
+  "cost_usd": 0.5390442,
+  "started_at_ict": "2026-11-30T23:36:24+07:00",
+  "summary": "The r4 rebuild changes only core revenue and cost of goods. It is arithmetically correct, reproducible and source-traced: filing figures verified against the page image, md5 lock intact, centre 28,345 reproduced. Cost of goods moves with revenue everywhere, and the base forecast below Q3x4 and below the YTD margin both have quantified, disclosed reasons, with the opposite-direction alternatives shown as sensitivities. Downside risks (credit-funded revenue tied to the concentrated receivables, a finite land lease, SG&A below the current level) and upside risks (r above the cost-of-equity band, a trading-mix-biased margin median) each stay under 5% of the centre and roughly offset. Model integrity is confirmed; the company's unpublished items are bounded and have triggers in the change-condition table, so the disclosure gap is MEDIUM.",
+  "verdict_raw_path": "agents/Taylor/research/dd_v10_reval_20261130/VGS/skeptic/r1_raw.md",
+  "model_integrity": "CONFIRMED",
+  "disclosure_gap_tier": "MEDIUM",
+  "disclosure_gap_items": [
+    "product split pipe vs sheet (khong_cong_bo)",
+    "aging of 481.2bn concentrated receivables (2 customers)",
+    "28.6% associate financial statements",
+    "additional land-fee obligation Legend City",
+    "Legend City total investment/revenue/sales schedule (NPV=0 untestable)"
+  ]
+}

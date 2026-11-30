@@ -1,0 +1,17 @@
+{
+ "ticker":"VGS","rev":"r4 (V10)","dd_date":"2026-11-10","asof":"2026-11-30","job":"Taylor_20261130_162931",
+ "scope":"CHI dung lai khoi loi ong/thep (core_scenarios). Lien ket, du an do thi, tien rong, KTPL, NCI, du phong, r, trong so, CK thanh khoan: GIU NGUYEN r3c.",
+ "revenue_by_line_net_ty":{
+   "bear":{"rule":"muc TTM Q4 thap nhat 2018-2025 (2020/2021 ~6.694, BQ ticker_financial Revenue_P0..P3) [A lich su]; co cau dong = co cau base","total":6700},
+   "base":{"rule":"9T/2026 thuc x 4/3 theo tung dong, thanh pham tru toan bo giam tru [A so, B quy nam]","goods":"852.580*4/3","product":"(5383.777-38.977)*4/3","service":"7.874*4/3"},
+   "bull":{"rule":"Q3/2026 x 4 (9T - 6T) [A so, B quy nam]; co cau dong = co cau Q3","total":"(6205.254-(621.248+3466.043+5.321-26.059))*4"},
+   "weights":{"bear":0.25,"base":0.5,"bull":0.25}
+ },
+ "gpm_blended":{"bear":0.025,"base":0.036,"bull":0.043,
+   "basis":"EPV g=0 can bien QUA CHU KY, khong phai bien mot thoi diem: trung vi TTM Q4 2016-2025 = 3,60% (BQ GPM_P0, kiem lai 30/11); xau ~ day 2,3-2,6%; tot ~ TTM Q3/26 4,32%. Lech base so 9T 4,07% / Q3 4,60% la co chu y; do nhay bien 9T, Q3, trung binh theo dong 3 ky phai in. Gia von = DT x (1-gpm): co gian theo doanh thu."},
+ "sga_pct":0.015,"sga_basis":"giu r3c (FY25 1,28%, 9T/26 1,65%, TTM 1,62%); do nhay 1,28/1,62/1,65",
+ "step_change_by_year":"khong co (EPV g=0)",
+ "legend_city":"giu NPV=0; chi them LN/ROE ngu y de kiem (V10d)",
+ "sensitivities_prelocked":["doanh thu ca 3 kich ban +/-10% (gia von co gian)","gpm base = 9T 4,07%","gpm base = Q3 4,60%","gpm base = binh quan theo dong FY24/FY25/9T26 tai co cau base","revenue = r3c cu 7.000/7.700/8.000 (control)","sga 1,28/1,62/1,65%"],
+ "blind_note":"Khong dung gia de chon gia dinh. Nguoi dung da NHIN THAY gia tham chieu VGS trong so truoc khi khoa (khong chay qua dd_blind_valuer_run) - khai ro."
+}

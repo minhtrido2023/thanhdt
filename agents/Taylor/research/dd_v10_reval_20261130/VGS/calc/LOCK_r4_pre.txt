@@ -1,0 +1,4 @@
+44e189034a319bcfbab68fb7337ac392  calc/V10_assumptions.json
+5dcc11bc17d2153f4b08282cdbabe8e4  calc/lines.json
+3abace3dd6bfd33e64b7f9a87eea10eb  calc/model_r3c.py
+2026-11-30 23:35:15 +07
