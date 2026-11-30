@@ -421,3 +421,9 @@
 - [2026-11-30T00:30:10Z] Wags/heartbeat — Wags_20261130_003003: {"status": "in_progress", "note": "read merged.json"}
 - [2026-11-30T00:31:03Z] Wags/heartbeat — Wags_20261130_003003: {"status": "still_running", "elapsed_min": 1, "job_id": "Wags_20261130_003003", "source": "watcher"}
 - [2026-11-30T00:31:23Z] Wags/finding — work-tree-verify-2026-11-30-am: {"closed": 1, "updated": 0, "kept_open": ["busq capit-min3-merge-approval (5ba948ff8 chua merge)", "busq claude-cli-sign-in (loginExpiresAt 2026-12-06, can truoc 03/12)"], "closed_items": {"proj:dri-dd-summary-20261030": "user chot ban het 02/11; lenh 03/11 khop du SpaceX 1250 + ZaloPay 650; dnse_raw_2026-11-26/27 khong con DRI"}, "after_build": {"need_user": 2, "overdue": 0}, "side_issue": "verified_snapshot_{SpaceX,ZaloPay}_2026-11-27.json van ghi DRI 1200/600 (verified:true, khong warning ve DRI) trong khi dnse_raw 26-27/11 khong co DRI. SUY DOAN: lenh ban tay 21/10 (-1200/-600) khong vao so fill. Anh huong P&L/vi the bao cao dung verified_snapshot. Chua sua; can Mike giao chu."}
+
+## Consolidation 2026-11-30T01:07:02Z
+- [2026-11-30T01:05:02Z] Winston/status — deposit-cctg-weekly-dispatch: {"date": "2026-11-30", "current_deposit": "6.80", "current_cctg": "7.40"}
+- [2026-11-30T01:05:13Z] Winston/heartbeat — Winston_20261130_010503: {"status": "in_progress", "note": "tim nguon chuoi 1-4"}
+- [2026-11-30T01:06:03Z] Winston/heartbeat — Winston_20261130_010503: {"status": "still_running", "elapsed_min": 1, "job_id": "Winston_20261130_010503", "source": "watcher"}
+- [2026-11-30T01:06:24Z] Winston/heartbeat — Winston_20261130_010503: {"status": "in_progress", "note": "chuoi 1 xong, tim CCTG/SBV"}
