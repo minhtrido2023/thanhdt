@@ -34,3 +34,4 @@
 - Retro 30/11+: nếu còn ca guard-by-proxy phát sinh SAU checklist mục 8 thì escalate lại.
 
 - [2026-11-30T02:06:31Z] ORB VN30F SpaceX LIVE BẬT 30/11 09:0x (user duyệt), ký quỹ 100tr đã xác nhận, cron funding-alert đã cài. SAU PHIÊN trước 19:00: probe balances.derivative + positions (phí/thuế, NAV rc=2?), verify lệnh/phí thật, cập nhật spec orb-futures-sleeve + current_ops.
+- [2026-11-30T02:33:27Z] ORB LIVE 30/11: long 1 HĐ 41I1GC000 @1766.0, stop 1721.8, bot đang giữ. Probe 09:33 có vị thế: remainSecure 67.343.059 + usedSecure 32.656.941 = 100tr (used NẰM NGOÀI remain) ⇒ cần cho công thức NAV.
