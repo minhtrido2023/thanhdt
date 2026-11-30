@@ -26,3 +26,4 @@
 - [2026-11-27T22:08:03Z] [28/11] annualization --scan do chi con capitsel_exp (cho quyet question annualization-basis-capitsel-engine-copy-20261128, khuyen A) | CHO USER: claude auth login/setup-token truoc 03/12 (question claude-cli-sign-in-het-han-03-06-12-2026)
 - [2026-11-27T22:08:20Z] [28/11] Sweep selfcheck-red CHO USER: production_manifest A/B (dong 27/11 van dung); annualization A/B/C (A = accept baseline 5 cho tierB/pt_v23_capitsel_exp.py roi --scan rc=0 + close_bus_question). CLI auth het han 03-06/12 (da bao Architecture).
 - [2026-11-29T06:54:35Z] [29/11] portfolio_status cq diff (agents/Mike/proposals_20261129/portfolio_status_cq.diff, selfcheck 8/8) CHỜ USER duyệt áp; question code-reviewer/cq-2026-11-29-hard-boundary giữ mở. Việc 1+2 xong 63087471b.
+- [2026-11-30T01:20:36Z] [30/11] coord-2026-11-30: capit-min3-merge-approval-20261129 mở THẬT (5ba948ff8 chưa vào main) — CHỜ USER 'bắt đầu'; checker báo tới lúc đó là đúng, đừng đóng.
