@@ -10607,6 +10607,266 @@
    "center_alt_kind": "expected_weighted",
    "model_md5": "c6ea19a7d3189d1793b1cad7920e8c31",
    "notes": "Trước CK 49.532; Ke 12,3% 52.260. Độ nhạy: biên CNTT ngoài ±1đ ±1.419; DT ±10% ±2.721; không quỹ +2.261. Skeptic: chặn RONIC ở ROIC5Y ước −6…−7% (chưa chạy trên r7); conv kế thừa. Chưa gửi email."
+  },
+  {
+   "ticker": "MVC",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/MVC/skeptic/r3.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-03",
+   "rev": 13,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 8994,
+   "center": 14734,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới r4=r5 (NNC r4b, Tân Lập 1,30 phẳng, quỹ MVC 11%, dự án mới NPV 0), sau CK 8,90% @5 tỷ",
+   "zone_high": 20835,
+   "price_ref": 13100,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 13.100 (30/11) trong [8.994; 20.835], giá/tâm 0,889; luật 0,85×tâm=12.524 KHÔNG đạt @5 tỷ. Rủi ro số 1: hạn giấy phép và sản lượng mỏ Tân Lập chưa công bố",
+   "skeptic_status": "r5: dd_skeptic_run r3 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap HIGH (bước 1/2 ghi sổ); lịch sử: r1, r2 REFUTED trên bản r4",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/REPORT_r5.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/post_lock/POST_LOCK.md",
+     "quote": "| Tâm | 16.174 | **14.734** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/post_lock/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 9.873 / 15.640 / 22.871 | **8.994 / 14.248 / 20.835** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/post_lock/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **13.100** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.889; luật 0,85×tâm = 12.524 KHÔNG đạt; 36,67% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/REPORT_r5.md",
+     "quote": "| Tâm kỳ vọng trọng số | 17.759 | **16.174** (−8,9%) |",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/calc/LOCK_r5_pre.txt",
+   "assumptions_md5": "71d3639b263985efc104e7f659f940c9",
+   "notes": "Trước CK 16.174; Ke 12,3% 16.684. Độ nhạy (trước CK): BOT còn 0 năm −863 / 6 năm +118; ký quỹ thu hồi +43; nghĩa vụ phục hồi chưa ghi 10/20 tỷ −105/−210; CK holding 20% −1.157; SL TL 1,20/1,40 −265/+263. WARNING: TP.HCM nghiên cứu mua lại trạm ĐT743C (Thanh Niên 06/05/2026; hạn thu 2032 theo cùng nguồn). Phản biện r3 còn nêu (chưa sửa báo cáo): thiếu 2 dự án nhà ở ĐHĐCĐ 2026 duyệt; câu 'không có bước biên kế thừa' chưa đúng (2027→2028 theo đường giá NNC); CPBH+QL Q3×4 73 so mô hình 64 (~−2,5% nếu là mức mới). Chưa gửi email.",
+   "expires_on": "2027-03-03",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn",
+   "recorded_at": "2026-12-01T01:03:21+07:00",
+   "supersedes": "MVC@2026-11-03#12",
+   "correction_reason": "r5 (user duyệt 01/12): luật dự án mới NPV 0 — rút phép thử biên gộp-vs-EBIT và câu 'tâm có thể QUÁ CAO'; thêm độ nhạy BOT, ký quỹ môi trường, quét pháp lý. Tâm và vùng không đổi (14.734; 8.994–20.835)",
+   "report_md5": "258ace40c430f3e088a297a3ebef5f2a",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 16174,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "accb5b9dae626898bec7214b7305938b"
+  },
+  {
+   "ticker": "PVP",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r2.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-10-29",
+   "rev": 8,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 13088,
+   "center": 22820,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 270 kết cục r6 (V10: EBITDA đội tàu dựng từ doanh thu vận tải, chi phí co giãn, thuế theo khấu hao, quỹ 6 tỷ/năm), sau CK 1,90% @5 tỷ",
+   "zone_high": 28574,
+   "price_ref": 16950,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 16.950 (30/11) trong [13.088; 28.574], giá/tâm 0,743; luật 0,85×tâm=19.397 ĐẠT. Rủi ro số 1: biên đội tàu năm 2+ (60,8% đo 9T/25 so ~50% năm 2026; −1.515 nếu giữ chi phí 2026)",
+   "skeptic_status": "sửa câu chữ 01/12, báo cáo và verdict r2 không đổi (bước 1/2 ghi sổ); lịch sử: CONFIRMED (phản biện lại 01/12/2026, agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r2.json); lịch sử: r6 V10: skeptic r1 REFUTED (chiều thấp: lá chắn thuế, phế liệu) → sửa thuế → r2 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM (bước 1/2 ghi sổ)",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "| Tâm | 23.263 | **22.820** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 13.342 / 24.837 / 29.128 | **13.088 / 24.364 / 28.574** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **16.950** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.743; luật 0,85×tâm = 19.397 ĐẠT; 19,28% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT.md",
+     "quote": "| Tâm kỳ vọng trọng số (270 kết cục) | 23.566 | **23.263** (−1,3%) |",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/calc/LOCK_r6b_pre.txt",
+   "assumptions_md5": "d4024c48c14a45bb3bb0d63f67e1fff1",
+   "notes": "Trước CK 23.263; Ke 12,3% 23.735. Độ nhạy: thanh lý tàu 8/13/16 tr USD +955/+1.552/+1.910 (không nguồn, ngoài tâm). Skeptic r2 nêu thêm (chưa có trong bảng báo cáo): nếu 53,1 tỷ không phải sửa chữa tàu −739; trọng số lệch xuống −1.592. NQ gốc ĐHĐCĐ 30/11 chưa thấy. Chưa gửi email.",
+   "expires_on": "2027-02-26",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-01T01:03:21+07:00",
+   "supersedes": "PVP@2026-10-29#7",
+   "correction_reason": "V4 (user 01/12): rút nhận định 'NPV 0 tàu mới lạc quan' / NPV −30% mọi nhánh khỏi rủi ro số 1; số không đổi (PVP/NOTE_V4.md)",
+   "report_md5": "e3775a52c653a278a7f5e813a2ba6498",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 23263,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "2fc3428d3501fbefd05fdcd6948cf82f"
+  },
+  {
+   "ticker": "MVC",
+   "skeptic_final": "CONFIRMED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/MVC/skeptic/r3.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-03",
+   "rev": 14,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 8994,
+   "center": 14734,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới r4=r5 (NNC r4b, Tân Lập 1,30 phẳng, quỹ MVC 11%, dự án mới NPV 0), sau CK 8,90% @5 tỷ",
+   "zone_high": 20835,
+   "price_ref": 13100,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 13.100 (30/11) trong [8.994; 20.835], giá/tâm 0,889; luật 0,85×tâm=12.524 KHÔNG đạt @5 tỷ. Rủi ro số 1: hạn giấy phép và sản lượng mỏ Tân Lập chưa công bố",
+   "skeptic_status": "CONFIRMED (phản biện lại 01/12/2026, agents/Taylor/research/dd_v10_reval_20261130/MVC/skeptic/r3.json); lịch sử: r5: dd_skeptic_run r3 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap HIGH (bước 1/2 ghi sổ); lịch sử: r1, r2 REFUTED trên bản r4",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/REPORT_r5.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/post_lock/POST_LOCK.md",
+     "quote": "| Tâm | 16.174 | **14.734** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/post_lock/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 9.873 / 15.640 / 22.871 | **8.994 / 14.248 / 20.835** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/post_lock/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **13.100** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.889; luật 0,85×tâm = 12.524 KHÔNG đạt; 36,67% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/REPORT_r5.md",
+     "quote": "| Tâm kỳ vọng trọng số | 17.759 | **16.174** (−8,9%) |",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/MVC/calc/LOCK_r5_pre.txt",
+   "assumptions_md5": "71d3639b263985efc104e7f659f940c9",
+   "notes": "Trước CK 16.174; Ke 12,3% 16.684. Độ nhạy (trước CK): BOT còn 0 năm −863 / 6 năm +118; ký quỹ thu hồi +43; nghĩa vụ phục hồi chưa ghi 10/20 tỷ −105/−210; CK holding 20% −1.157; SL TL 1,20/1,40 −265/+263. WARNING: TP.HCM nghiên cứu mua lại trạm ĐT743C (Thanh Niên 06/05/2026; hạn thu 2032 theo cùng nguồn). Phản biện r3 còn nêu (chưa sửa báo cáo): thiếu 2 dự án nhà ở ĐHĐCĐ 2026 duyệt; câu 'không có bước biên kế thừa' chưa đúng (2027→2028 theo đường giá NNC); CPBH+QL Q3×4 73 so mô hình 64 (~−2,5% nếu là mức mới). Chưa gửi email.",
+   "expires_on": "2027-03-03",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn",
+   "recorded_at": "2026-12-01T01:03:26+07:00",
+   "supersedes": "MVC@2026-11-03#13",
+   "correction_reason": "phản biện lại 01/12/2026: CONFIRMED",
+   "report_md5": "258ace40c430f3e088a297a3ebef5f2a",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 16174,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "accb5b9dae626898bec7214b7305938b"
+  },
+  {
+   "ticker": "PVP",
+   "skeptic_final": "CONFIRMED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r2.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-10-29",
+   "rev": 9,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 13088,
+   "center": 22820,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 270 kết cục r6 (V10: EBITDA đội tàu dựng từ doanh thu vận tải, chi phí co giãn, thuế theo khấu hao, quỹ 6 tỷ/năm), sau CK 1,90% @5 tỷ",
+   "zone_high": 28574,
+   "price_ref": 16950,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 16.950 (30/11) trong [13.088; 28.574], giá/tâm 0,743; luật 0,85×tâm=19.397 ĐẠT. Rủi ro số 1: biên đội tàu năm 2+ (60,8% đo 9T/25 so ~50% năm 2026; −1.515 nếu giữ chi phí 2026)",
+   "skeptic_status": "CONFIRMED (phản biện lại 01/12/2026, agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r2.json); lịch sử: sửa câu chữ 01/12, báo cáo và verdict r2 không đổi (bước 1/2 ghi sổ); lịch sử: CONFIRMED (phản biện lại 01/12/2026, agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r2.json); lịch sử: r6 V10: skeptic r1 REFUTED (chiều thấp: lá chắn thuế, phế liệu) → sửa thuế → r2 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM (bước 1/2 ghi sổ)",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "| Tâm | 23.263 | **22.820** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 13.342 / 24.837 / 29.128 | **13.088 / 24.364 / 28.574** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **16.950** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.743; luật 0,85×tâm = 19.397 ĐẠT; 19,28% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT.md",
+     "quote": "| Tâm kỳ vọng trọng số (270 kết cục) | 23.566 | **23.263** (−1,3%) |",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/calc/LOCK_r6b_pre.txt",
+   "assumptions_md5": "d4024c48c14a45bb3bb0d63f67e1fff1",
+   "notes": "Trước CK 23.263; Ke 12,3% 23.735. Độ nhạy: thanh lý tàu 8/13/16 tr USD +955/+1.552/+1.910 (không nguồn, ngoài tâm). Skeptic r2 nêu thêm (chưa có trong bảng báo cáo): nếu 53,1 tỷ không phải sửa chữa tàu −739; trọng số lệch xuống −1.592. NQ gốc ĐHĐCĐ 30/11 chưa thấy. Chưa gửi email.",
+   "expires_on": "2027-02-26",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-01T01:03:26+07:00",
+   "supersedes": "PVP@2026-10-29#8",
+   "correction_reason": "phản biện lại 01/12/2026: CONFIRMED",
+   "report_md5": "e3775a52c653a278a7f5e813a2ba6498",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 23263,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "2fc3428d3501fbefd05fdcd6948cf82f"
   }
  ],
  "center_kinds": [

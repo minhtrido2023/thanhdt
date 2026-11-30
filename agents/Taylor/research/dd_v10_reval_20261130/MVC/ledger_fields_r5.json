@@ -1,0 +1,14 @@
+{
+ "prev_rev": 12,
+ "verdict": "r3.json",
+ "center_pre": 16174,
+ "model": "calc/model_r4.py",
+ "lock": "calc/LOCK_r5_pre.txt",
+ "alt_quote_key": "| Tâm kỳ vọng trọng số |",
+ "skeptic_final": "FIXED_UNVERIFIED",
+ "center_desc": "kỳ vọng trọng số lưới r4=r5 (NNC r4b, Tân Lập 1,30 phẳng, quỹ MVC 11%, dự án mới NPV 0), sau CK 8,90% @5 tỷ",
+ "verdict_label": "TRONG vùng: giá 13.100 (30/11) trong [8.994; 20.835], giá/tâm 0,889; luật 0,85×tâm=12.524 KHÔNG đạt @5 tỷ. Rủi ro số 1: hạn giấy phép và sản lượng mỏ Tân Lập chưa công bố",
+ "correction_reason": "r5 (user duyệt 01/12): luật dự án mới NPV 0 — rút phép thử biên gộp-vs-EBIT và câu 'tâm có thể QUÁ CAO'; thêm độ nhạy BOT, ký quỹ môi trường, quét pháp lý. Tâm và vùng không đổi (14.734; 8.994–20.835)",
+ "skeptic_status": "r5: dd_skeptic_run r3 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap HIGH (bước 1/2 ghi sổ); lịch sử: r1, r2 REFUTED trên bản r4",
+ "notes": "Trước CK 16.174; Ke 12,3% 16.684. Độ nhạy (trước CK): BOT còn 0 năm −863 / 6 năm +118; ký quỹ thu hồi +43; nghĩa vụ phục hồi chưa ghi 10/20 tỷ −105/−210; CK holding 20% −1.157; SL TL 1,20/1,40 −265/+263. WARNING: TP.HCM nghiên cứu mua lại trạm ĐT743C (Thanh Niên 06/05/2026; hạn thu 2032 theo cùng nguồn). Phản biện r3 còn nêu (chưa sửa báo cáo): thiếu 2 dự án nhà ở ĐHĐCĐ 2026 duyệt; câu 'không có bước biên kế thừa' chưa đúng (2027→2028 theo đường giá NNC); CPBH+QL Q3×4 73 so mô hình 64 (~−2,5% nếu là mức mới). Chưa gửi email."
+}

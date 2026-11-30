@@ -1,0 +1,23 @@
+{
+  "round": 3,
+  "mode": "DD_GENERAL",
+  "verdict": "CONFIRMED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_v10_reval_20261130/MVC/REPORT_r5.md",
+  "report_md5": "258ace40c430f3e088a297a3ebef5f2a",
+  "brief_md5": "36ddf3f65ce362730e8df4b1705243ae",
+  "model": "opus",
+  "cost_usd": 1.2878074000000002,
+  "started_at_ict": "2026-12-01T00:59:23+07:00",
+  "summary": "Price-blind check (market prices and the price ledger not opened). The load-bearing figures in r5 match the original filings: 9M gross profit, standalone profit after tax, the 11% AGM fund rate, dividend payable 60 bn, and the equity bridge closes exactly. The 11% fund comes out of profit after tax and is not double-counted. New mines, the industrial cluster and housing land are at book value per V4. Selling and admin cost matches the run rate, and Tân Lap cost of goods scales with volume. The 2027 gross profit of ~320 bn is in line with Q3×4. No published omission or calculation error moves the centre by more than 5% in either direction. Weak points: the housing projects approved at AGM 2026 are missing from the report text (no model effect), the 'no inherited margin step' wording is inaccurate, and Q3 selling and admin cost was higher than the run rate. Model integrity holds; the information risk is HIGH because the licence term, stone volume and margin, and the BOT term are unpublished. They are bounded by scenarios and the change-condition table.",
+  "verdict_raw_path": "agents/Taylor/research/dd_v10_reval_20261130/MVC/skeptic/r3_raw.md",
+  "model_integrity": "CONFIRMED",
+  "disclosure_gap_tier": "HIGH",
+  "disclosure_gap_items": [
+    "Tân Lập licence term (END_A 2040/2035 unverified; marked as risk #1; scenario lattice + change-condition table present)",
+    "Tân Lập stone-only volume and stone gross margin (MVC reports sales combining stone+brick+fuel; 1.30 Mm3 calibrated to 9M gross profit, grade C+; sensitivity 1.20/1.40 ±265)",
+    "ĐT743C toll-collection term (Thanh Niên 06/05/2026 says 2032, single source; city buyback still under study; sensitivity 0 years −863 / 6 years +118)",
+    "Total approved environmental restoration obligation (not published; deposit 4.08 bn and provision 3.0 bn already booked; illustrative sensitivity −105/−210)",
+    "Share of NNC profit paid up to MVC as dividends (f 0/0.5/1, ±192)"
+  ]
+}
