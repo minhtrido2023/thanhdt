@@ -1,27 +1,27 @@
-# Fleet status — 2026-11-30T00:31:31 UTC
+# Fleet status — 2026-11-30T01:07:04 UTC
 
 | agent | title (desktop) | kind | status | last_heartbeat | age(min) | current_task |
 |---|---|---|---|---|---|---|
-| Mike | Mike | child | dead | 2026-11-29T23:02:17Z | 89 |  |
-| Taylor | Taylor | child | dead | 2026-11-29T16:47:21Z | 464 |  |
-| Taylor_1068765 | taylor-2d | child | dead | 2026-11-29T11:30:01Z | 781 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
-| Taylor_1069248 | taylor-7b | child | dead | 2026-11-29T11:30:01Z | 781 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
-| Taylor_1070561 | taylor-7a | child | dead | 2026-11-29T11:30:01Z | 781 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
-| Taylor_914050 | taylor-01 | child | dead | 2026-11-29T07:50:01Z | 1001 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
-| Taylor_914436 | taylor-9b | child | dead | 2026-11-29T07:50:01Z | 1001 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
-| Taylor_914778 | taylor-94 | child | dead | 2026-11-29T07:40:01Z | 1011 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
-| Taylor_953307 | taylor-a2 | child | dead | 2026-11-29T07:50:01Z | 1001 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
-| Wags | Wags | child | working | 2026-11-30T00:31:28Z | 0 |  |
-| mike-4d | mike-4d | external | dead | 2026-11-28T06:00:01Z | 2551 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
-| mike-4f | mike-4f | external | dead | 2026-11-29T02:20:01Z | 1331 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
-| mike-78 | mike-78 | external | dead | 2026-11-28T08:50:01Z | 2381 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
-| mike-a6 | mike-a6 | external | dead | 2026-11-28T02:00:01Z | 2791 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
-| mike-f9 | mike-f9 | external | dead | 2026-11-28T06:30:01Z | 2521 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
-| mike-isolated-rev-08 | mike-isolated-rev-08 | external | dead | 2026-11-29T07:40:01Z | 1011 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
-| mike-isolated-rev-0d | mike-isolated-rev-0d | external | dead | 2026-11-29T07:30:01Z | 1021 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
-| mike-isolated-rev-13 | mike-isolated-rev-13 | external | dead | 2026-11-29T07:50:01Z | 1001 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
-| mike-isolated-rev-17 | mike-isolated-rev-17 | external | dead | 2026-11-29T07:40:01Z | 1011 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
-| mike-isolated-rev-23 | mike-isolated-rev-23 | external | dead | 2026-11-29T06:40:01Z | 1071 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
-| mike-isolated-rev-57 | mike-isolated-rev-57 | external | dead | 2026-11-29T07:40:01Z | 1011 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
-| mike-isolated-rev-fb | mike-isolated-rev-fb | external | dead | 2026-11-29T07:30:01Z | 1021 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
-| mike-isolated-rev-fd | mike-isolated-rev-fd | external | dead | 2026-11-29T07:50:01Z | 1001 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
+| Mike | Mike | child | dead | 2026-11-29T23:02:17Z | 124 |  |
+| Taylor | Taylor | child | dead | 2026-11-29T16:47:21Z | 499 |  |
+| Taylor_1068765 | taylor-2d | child | dead | 2026-11-29T11:30:01Z | 817 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
+| Taylor_1069248 | taylor-7b | child | dead | 2026-11-29T11:30:01Z | 817 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
+| Taylor_1070561 | taylor-7a | child | dead | 2026-11-29T11:30:01Z | 817 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
+| Taylor_914050 | taylor-01 | child | dead | 2026-11-29T07:50:01Z | 1037 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
+| Taylor_914436 | taylor-9b | child | dead | 2026-11-29T07:50:01Z | 1037 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
+| Taylor_914778 | taylor-94 | child | dead | 2026-11-29T07:40:01Z | 1047 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
+| Taylor_953307 | taylor-a2 | child | dead | 2026-11-29T07:50:01Z | 1037 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor |
+| Wags | Wags | child | dead | 2026-11-30T00:31:28Z | 35 |  |
+| mike-4d | mike-4d | external | dead | 2026-11-28T06:00:01Z | 2587 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
+| mike-4f | mike-4f | external | dead | 2026-11-29T02:20:01Z | 1367 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
+| mike-78 | mike-78 | external | dead | 2026-11-28T08:50:01Z | 2417 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
+| mike-a6 | mike-a6 | external | dead | 2026-11-28T02:00:01Z | 2827 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
+| mike-f9 | mike-f9 | external | dead | 2026-11-28T06:30:01Z | 2557 | interactive · cwd=/home/trido/thanhdt/WorkingClaude/mike |
+| mike-isolated-rev-08 | mike-isolated-rev-08 | external | dead | 2026-11-29T07:40:01Z | 1047 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
+| mike-isolated-rev-0d | mike-isolated-rev-0d | external | dead | 2026-11-29T07:30:01Z | 1057 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
+| mike-isolated-rev-13 | mike-isolated-rev-13 | external | dead | 2026-11-29T07:50:01Z | 1037 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
+| mike-isolated-rev-17 | mike-isolated-rev-17 | external | dead | 2026-11-29T07:40:01Z | 1047 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
+| mike-isolated-rev-23 | mike-isolated-rev-23 | external | dead | 2026-11-29T06:40:01Z | 1107 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
+| mike-isolated-rev-57 | mike-isolated-rev-57 | external | dead | 2026-11-29T07:40:01Z | 1047 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
+| mike-isolated-rev-fb | mike-isolated-rev-fb | external | dead | 2026-11-29T07:30:01Z | 1057 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
+| mike-isolated-rev-fd | mike-isolated-rev-fd | external | dead | 2026-11-29T07:50:01Z | 1037 | interactive · cwd=/home/trido/.cache/mike_isolated_rev |
