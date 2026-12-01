@@ -230,3 +230,11 @@ Phiên 1: long 1 HĐ 41I1GC000, vào 1766,0 (09:31), thoát 1755,9 (14:29, TIME)
 - Còn phải đo: tối ngày đóng (used còn hay về 0), D+1 đối chiếu remain(D+1) = remain(D) − used(D), phiên lãi đầu tiên. `orb_futures.funding_status` vẫn cộng used (thừa lỗ chưa thanh toán, không đáng kể với sàn 55tr).
 - 30/11 tối: `balances.derivative` về 0 toàn bộ trước 19:03, tiền nằm lại ở tiền cơ sở (nguyên nhân chưa xác nhận). User 01/12 00:03: **nạp ký quỹ bằng TAY, chưa có API tự nạp**; cron funding-alert 08:30–09:15 nhắc.
 - 01/12 (user duyệt): `cash_identity` + báo cáo NAV ngày tính lãi/lỗ + phí ORB (`derivative_margin.orb_realized`, phí 42.437đ/HĐ là ước tính đo một lần).
+
+## 2026-12-01 — DỪNG LIVE, về paper (user 15:3x ICT, decided_by: user)
+"Tạm thời dừng chạy orb. Chỉ chạy paper-trading cho đến khi có kết quả chắc chắn hơn."
+- `orb_futures.enabled=false` (backup `secrets/trading_bot_accounts.json.bak_orb_off_20261201`). Broker: phẳng.
+- LIVE: 30/11 long 1766,0→1755,9 = -1,01tr; 01/12 short 1749,9→1775,8 = -2,59tr (gộp).
+- Cọc DNSE theo Deal (cảnh báo/tự đóng trước stop 2,5%): diff `agents/Mike/proposals_20261130/orb_deal_margin.diff` CHƯA áp, áp trước khi bật lại.
+- Dòng current_ops cũ (nguyên văn):
+- **ORB VN30F sleeve — LIVE SpaceX từ 2026-11-30** (user duyệt): 1 HĐ, ký quỹ 100tr, vào 09:31, thoát 14:29, stop 2,5%; ZaloPay TẮT. Chi tiết + công thức NAV còn mở: `kb/projects/orb-futures-sleeve-20261116.md` §11.
