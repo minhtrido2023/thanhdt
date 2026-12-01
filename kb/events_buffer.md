@@ -493,3 +493,12 @@
 
 ## Consolidation 2026-12-01T03:07:01Z
 - [2026-12-01T02:31:22Z] Mafee/status — orb_futures_entry: {"account": "SpaceX", "mode": "LIVE", "contract": "41I1GC000", "side": "sell", "px": 1749.9, "stop": 1793.6, "fill_px_estimated": false}
+
+## Consolidation 2026-12-01T06:00:04Z
+- [2026-12-01T06:00:02Z] Mafee/status — bot-start: {"account": "SpaceX", "plan_date": "2026-12-01", "auto_otp": true}
+- [2026-12-01T06:00:02Z] Mafee/status — bot-start: {"account": "ZaloPay", "plan_date": "2026-12-01", "auto_otp": true}
+- [2026-12-01T06:00:03Z] Mafee/status — bot-done: {"account": "SpaceX", "plan_date": "2026-12-01", "elapsed_s": 1, "rc": 0}
+- [2026-12-01T05:45:10Z] Mike/status — preflight-ZaloPay-2026-12-01: {"result": "GREEN", "checks": ["✅ BOT_STOP: CLEAR", "✅ Plan ZaloPay 2026-12-01: 0 lệnh, ~0.000B VND, state=NEUTRAL (DT5G_gated (source=DT5G_macro)), approved=None mafee=False", "✅ macro_health: HEALTHY (DT5G_macro, file 18.1h tuổi ≤ ngưỡng 21.3h theo phiên 2026-11-30)", "✅ Gmail OAuth: có refresh_token (tự refresh khi cần)", "✅ BQ ticker_prune: 2026-11-30 = phiên gần nhất, 194 mã ✓"]}
+- [2026-12-01T05:45:12Z] Mike/status — ops-health-check-ZaloPay-2026-12-01: {"account": "ZaloPay", "label": "Trước phiên chiều", "warn_count": 5}
+- [2026-12-01T05:45:19Z] Mike/status — preflight-SpaceX-2026-12-01: {"result": "GREEN", "checks": ["✅ BOT_STOP: CLEAR", "✅ Plan SpaceX 2026-12-01: 0 lệnh, ~0.000B VND, state=NEUTRAL (DT5G_macro, as_of 2026-11-30 (golive_state_today.json published 19:01)), approved=None mafee=False", "✅ macro_health: HEALTHY (DT5G_macro, file 18.1h tuổi ≤ ngưỡng 21.3h theo phiên 2026-11-30)", "✅ Gmail OAuth: có refresh_token (tự refresh khi cần)", "✅ BQ ticker_prune: 2026-11-30 = phiên gần nhất, 194 mã ✓"]}
+- [2026-12-01T05:45:32Z] Mike/status — ops-health-check-SpaceX-2026-12-01: {"account": "SpaceX", "label": "Trước phiên chiều", "warn_count": 5}
