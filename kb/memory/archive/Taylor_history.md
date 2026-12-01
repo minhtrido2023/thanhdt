@@ -2918,3 +2918,6 @@
 
 ## Archived 2026-11-30 (keep=12 days=0 require_done=False)
 - [2026-11-28T11:56:09Z] [RD rootcause 28/11] XONG điều tra (agents/Taylor/research/release_date_rootcause_20261128/REPORT.md), CHƯA sửa gì — CHỜ user duyệt: gửi văn bản C1 cho bq_admin + làm view tav2_mike.ticker_financial_clean (C2) + vintage/probe (C3); sổ forward làm sau theo tf_status.
+
+## Archived 2026-12-01 (keep=12 days=0 require_done=False)
+- [2026-11-29T03:12:16Z] [cq 29/11] CAPIT pool<3: patch 5ba948ff8 (nhánh cq/capit-min3-20261129, wt-capit-min3-20261129), 2 reviewer pass, CHƯA merge — CHỜ user 'bắt đầu' (question capit-min3-merge-approval-20261129)

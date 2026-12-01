@@ -15,7 +15,6 @@
   không nuôi riêng trong file này.
 - Quá 12 entry thì phần cũ tự sang `kb/memory/archive/Taylor_history.md` — không mất, không auto-load.
 
-- [2026-11-29T03:12:16Z] [cq 29/11] CAPIT pool<3: patch 5ba948ff8 (nhánh cq/capit-min3-20261129, wt-capit-min3-20261129), 2 reviewer pass, CHƯA merge — CHỜ user 'bắt đầu' (question capit-min3-merge-approval-20261129)
 - [2026-11-29T07:09:21Z] [DD DGC 29/11] XONG job Taylor_20261129_062320 (5af36ba85): sổ DGC rev5 FIXED_UNVERIFIED, PDF NĐT chưa gửi — CHỜ user: giữ trừ KTPL? CONFIRMED-cơ-học? 'gửi email'?
 - [2026-11-29T11:31:39Z] [DD NNC 29/11] XONG (426a341be+63143f0e0): LEDGER_PROPOSAL rev8 FIXED_UNVERIFIED chờ Mike ghi sổ; PDF NĐT chưa gửi — CHỜ user CONFIRMED-cơ-học + 'gửi email'
 - [2026-11-29T11:32:04Z] [DD FPT 29/11] XONG 796f34c91: LEDGER_PROPOSAL rev6 (tâm 51.944) CHỜ Mike ghi sổ; PDF chưa gửi — CHỜ user CONFIRMED-cơ-học + 'gửi email'
@@ -27,3 +26,4 @@
 - [2026-11-30T16:38:21Z] [DD V10 reval 30/11] Pha 1 + pilot VGS XONG (research/dd_v10_reval_20261130/). 8 ma CHUA lam - CHO user/Mike: MVC dung lai nhe? PVP EBITDA duoi run-rate? FPT dung theo mang?
 - [2026-11-30T17:24:15Z] [DD V10 dot 2, 01/12] XONG MVC (14.734, REFUTED_OPEN) PVP (22.820 CONFIRMED) FPT (49.438 CONFIRMED), commit 74d7620a1+83651a2f9, chua email. CHO user quyet: quy uoc NPV0 mo moi MVC (phan bien tinh co_so ~-2.400 d/cp, chua kiem lai)
 - [2026-11-30T18:03:39Z] [DD V4 01/12] XONG 7c7f5726d: MVC 14.734 CONFIRMED (so rev14), PVP rev9 + NOTE_V4; chua email. CHO user: PVP base con NPV tau moi -30% nhanh xau (bo = +1.611 truoc CK) co sua theo V4?
+- [2026-12-01T02:19:10Z] [BC thang 11 01/12] da gui COMPLETE 2 account. TREO: builder v2 in 'trang thai mo hinh khong co' khi co candidate + chu thich DGC sai ly do + canh bao phan du dong tien SpaceX -475.810d (bus monthly-report-2026-11-delivered) - cho Mike/user quyet sua
