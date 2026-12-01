@@ -1,0 +1,22 @@
+{
+  "round": 3,
+  "mode": "DD_GENERAL",
+  "verdict": "REFUTED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT_r7.md",
+  "report_md5": "0d7ad306000ccc425b654e6a03f8cf37",
+  "brief_md5": "b4b4e2f9d49c81210a528c4ac4b87335",
+  "model": "opus",
+  "cost_usd": 1.3587466000000004,
+  "started_at_ict": "2026-12-01T16:30:30+07:00",
+  "summary": "The r7 arithmetic is sound: the cost line, EBITDA paths, revenue reconciliation and new-ship coverage change reproduce, and cost moves with revenue in every branch. But the valuation of the existing fleet uses one 4–8 year life grid with zero salvage, while the company's own published draft (already in the fleet's source folder and cited by this report) gives a scrap price of 437 USD/LDT, an Aframax LDT of 17,000 and a maximum operating age of 23. Salvage 0 undervalues by about 4–8% of the centre, and running ~21-year-old Apollo for 4–8 more years likely overvalues by a similar or larger amount. The net direction is uncertain but the error is material and contradicts published data, so model integrity is refuted pending a per-ship rebuild. Secondary: the −30% new-ship charge in the base sits uneasily with the V4 independent-evidence rule (user-sanctioned; flag only), r sits above the cost-of-equity band, and the cited filing PDFs are missing from disk.",
+  "verdict_raw_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r3_raw.md",
+  "model_integrity": "REFUTED",
+  "disclosure_gap_tier": "MEDIUM",
+  "disclosure_gap_items": [
+    "Per-ship revenue/EBITDA split and charter-contract structure (time-charter vs spot) — not published; 'khong_cong_bo' declared in report",
+    "Signed EGM 30/11/2026 resolution not yet retrieved (only drafts)",
+    "FSO extension annex to 2036 unsigned",
+    "Existing-fleet build years only from web (Apollo ~21y); MR LDT unsourced"
+  ]
+}

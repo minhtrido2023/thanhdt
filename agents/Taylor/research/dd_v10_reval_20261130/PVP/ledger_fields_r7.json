@@ -1,0 +1,14 @@
+{
+ "prev_rev": 9,
+ "verdict": "r3.json",
+ "center_pre": 23879,
+ "center_desc": "kỳ vọng trọng số lưới 270 kết cục r7 (r6 + khoản trừ NPV tàu mới -30% nhánh xấu chỉ phủ Aframax số 2 56,5 tr USD), sau CK 1,90% @5 tỷ",
+ "skeptic_final": "REFUTED_OPEN",
+ "verdict_label": "TRONG vùng: giá 16.950 (30/11) trong [16.323; 28.574], giá/tâm 0,724; luật 0,85×tâm=19.911 ĐẠT. CHƯA CONFIRMED: r3 bác khối đội tàu hiện hữu (tuổi từng tàu, phế liệu), dấu ròng chưa rõ. Rủi ro số 1: biên đội tàu năm 2+ (−1.515)",
+ "correction_reason": "Luật user 01/12 (trừ NPV chỉ phủ đối tượng có bằng chứng): -30% từ cả gói 116 xuống 56,5 tr USD (báo cáo khả thi Aframax số 2); tàu số 3/MR không có báo cáo khả thi => NPV 0. Tâm sau CK 22.820 -> 23.424",
+ "skeptic_status": "r7: skeptic r3 DD_GENERAL REFUTED medium · model_integrity REFUTED (khối đội tàu hiện hữu, kế thừa r6) · gap MEDIUM; không sửa vì ngoài phạm vi (PVP/ERRATA_r7_skeptic_r3.md). Rev9 CONFIRMED (r6) chịu cùng phản bác này",
+ "notes": "Trước CK 23.879; Ke 12,3% 24.351. Mức -30% là ước lượng; BCKT Aframax số 2 ghi NPV dự án 43.719 USD và NPV vốn CSH +2.237.928 USD, IRR 7,67% < IRRmin 11%. Dự thảo DT-08 (<=80 tr USD) có chỉ tiêu riêng IRR 7,67%: NQ ký thì dựng rev mới (phủ 80: -414 trước CK). Chưa gửi email.",
+ "model": "calc_r7/model_r7.py",
+ "lock": "calc_r7/LOCK_r7_pre.txt",
+ "alt_quote_key": "| Tâm kỳ vọng trọng số (270"
+}

@@ -10867,6 +10867,71 @@
    "center_alt": 23263,
    "center_alt_kind": "expected_weighted",
    "model_md5": "2fc3428d3501fbefd05fdcd6948cf82f"
+  },
+  {
+   "ticker": "PVP",
+   "skeptic_final": "REFUTED_OPEN",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r3.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-10-29",
+   "rev": 10,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 16323,
+   "center": 23424,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 270 kết cục r7 (r6 + khoản trừ NPV tàu mới -30% nhánh xấu chỉ phủ Aframax số 2 56,5 tr USD), sau CK 1,90% @5 tỷ",
+   "zone_high": 28574,
+   "price_ref": 16950,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 16.950 (30/11) trong [16.323; 28.574], giá/tâm 0,724; luật 0,85×tâm=19.911 ĐẠT. CHƯA CONFIRMED: r3 bác khối đội tàu hiện hữu (tuổi từng tàu, phế liệu), dấu ròng chưa rõ. Rủi ro số 1: biên đội tàu năm 2+ (−1.515)",
+   "skeptic_status": "r7: skeptic r3 DD_GENERAL REFUTED medium · model_integrity REFUTED (khối đội tàu hiện hữu, kế thừa r6) · gap MEDIUM; không sửa vì ngoài phạm vi (PVP/ERRATA_r7_skeptic_r3.md). Rev9 CONFIRMED (r6) chịu cùng phản bác này",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT_r7.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock_r7/POST_LOCK.md",
+     "quote": "| Tâm | 23.879 | **23.424** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock_r7/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 16.634 / 24.837 / 29.127 | **16.323 / 24.364 / 28.574** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock_r7/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **16.950** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.724; luật 0,85×tâm = 19.911 ĐẠT; 13.44% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT_r7.md",
+     "quote": "| Tâm kỳ vọng trọng số (270 kết cục) | 23.263 | **23.879** (+2.6%) |",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/calc_r7/LOCK_r7_pre.txt",
+   "assumptions_md5": "7e0acbacf2c1326a902ba8047c75c47a",
+   "notes": "Trước CK 23.879; Ke 12,3% 24.351. Mức -30% là ước lượng; BCKT Aframax số 2 ghi NPV dự án 43.719 USD và NPV vốn CSH +2.237.928 USD, IRR 7,67% < IRRmin 11%. Dự thảo DT-08 (<=80 tr USD) có chỉ tiêu riêng IRR 7,67%: NQ ký thì dựng rev mới (phủ 80: -414 trước CK). Chưa gửi email.",
+   "expires_on": "2027-02-26",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-01T16:34:40+07:00",
+   "supersedes": "PVP@2026-10-29#9",
+   "correction_reason": "Luật user 01/12 (trừ NPV chỉ phủ đối tượng có bằng chứng): -30% từ cả gói 116 xuống 56,5 tr USD (báo cáo khả thi Aframax số 2); tàu số 3/MR không có báo cáo khả thi => NPV 0. Tâm sau CK 22.820 -> 23.424",
+   "report_md5": "0d7ad306000ccc425b654e6a03f8cf37",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 23879,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "e6d8229094fc48e3c207b4664e7a81b7"
   }
  ],
  "center_kinds": [

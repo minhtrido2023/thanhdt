@@ -1,0 +1,4 @@
+83748b554e67ef9b289a585cec5fdb49  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dd_v10_reval_20261130/PVP/calc_r7/R7_assumptions.md
+d8c3d7ec4f80421a371fabfc915ffbf8  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dd_v10_reval_20261130/PVP/calc/V10_assumptions.md
+2fc3428d3501fbefd05fdcd6948cf82f  /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dd_v10_reval_20261130/PVP/calc/model_r6.py
+2026-12-01T16:29:36+07:00
