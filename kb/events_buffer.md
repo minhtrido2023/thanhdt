@@ -509,3 +509,6 @@
 ## Consolidation 2026-12-01T06:30:44Z
 - [2026-12-01T06:30:24Z] Wags/heartbeat — Wags_20261201_063003: {"status": "in_progress", "note": "doi chieu bang chung 7 muc"}
 - [2026-12-01T06:30:37Z] Wags/finding — work-tree-verify-2026-12-01-pm: {"closed": 0, "updated": 0, "kept_open": ["proj:tch-dd-20261031 (M1 soat xet 30/11 chua kiem)", "proj:hhs-dd-20261101 (moc TCH soat xet chua doi chieu)", "busq claude-cli-sign-in (loginExpiresAt 2026-12-06, can truoc 03/12)", "busq capit-min3 (5ba948ff8 chua merge)", "busq deposit-cctg (cho user A/B)", "busq retro classifier-denials (cho user)", "busq retro prevention-without-executor (cho user)"], "notes_added": 7}
+
+## Consolidation 2026-12-01T08:07:02Z
+- [2026-12-01T07:29:06Z] Mafee/status — orb_futures_exit: {"account": "SpaceX", "mode": "LIVE", "reason": "TIME", "entry": 1749.9, "exit": 1775.8, "pnl_gross_vnd": -2590000, "exit_px_estimated": false}
