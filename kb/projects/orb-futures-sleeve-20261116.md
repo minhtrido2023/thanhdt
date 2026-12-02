@@ -238,3 +238,13 @@ Phiên 1: long 1 HĐ 41I1GC000, vào 1766,0 (09:31), thoát 1755,9 (14:29, TIME)
 - Cọc DNSE theo Deal (cảnh báo/tự đóng trước stop 2,5%): diff `agents/Mike/proposals_20261130/orb_deal_margin.diff` CHƯA áp, áp trước khi bật lại.
 - Dòng current_ops cũ (nguyên văn):
 - **ORB VN30F sleeve — LIVE SpaceX từ 2026-11-30** (user duyệt): 1 HĐ, ký quỹ 100tr, vào 09:31, thoát 14:29, stop 2,5%; ZaloPay TẮT. Chi tiết + công thức NAV còn mở: `kb/projects/orb-futures-sleeve-20261116.md` §11.
+
+## 2026-12-02 — CỔNG BẬT LẠI ORB LIVE (user duyệt 07:2x ICT, decided_by: user: "Duyệt áp theo phí thật, và tính lại cho cổng paper")
+Chỉ user bật lại; cần ĐỦ 4 cổng (nguyên văn trong `kb/paper_programs_registry.json` → `orb_intraday.reactivation_gates_20261202`):
+1. [tay] Có cơ chế kinh tế HOẶC biến thể Sharpe năm ≥1,7 sau phí thật (khai trước, tính trial). Chờ thêm dữ liệu cho chiến lược cũ KHÔNG tính.
+2. [máy] ≥250 phiên paper MỚI (từ 2026-12-03; đổi config ⇒ đặt lại) + Sharpe(phí thật) ≥1,0 + DSR(N=20, toàn mẫu) ≥0,95. Đánh giá 1 lần khi đủ 250 phiên.
+3. [tay] Vốn chịu sụt giảm (1 HĐ: −47…−55tr) + điểm dừng lỗ cộng dồn LIVE 25tr ⇒ về paper.
+4. [tay] Áp diff cọc Deal + xử việc stop 2,5% nằm sau mức DNSE tự đóng.
+**Phí thật (đối chiếu sao kê DNSE 30/11, 01/12, khớp từng đồng với used−lỗ API):** 12.500đ cố định (sở 2.700×2 + DNSE 1.000×2 + bù trừ VSD 2.550×2) + thuế 0,0085%/chiều ⇒ 42.437đ / 42.470đ ≈ 2,41bps/vòng (paper giả định 0,6bps). Chốt câu hỏi "phí 42.437 chưa đối chiếu sao kê" (mục §11).
+**Tính lại theo phí thật** (`mike/bin/orb_pt_realfee.py`, đọc sổ paper, KHÔNG sửa sổ): ghép 1.173 phiên 02/2022–01/12/2026: giả định → thật: mean 5,97 → 3,95bps · Sharpe 0,87 → 0,57 · t 1,87 → 1,24 · DSR(N=20) 0,49 → 0,25 · MaxDD cộng dồn −31,8% → −35,1% · phiên cần để t=2: 1.346 → 3.075. Paper từ 09/06 (119 phiên): Sharpe 1,05 → 0,74, t 0,72 → 0,51. Cổng 2 hiện: 0/250 phiên, DSR 0,25/0,95.
+Dữ liệu: tape ghép gốc đã bị dọn khỏi research/ ⇒ khôi phục từ git `220c70bd1` vào `data/orb_ext_tape_20220217_20260925.csv`. CHƯA nối script vào `papertrade_daily.sh` (chờ user).
