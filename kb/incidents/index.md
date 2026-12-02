@@ -66,6 +66,7 @@ python3 mike/bin/incidents_index_sync.py --check   # --fix để tự đồng b�
 
 | Ngày | Tóm tắt RETRO |
 |---|---|
+| 2026-12-01 | [RETRO — 2026-12-01: 4 sự cố, 2 pattern xuyên suốt](retro/retro-2026-12-01.md) |
 | 2026-11-30 | [RETRO — 2026-11-30: 5 sự cố, 2 pattern xuyên suốt](retro/retro-2026-11-30.md) |
 | 2026-11-29 | [RETRO — 2026-11-29: 5 sự cố, 2 pattern xuyên suốt](retro/retro-2026-11-29.md) |
 | 2026-11-28 | [RETRO — 2026-11-28: 5 sự cố, 2 pattern xuyên suốt](retro/retro-2026-11-28.md) |
