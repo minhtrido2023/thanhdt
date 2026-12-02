@@ -37,6 +37,10 @@ KHÔNG bị ảnh hưởng: DT5G `daily_refresh_v34b` (18:30 ICT, chạy trướ
 **Đã chạy bù (thuộc remit data-ops, idempotent):** `sync_bq_cache_daily.sh`, `daily_retro.sh`
 (review 01/12), `bq_monthly_pin.sh --month 202612`. Kết quả: xem bus finding
 `ops-autofix-done: ops-health-ZaloPay` (trace `Winston_20261202_012009`).
+Bổ sung 12:4x ICT (trace `Winston_20261202_054530`): `nav_loss_brake_monitor.py` (cả 22:05 lẫn
+00:20 đều lỡ) — job đầu bỏ sót, ops_health SpaceX bắt được "file trạng thái CŨ (phiên 30/11)".
+Chạy bù lệnh cron nguyên văn (script tự chọn phiên 01/12, NAV 01/12 đã có từ 21:30) ⇒ rc=0, cả 2
+account ✅, `--health-line` hết cũ. Bài học: monitor an toàn tự chọn phiên ⇒ đưa vào nhóm chạy bù.
 
 **KHÔNG chạy bù — để Mike/chủ job quyết:** `kb_nightly`, `fleet_backup` (backup 00:00 hằng ngày sẽ
 tự chạy đêm nay), các paper tracker (`c1_shadow`, `capit_v2_shadow`, `dcf_rstar_refresh`,
