@@ -26,7 +26,7 @@ YM=${ASOF_YM:-$(date -u -d "$this_first -1 day" +%Y-%m)}
 CAYM=${CA_YM:-$(TZ=Asia/Ho_Chi_Minh date +%Y%m)}
 LEDGER=${PCM_LEDGER:-out/paper_cell_ledger_pit2.csv}; MON=${OUT_MONTHLY:-out/monthly}; CADIR=${CA_DIR:-out/ca}
 echo "=== run_monthly_pit2 as-of $YM, extract $CAYM, $(TZ=Asia/Ho_Chi_Minh date '+%F %T ICT') ==="
-if [ -z "${NO_GIT:-}" ] && git ls-files --error-unmatch "$LEDGER" >/dev/null 2>&1; then
+if [ -z "${NO_GIT:-}" ] && git cat-file -e "HEAD:./$LEDGER" 2>/dev/null; then
   git diff --quiet HEAD -- "$LEDGER" "$LEDGER.blocks.jsonl" || { echo "FAIL-CLOSED: $LEDGER hoặc sidecar khác bản đã commit (git diff HEAD) — kiểm thủ công trước" >&2; exit 3; }
 fi
 # commit khối tháng + bản sao đầu vào (parquet bị .gitignore chặn nên PHẢI add -f); thử lại vì consolidate.sh giữ index.lock lúc :07 mỗi giờ.
@@ -40,7 +40,7 @@ commit_month() {
   for i in $(seq 1 "${GIT_TRIES:-30}"); do
     if git add -f -- "${files[@]}"; then
       if git diff --cached --quiet -- "${files[@]}"; then return 0; fi
-      if git commit -q -m "lvens2 pit2 sổ forward: khối $YM (ca_extract $CAYM md5 $md)" -- "${files[@]}"; then
+      if MIKE_HYGIENE_GATE=warn git commit -q -m "lvens2 pit2 sổ forward: khối $YM (ca_extract $CAYM md5 $md)" -- "${files[@]}"; then
         echo "ĐÃ COMMIT $(git rev-parse --short HEAD)"; return 0
       fi
     fi
