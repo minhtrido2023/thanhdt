@@ -73,6 +73,8 @@ run "[14] papertrade_compare"   papertrade_compare.py
 #run "[15] vol_spike_hedge_pt"   vol_spike_hedge_pt.py
 #run "[16] f_sleeve_pt"          f_sleeve_pt.py
 run "[17] orb_pt"               orb_pt.py
+# [17b] số paper ORB theo phí thật + cổng bật lại LIVE (user duyệt 2026-12-02); chỉ ĐỌC sổ [17], ghi data/orb_pt_realfee*.
+run "[17b] orb_pt_realfee"      mike/bin/orb_pt_realfee.py
 # [18] RETIRED 2026-07-07 (Taylor_20260707_132048) — câu hỏi A/B "foundation nào go-live"
 # đã QUYẾT 2026-05-29 (DT5G live từ 06-02); không còn quyết định nào đọc report này.
 #run "[18] pt_dt4_vs_tq34b_ab"   pt_dt4_vs_tq34b_ab.py
