@@ -749,6 +749,48 @@ def badge_of(prog, res, activity_gap):
         return "watch"
     return "green"
 
+def detail_capit_v2_variants(prog):
+    """Bảng chi tiết biến thể CAPIT v2 (C0/C1/C4/C6): NAV, ngày vào, mã + perf từng mã.
+    Nguồn duy nhất = data/capit_v2_shadow_state.json (entry_px/last_close đã trong state,
+    không tính lại giá từ BQ). Thiếu file/biến thể => nói rõ n/a, không đoán."""
+    path = os.path.join(WC_ROOT, "data", "capit_v2_shadow_state.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            s = json.load(f)
+    except Exception as e:
+        return f"❌ Chi tiết biến thể: n/a ({type(e).__name__}: {e})"
+    basis = s.get("nav_basis") or 0
+    out = [f"📋 Chi tiết biến thể (as-of {s.get('last_date')}; perf mã = last_close/entry_px−1, giá thô, chưa phí):"]
+    for k in ("C0", "C1", "C4", "C6"):
+        v = (s.get("variants") or {}).get(k)
+        if not v:
+            out.append(f"• **{k}**: n/a (không có trong state)")
+            continue
+        nav = v.get("nav") or 0
+        cum = f"{(nav / basis - 1) * 100:+.2f}%" if basis else "n/a"
+        ep = v.get("active_episode")
+        head = f"• **{k}** · {v.get('mode')} · NAV {nav:,.0f}đ ({cum})"
+        if not ep:
+            out.append(head + " · không có vị thế mở")
+            continue
+        head += f" · vào {ep.get('entry_date')} (tín hiệu {ep.get('signal_date')}) · giữ mục tiêu {ep.get('target_hold_td')}td"
+        out.append(head)
+        rows = []
+        for tk, pos in (ep.get("positions") or {}).items():
+            ep_px, lc = pos.get("entry_px"), pos.get("last_close")
+            r = (lc / ep_px - 1) * 100 if ep_px and lc else None
+            rows.append((tk, pos.get("weight"), ep_px, lc, r))
+        rows.sort(key=lambda x: (x[4] is None, -(x[4] or 0)))
+        out.append("  | Mã | TT | Giá vào | Giá nay | Perf |")
+        out.append("  |---|---|---|---|---|")
+        for tk, w, ep_px, lc, r in rows:
+            out.append(f"  | {tk} | {w*100:.1f}% | {ep_px:,.0f} | {lc:,.0f} | "
+                       f"{'n/a' if r is None else f'{r:+.2f}%'} |")
+    return "\n".join(out)
+
+
+DETAIL_RENDERERS = {"capit_v2_variants": detail_capit_v2_variants}
+
 
 def render_section(idx, prog, today, state, reg_version):
     name = prog.get("name", prog.get("id", "?"))
@@ -792,6 +834,12 @@ def render_section(idx, prog, today, state, reg_version):
                          f"bên dưới trong hôm nay rồi khai báo `attention_notes` trong registry "
                          f"(không để con số trần).")
     lines.append(gate_block(prog, today, state, charter_rel))
+    _dr = DETAIL_RENDERERS.get(prog.get("detail_renderer"))
+    if _dr:
+        try:
+            lines.append(_dr(prog))
+        except Exception as e:
+            lines.append(f"❌ Chi tiết biến thể: n/a ({type(e).__name__}: {e})")
     if charter_changed:
         lines.append(f"📌 Charter vừa cập nhật hôm nay (mục đích/tiêu chí đổi trong registry) — `{charter_rel}`")
     body = (res.get("body") or "").strip()

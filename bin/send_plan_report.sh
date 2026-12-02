@@ -706,6 +706,21 @@ if _capit_buys:
     except Exception as _e:      # fail-open: không chặn plan vì một dòng đối chiếu
         capit_note = f"⚠️ CAPIT: không đối chiếu được cỡ deploy ({type(_e).__name__}: {_e})"
 
+# ── CAPIT v2 Menu ứng viên (C4 ưu tiên + C6 chọn thêm + Reserve): CHỈ nạp khi có signal CAPIT / lệnh CAPIT / plan mang menu
+_capit_v2_menu = plan.get("capit_v2_candidates") if isinstance(plan, dict) else None
+_capit_v2_by_tk = {}
+try:
+    _st_v2 = json.load(open(os.path.join("data", "golive_v23_status.json"), encoding="utf-8"))
+except Exception:
+    _st_v2 = {}
+if not isinstance(_capit_v2_menu, dict) and isinstance(_st_v2, dict):
+    if _st_v2.get("capit_signal_today") or _capit_buys:
+        _capit_v2_menu = _st_v2.get("capit_v2_candidates")
+if isinstance(_capit_v2_menu, dict):
+    for _cm in (_capit_v2_menu.get("candidates") or []):
+        if isinstance(_cm, dict) and _cm.get("ticker"):
+            _capit_v2_by_tk[str(_cm["ticker"]).upper()] = _cm
+
 # ── ĐÒN BẨY MARGIN: nêu BẬT LOẠT, cổng duyệt RIÊNG (user chốt 2026-08-03) ───────────────
 # "Khi DollarBill tạo plan dùng margin tôi sẽ phải đồng ý duyệt thì hệ thống mới được phép
 # vận hành" — nên một plan có vay KHÔNG được lẫn vào dòng duyệt plan thường lệ. Khối này
@@ -1141,6 +1156,11 @@ if orders:
 
     def _order_tag_note(o):
         tag = str(o.get("play_type") or o.get("book") or "").strip()
+        if str(o.get("book") or "").upper() == "CAPIT":
+            _tk_u = str(o.get("ticker") or "").upper()
+            _stag = str(o.get("capit_strategy_tag") or (_capit_v2_by_tk.get(_tk_u) or {}).get("strategy_tag") or "").strip()
+            if _stag and _stag not in tag:
+                tag = f"{tag} · {_stag}" if tag else _stag
         n = str(o.get("note") or "")
         m = re.match(r"\s*\S+\s+entry ngày\s*(\d+)(?:\s*/\s*(\d+))?(?:\s*/\s*…)?", n)
         if m:
@@ -1200,6 +1220,12 @@ if orders:
         # note mang ⚠️ THẬT ⇒ hiện nguyên văn (không cắt — §4 style guide, ca TV1 2026-08-12).
         lines.append(f"• **{side_vn} {ticker}** {qty_s}cp @ {px}{val_s}" + (f" · {tag}" if tag else ""))
         _ord_idx, _oflag = len(lines) - 1, False
+        if is_buy and str(o.get("book") or "").upper() == "CAPIT":
+            _cm = _capit_v2_by_tk.get(str(ticker).upper()) or {}
+            _brief = str(o.get("brief_summary") or _cm.get("brief_note") or "").strip()
+            _htd = o.get("recommended_hold_td") or _cm.get("recommended_hold_td")
+            if _brief and _brief not in (rest or ""):
+                lines.append(f"    ↳ 📋 {_brief}" + (f" · Hold {_htd}td" if _htd else ""))
         # Trần cứng không-đuổi-giá: dòng CHUẨN sinh từ field (executor cưỡng chế qua load_plan), KHÔNG phụ thuộc
         # chữ DollarBill viết — 2 account cùng lệnh phải hiện cùng một câu (sự cố lệch SCL 28/10).
         if is_buy:
@@ -1658,10 +1684,33 @@ if _nw:
     _status += f" · ⚠️ **{_nw} cảnh báo** (mục CẢNH BÁO cuối)"
 HDR[HDR.index("@@STATUS@@")] = _status
 
+_cap_menu_lines = []
+if isinstance(_capit_v2_menu, dict) and _capit_v2_menu.get("candidates"):
+    try:
+        for _sp in (os.path.dirname(os.environ.get("SEND_PLAN_MIKE_BIN") or ""), "/home/trido/thanhdt/WorkingClaude", os.getcwd()):
+            if _sp and _sp not in sys.path and os.path.exists(os.path.join(_sp, "capit_select_v2.py")):
+                sys.path.insert(0, _sp)
+        import capit_select_v2 as _csv2
+        _txt_menu = _csv2.format_menu_plan_block(_capit_v2_menu)
+        if _txt_menu:
+            _cap_menu_lines = _txt_menu.splitlines()
+    except Exception:
+        _pv = _capit_v2_menu.get("primary_variant", "C4")
+        _sv = _capit_v2_menu.get("secondary_variant", "C6")
+        _hmap = _capit_v2_menu.get("recommended_hold_by_variant") or {}
+        _cap_menu_lines = [
+            f"**🎯 ỨNG VIÊN CAPIT ({_pv} ưu tiên · {_sv} chọn thêm · Dự phòng)**",
+            f"_Hold tối ưu: {_pv} **{_hmap.get(_pv, 60)}td** · {_sv} **{_hmap.get(_sv, 60)}td** · C0 **{_hmap.get('C0', 60)}td**_",
+        ]
+        for _cm in _capit_v2_menu.get("candidates", []):
+            _cap_menu_lines.append(f"   • **{_cm.get('ticker')}** `{_cm.get('strategy_tag','')}` — {_cm.get('brief_note','')}")
+
 out = list(HDR)
 if ACT:
     out += ["", "**🔔 CẦN LÀM / QUYẾT ĐỊNH**"] + ACT
 out += ["", _ord_title] + ORD
+if _cap_menu_lines:
+    out += [""] + _cap_menu_lines
 if WARN:
     out += ["", "**⚠️ CẢNH BÁO**"] + WARN
 if INFO:

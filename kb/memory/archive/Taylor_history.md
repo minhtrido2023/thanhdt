@@ -2921,3 +2921,6 @@
 
 ## Archived 2026-12-01 (keep=12 days=0 require_done=False)
 - [2026-11-29T03:12:16Z] [cq 29/11] CAPIT pool<3: patch 5ba948ff8 (nhánh cq/capit-min3-20261129, wt-capit-min3-20261129), 2 reviewer pass, CHƯA merge — CHỜ user 'bắt đầu' (question capit-min3-merge-approval-20261129)
+
+## Archived 2026-12-01 (keep=12 days=0 require_done=False)
+- [2026-11-29T07:09:21Z] [DD DGC 29/11] XONG job Taylor_20261129_062320 (5af36ba85): sổ DGC rev5 FIXED_UNVERIFIED, PDF NĐT chưa gửi — CHỜ user: giữ trừ KTPL? CONFIRMED-cơ-học? 'gửi email'?

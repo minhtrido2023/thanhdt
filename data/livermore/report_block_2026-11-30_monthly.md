@@ -1,0 +1,9 @@
+**Kỹ thuật (VN-Index, dữ liệu đóng cửa 30/11/2026) — nhận định độc lập của Livermore:**
+- *Xu hướng:* VN-Index đóng cửa 30/11/2026 tại 1.652,64 điểm, thay đổi −5,11% trong kỳ và nằm dưới cả MA20 (1.707,46), MA50 (1.733,51) lẫn MA200 (1.780,65). Cấu trúc giá nghiêng về pha giảm: chỉ số đã rời xa đỉnh 250 phiên 1.933,11 ngày 19/05/2026 và đỉnh 60 phiên 1.874,48 ngày 07/09/2026.
+- *Hỗ trợ/kháng cự:* Vùng gần nhất cần theo dõi phía dưới là đáy 1.629,68 ngày 26/11/2026, xa hơn là đáy 250 phiên 1.586,44 ngày 23/03/2026; đóng cửa dưới 1.629,68 sẽ cho thấy nhịp giữ đáy không thành. Phía trên, MA20 tại 1.707,46, MA50 tại 1.733,51 và đỉnh trong kỳ 1.753,15 ngày 05/11/2026 là các vùng mà người mua trước đó có thể đang bị kẹt và tạo áp lực cung khi giá hồi lên.
+- *Động lượng:* RSI(14) ở mức 35,2 so với 47,1 cuối kỳ trước, còn MACD trừ đường tín hiệu từ +5,59 xuống −7,40, với lần đổi dấu gần nhất trong kỳ vào 18/11/2026. Các chỉ báo cho thấy động lượng đã suy yếu rõ so với cuối kỳ trước.
+- *Thanh khoản:* Khối lượng khớp trung bình phiên đạt 704 triệu cp so với 672 triệu cp kỳ trước (+4,7%), trong đó phiên lớn nhất là 06/11/2026 với 984 triệu cp, đóng cửa −0,88%, nghiêng về dấu hiệu nguồn cung chủ động hơn là cạn cung. Dòng tiền CMF ở −0,00 so với +0,05 cuối kỳ trước, cho thấy lực mua tích lũy không còn chiếm ưu thế.
+- *Độ rộng:* Tỷ lệ cổ phiếu đóng cửa trên MA50 là 19,0% (331 mã trong rổ) ngày 30/11/2026, so với 29,8% (339 mã trong rổ) ngày 30/10/2026. Tỷ lệ này từng lên 42,0% ngày 11/11/2026 rồi xuống thấp nhất 13,0% ngày 26/11/2026, cho thấy đà suy yếu lan rộng và nhịp cải thiện giữa kỳ không được duy trì.
+- *Dự báo đang mở:* không có dự báo được lập cho kỳ này.
+
+*Nguồn số liệu: HOSE, tính toán nội bộ; mọi con số do hệ thống tính và được kiểm tra tự động trước khi đưa vào nhận định. Khối này chỉ mô tả cấu trúc giá và khối lượng đã xảy ra, không dự báo hướng thị trường. Đây là nhận định tham khảo, không phải khuyến nghị đầu tư.*

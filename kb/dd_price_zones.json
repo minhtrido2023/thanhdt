@@ -11062,6 +11062,396 @@
    "center_alt": 23879,
    "center_alt_kind": "expected_weighted",
    "model_md5": "d830c4cec615f6a5f6c1577eeb745996"
+  },
+  {
+   "ticker": "DGC",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/skeptic/r2.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-10-30",
+   "rev": 7,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 39646,
+   "center": 50279,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số 12 kết cục Taylor-Mason v5.2 (DT Y1 9.780 tỷ hậu dừng KT25, GPM bỏ dự phòng 24,00%, NWC 30/09 2.310,16 tỷ, 3 trạng thái x 2 nhánh Pit 25 [450 tỷ x 5Y] & chi phí MT [400 tỷ/năm x 3Y, p=0,5], TV t=4,5 thuế 20%, Nghi Sơn 2.400 tỷ NPV=0 theo V4, r 13,5%), sau CK 0,79% @5 tỷ",
+   "zone_high": 59677,
+   "center_range": null,
+   "center_alt": 50678,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 30000,
+   "price_date": "2026-11-27",
+   "verdict_label": "DƯỚI vùng: giá 30.000 (DNSE 27/11) thấp hơn P10 sau CK 39.646 là 24,3%; 0,0% trọng số kết cục dưới giá; giá/tâm 0,597 (≤ 0,85×tâm 42.737). WARNING & gap HIGH: CBTT 622/2026 khởi tố vụ án KT25, kiểm toán UHY ngoại trừ KT25 (CBTT 673/2026), stress case_a_zero_profit_5y 39.435, dự phòng MT vĩnh viễn 400 tỷ/năm = 44.680",
+   "skeptic_status": "v5.2 xử lý r1: bin/dd_skeptic_run.py r2 DD_GENERAL = CONFIRMED medium · model_integrity CONFIRMED · disclosure_gap_tier HIGH (bước 1/2 ghi sổ; bước 2/2 dùng dd_ledger_append_confirmed)",
+   "source_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/REPORT_v5.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/REPORT_v5.md",
+     "quote": "| **Tâm sau CK 0,79% (@5 tỷ, ADV250 69,3 tỷ)** | **44.166** | **50.279** | **+6.113 (+13,8%)** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/REPORT_v5.md",
+     "quote": "| **P10 / P50 / P90 sau CK 0,79%** | **36.423 / 44.101 / 51.844** | **39.646 / 50.895 / 59.677** | +3.223 / +6.794 / +7.833 |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/REPORT_v5.md",
+     "quote": "| Tâm kỳ vọng trước CK | 44.516 | **50.678** | +6.162 |",
+     "fields": [
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/REPORT_v5.md",
+     "quote": "- Tâm trước CK: **50.678** đ/cp · **Tâm sau CK 0,79%**: **50.279** đ/cp · **P10 / P50 / P90 sau CK**: **39.646 / 50.895 / 59.677** · Giá DNSE **30.000** (27/11/2026) thấp hơn P10 sau CK `24,3%`, giá/tâm `0,597`, luật `0,85×tâm = 42.737` ĐẠT (**DƯỚI vùng**, `0,0%` trọng số dưới giá).",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/assumptions_v2.json",
+   "assumptions_md5": "abd44156e9ffd7f4b12fc04e0e7ce2f3",
+   "model_md5": "2d8b14f406f706bdbf55bcec8d330f87",
+   "report_md5": "4ac159548f508788a9f55e3bcad4de62",
+   "expires_on": "2027-02-27",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-02T19:48:25+07:00",
+   "supersedes": "DGC@2026-10-30#6",
+   "correction_reason": "Nâng cấp chuẩn Taylor-Mason v5.2 (bỏ lưới 810 ô r5b, cộng FCFF 5Y tường minh, DT Y1 9.780 tỷ hậu dừng KT25, GPM 24,00%, NWC 30/09 2.310,16 tỷ, nhánh MT 400 tỷ/năm x 3Y, thuế TV 20% @ t=4,5, KTPL trên lãi tiền gửi −143,8 tỷ): tâm sau CK 44.166 (r5b) → 50.279 (+13,8%)",
+   "null_reason": "center_range: nguồn dùng kỳ vọng trọng số 12 kết cục, không cho khoảng tâm",
+   "notes": "Ke 12,3%/13,4% → trước CK 53.296/50.878. Nhạy lớn: ΔP ±10% 35.842/65.899; case_a_zero_profit_5y 39.435 (−11.243); dự phòng MT vĩnh viễn 400 tỷ/năm 44.680 (−5.998); DIO 65d 52.612 (+1.934); KT25 900 tỷ 52.071 (+1.393); thuế 20% từ 2027 50.118 (−560). Skeptic r2 followup: hoàn trả đất thuê H1 p45, thuế suất 9M 9,3%, quyền số 50/50 nhánh."
+  },
+  {
+   "ticker": "VGS",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/skeptic/r2.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-10",
+   "rev": 8,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 18611,
+   "center": 30923,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số 12 kết cục Taylor-Mason v5.2 (tách 3 dòng TP/HH/DV, GPM TP 4,59% + định phí trượt giá +2%/năm, NWC 30/09 701,62 tỷ & 28,7/31,1/28,7 ngày, TV t=4,5, trừ trực tiếp PV chênh lãi âm 42,29 tỷ, LGC 60%x1,0/40%x0,7 giá sổ 532,0 tỷ, LDLK Thép Việt Đức 28,6% động, nhánh công nợ 25%x15%, r 13,5%), sau CK 0,97% @1 tỷ",
+   "zone_high": 40246,
+   "center_range": null,
+   "center_alt": 31228,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 18700,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng (sát P10 +89 đ/cp): giá 18.700 (DNSE 30/11) nằm TRONG [18.611; 40.246], giá/tâm 0,605 ≤ 0,85×tâm 26.285 (luật 4 ĐẠT; 10,0% trọng số dưới giá). Gap HIGH: tiền đất/gia hạn Legend City QĐ 2204/2010, thiếu BCTC riêng liên kết Thép Việt Đức 28,6%, tuổi nợ 2 KH lớn 481,2 tỷ, phong toả HTM 1.096,6 tỷ",
+   "skeptic_status": "v5.2 xử lý r1: bin/dd_skeptic_run.py r2 DD_GENERAL = CONFIRMED medium · model_integrity CONFIRMED · disclosure_gap_tier HIGH (bước 1/2 ghi sổ; bước 2/2 dùng dd_ledger_append_confirmed)",
+   "source_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/REPORT_v5.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/REPORT_v5.md",
+     "quote": "| **Tâm sau CK 0,97% (@1 tỷ, ADV250 6,13 tỷ)** | **28.068** | **30.923** | **+2.855 (+10,2%)** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/REPORT_v5.md",
+     "quote": "| **P10 / P50 / P90 sau CK 0,97%** | **20.341 / 30.393 / 36.588** | **18.611 / 32.835 / 40.246** | −1.730 / +2.442 / +3.658 |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/REPORT_v5.md",
+     "quote": "| Tâm kỳ vọng trước CK | 28.345 | **31.228** | +2.883 |",
+     "fields": [
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/REPORT_v5.md",
+     "quote": "- Tâm trước CK: **31.228** đ/cp · **Tâm sau CK 0,97% (@1 tỷ)**: **30.923** đ/cp · **P10 / P50 / P90 sau CK**: **18.611 / 32.835 / 40.246** · Giá DNSE **18.700** (30/11/2026) nằm **TRONG vùng** *(chỉ cao hơn P10 đúng `89 đ/cp`)*, `giá/tâm = 0,605`, luật `0,85×tâm = 26.285` ĐẠT (`10,0%` trọng số nằm dưới giá).",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/assumptions_v2.json",
+   "assumptions_md5": "4071f254b799c036032f1a912830e3e1",
+   "expires_on": "2027-02-26",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-02T19:48:25+07:00",
+   "supersedes": "VGS@2026-11-10#7",
+   "correction_reason": "Nâng cấp chuẩn Taylor-Mason v5.2 (chuyển từ EPV r4 sang FCFF 5Y + NWC thực đo 30/09 701,62 tỷ, tách 3 dòng TP/HH/DV trước dịch chuyển +22,8pp, GPM TP 4,59%, TV @ t=4,5, trừ PV chênh lãi âm 42,29 tỷ, thêm nhánh công nợ 25%x15% & LGC 0,7x): tâm sau CK 28.068 (r4) → 30.923 (+10,2%, đổi DƯỚI → TRONG vùng)",
+   "notes": "Ke 12,3%/13,4% → trước CK 33.058/31.367. Độ nhạy trước CK (lưới 31.228): biên TP 3,0%/4,89% 19.755/33.896; LDLK về 1,0x sổ 28.867 (−2.360); phí đất LGC thêm 100 tỷ 29.602 (−1.625); NWC trung vị 33,9d 30.275 (−953); SG&A 1,28% 34.647 (+3.419); KTPL 10% 29.470 (−1.758); hết chênh lãi âm 31.915 (+687); Capex 2x 30.842. Skeptic r2 followup: nhãn Mã 338→337, diễn đạt thấp 10Y 6.700, dòng hàng bên liên kết Thép Việt Đức.",
+   "report_md5": "3b9a82a1def322dd7d53adf5297874d9",
+   "model_md5": "860c7d7f83dffa3358cee5fd5bcc3ecf",
+   "null_reason": "center_range: nguồn dùng kỳ vọng trọng số 12 kết cục, không cho khoảng tâm"
+  },
+  {
+   "ticker": "DGC",
+   "skeptic_final": "CONFIRMED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/skeptic/r2.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-10-30",
+   "rev": 8,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 39646,
+   "center": 50279,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số 12 kết cục Taylor-Mason v5.2 (DT Y1 9.780 tỷ hậu dừng KT25, GPM bỏ dự phòng 24,00%, NWC 30/09 2.310,16 tỷ, 3 trạng thái x 2 nhánh Pit 25 [450 tỷ x 5Y] & chi phí MT [400 tỷ/năm x 3Y, p=0,5], TV t=4,5 thuế 20%, Nghi Sơn 2.400 tỷ NPV=0 theo V4, r 13,5%), sau CK 0,79% @5 tỷ",
+   "zone_high": 59677,
+   "center_range": null,
+   "center_alt": 50678,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 30000,
+   "price_date": "2026-11-27",
+   "verdict_label": "DƯỚI vùng: giá 30.000 (DNSE 27/11) thấp hơn P10 sau CK 39.646 là 24,3%; 0,0% trọng số kết cục dưới giá; giá/tâm 0,597 (≤ 0,85×tâm 42.737). WARNING & gap HIGH: CBTT 622/2026 khởi tố vụ án KT25, kiểm toán UHY ngoại trừ KT25 (CBTT 673/2026), stress case_a_zero_profit_5y 39.435, dự phòng MT vĩnh viễn 400 tỷ/năm = 44.680",
+   "skeptic_status": "CONFIRMED (phản biện lại 02/12/2026, agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/skeptic/r2.json); lịch sử: v5.2 xử lý r1: bin/dd_skeptic_run.py r2 DD_GENERAL = CONFIRMED medium · model_integrity CONFIRMED · disclosure_gap_tier HIGH (bước 1/2 ghi sổ; bước 2/2 dùng dd_ledger_append_confirmed)",
+   "source_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/REPORT_v5.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/REPORT_v5.md",
+     "quote": "| **Tâm sau CK 0,79% (@5 tỷ, ADV250 69,3 tỷ)** | **44.166** | **50.279** | **+6.113 (+13,8%)** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/REPORT_v5.md",
+     "quote": "| **P10 / P50 / P90 sau CK 0,79%** | **36.423 / 44.101 / 51.844** | **39.646 / 50.895 / 59.677** | +3.223 / +6.794 / +7.833 |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/REPORT_v5.md",
+     "quote": "| Tâm kỳ vọng trước CK | 44.516 | **50.678** | +6.162 |",
+     "fields": [
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/REPORT_v5.md",
+     "quote": "- Tâm trước CK: **50.678** đ/cp · **Tâm sau CK 0,79%**: **50.279** đ/cp · **P10 / P50 / P90 sau CK**: **39.646 / 50.895 / 59.677** · Giá DNSE **30.000** (27/11/2026) thấp hơn P10 sau CK `24,3%`, giá/tâm `0,597`, luật `0,85×tâm = 42.737` ĐẠT (**DƯỚI vùng**, `0,0%` trọng số dưới giá).",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/DGC/assumptions_v2.json",
+   "assumptions_md5": "abd44156e9ffd7f4b12fc04e0e7ce2f3",
+   "model_md5": "2d8b14f406f706bdbf55bcec8d330f87",
+   "report_md5": "4ac159548f508788a9f55e3bcad4de62",
+   "expires_on": "2027-02-27",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-02T19:48:34+07:00",
+   "supersedes": "DGC@2026-10-30#7",
+   "correction_reason": "phản biện lại 02/12/2026: CONFIRMED",
+   "null_reason": "center_range: nguồn dùng kỳ vọng trọng số 12 kết cục, không cho khoảng tâm",
+   "notes": "Ke 12,3%/13,4% → trước CK 53.296/50.878. Nhạy lớn: ΔP ±10% 35.842/65.899; case_a_zero_profit_5y 39.435 (−11.243); dự phòng MT vĩnh viễn 400 tỷ/năm 44.680 (−5.998); DIO 65d 52.612 (+1.934); KT25 900 tỷ 52.071 (+1.393); thuế 20% từ 2027 50.118 (−560). Skeptic r2 followup: hoàn trả đất thuê H1 p45, thuế suất 9M 9,3%, quyền số 50/50 nhánh."
+  },
+  {
+   "ticker": "VGS",
+   "skeptic_final": "CONFIRMED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/skeptic/r2.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-10",
+   "rev": 9,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 18611,
+   "center": 30923,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số 12 kết cục Taylor-Mason v5.2 (tách 3 dòng TP/HH/DV, GPM TP 4,59% + định phí trượt giá +2%/năm, NWC 30/09 701,62 tỷ & 28,7/31,1/28,7 ngày, TV t=4,5, trừ trực tiếp PV chênh lãi âm 42,29 tỷ, LGC 60%x1,0/40%x0,7 giá sổ 532,0 tỷ, LDLK Thép Việt Đức 28,6% động, nhánh công nợ 25%x15%, r 13,5%), sau CK 0,97% @1 tỷ",
+   "zone_high": 40246,
+   "center_range": null,
+   "center_alt": 31228,
+   "center_alt_kind": "expected_weighted",
+   "price_ref": 18700,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng (sát P10 +89 đ/cp): giá 18.700 (DNSE 30/11) nằm TRONG [18.611; 40.246], giá/tâm 0,605 ≤ 0,85×tâm 26.285 (luật 4 ĐẠT; 10,0% trọng số dưới giá). Gap HIGH: tiền đất/gia hạn Legend City QĐ 2204/2010, thiếu BCTC riêng liên kết Thép Việt Đức 28,6%, tuổi nợ 2 KH lớn 481,2 tỷ, phong toả HTM 1.096,6 tỷ",
+   "skeptic_status": "CONFIRMED (phản biện lại 02/12/2026, agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/skeptic/r2.json); lịch sử: v5.2 xử lý r1: bin/dd_skeptic_run.py r2 DD_GENERAL = CONFIRMED medium · model_integrity CONFIRMED · disclosure_gap_tier HIGH (bước 1/2 ghi sổ; bước 2/2 dùng dd_ledger_append_confirmed)",
+   "source_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/REPORT_v5.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/REPORT_v5.md",
+     "quote": "| **Tâm sau CK 0,97% (@1 tỷ, ADV250 6,13 tỷ)** | **28.068** | **30.923** | **+2.855 (+10,2%)** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/REPORT_v5.md",
+     "quote": "| **P10 / P50 / P90 sau CK 0,97%** | **20.341 / 30.393 / 36.588** | **18.611 / 32.835 / 40.246** | −1.730 / +2.442 / +3.658 |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/REPORT_v5.md",
+     "quote": "| Tâm kỳ vọng trước CK | 28.345 | **31.228** | +2.883 |",
+     "fields": [
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/REPORT_v5.md",
+     "quote": "- Tâm trước CK: **31.228** đ/cp · **Tâm sau CK 0,97% (@1 tỷ)**: **30.923** đ/cp · **P10 / P50 / P90 sau CK**: **18.611 / 32.835 / 40.246** · Giá DNSE **18.700** (30/11/2026) nằm **TRONG vùng** *(chỉ cao hơn P10 đúng `89 đ/cp`)*, `giá/tâm = 0,605`, luật `0,85×tâm = 26.285` ĐẠT (`10,0%` trọng số nằm dưới giá).",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/VGS/assumptions_v2.json",
+   "assumptions_md5": "4071f254b799c036032f1a912830e3e1",
+   "expires_on": "2027-02-26",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-02T19:48:34+07:00",
+   "supersedes": "VGS@2026-11-10#8",
+   "correction_reason": "phản biện lại 02/12/2026: CONFIRMED",
+   "notes": "Ke 12,3%/13,4% → trước CK 33.058/31.367. Độ nhạy trước CK (lưới 31.228): biên TP 3,0%/4,89% 19.755/33.896; LDLK về 1,0x sổ 28.867 (−2.360); phí đất LGC thêm 100 tỷ 29.602 (−1.625); NWC trung vị 33,9d 30.275 (−953); SG&A 1,28% 34.647 (+3.419); KTPL 10% 29.470 (−1.758); hết chênh lãi âm 31.915 (+687); Capex 2x 30.842. Skeptic r2 followup: nhãn Mã 338→337, diễn đạt thấp 10Y 6.700, dòng hàng bên liên kết Thép Việt Đức.",
+   "report_md5": "3b9a82a1def322dd7d53adf5297874d9",
+   "model_md5": "860c7d7f83dffa3358cee5fd5bcc3ecf",
+   "null_reason": "center_range: nguồn dùng kỳ vọng trọng số 12 kết cục, không cho khoảng tâm"
+  },
+  {
+   "ticker": "FPT",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/skeptic/r4.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-01",
+   "rev": 9,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 46128,
+   "center": 57245,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số 6 kết cục Taylor-Mason v5.4 (hợp nhất thuần ex-FTEL + stub FCFF Q4/2026 +1.158 tỷ, tăng trưởng Base 11%→7% [Y1 gia quyền 3 mảng 63.150 tỷ] / Bear 6%→4,5% / Bull 15%→9%, NWC thuần ex-FTEL 65/18/24 ngày, Capex 6,62% TB 3 kỳ, SOTP FTEL/FRT/TPB+FPTS 3.862 tỷ thị giá 27/11, r 13,5%), sau quyền cổ tức 1.000đ & sau CK 0,19% @5 tỷ",
+   "zone_high": 69762,
+   "price_ref": 46300,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng (sát P10 +172 đ/cp): giá 46.300 (DNSE 30/11, sau quyền cổ tức) nằm TRONG [46.128; 69.762], 13,8% trọng số kết cục dưới giá, giá/tâm 0,809 ≤ 0,85×tâm 48.659 (luật 4 ĐẠT). Độ nhạy chính: đường tăng trưởng ±2pp (53.092–61.918), thuế thoái vốn 20% FTEL+FRT (−2.266 đ/cp), Capex 5,07–8,17% (55.071–59.638), CK holding FTEL 15% (−1.387 đ/cp)",
+   "skeptic_status": "v5.4 xử lý r3: bin/dd_skeptic_run.py r4 DD_GENERAL = CONFIRMED medium · model_integrity CONFIRMED · disclosure_gap_tier MEDIUM (bước 1/2 ghi sổ; bước 2/2 dùng dd_ledger_append_confirmed)",
+   "source_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/REPORT_v5.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/REPORT_v5.md",
+     "quote": "| **Tâm sau CK 0,19% (@5 tỷ, ADV250 563,1 tỷ)** | **49.438** | **55.499** | **57.245** | **+7.807 (+15,8%)** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/REPORT_v5.md",
+     "quote": "| **P10 / P50 / P90 sau CK 0,19%** | **37.914 / 51.068 / 58.348** | **43.719 / 55.532 / 67.550** | **46.128 / 56.587 / 69.762** | +8.214 / +5.519 / +11.414 |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/REPORT_v5.md",
+     "quote": "| Tâm kỳ vọng trước CK | 49.532 | 55.604 | **57.354** | +7.822 |",
+     "fields": [
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/REPORT_v5.md",
+     "quote": "- Tâm trước CK: **57.354** đ/cp · **Tâm sau CK 0,19%**: **57.245** đ/cp · **P10 / P50 / P90 sau CK**: **46.128 / 56.587 / 69.762** · Giá DNSE **46.300** (30/11/2026) nằm **TRONG vùng** *(sát đáy P10 `+172 đ/cp`)*, `giá/tâm = 0,809`, luật `0,85×tâm = 48.659` ĐẠT (`13,8%` trọng số dưới giá).",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/assumptions_v2.json",
+   "assumptions_md5": "6b516132689b0b8b62ca44d26af35af1",
+   "expires_on": "2027-03-01",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-02T20:09:10+07:00",
+   "supersedes": "FPT@2026-11-01#8",
+   "correction_reason": "Nâng cấp chuẩn Taylor-Mason v5.4 (xử lý r2 & r3: bỏ trùng 945 tỷ TM6c, định giá TPB/FPTS theo thị giá 27/11 = 3.862 tỷ, mùa vụ thuần FY25 ex-FTEL 70,35%, thêm stub FCFF Q4/2026, bỏ nhánh gpu_lag V4, Capex 6,62%, NWC ex-FTEL 65/18/24 bỏ DPO 42, tăng trưởng Base 11%→7% theo 3 mảng & chuỗi 7Y): tâm sau CK 49.438 (r7) → 57.245 (+15,8%, đạt luật 4)",
+   "report_md5": "fc667f7c16b19561f652eb0a1ff211ae",
+   "center_range": null,
+   "null_reason": "center_range: nguồn dùng kỳ vọng trọng số 6 kết cục, không cho khoảng tâm",
+   "center_alt": 57354,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "ab7865713f4cb280619587813581572e",
+   "notes": "Ke 12,3%/13,4% → trước CK 60.949/57.630 (RONIC 17,7% → 59.330). Tornado chính: ΔP ±10% 34.806/81.272; ΔQ ±10% 52.068/64.009; tăng trưởng ±2pp 53.092/61.918; Capex 8,17%/5,07% 55.071/59.638; trượt định phí 5–10% 55.654/60.573; thuế 20% FTEL+FRT −2.266; ESOP w 0/80/100% 58.713/56.539/55.996; CK FTEL 15% −1.387; FRT ±20% ∓1.233. Skeptic r4 followup: neo rõ ngày định giá 31/12/2026 vs 30/09 (−1,9%), EBITM 15,04% vs 9M 14,74% (−1,9%), trả trước khách hàng 3.199 (+1,2%)."
+  },
+  {
+   "ticker": "FPT",
+   "skeptic_final": "CONFIRMED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/skeptic/r4.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-11-01",
+   "rev": 10,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 46128,
+   "center": 57245,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số 6 kết cục Taylor-Mason v5.4 (hợp nhất thuần ex-FTEL + stub FCFF Q4/2026 +1.158 tỷ, tăng trưởng Base 11%→7% [Y1 gia quyền 3 mảng 63.150 tỷ] / Bear 6%→4,5% / Bull 15%→9%, NWC thuần ex-FTEL 65/18/24 ngày, Capex 6,62% TB 3 kỳ, SOTP FTEL/FRT/TPB+FPTS 3.862 tỷ thị giá 27/11, r 13,5%), sau quyền cổ tức 1.000đ & sau CK 0,19% @5 tỷ",
+   "zone_high": 69762,
+   "price_ref": 46300,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng (sát P10 +172 đ/cp): giá 46.300 (DNSE 30/11, sau quyền cổ tức) nằm TRONG [46.128; 69.762], 13,8% trọng số kết cục dưới giá, giá/tâm 0,809 ≤ 0,85×tâm 48.659 (luật 4 ĐẠT). Độ nhạy chính: đường tăng trưởng ±2pp (53.092–61.918), thuế thoái vốn 20% FTEL+FRT (−2.266 đ/cp), Capex 5,07–8,17% (55.071–59.638), CK holding FTEL 15% (−1.387 đ/cp)",
+   "skeptic_status": "CONFIRMED (phản biện lại 02/12/2026, agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/skeptic/r4.json); lịch sử: v5.4 xử lý r3: bin/dd_skeptic_run.py r4 DD_GENERAL = CONFIRMED medium · model_integrity CONFIRMED · disclosure_gap_tier MEDIUM (bước 1/2 ghi sổ; bước 2/2 dùng dd_ledger_append_confirmed)",
+   "source_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/REPORT_v5.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/REPORT_v5.md",
+     "quote": "| **Tâm sau CK 0,19% (@5 tỷ, ADV250 563,1 tỷ)** | **49.438** | **55.499** | **57.245** | **+7.807 (+15,8%)** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/REPORT_v5.md",
+     "quote": "| **P10 / P50 / P90 sau CK 0,19%** | **37.914 / 51.068 / 58.348** | **43.719 / 55.532 / 67.550** | **46.128 / 56.587 / 69.762** | +8.214 / +5.519 / +11.414 |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/REPORT_v5.md",
+     "quote": "| Tâm kỳ vọng trước CK | 49.532 | 55.604 | **57.354** | +7.822 |",
+     "fields": [
+      "center_alt"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/REPORT_v5.md",
+     "quote": "- Tâm trước CK: **57.354** đ/cp · **Tâm sau CK 0,19%**: **57.245** đ/cp · **P10 / P50 / P90 sau CK**: **46.128 / 56.587 / 69.762** · Giá DNSE **46.300** (30/11/2026) nằm **TRONG vùng** *(sát đáy P10 `+172 đ/cp`)*, `giá/tâm = 0,809`, luật `0,85×tâm = 48.659` ĐẠT (`13,8%` trọng số dưới giá).",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_dcf_audit_20261202/pilots/FPT/assumptions_v2.json",
+   "assumptions_md5": "6b516132689b0b8b62ca44d26af35af1",
+   "expires_on": "2027-03-01",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-02T20:09:10+07:00",
+   "supersedes": "FPT@2026-11-01#9",
+   "correction_reason": "phản biện lại 02/12/2026: CONFIRMED",
+   "report_md5": "fc667f7c16b19561f652eb0a1ff211ae",
+   "center_range": null,
+   "null_reason": "center_range: nguồn dùng kỳ vọng trọng số 6 kết cục, không cho khoảng tâm",
+   "center_alt": 57354,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "ab7865713f4cb280619587813581572e",
+   "notes": "Ke 12,3%/13,4% → trước CK 60.949/57.630 (RONIC 17,7% → 59.330). Tornado chính: ΔP ±10% 34.806/81.272; ΔQ ±10% 52.068/64.009; tăng trưởng ±2pp 53.092/61.918; Capex 8,17%/5,07% 55.071/59.638; trượt định phí 5–10% 55.654/60.573; thuế 20% FTEL+FRT −2.266; ESOP w 0/80/100% 58.713/56.539/55.996; CK FTEL 15% −1.387; FRT ±20% ∓1.233. Skeptic r4 followup: neo rõ ngày định giá 31/12/2026 vs 30/09 (−1,9%), EBITM 15,04% vs 9M 14,74% (−1,9%), trả trước khách hàng 3.199 (+1,2%)."
   }
  ],
  "center_kinds": [

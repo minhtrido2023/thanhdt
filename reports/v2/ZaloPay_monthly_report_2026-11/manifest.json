@@ -1,0 +1,154 @@
+{
+ "version": 1,
+ "stem": "ZaloPay_monthly_report_2026-11",
+ "cadence": "monthly",
+ "account": "ZaloPay",
+ "pdf": "ZaloPay_monthly_report_2026-11.pdf",
+ "pdf_sha256": "a83368f0169a4af744046734bc28a0aacbdd551b047c7d90bdc392b44c063fd4",
+ "html": "ZaloPay_monthly_report_2026-11_email.html",
+ "html_sha256": "d1c900185398139568b83499d4c593d3eeba639389c28b5daf3f2c50976438b2",
+ "cid": {
+  "banner": {
+   "file": "00_banner.png",
+   "sha256": "ed44322687a3774c80e50700b16863d36335ca4b16a3dbb195b0d6751de292f7"
+  },
+  "fig1": {
+   "file": "01_nav_vs_vni.png",
+   "sha256": "7d97c780710476e2a600eb0448ade59ce03dfdf3a2e5095af7548ff885030044"
+  },
+  "fig5": {
+   "file": "02_bridge.png",
+   "sha256": "e17a5c63f035a0eaa85f1f6e4bdee5796bf59de7c87d786d82d2f1f48fde8ecf"
+  },
+  "fig14": {
+   "file": "03_months.png",
+   "sha256": "baffc0bb7576b802e9cbcc43704165d12050f14b6a0b7fc549bc3f386ffd9246"
+  },
+  "fig18": {
+   "file": "04_underwater.png",
+   "sha256": "8f524ee2a42d8b6d89deff3a945e949b7630b3069fd48371a29c3a680cd1f7f9"
+  },
+  "fig22": {
+   "file": "05_attribution.png",
+   "sha256": "244c50446d1a975c0e519b8ba2bbe853c7b58d222d7e3c493a936f2df1e6c11e"
+  },
+  "fig30": {
+   "file": "06_allocation.png",
+   "sha256": "7b9cbf3585aafce87eb76365f9759dcff1096d594866da0654db554b17987b2f"
+  }
+ },
+ "pages": 5,
+ "page_cap": 6,
+ "lint": {
+  "pages": 5,
+  "words_total": 2185,
+  "raw_markdown_hits": [],
+  "fonts": [
+   "Be Vietnam Pro Bold",
+   "Be Vietnam Pro Regular"
+  ],
+  "non_bvp_fonts": []
+ },
+ "recon": [
+  [
+   "Cầu NAV: đầu kỳ + lãi/lỗ + nạp/rút so với NAV cuối kỳ",
+   903406264.0,
+   903406264.0,
+   0.0
+  ],
+  [
+   "Giá trị cổ phiếu đầu kỳ theo giá đóng cửa sàn so với định giá CTCK (tham khảo)",
+   440069300.0,
+   440069300.0,
+   0.0
+  ],
+  [
+   "Giá trị cổ phiếu cuối kỳ theo giá đóng cửa sàn so với định giá CTCK (tham khảo)",
+   544146850.0,
+   544146850.0,
+   0.0
+  ]
+ ],
+ "positions": [
+  [
+   "GAS",
+   400.0,
+   "+4,11%"
+  ],
+  [
+   "VGS",
+   1500.0,
+   "−6,50%"
+  ],
+  [
+   "PVT",
+   1500.0,
+   "+1,53%"
+  ],
+  [
+   "VNM",
+   500.0,
+   "+2,54%"
+  ],
+  [
+   "MCH",
+   200.0,
+   "−3,89%"
+  ],
+  [
+   "QNS",
+   500.0,
+   "+1,84%"
+  ],
+  [
+   "FPT",
+   500.0,
+   "−7,64%"
+  ],
+  [
+   "HT1",
+   1600.0,
+   "−8,31%"
+  ],
+  [
+   "VPB",
+   930.0,
+   "−10,75%"
+  ],
+  [
+   "NNC",
+   300.0,
+   "−4,69%"
+  ],
+  [
+   "MBB",
+   52.0,
+   "−10,78%"
+  ],
+  [
+   "VIB",
+   19.0,
+   "−2,63%"
+  ]
+ ],
+ "period": "2026-11",
+ "report_date": "2026-11-30",
+ "nav_date": "2026-11-30",
+ "market_block": {
+  "md": "/home/trido/thanhdt/WorkingClaude/mike/data/livermore/report_block_2026-11-30_monthly.md",
+  "block_sha256": "dbc4187cdcfffdace527fc51a04699c7c70020b0e87ed8b0be1e7dcf7d4a8ef3"
+ },
+ "market_facts_error": null,
+ "regime_error": null,
+ "attribution_error": null,
+ "numbers": {
+  "mtd_pct": -3.354,
+  "qtd_pct": -7.074,
+  "ytd_pct": -9.821,
+  "inception_pct": -9.821,
+  "nav1": 903406264.0,
+  "pnl_vnd": -31420798.0,
+  "flow_vnd": -5000000.0
+ },
+ "narrative": true
+}

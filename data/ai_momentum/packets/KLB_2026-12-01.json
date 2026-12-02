@@ -1,0 +1,72 @@
+{
+ "event_id": "KLB_2026-12-01",
+ "ticker": "KLB",
+ "T": "2026-12-01",
+ "stats": {
+  "mom20": 0.30243902439024395,
+  "idio20": 0.3226936540198736,
+  "volr": 3.2767426273458446,
+  "newhi_3m": true,
+  "liq_bn": 9.79002225,
+  "route_8l": "BANK",
+  "rating_8l_asof": 4,
+  "rating_eff_date": "2026-10-26",
+  "dd_flag": true
+ },
+ "sector_context": {
+  "route_ret20_median": 0.008331889831976413,
+  "route_n": 24,
+  "ticker_pct_in_route": 1.0,
+  "icb": "8355",
+  "icb_ret20_median": 0.008331889831976413,
+  "icb_n": 24,
+  "vnindex_ret20": -0.02025462962962965
+ },
+ "financials_released_le_T": [
+  {
+   "quarter": "2026Q1",
+   "Release_Date": "2026-04-23",
+   "NP_P0": 416809000000.0,
+   "NP_P4": 284681000000.0,
+   "Revenue_P0": 2233338000000.0,
+   "Revenue_YoY_P0": 0.1234981837096793,
+   "GPM_P0": 0.6315185664,
+   "PE": 4.217848071172144,
+   "PB": 0.953431242369393,
+   "ROE_Trailing": 0.2480032010589663
+  },
+  {
+   "quarter": "2026Q2",
+   "Release_Date": "2026-07-23",
+   "NP_P0": 522657000000.0,
+   "NP_P4": 451463000000.0,
+   "Revenue_P0": 2536246000000.0,
+   "Revenue_YoY_P0": 0.2682637772792779,
+   "GPM_P0": 0.607667899,
+   "PE": 4.182260682447196,
+   "PB": 0.9272423796143232,
+   "ROE_Trailing": 0.2419641446043049
+  },
+  {
+   "quarter": "2026Q3",
+   "Release_Date": "2026-10-26",
+   "NP_P0": 428960000000.0,
+   "NP_P4": 491859000000.0,
+   "Revenue_P0": 2562737000000.0,
+   "Revenue_YoY_P0": 0.1829582067781274,
+   "GPM_P0": 0.5770307976,
+   "PE": 4.238988264605697,
+   "PB": 0.8695353284317422,
+   "ROE_Trailing": 0.2223579583704761
+  }
+ ],
+ "news_le_T": [
+  {
+   "public_date": "2026-11-20",
+   "public_datetime": "2026-11-20T18:00:10+07:00",
+   "ingested_date": "2026-11-29",
+   "title": "KLB: Thông báo nhận được Văn bản của HNX về việc hủy niêm yết trái phiếu KLB124009",
+   "codes": "SUSP"
+  }
+ ]
+}

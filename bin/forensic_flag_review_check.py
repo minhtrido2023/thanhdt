@@ -65,6 +65,45 @@ TOPIC_PREFIX = "forensic-flag-review: "
 
 CLOSE_TYPES = ("decision", "answer", "finding")
 
+DEFAULT_CHECKLIST = ">=4 quy BCTC sach lien tiep + kiem toan khong ngoai tru."
+REVIEW_CHECKLIST_BY_TYPE = {
+    "fraud_confirmed": (
+        "Ket luan dieu tra/xet xu ro rang + BCTC kiem toan nam chap nhan toan phan "
+        "(khong ngoai tru) + HDQT/kiem soat moi minh bach."
+    ),
+    "leadership_investigation": (
+        "Ket luan dieu tra/xet xu ro rang + BCTC kiem toan nam chap nhan toan phan "
+        "(khong ngoai tru) + HDQT/kiem soat moi minh bach."
+    ),
+    "related_party": (
+        ">=4 quy lien tiep sach: AR/Rev < 0.6, CFO_TTM > 0 & CFO/NP >= 0.7, "
+        "NPM <= 1.1*EBITM + BCTC kiem toan khong ngoai tru giao dich ben lien quan."
+    ),
+    "non_operating_profit": (
+        ">=4 quy lien tiep sach: AR/Rev < 0.6, CFO_TTM > 0 & CFO/NP >= 0.7, "
+        "NPM <= 1.1*EBITM + BCTC kiem toan khong ngoai tru giao dich ben lien quan."
+    ),
+    "pump_no_moat": (
+        "Chu ky 6 thang: kiem het dinh chu ky (ROE_Trailing/ROE5Y <= 1.3, pb_z <= 0) "
+        "va so sach van sach."
+    ),
+    "distress_cashburn": (
+        ">=4 quy lien tiep CFO_TTM > 0, CF_OA_3Y > 0, khong mat kha nang thanh toan."
+    ),
+}
+
+
+def _load_banned_set():
+    """Load permanent BANNED ticker set from lag_forensic_filter; surface import errors."""
+    if WC_ROOT not in sys.path:
+        sys.path.insert(0, WC_ROOT)
+    try:
+        from lag_forensic_filter import BANNED
+
+        return frozenset(str(t).strip().upper() for t in BANNED), None
+    except Exception as ex:
+        return frozenset(), f"khong doc duoc BANNED tu lag_forensic_filter: {type(ex).__name__}: {ex}"
+
 
 def scan_resolved(bus_dir):
     """Quét bus MỘT LẦN → {ticker: (ts, agent, topic)} cho mọi cờ đã được xử lý.
@@ -145,10 +184,29 @@ def main():
     # LẦN cho MỌI dòng — không chỉ dòng đã quá hạn — nên một cờ được xử lý trước hạn sẽ rời
     # hàng đợi ngay, không chờ tới ngày rồi mới báo.
     resolved, scan_errs = scan_resolved(BUS_DIR)
+    banned_set, ban_err = _load_banned_set()
+    if ban_err:
+        scan_errs.append(ban_err)
 
-    overdue, soon, missing, early, ok = [], [], [], [], 0
+    overdue, soon, missing, early, cleared, ok = [], [], [], [], [], 0
     for r in rows:
         tk = (r.get("ticker") or "").strip()
+        cd = (r.get("cleared_date") or "").strip()
+        if cd:
+            try:
+                datetime.strptime(cd, "%Y-%m-%d").date()
+            except ValueError:
+                missing.append(f"{tk}(cleared_date hỏng)")
+                continue
+            cleared.append({
+                "ticker": tk,
+                "severity": (r.get("severity") or "").strip(),
+                "flag_type": (r.get("flag_type") or "").strip(),
+                "flag_date": (r.get("date") or "").strip(),
+                "cleared_date": cd,
+                "also_in_banned": tk.upper() in banned_set,
+            })
+            continue
         rb = (r.get("review_by") or "").strip()
         if not rb:
             missing.append(tk)
@@ -159,13 +217,16 @@ def main():
             missing.append(tk)
             continue
         days = (rb_d - today).days
+        ft = (r.get("flag_type") or "").strip()
         rec = {
             "ticker": tk,
             "severity": (r.get("severity") or "").strip(),
-            "flag_type": (r.get("flag_type") or "").strip(),
+            "flag_type": ft,
             "flag_date": (r.get("date") or "").strip(),
             "review_by": rb,
             "days_left": days,
+            "also_in_banned": tk.upper() in banned_set,
+            "checklist": REVIEW_CHECKLIST_BY_TYPE.get(ft, DEFAULT_CHECKLIST),
         }
         hit = resolved.get(tk.upper())
         # Chỉ tính event ghi SAU ngày gắn cờ — event cũ hơn nói về một lần flag TRƯỚC đó,
@@ -190,21 +251,36 @@ def main():
     lines = []
     if overdue:
         det = ", ".join(
-            f"{o['ticker']}({o['severity']}, quá {abs(o['days_left'])}d)" for o in overdue
+            f"{o['ticker']}({o['severity']}, quá {abs(o['days_left'])}d)"
+            + (" [ALSO IN BANNED]" if o["also_in_banned"] else "")
+            for o in overdue
         )
         lines.append(
             f"🚩 forensic-flag QUÁ HẠN rà lại ({len(overdue)}): {det} — cờ VẪN áp "
             f"(fail-closed, không tự gỡ). Đóng bằng bus event topic bắt đầu "
-            f"`{TOPIC_PREFIX}<TICKER>` rồi cập nhật `review_by` trong data/forensic_flags.csv."
+            f"`{TOPIC_PREFIX}<TICKER>` rồi cập nhật `review_by` hoặc điền `cleared_date` trong data/forensic_flags.csv."
         )
+        seen_ft = []
+        for o in overdue:
+            ft_k = o["flag_type"] or "default"
+            if ft_k not in seen_ft:
+                seen_ft.append(ft_k)
+        for ft_k in seen_ft:
+            lines.append(f"  • Checklist [{ft_k}]: {REVIEW_CHECKLIST_BY_TYPE.get(ft_k, DEFAULT_CHECKLIST)}")
     if soon:
-        det = ", ".join(f"{s['ticker']}({s['days_left']}d)" for s in soon)
+        det = ", ".join(
+            f"{s['ticker']}({s['days_left']}d)" + (" [ALSO IN BANNED]" if s["also_in_banned"] else "")
+            for s in soon
+        )
         lines.append(f"🗓️ forensic-flag sắp tới hạn rà lại (≤{SOON_DAYS}d): {det}")
     if early:
-        det = ", ".join(f"{e['ticker']}(bởi {e['resolved_by']})" for e in early)
+        det = ", ".join(
+            f"{e['ticker']}(bởi {e['resolved_by']})" + (" [ALSO IN BANNED]" if e["also_in_banned"] else "")
+            for e in early
+        )
         lines.append(
             f"↩️ forensic-flag đã xử lý TRƯỚC hạn ({len(early)}): {det} — đã rời hàng đợi, "
-            f"không chờ tới `review_by`. Nhớ cập nhật/xoá dòng trong data/forensic_flags.csv."
+            f"không chờ tới `review_by`. Nhớ cập nhật `review_by` hoặc điền `cleared_date` trong data/forensic_flags.csv (giữ nguyên dòng cũ để bảo toàn lịch sử PIT)."
         )
     if missing:
         lines.append(
@@ -217,7 +293,8 @@ def main():
             f"xử lý. Lỗi thật: {'; '.join(scan_errs[:3])}"
         )
     if not lines:
-        lines.append(f"✅ forensic-flag: {ok}/{len(rows)} cờ còn trong hạn rà lại.")
+        clr_note = f" ({len(cleared)} cờ đã gỡ có cleared_date)" if cleared else ""
+        lines.append(f"✅ forensic-flag: {ok}/{len(rows)} cờ còn trong hạn rà lại{clr_note}.")
 
     print("\n".join(lines))
 
@@ -230,6 +307,7 @@ def main():
                     "soon": soon,
                     "missing_review_by": missing,
                     "resolved_early": early,
+                    "cleared": cleared,
                     "scan_errors": scan_errs,
                     "ok": ok,
                     "total": len(rows),

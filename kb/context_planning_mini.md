@@ -390,3 +390,24 @@ KHÔNG phải gate cứng LAG. Chạy `python3 mike/bin/sector_valuation_lens.py
 Ghi chú theo dõi (KHÔNG phải gate cứng): RSS3 thủng 2,26 → đánh giá lại nhóm GVR/PHR/DPR/DRI/TRC/HRC
 trước khi cấp thêm vốn LAG. Chi tiết đầy đủ (nguồn dữ liệu, gốc con số, bối cảnh) →
 `context_planning_ext.md` § "WATCH".
+
+## CAPIT v2 — Menu ứng viên `C4` (ưu tiên) + `C6` (chọn thêm) + Dự phòng (user chốt 2026-12-01)
+Khi `status["capit_signal_today"] == true` và `capit_size > 0.005`, recommender xuất sẵn
+`status["capit_v2_candidates"]` (cùng `capit_adv_caps` cho **TOÀN BỘ tập hợp `C4 ∪ C6 ∪ C0 ∪ Reserve-5`**
+và `capit_slot_targets` kèm `slot_target_by_k` cho K=6/7/8):
+1. **Đề xuất lệnh MUA mặc định = rổ `C4` Top-8** (`capit_v2_candidates["primary_tickers"]`, ưu tiên cao nhất
+   của user, đã mở mọi ngành gồm BANK, max 3 mã/ngành), sizing theo `capit_slot_targets[<acct>]["capit_slot_target_vnd"]`
+   và trần `capit_adv_caps[<acct>][<ticker>]` (nếu user chốt K=6 hoặc K=7 thì dùng `slot_target_by_k["6"]`/`"7"`).
+2. **Copy `capit_v2_candidates` vào `plan["capit_v2_candidates"]`** để `send_plan_report.sh` render trọn
+   vẹn menu (`⭐ Ưu tiên C4` + `➕ Chọn thêm C6` + `🔄 Dự phòng` + `⛔ Loại cứng [HARD_BLOCK]`) để user
+   rà và chốt mua cuối cùng.
+3. **Trên MỌI lệnh MUA book `CAPIT` trong `orders[]`**: ghi thêm `"capit_strategy_tag"` (vd `"[C4+C6]"`,
+   `"[C4]"`, `"[C6]"`) + `"recommended_hold_td": 60` + tóm tắt ngắn cơ bản/TA/moat vào `"brief_summary"`
+   (hoặc trong `"note"`), giúp user nhìn rõ mỗi mã thuộc chiến lược nào ngay trên dòng lệnh.
+4. **Cơ chế Anti-False-Positive 2 tầng**: KHÔNG tự loại ứng viên chỉ vì `anomaly_flags.json` hay cú giảm giá
+   20d (`pit_crash_flag_20d`) — các mã này chỉ gắn badge mềm `[INFO/CHECK]` để user tự cân nhắc. Chỉ loại
+   cứng (`[HARD_BLOCK]`) khi có bằng chứng cụ thể từ `data/forensic_flags.csv [exclude]` hoặc
+   `data/capit_user_exclusions.json`.
+5. **Mốc chốt kết quả chuẩn (Phase P3)**: `C4`, `C6`, `C0` đều chốt chuẩn ở **60 phiên** (`CAPIT_HOLD=60`,
+   `stop-exempt`, không đặt TP/trailing-stop -12% vì P3 đo cho thấy TP/TS đều giảm Sharpe). Shadow tracker
+   `capit_v2_shadow_tracker.py` tiếp tục đo song song đủ 8 chiến lược `C0..C7` và các mốc `20/30/45/60/80/90td + HOLD_NEUTRAL`.

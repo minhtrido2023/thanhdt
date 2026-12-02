@@ -71,6 +71,8 @@ with tempfile.TemporaryDirectory() as td:
     missing_bin = os.path.join(td, "khong_ton_tai")
     r_dry = run(["--ticker", "xyz", "--dir", dd_dir, "--brief", "-", "--dry-run"], missing_bin, iso_dir, stdin_text=clean_txt)
     chk("--dry-run + stdin '-' không gọi claude, trả prompt + MIKE_SKIP=1", r_dry.returncode == 0 and "MIKE_SKIP=1" in r_dry.stdout and "=== PROMPT ===" in r_dry.stdout)
+    chk("PROMPT_HEADER chuẩn v5 chứa dd_assumptions_v2, M20261203 và dd_dcf_audit.py",
+        r_dry.returncode == 0 and "dd_assumptions_v2" in r_dry.stdout and "M20261203" in r_dry.stdout and "dd_dcf_audit.py" in r_dry.stdout)
 
     # Lint chặn rò giá / P/E / vốn hoá / kết luận
     trap_called = os.path.join(td, "CALLED")

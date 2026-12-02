@@ -1,0 +1,47 @@
+{
+ "headline": "Tháng 11/2026 −0,70% so với VN-Index −5,11%: giữ vốn tốt hơn chỉ số khi thị trường giảm",
+ "key_points": [
+  "Tháng 11/2026 −0,70% so với VN-Index −5,11%; từ đầu −4,37% so với VN-Index −11,15%.",
+  "Sụt giảm sâu nhất trong tháng −1,50% so với VN-Index −6,71%.",
+  "Tỷ trọng cổ phiếu tăng từ 17,5% lên 38,8%; kết quả tuyệt đối vẫn âm."
+ ],
+ "sections": {
+  "performance": [
+   "Hơn VN-Index trong tháng 4,41 điểm % nhưng thấp hơn mốc tiết kiệm tham chiếu +0,63%."
+  ],
+  "risk": [
+   "Biến động ngày 0,28% so với 1,22%, chủ yếu do tỷ trọng cổ phiếu thấp."
+  ],
+  "attribution": [
+   "Giá cổ phiếu là nguồn lỗ chính, được bù một phần bởi cổ tức, lãi tiền gửi và khoản khác."
+  ],
+  "portfolio": [
+   "Cuối tháng cổ phiếu 38,8%, Tiền gửi Trứng vàng 50,4%, tiền mặt 10,7% NAV."
+  ],
+  "market": [
+   "Kỹ thuật yếu: chỉ số nằm dưới MA20, MA50 và MA200; độ rộng thu hẹp.",
+   "Cơ bản: định giá thị trường ở vùng rẻ, là thông tin tham khảo, không phải tín hiệu mua.",
+   "Trạng thái thị trường đã xác nhận là trung tính, đang tích luỹ khả năng chuyển sang giảm."
+  ]
+ },
+ "outlook": [
+  {
+   "scenario": "Hồi phục kỹ thuật",
+   "condition": "Chỉ số giữ trên đáy 1.629,68, thanh khoản và độ rộng cải thiện",
+   "invalidation": "Đóng cửa dưới 1.629,68",
+   "prob": "trung bình"
+  },
+  {
+   "scenario": "Đi ngang phân hoá, định giá rẻ đỡ giá",
+   "condition": "Chỉ số dao động dưới đỉnh 1.753,15, lợi nhuận doanh nghiệp giữ vững",
+   "invalidation": "Bứt phá hoặc thủng vùng dao động kèm thanh khoản lớn",
+   "prob": "trung bình"
+  },
+  {
+   "scenario": "Giảm tiếp",
+   "condition": "Thủng đáy 1.629,68, độ rộng suy yếu thêm; lãi suất, tỷ giá chịu áp lực",
+   "invalidation": "Độ rộng phục hồi, chỉ số lấy lại đường trung bình ngắn hạn",
+   "prob": "trung bình"
+  }
+ ]
+}

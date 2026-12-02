@@ -830,7 +830,7 @@ def static_flags(tickers, asof):
         for t in tickers:
             if t in BANNED:
                 fl[t].append("BANNED")
-        fx = _load_forensic_excludes(os.path.join(WC, "data", "forensic_flags.csv"))
+        fx = _load_forensic_excludes(os.path.join(WC, "data", "forensic_flags.csv"), asof=asof)
         for t, d in fx.items():
             if t in fl and d.date() <= asof:
                 fl[t].append(f"forensic exclude ({d.date():%d/%m/%Y})")

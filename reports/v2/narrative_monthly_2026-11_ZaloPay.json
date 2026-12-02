@@ -1,0 +1,93 @@
+{
+ "headline": "Tháng 11/2026 −3,35% so với VN-Index −5,11%; DGC chiếm 33,8% NAV vẫn là yếu tố chi phối",
+ "key_points": [
+  "Tháng 11/2026 −3,35% so với VN-Index −5,11%; từ đầu −9,82% so với VN-Index −10,35%.",
+  "Phần bot quản lý (không gồm DGC) giảm ít hơn nhiều so với toàn tài khoản.",
+  "Quý 4 −7,07% vẫn kém VN-Index −6,56%."
+ ],
+ "sections": {
+  "performance": [
+   "Tháng này hơn chỉ số 1,75 điểm % nhưng thấp hơn mốc tiết kiệm tham chiếu +0,63%."
+  ],
+  "risk": [
+   "Sụt giảm sâu nhất trong tháng −4,47%; từ khi bắt đầu −16,35%."
+  ],
+  "attribution": [
+   "Giá cổ phiếu là nguồn lỗ chính, được bù một phần bởi cổ tức, lãi tiền gửi và khoản khác."
+  ],
+  "portfolio": [
+   "Cổ phiếu 60,2% NAV, trong đó DGC 305.500.000 đ, 33,8% NAV; Trứng vàng 39,7%."
+  ],
+  "market": [
+   "Kỹ thuật yếu: chỉ số nằm dưới MA20, MA50 và MA200; độ rộng thu hẹp.",
+   "Cơ bản: định giá thị trường ở vùng rẻ, là thông tin tham khảo, không phải tín hiệu mua.",
+   "Trạng thái thị trường đã xác nhận là trung tính, đang tích luỹ khả năng chuyển sang giảm."
+  ]
+ },
+ "outlook": [
+  {
+   "scenario": "Hồi phục kỹ thuật",
+   "condition": "Chỉ số giữ trên đáy 1.629,68, thanh khoản và độ rộng cải thiện",
+   "invalidation": "Đóng cửa dưới 1.629,68",
+   "prob": "trung bình"
+  },
+  {
+   "scenario": "Đi ngang phân hoá, định giá rẻ đỡ giá",
+   "condition": "Chỉ số dao động dưới đỉnh 1.753,15, lợi nhuận doanh nghiệp giữ vững",
+   "invalidation": "Bứt phá hoặc thủng vùng dao động kèm thanh khoản lớn",
+   "prob": "trung bình"
+  },
+  {
+   "scenario": "Giảm tiếp",
+   "condition": "Thủng đáy 1.629,68, độ rộng suy yếu thêm; lãi suất, tỷ giá chịu áp lực",
+   "invalidation": "Độ rộng phục hồi, chỉ số lấy lại đường trung bình ngắn hạn",
+   "prob": "trung bình"
+  }
+ ],
+ "internal": [
+  {
+   "title": "Sự cố và vận hành tháng 11",
+   "bullets": [
+    "11/11: xuống dòng trong trường người duyệt làm preflight SpaceX báo đỏ giả và mất quyết định duyệt trên bus; đã sửa.",
+    "13/11: bảng giá BQ mất dải mã U–Y và VNINDEX nhiều phiên, DT5G ngừng publish, không có plan 16/11; đã sửa.",
+    "23/11: bảng ticker_prune thiếu độ sâu và DT5G chưa publish, tối đó chưa có plan 24/11.",
+    "Khối kỹ thuật Livermore qua kiểm tra; bảng thị trường in 'không có' cho trạng thái mô hình do builder không đọc được dòng candidate.",
+    "Trạng thái thật (dna_report, 30/11): NEUTRAL đã commit, candidate BEAR 3/10."
+   ]
+  },
+  {
+   "title": "Gap của bản dựng",
+   "bullets": [
+    "DGC không công bố lãi/lỗ vì thuộc mã loại trừ; chú thích 'chưa đối chiếu cổ tức' của builder không đúng lý do.",
+    "Khoản 'cổ tức, lãi tiền gửi, khác' chưa được tách tới đồng; phiên soạn này cũng chưa tách.",
+    "Bảng danh mục thiếu dòng con 'các mã còn lại' dưới tổng cổ phiếu.",
+    "Cầu NAV và giá trị cổ phiếu đầu/cuối kỳ đối soát lệch 0."
+   ]
+  },
+  {
+   "title": "Tỷ trọng cổ phiếu",
+   "bullets": [
+    "DT5G NEUTRAL, parking 0%: tỷ trọng thấp hơn trần là bình thường khi thiếu tín hiệu; tiền nhàn rỗi ở Trứng vàng."
+   ]
+  },
+  {
+   "title": "Paper signals: extreme_regime và fill_timing (đã live)",
+   "bullets": [
+    "Paper main tháng 10 → 11: 22 → 20 phiên, lệnh đặt 293 → 260, sự kiện khớp 259 → 233; fail/reject 0 → 0.",
+    "Journal mọi tài khoản không có sự kiện EXTREME_* cả tháng 10 và 11; không có trigger không chứng minh gate đúng hay có alpha.",
+    "Cửa sổ cũ: BUY 10:45–11:15 123/135 → 118/132; SELL trước 09:45 96/158 → 80/128 (HYBRID rải block nên chỉ tham khảo).",
+    "Fill-vs-open lũy kế từ 26/08: SELL N=115, −6,2 bps, CI95 [−18,0; +21,2]; BUY N=30, mới 5/8 tuần, chưa chấm.",
+    "Kết luận: chưa đủ dữ liệu cho BUY; chưa thấy dấu hiệu suy giảm cần điều tra. Gate giữ trạng thái graduated-live."
+   ]
+  },
+  {
+   "title": "Shadow intraday cutloss — tích luỹ OOS",
+   "bullets": [
+    "Tháng 11: 20 phiên có log · 300 lượt quét · 1 crash · 3 lỗi giá · 5 cảnh báo sức khoẻ · 0 dòng log hỏng · thiếu EOD_OOS: không.",
+    "Ngày có ca live: 2026-11-02, 11-10, 11-16, 11-19, 11-23, 11-26.",
+    "Luỹ kế 10/30 ngày có ca (cận trên, chưa lọc ADV20), còn thiếu ≥ 20; mã: DRI, HT1, PNJ, SCL, TV1.",
+    "Chỉ là số đếm: không chấm H1, không kết luận cutloss tốt/xấu, không đề xuất bật tự bán."
+   ]
+  }
+ ]
+}

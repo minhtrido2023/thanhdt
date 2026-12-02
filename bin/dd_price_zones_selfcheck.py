@@ -29,7 +29,8 @@ NUM_FIELDS = ("zone_low", "center", "zone_high", "price_ref")
 CENTER_KINDS = ("expected_weighted", "base_scenario", "blend", "median", "zone_midpoint", "point")
 LOCK_REQUIRED_FROM = "2026-11-08"  # entry ghi từ ngày này BẮT BUỘC có assumptions_md5 (user chốt B, 08/11); cũ được miễn
 SKEPTIC_FINAL_REQUIRED_FROM = "2026-11-23"  # entry ghi từ ngày này BẮT BUỘC có skeptic_final + audited_fy_missing (A2, 22/11); cũ được miễn
-SKEPTIC_PATH_REQUIRED_FROM = "9999-12-31"  # entry ghi từ ngày này BẮT BUỘC có skeptic_verdict_path → file rN.json do bin/dd_skeptic_run.py ghi (A4; Mike đặt ngày bật SAU khi 2 DD kế tiếp có file)
+SKEPTIC_PATH_REQUIRED_FROM = "2026-12-03"  # entry ghi từ ngày này BẮT BUỘC có skeptic_verdict_path → file rN.json do bin/dd_skeptic_run.py ghi (A4; user duyệt khoá cứng 02/12/2026 23:08 ICT)
+V5_ASSUMPTIONS_REQUIRED_FROM = "2026-12-03"  # DD có dd_date ≥ ngày này BẮT BUỘC dùng schema dd_assumptions_v2 + model_md5
 SKEPTIC_FINAL_ENUM = ("CONFIRMED", "FIXED_UNVERIFIED", "REFUTED_OPEN", "NONE")
 _TOK = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -110,6 +111,7 @@ def check(ledger_path, src_root=SRC_ROOT):
         errs += _skeptic_final_errs(tag, e, src_root)
         errs += _center_adj_errs(tag, e, src_root, d["entries"][:i])
         errs += _skeptic_path_errs(tag, e, src_root)
+        errs += _v5_assumptions_errs(tag, e, src_root)
         for fld in ("source_file",):
             if not os.path.exists(os.path.join(src_root, e[fld])):
                 errs.append(f"{tag}: source_file không tồn tại {e[fld]}")
@@ -264,9 +266,37 @@ def _skeptic_path_errs(tag, e, src_root, required_from=None):
         return [f"{tag}: skeptic_verdict_path {vp} không phải JSON hợp lệ ({ex})"]
     if v not in ("CONFIRMED", "REFUTED", "INCONCLUSIVE"):
         return [f"{tag}: verdict={v!r} trong {vp} ngoài enum CONFIRMED/REFUTED/INCONCLUSIVE"]
-    if (e.get("skeptic_final") == "CONFIRMED") != (v == "CONFIRMED"):
-        return [f"{tag}: skeptic_final={e.get('skeptic_final')!r} không khớp verdict={v} trong {vp}"]
+    sf = e.get("skeptic_final")
+    if sf == "CONFIRMED" and v != "CONFIRMED":
+        return [f"{tag}: skeptic_final={sf!r} không khớp verdict={v} trong {vp}"]
+    if v == "CONFIRMED" and sf not in ("CONFIRMED", "FIXED_UNVERIFIED"):
+        return [f"{tag}: verdict=CONFIRMED trong {vp} nhưng skeptic_final={sf!r} (chỉ cho phép CONFIRMED hoặc bước 1/2 FIXED_UNVERIFIED)"]
     return []
+
+
+def _v5_assumptions_errs(tag, e, src_root, required_from=None):
+    """DD có dd_date >= V5_ASSUMPTIONS_REQUIRED_FROM bắt buộc schema_version='dd_assumptions_v2' + model_md5."""
+    if str(e.get("dd_date") or "") < (required_from or V5_ASSUMPTIONS_REQUIRED_FROM):
+        return []
+    errs = []
+    af = e.get("assumptions_file")
+    if not isinstance(af, str) or not af.strip():
+        errs.append(f"{tag}: dd_date ≥ {required_from or V5_ASSUMPTIONS_REQUIRED_FROM} bắt buộc có assumptions_file (dd_assumptions_v2)")
+    else:
+        ap = af if os.path.isabs(af) else os.path.join(src_root, af)
+        try:
+            j = json.load(open(ap, encoding="utf-8"))
+        except (OSError, ValueError) as ex:
+            errs.append(f"{tag}: không đọc được assumptions_file {af}: {ex}")
+            j = None
+        if isinstance(j, dict) and j.get("schema_version") != "dd_assumptions_v2":
+            errs.append(f"{tag}: dd_date ≥ {required_from or V5_ASSUMPTIONS_REQUIRED_FROM} bắt buộc schema_version='dd_assumptions_v2' trong {af} (đang {j.get('schema_version')!r})")
+        elif j is not None and not isinstance(j, dict):
+            errs.append(f"{tag}: assumptions_file {af} phải là JSON object")
+    mm = e.get("model_md5")
+    if not isinstance(mm, str) or not re.fullmatch(r"[0-9a-f]{32}", mm):
+        errs.append(f"{tag}: dd_date ≥ {required_from or V5_ASSUMPTIONS_REQUIRED_FROM} bắt buộc model_md5 (32 hex)")
+    return errs
 
 
 def _expiry_errs(tag, e):
@@ -432,7 +462,18 @@ def _self_tests():
         r.append(("A4: verdict CONFIRMED nhưng skeptic_final=NONE bị bắt", bool(_skeptic_path_errs("t", dict(pe, skeptic_final="NONE"), td2, F))))
         r.append(("A4: REFUTED + skeptic_final=REFUTED_OPEN sạch", not _skeptic_path_errs("t", dict(pe, skeptic_final="REFUTED_OPEN", skeptic_verdict_path="ref.json"), td2, F)))
         r.append(("A4: entry cũ (trước ngày bật) path=null được miễn", not _skeptic_path_errs("t", dict(pe, recorded_at="2026-10-30T09:00:00+07:00", skeptic_verdict_path=None), td2, F)))
-        r.append(("A4: mặc định 9999-12-31 ⇒ chưa bật, path=null qua", not _skeptic_path_errs("t", dict(pe, skeptic_verdict_path=None), td2)))
+        r.append(("A4: mặc định SKEPTIC_PATH_REQUIRED_FROM == 2026-12-03", SKEPTIC_PATH_REQUIRED_FROM == "2026-12-03"))
+        r.append(("A4: recorded_at 02/12 23:59 ICT path=null được miễn", not _skeptic_path_errs("t", dict(pe, recorded_at="2026-12-02T23:59:00+07:00", skeptic_verdict_path=None), td2)))
+        r.append(("A4: recorded_at 03/12 00:00 ICT path=null bị chặn", bool(_skeptic_path_errs("t", dict(pe, recorded_at="2026-12-03T00:00:00+07:00", skeptic_verdict_path=None), td2))))
+        r.append(("A4: recorded_at 03/12 bước 1/2 FIXED_UNVERIFIED + ok.json (CONFIRMED) qua", not _skeptic_path_errs("t", dict(pe, recorded_at="2026-12-03T00:00:00+07:00", skeptic_final="FIXED_UNVERIFIED", skeptic_verdict_path="ok.json"), td2)))
+        r.append(("A4: recorded_at 03/12 REFUTED_OPEN + ok.json (CONFIRMED) bị chặn", bool(_skeptic_path_errs("t", dict(pe, recorded_at="2026-12-03T00:00:00+07:00", skeptic_final="REFUTED_OPEN", skeptic_verdict_path="ok.json"), td2))))
+        _w("a_v1.json", {"schema_version": "dd_assumptions_v1"})
+        _w("a_v2.json", {"schema_version": "dd_assumptions_v2"})
+        ve = {"ticker": "AAA", "dd_date": "2026-12-03", "assumptions_file": "a_v2.json", "model_md5": "a" * 32}
+        r.append(("v5: dd_date 2026-12-02 v1 được miễn", not _v5_assumptions_errs("t", dict(ve, dd_date="2026-12-02", assumptions_file="a_v1.json"), td2)))
+        r.append(("v5: dd_date 2026-12-03 v1 bị chặn", bool(_v5_assumptions_errs("t", dict(ve, assumptions_file="a_v1.json"), td2))))
+        r.append(("v5: dd_date 2026-12-03 thiếu model_md5 bị chặn", bool(_v5_assumptions_errs("t", {k: v for k, v in ve.items() if k != "model_md5"}, td2))))
+        r.append(("v5: dd_date 2026-12-03 v2 + model_md5 hợp lệ ⇒ sạch", not _v5_assumptions_errs("t", ve, td2)))
     # E17 trên SỔ THẬT: mô phỏng append CONFIRMED (deepcopy entry cuối mang center_adj, rev+1) ⇒ validator KHÔNG được chặn chuỗi mang theo
     _real = os.path.join(os.path.dirname(HERE), "kb", "dd_price_zones.json")
     try:

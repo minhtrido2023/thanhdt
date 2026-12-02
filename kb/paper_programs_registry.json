@@ -515,6 +515,36 @@
           "zero_value": 0.0
         },
         "template": "sig {sig:+.0f} · vào {entry:,.1f} → ra {exit:,.1f} · net {net:+.2%} (1 lượt/phiên theo thiết kế ORB)"
+      },
+      "reactivation_gates_20261202": {
+        "decided_by": "user",
+        "decided_at": "2026-12-02 07:2x ICT (đề xuất 01/12 16:28, user duyệt 'theo phí thật')",
+        "context": "ORB LIVE SpaceX 30/11–01/12: -1,01tr / -2,59tr gộp; user dừng LIVE 01/12 (orb_futures.enabled=false). Chỉ user bật lại; mọi cổng dưới đây phải đạt TRƯỚC khi hỏi.",
+        "fees_real": "12.500đ cố định + thuế 0,0085%/chiều ⇒ ~2,41bps/vòng; đối chiếu sao kê DNSE 30/11 (42.437đ) + 01/12 (42.470đ) khớp từng đồng. Trượt giá GIỮ 1 tick/chiều (mới 2 phiên thật).",
+        "gates": [
+          {
+            "id": 1,
+            "kind": "manual",
+            "text": "Có CƠ CHẾ kinh tế giải thích edge HOẶC biến thể có Sharpe năm ≥1,7 sau phí thật (khai trước, tính vào số trial). Giữ nguyên chiến lược cũ + chờ thêm dữ liệu KHÔNG tính."
+          },
+          {
+            "id": 2,
+            "kind": "auto",
+            "text": "≥250 phiên paper MỚI (từ FORWARD_SINCE=2026-12-03, đặt lại nếu đổi config) + Sharpe(phí thật) ≥1,0 + DSR(N=20, toàn mẫu ghép) ≥0,95; chỉ đánh giá khi đủ 250 phiên, không bật sớm.",
+            "probe": "mike/bin/orb_pt_realfee.py → data/orb_pt_realfee_status.json"
+          },
+          {
+            "id": 3,
+            "kind": "manual",
+            "text": "Vốn chịu được sụt giảm lịch sử (1 HĐ: -47…-55tr; user 30% ⇒ ~180tr/HĐ) + điểm dừng: lỗ cộng dồn LIVE 25tr ⇒ về paper xem lại."
+          },
+          {
+            "id": 4,
+            "kind": "manual",
+            "text": "Áp diff cọc Deal (agents/Mike/proposals_20261130/orb_deal_margin.diff) + xử việc stop 2,5% nằm sau mức DNSE tự đóng (long -1,37%, short +0,96%) + selfcheck 4 TZ."
+          }
+        ],
+        "baseline_20261202": "ghép 1.173 phiên 2022-02..2026-12-01 theo phí thật: mean 3,95bps, Sharpe 0,57, t 1,24, DSR 0,25, MaxDD cộng dồn -35%, cần ~3.075 phiên để t=2 nếu mean/sd giữ nguyên. Paper từ 09/06 (119 phiên): Sharpe 0,74, t 0,51."
       }
     },
     {
@@ -977,6 +1007,57 @@
       "today_activity": "agents/Taylor/research/dcf_lvens2_pit2_20261126/calc/paper_cell_monthly_pit2.py --asof-ym <YYYY-MM> --lvens2-from <lvens2_YYYY-MM_mcstepcar.parquet> --dry-run",
       "review_short": "Sổ ô hằng tháng; chưa đọc trước 2027-11",
       "notes": "Bản pit2 thay entry cũ (job Taylor_20261125_160331, sau quant-skeptic REFUTED vòng 1). User duyệt chèn registry + cron 2026-11-26 (phương án A)."
+    },
+    {
+      "id": "capit_v2_shadow",
+      "detail_renderer": "capit_v2_variants",
+      "name": "CAPIT v2 Multi-Variant Shadow (C0..C7, multi-horizon 20..90td)",
+      "owner": "Taylor",
+      "start": "2026-11-26",
+      "end": null,
+      "end_or_trigger": "EVENT-DRIVEN — đánh giá tích lũy sau ≥3 episode washout forward (~6–12 tháng) trên toàn bộ 8 chiến lược C0..C7 và các mốc chốt 20/30/45/60/80/90td + NEUTRAL.",
+      "gate_criteria": [
+        {
+          "text": "Đóng băng rổ PIT cho cả 8 biến thể C0..C7 ngay khi br_pit >= 0.31 (khớp P2 PREREG_P2_LOCKED.md5, không hindsight)",
+          "status": "pass",
+          "note": "Bootstrap sạch từ episode CAPIT-2026-11-26 (8/8 biến thể khớp PIT 2026-11-26, vào Open 2026-11-27, MTM tới 2026-11-30). Selfcheck capit_v2_shadow_tracker_selfcheck.py 11/11 PASS."
+        },
+        {
+          "text": "Theo dõi forward NAV C4 & C6 vs C0 qua trọn chu kỳ 60td và ghi đủ checkpoint 20/30/45/60/80/90td + HOLD_NEUTRAL",
+          "status": "pending"
+        }
+      ],
+      "probe": {
+        "type": "command",
+        "cmd": [
+          "python3",
+          "-c",
+          "import json; s=json.load(open('data/capit_v2_shadow_state.json')); v=s['variants']; b=s['nav_basis']; print(f\"asof {s['last_date']} | C4 {v['C4']['mode']} {(v['C4']['nav']/b-1)*100:+.2f}% | C6 {(v['C6']['nav']/b-1)*100:+.2f}% | C0 {(v['C0']['nav']/b-1)*100:+.2f}% | C1 {(v['C1']['nav']/b-1)*100:+.2f}% | C5 {(v['C5']['nav']/b-1)*100:+.2f}% | C7 {(v['C7']['nav']/b-1)*100:+.2f}%\")"
+        ],
+        "timeout": 30,
+        "max_chars": 450
+      },
+      "headline": {
+        "regex": "(C4\\s+\\S+\\s+[-+][\\d.]+%\\s+\\|\\s+C6\\s+[-+][\\d.]+%\\s+\\|\\s+C0\\s+[-+][\\d.]+%)",
+        "template": "{0}"
+      },
+      "data_sources": [
+        "data/capit_v2_shadow_state.json",
+        "data/capit_v2_shadow_daily.csv + variants_daily.csv + baskets.csv + checkpoints.csv (capit_v2_shadow_tracker.py)"
+      ],
+      "today_activity": {
+        "mode": "csv_row",
+        "path": "data/capit_v2_shadow_daily.csv",
+        "date_col": "date",
+        "zero_when": {
+          "col": "signal_fired",
+          "zero_value": 0
+        },
+        "template": "C4 {c4_mode} ({c4_cum_pct:+.2f}%) · C6 {c6_cum_pct:+.2f}% · C0 {c0_cum_pct:+.2f}% · {note}",
+        "lag_days": 1
+      },
+      "review_short": "EVENT-DRIVEN: đối chứng forward 8 chiến lược CAPIT C0..C7 + đa mốc exit",
+      "notes": "Độc lập hoàn toàn với capitulation_shadow (pt_capitulation_shadow.py) và live capit_episode.json. Chạy 00:25 ICT T3-T7 (17:25 UTC T2-T6), sau c1_shadow_paper.py 00:20 ICT và BQ sync 23:45."
     }
   ]
 }

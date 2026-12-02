@@ -341,12 +341,94 @@ def main():
     r2 = L.main([p])
     L.DD_ASSUMPTIONS_LINT_ENFORCE_FROM = saved
     check(r2 == 1, f"dd_date ≥ ENFORCE_FROM ⇒ rc={r2} (kỳ vọng 1)")
-    check(saved == "9999-12-31", f"hằng ENFORCE_FROM giao hàng = {saved}")
+    check(saved == "2026-12-03", f"hằng ENFORCE_FROM giao hàng = {saved}")
     os.unlink(p)
     good_p = run_doc(good())[2]
     r3 = subprocess.run(exe[:2] + [good_p, "--strict"], capture_output=True, text=True).returncode
     check(r3 == 0, f"fixture đúng --strict rc={r3}")
     os.unlink(good_p)
+
+    # dd_assumptions_v2 compatibility checks
+    def good_v2():
+        d = good()
+        d.update({
+            "schema_version": "dd_assumptions_v2",
+            "operating_archetype": "commodity_integrated",
+            "provenance_drivers": {
+                "p4_vol_kt": {"value": 52.0, "unit": "kt", "tier": "MEASURED_FILING", "source": "BCTC Q3/26"}
+            },
+            "revenue_reconciliation_5col": {
+                "fy_minus_1_actual": 11262.0, "fy0_estimate": 9500.0, "company_plan": 9200.0,
+                "latest_q_annualized": 9878.0, "forecast_base_y1": 9400.0,
+                "below_benchmark_reason": "P4 spot Q4/26 thap hon Q3 5% va chi 52 kt theo BCTN25",
+                "other_line_share_pct": 0.15, "other_line_measured_anchor": "BCTN 2025 tr.9",
+            },
+            "cost_by_nature_tt200": {
+                "period": "FY2025", "source": "BCTC HN KT 2025 TM",
+                "raw_materials_bn": 5000.0, "labor_bn": 700.0, "da_bn": 450.0,
+                "outsourced_services_bn": 1200.0, "other_cash_bn": 300.0, "total_bn": 7650.0,
+                "da_in_cogs_bn": 410.0, "da_in_sga_bn": 40.0, "fixed_cash_cogs_bn": 500.0,
+                "variable_cost_basis": "NVL + dien + dich vu mua ngoai TT200", "regression_n_obs": None,
+                "historical_5y_gpm_band": {"min": 0.21, "max": 0.47, "source": "BQ 2020-2025"},
+            },
+            "explicit_forecast_spec": {
+                "horizon_years": 5, "scenarios": {"bear": {}, "base": {}, "bull": {}},
+                "event_branches": [], "no_mults_noise_grid": True,
+            },
+            "fcf_bridge_rules": {
+                "maint_capex_bn_or_ratio": 1.0, "maint_capex_basis": "bang D&A",
+                "nwc_method": "dso_dio_dpo_days", "dso_days": 22.0, "dio_days": 60.0, "dpo_days": 15.0,
+                "nwc_pct_rev": None, "ktpl_applied_on": "npat_explicit",
+                "income_basis": "consolidated_total", "new_projects_treatment": "NPV0_SEPARATE_CIP",
+            },
+        })
+        return d
+
+    v2_ok = run_doc(good_v2())[2]
+    r4 = subprocess.run(exe[:2] + [v2_ok, "--strict"], capture_output=True, text=True).returncode
+    check(r4 == 0, f"v2 fixture đúng --strict rc={r4}")
+    os.unlink(v2_ok)
+    check(has(viols(lambda d: d.update(good_v2()) or d.pop("cost_by_nature_tt200")), "S:"),
+          "v2 thiếu cost_by_nature_tt200 ⇒ S")
+    check(has(viols(lambda d: d.update(good_v2()) or d["explicit_forecast_spec"].update(no_mults_noise_grid=False)), "S:"),
+          "v2 no_mults_noise_grid=false ⇒ S")
+
+    # Mốc khoá cứng 2026-12-03 (M20261203) & bắt buộc dd_assumptions_v2 (không cần --strict)
+    def good_v2_dec3():
+        d = good_v2()
+        d["dd_date"] = "2026-12-03"
+        d["method_version"] = "M20261203"
+        d["discount_rate"]["deposit_rate_date"] = "2026-12-02"
+        return d
+
+    dec3_ok = run_doc(good_v2_dec3())[2]
+    r5 = subprocess.run(exe[:2] + [dec3_ok], capture_output=True, text=True).returncode
+    check(r5 == 0, f"v2 2026-12-03 M20261203 không --strict ⇒ rc={r5} (kỳ vọng 0)")
+    os.unlink(dec3_ok)
+
+    dec3_bad_doc = good_v2_dec3()
+    dec3_bad_doc["discount_rate"]["r"] = 0.13
+    dec3_bad = run_doc(dec3_bad_doc)[2]
+    r6 = subprocess.run(exe[:2] + [dec3_bad], capture_output=True, text=True).returncode
+    check(r6 == 1, f"v2 2026-12-03 có vi phạm, không --strict ⇒ tự chặn rc={r6}")
+    os.unlink(dec3_bad)
+
+    dec3_v1_doc = good()
+    dec3_v1_doc["dd_date"] = "2026-12-03"
+    dec3_v1_doc["method_version"] = "M20261203"
+    dec3_v1_doc["discount_rate"]["deposit_rate_date"] = "2026-12-02"
+    dec3_v1_p = run_doc(dec3_v1_doc)[2]
+    r7_out = subprocess.run(exe[:2] + [dec3_v1_p], capture_output=True, text=True)
+    check(r7_out.returncode == 1 and "dd_assumptions_v2" in r7_out.stdout, f"v1 từ 2026-12-03 (không --strict) ⇒ L8 chặn rc={r7_out.returncode}")
+    os.unlink(dec3_v1_p)
+
+    dec2_v2 = good_v2()
+    dec2_v2["dd_date"] = "2026-12-02"
+    dec2_v2["method_version"] = "M20261122"
+    dec2_v2["discount_rate"]["deposit_rate_date"] = "2026-12-01"
+    v2_dec2_v, _, dec2_p = run_doc(dec2_v2)
+    os.unlink(dec2_p)
+    check(len(v2_dec2_v) == 0, f"v2 2026-12-02 M20261122 vẫn sạch 0 vi phạm ({v2_dec2_v})")
 
     print(f"\nTZ={os.environ.get('TZ', '<unset>')} · {ok_n} PASS / {fails} FAIL")
     return 1 if fails else 0

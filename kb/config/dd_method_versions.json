@@ -1,6 +1,6 @@
 {
   "_doc": "Bảng mốc đổi LUẬT ĐỊNH GIÁ do user chốt. method_version của 1 assumptions.json = id mốc mới nhất có date ≤ dd_date (ngày dd_date CÓ mốc: chỉ chấp nhận id của chính ngày đó — không cho khai mốc trước đó để né luật mới trong ngày). Chỉ liệt kê luật làm ĐỔI SỐ định giá; luật quy trình (phản biện, email, snapshot vĩ mô) nằm ở process_rules_excluded để minh bạch. Không bịa mốc: mỗi mốc trỏ đúng dòng SKILL.md.",
-  "skill_file": "~/.claude/skills/due-diligence/SKILL.md (bản 2026-11-22, 27.856 byte — đo `wc -c` 22/11 phiên vòng 2)",
+  "skill_file": "~/.claude/skills/due-diligence/SKILL.md (bản 2026-12-02, chuẩn v5, khoá cứng từ 2026-12-03)",
   "milestones": [
     {
       "id": "M20261029",
@@ -65,8 +65,15 @@
       "time_ict": "19:07",
       "rule": "D3 capex tuân thủ (bắt buộc, không tạo doanh thu) = dòng tiền ra; D4 báo hai đầu dải Ke + terminal RONIC = Ke cho moat NARROW/NONE; D5 thiếu BCTC kiểm toán năm gần nhất ⇒ audited_fy_missing",
       "source": "kb/projects/dd-upgrade-final-action-20261122.md:69-71 (D3/D4/D5) + dòng 82 'D1–D6 ĐÃ có decided_by: user (22/11/2026 19:07 ICT, theo khuyến nghị)' + B4 SPEC.md (copy trong nhánh này: agents/Taylor/research/dd_upgrade_20261122/B4_assumptions_lint/SPEC.md)",
-      "in_skill": false,
-      "in_skill_note": "CHƯA vào SKILL.md — B5 viết lại skill sẽ thêm"
+      "in_skill": true,
+      "in_skill_note": "Đã tích hợp vào SKILL.md (bản v5, 02/12/2026)"
+    },
+    {
+      "id": "M20261203",
+      "date": "2026-12-03",
+      "time_ict": "00:00",
+      "rule": "V11 Taylor-Mason v5 bắt buộc: schema dd_assumptions_v2 (provenance 4 bậc, đối chiếu DT 5 cột, TT200 chi phí theo yếu tố, P&L→FCFF tường minh 3–5Y, cấm lưới nhiễu MULTS/polyfit <8Q, 3≤n≤24); bật chặn cứng dd_assumptions_lint, dd_dcf_audit (M1–M7), skeptic_verdict_path (A4) và khoá schema v2 trên sổ giá từ 2026-12-03",
+      "source": "SKILL.md (V11, 2026-12-02) + user duyệt khoá cứng 2026-12-02 23:08 ICT"
     }
   ],
   "process_rules_excluded": [
@@ -99,6 +106,12 @@
       "time_ict": null,
       "rule": "trường sổ skeptic_final bắt buộc (A2)",
       "source": "SKILL.md:55"
+    },
+    {
+      "date": "2026-12-03",
+      "time_ict": "00:00",
+      "rule": "Bật chặn cứng DD_ASSUMPTIONS_LINT_ENFORCE_FROM, DD_DCF_AUDIT_ENFORCE_FROM, A4 skeptic_verdict_path, khoá schema dd_assumptions_v2 trên sổ giá, và cập nhật prompt/brief chuẩn v5 trên dd_blind_valuer_run & dd_skeptic_run (user duyệt 2026-12-02 23:08 ICT)",
+      "source": "SKILL.md (2026-12-02)"
     }
   ]
 }

@@ -182,6 +182,50 @@ def main():
           rc == 1 and "G1(exclude" in out and "G2(exclude" not in out
           and "G3(watch" not in out, f"rc={rc} out={out!r}")
 
+    # 15. cleared_date hợp lệ -> bỏ qua khỏi overdue/missing, ghi nhận trong JSON cleared (exit 0)
+    hdr_clr = "ticker,flag_type,severity,date,source,note,review_by,cleared_date\n"
+    csv_clr = os.path.join(d, "cleared.csv")
+    open(csv_clr, "w", encoding="utf-8").write(
+        hdr_clr
+        + "CL1,pump_no_moat,exclude,2026-06-20,t,n,2026-12-20,2026-11-30\n"
+        + "CL2,related_party,watch,2026-06-20,t,n,2027-06-20,\n"
+    )
+    jclr = os.path.join(d, "clr.json")
+    rc, out = run(csv_clr, "2027-01-05", json_out=jclr)
+    dclr = json.load(open(jclr, encoding="utf-8"))
+    check("15. cleared_date hợp lệ → exit 0, vào JSON cleared, không overdue",
+          rc == 0 and len(dclr["cleared"]) == 1 and dclr["cleared"][0]["ticker"] == "CL1"
+          and len(dclr["overdue"]) == 0, f"rc={rc} out={out!r}")
+
+    # 16. cleared_date hỏng định dạng → exit 1 + cảnh báo fail-loud
+    csv_bad_clr = os.path.join(d, "bad_clr.csv")
+    open(csv_bad_clr, "w", encoding="utf-8").write(
+        hdr_clr + "BAD,pump_no_moat,exclude,2026-06-20,t,n,2026-12-20,30/11/2026\n"
+    )
+    rc, out = run(csv_bad_clr, "2026-09-04")
+    check("16. cleared_date hỏng định dạng → exit 1 + báo rõ",
+          rc == 1 and "BAD(cleared_date hỏng)" in out, f"rc={rc} out={out!r}")
+
+    # 17-18. Ticker trong BANNED (PC1) → [ALSO IN BANNED] + JSON also_in_banned + checklist
+    csv_ban = os.path.join(d, "ban.csv")
+    open(csv_ban, "w", encoding="utf-8").write(
+        hdr_clr + "PC1,fraud_confirmed,exclude,2026-06-20,t,n,2027-06-06,\n"
+    )
+    jban = os.path.join(d, "ban.json")
+    rc, out = run(csv_ban, "2027-06-10", json_out=jban)
+    dban = json.load(open(jban, encoding="utf-8"))
+    check("17. PC1 quá hạn hiển thị [ALSO IN BANNED] và JSON also_in_banned=True",
+          rc == 1 and "[ALSO IN BANNED]" in out and dban["overdue"][0]["also_in_banned"] is True,
+          f"rc={rc} out={out!r}")
+    check("18. Checklist theo flag_type xuất hiện trong stdout & JSON",
+          "Checklist [fraud_confirmed]:" in out and bool(dban["overdue"][0].get("checklist")),
+          f"out={out!r}")
+
+    # 19. Gỡ sớm không còn khuyên 'xoá dòng' (giữ lịch sử PIT)
+    rc, out = run(csv_soon, "2027-06-10", bus_dir=bus2)
+    check("19. thông báo gỡ sớm không còn nhắc 'xoá dòng'",
+          "xoá dòng" not in out and "giữ nguyên dòng cũ" in out, f"out={out!r}")
+
     print(f"\n{_pass} PASS, {_fail} FAIL")
     return 1 if _fail else 0
 

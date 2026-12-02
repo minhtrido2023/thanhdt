@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "stem": "SpaceX_daily_report_2026-12-02",
+ "cadence": "daily",
+ "account": "SpaceX",
+ "pdf": "SpaceX_daily_report_2026-12-02.pdf",
+ "pdf_sha256": "5d5feb64214bff663806464e7b5d11ac5d11ea461d703e97c87859c5600aff33",
+ "html": "SpaceX_daily_report_2026-12-02_email.html",
+ "html_sha256": "40eb964a9b129df88ebc9a2179d94bd46c88693b4dc1fce1581fe9a8a42b30de",
+ "cid": {
+  "banner": {
+   "file": "00_banner.png",
+   "sha256": "cfd2a40ed6103f533f8da2e8844934067a3d386ea686fb0916b6f946eed4b136"
+  },
+  "fig1": {
+   "file": "03_pair.png",
+   "sha256": "9ef0dd29ff388ded2972a35602b05a332ae5cb7d57f3587d7180d5f0733b6766"
+  }
+ },
+ "pages": 1,
+ "page_cap": 1,
+ "lint": {
+  "pages": 1,
+  "words_total": 230,
+  "raw_markdown_hits": [],
+  "fonts": [
+   "Be Vietnam Pro Bold",
+   "Be Vietnam Pro Regular"
+  ],
+  "non_bvp_fonts": []
+ },
+ "recon": [
+  [
+   "Cầu NAV: đầu ngày + lãi/lỗ + nạp/rút so với NAV cuối ngày",
+   941366827.0,
+   941366827.0,
+   0.0
+  ]
+ ],
+ "positions": [
+  [
+   "PVT",
+   2400.0,
+   "+1,50%"
+  ],
+  [
+   "VNM",
+   800.0,
+   "+3,11%"
+  ],
+  [
+   "QNS",
+   900.0,
+   "+1,00%"
+  ],
+  [
+   "GAS",
+   600.0,
+   "+4,32%"
+  ],
+  [
+   "VGS",
+   2300.0,
+   "−6,00%"
+  ],
+  [
+   "DRI",
+   3300.0,
+   "+0,48%"
+  ],
+  [
+   "FPT",
+   800.0,
+   "−9,95%"
+  ],
+  [
+   "MCH",
+   200.0,
+   "−5,14%"
+  ],
+  [
+   "SIP",
+   600.0,
+   "−0,76%"
+  ],
+  [
+   "NNC",
+   400.0,
+   "−2,52%"
+  ],
+  [
+   "MBB",
+   175.0,
+   "−10,04%"
+  ],
+  [
+   "VIB",
+   47.0,
+   "−2,71%"
+  ]
+ ],
+ "period": "2026-12-02",
+ "report_date": "2026-12-02",
+ "nav_date": "2026-12-02",
+ "numbers": {
+  "day_pct": -0.074,
+  "mtd_pct": -0.226,
+  "inception_pct": -4.582,
+  "nav1": 941366827.0,
+  "pnl_vnd": -696580.0,
+  "flow_vnd": 0.0,
+  "n_traded": 4
+ },
+ "fills_error": null,
+ "positions_error": null,
+ "narrative": false
+}

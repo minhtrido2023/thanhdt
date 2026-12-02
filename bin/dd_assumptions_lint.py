@@ -39,16 +39,18 @@ import os
 import re
 import sys
 
-DD_ASSUMPTIONS_LINT_ENFORCE_FROM = "9999-12-31"  # Mike đặt sau 2 tuần cảnh báo (bật chặn nếu báo giả ≤10%)
+DD_ASSUMPTIONS_LINT_ENFORCE_FROM = "2026-12-03"  # user duyệt khoá cứng 02/12/2026 23:08 ICT (từ 03/12/2026 vi phạm tự chặn rc=1)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = os.path.join(ROOT, "kb", "schemas", "dd_assumptions_v1.json")
+SCHEMA_V2 = os.path.join(ROOT, "kb", "schemas", "dd_assumptions_v2.json")
 KE_BANDS = os.path.join(ROOT, "kb", "config", "dd_ke_bands.json")
 METHODS = os.path.join(ROOT, "kb", "config", "dd_method_versions.json")
 D4_MILESTONE = "M20261122"
 D3_MILESTONE = "M20261122"
 D2_MILESTONE = "M20261103A"   # luật 03/11 17:06 (dự án: base NPV=0)
 D_KE_MILESTONE = "M20261103B"  # luật 03/11 22:27 (r neo lãi huy động)
+V5_MILESTONE = "M20261203"     # luật v5 02/12/2026 (bắt buộc dd_assumptions_v2 từ 2026-12-03)
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 MARKET_KEY_RE = re.compile(
@@ -218,6 +220,9 @@ def cross_rules(doc, bands, methods):
         ok = expected_method_versions(dd_date, methods)
         if mv not in ok:
             v.append(f"L8: method_version {mv} không khớp bảng mốc cho dd_date {dd_date} (hợp lệ: {sorted(ok)})")
+    v5_req = (dd_ok and dd_date >= DD_ASSUMPTIONS_LINT_ENFORCE_FROM) or (mv_ok and mv >= V5_MILESTONE)
+    if v5_req and doc.get("schema_version") != "dd_assumptions_v2":
+        v.append(f"L8: từ {DD_ASSUMPTIONS_LINT_ENFORCE_FROM} (mốc {V5_MILESTONE}) bắt buộc schema_version='dd_assumptions_v2', đang {doc.get('schema_version')!r}")
 
     n_kcb = 0
     for path, k, val in _walk(doc):
@@ -253,7 +258,8 @@ def lint(path):
     doc = _load(path)
     if not isinstance(doc, dict):
         return ["S: gốc không phải object"], [], {}
-    v = schema_errors(doc, _load(SCHEMA))
+    sp = SCHEMA_V2 if doc.get("schema_version") == "dd_assumptions_v2" and os.path.exists(SCHEMA_V2) else SCHEMA
+    v = schema_errors(doc, _load(sp))
     cv, notes = cross_rules(doc, _load(KE_BANDS), _load(METHODS))
     return v + cv, notes, doc
 

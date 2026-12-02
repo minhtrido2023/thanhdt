@@ -61,6 +61,8 @@ with tempfile.TemporaryDirectory() as td:
     chk("mặc định --mode = DD_GENERAL (dòng đầu brief) và KHÔNG chèn calculated_fear_state_backstop.md",
         r.returncode == 0 and r.stdout.split("=== BRIEF ===\n", 1)[1].startswith("MODE: DD_GENERAL\n")
         and "calculated_fear_state_backstop.md" not in r.stdout)
+    chk("DD_GENERAL brief nhắc đủ Đòn 10 (cost_by_nature_elasticity), Đòn 11 (dcf_structural_audit) & /tmp",
+        r.returncode == 0 and "cost_by_nature_elasticity" in r.stdout and "dcf_structural_audit" in r.stdout and "/tmp" in r.stdout)
     r = run(["--dir", d, "--report", rep, "--dry-run", "--mode", "FEAR_BUY"], os.path.join(td, "khong_ton_tai"))
     chk("--mode FEAR_BUY tường minh ⇒ MODE: FEAR_BUY + có calculated_fear_state_backstop.md",
         r.returncode == 0 and r.stdout.split("=== BRIEF ===\n", 1)[1].startswith("MODE: FEAR_BUY\n")

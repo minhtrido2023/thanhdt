@@ -776,10 +776,13 @@ def load_exclusions(asof, forensic_csv=FORENSIC_FLAGS_CSV, insider=None):
     asof_ts = pd.Timestamp(asof)
     if not os.path.exists(forensic_csv):
         raise FileNotFoundError(f"thiếu {forensic_csv} — không lọc được forensic exclude, dừng")
-    forensic = {t: d for t, d in _load_forensic_excludes(forensic_csv).items()
+    forensic = {t: d for t, d in _load_forensic_excludes(forensic_csv, asof=asof_ts).items()
                 if pd.notna(d) and d <= asof_ts}
     ff = pd.read_csv(forensic_csv, dtype=str)
     is_ex = ff["severity"].fillna("").str.strip().str.lower() == EXCLUDE_SEVERITY
+    if "cleared_date" in ff.columns:
+        clr_ts = pd.to_datetime(ff["cleared_date"].fillna("").str.strip(), errors="coerce").dt.normalize()
+        is_ex = is_ex & ~(clr_ts.notna() & (clr_ts <= asof_ts.normalize()))
     no_date = ff["date"].fillna("").str.strip().map(lambda s: s == "" or pd.isna(pd.Timestamp(s)))
     nodate = sorted(set(ff.loc[is_ex & no_date, "ticker"].str.strip()))
     for t in nodate:

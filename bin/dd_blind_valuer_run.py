@@ -52,11 +52,12 @@ WORKDIR = os.environ.get("DD_VALUER_WORKDIR") or None
 
 PROMPT_HEADER = """NHIỆM VỤ ĐỊNH GIÁ MÙ GIÁ (cô lập bộ nhớ làm việc, MIKE_SKIP=1).
 Thư mục nghiên cứu DD (nguồn BCTC & giả định): {dd_dir}  <!-- blind-ok: thư mục BCTC nguồn bắt buộc -->
-Quy tắc bắt buộc:
-- Chỉ đọc BCTC gốc trong thư mục `src/`, các tài liệu kỹ thuật/ngành đã cung cấp, và tự chạy `model.py` + `assumptions.json` từ dữ kiện cơ bản.
+Quy tắc bắt buộc (chuẩn Taylor-Mason v5 — Luật V11):
+- Chỉ đọc BCTC gốc trong thư mục `src/`, các tài liệu kỹ thuật/ngành đã cung cấp, và tự dựng `model_v5.py` độc lập đọc 100% giả định từ `assumptions_v2.json` (`schema_version = "dd_assumptions_v2"`, `method_version = "M20261203"` cho DD từ 2026-12-03; mẫu chuẩn tại `agents/Taylor/research/dd_template_v5_20261202/`).
+- Chi phí phải neo thuyết minh Chi phí SXKD theo yếu tố (TT200), tách biến phí / định phí tiền mặt / D&A, tách dòng sản phẩm khi cơ cấu dịch chuyển, dựng bảng `P&L → FCFF` tường minh 3–5 năm, kiểm `ΔQ` vs `ΔP`, giới hạn 3 ≤ n_outcomes ≤ 24 (cấm lưới nhiễu MULTS và hồi quy dưới 8 quý `polyfit`). Ghi rõ ngày định giá (`as_of_date`) đồng bộ mốc BCTC & kỳ chiết khấu.
 - KHÔNG truy vấn hay suy diễn từ thị giá cổ phiếu, vốn hoá thị trường, bội số giao dịch, dữ liệu khối lượng hoặc sổ mức giá trước khi hoàn tất file khoá giả định.
-- Chạy `bin/dd_accounting_reconcile.py` kiểm tra đối chiếu BCTC (cầu vốn chủ, cầu EV-Equity, capex tăng trưởng/tuân thủ, tính liên tục cổ phiếu sau ex-date) và `bin/dd_assumptions_lint.py` trước khi bàn giao.
-- Bất kỳ số liệu nào doanh nghiệp chưa công bố rõ phải ghi theo chuẩn `khong_cong_bo` kèm `searched` và Bảng điều kiện đổi số, tuyệt đối không bịa.
+- BẮT BUỘC chạy đủ 3 cổng trước khi bàn giao: `bin/dd_accounting_reconcile.py --strict`, `bin/dd_assumptions_lint.py --strict`, và `/usr/bin/python3 bin/dd_dcf_audit.py --model <model_v5.py> --assumptions <assumptions_v2.json> --output <model_v5_out.json> --strict` (0 vi phạm), kèm kiểm tái lập trùng byte MD5 trên 3 múi giờ (`unset TZ`, `America/New_York`, `Asia/Ho_Chi_Minh`).
+- Bất kỳ số liệu nào doanh nghiệp chưa công bố rõ phải ghi theo chuẩn `khong_cong_bo` kèm `searched` và Bảng điều kiện đổi số hai chiều, tuyệt đối không bịa.
 """
 
 
