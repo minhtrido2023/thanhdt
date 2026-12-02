@@ -23,22 +23,29 @@ except Exception: pass
 import os, subprocess, tempfile
 from io import StringIO
 import numpy as np, pandas as pd
-WORKDIR=r"/home/trido/thanhdt/WorkingClaude"
-PROJECT="lithe-record-440915-m9"; BQ_BIN=r"bq"
+WORKDIR=os.environ.get("WORKDIR_8L", r"/home/trido/thanhdt/WorkingClaude")
+PROJECT="lithe-record-440915-m9"; BQ_BIN=os.environ.get("BQ_BIN", r"bq" if os.name=="nt" else "bq")
 def bq(sql):
     with tempfile.NamedTemporaryFile(mode="w",suffix=".sql",delete=False,encoding="utf-8") as f: f.write(sql); tmp=f.name
-    try: r=subprocess.run(f'type "{tmp}" | "{BQ_BIN}" query --use_legacy_sql=false --project_id={PROJECT} --format=csv --max_rows=1000000',capture_output=True,text=True,timeout=300,shell=True)
+    try: r=subprocess.run(f'{"type" if os.name=="nt" else "cat"} "{tmp}" | "{BQ_BIN}" query --use_legacy_sql=false --project_id={PROJECT} --format=csv --max_rows=1000000',capture_output=True,text=True,timeout=300,shell=True)
     finally:
         try: os.unlink(tmp)
         except: pass
+    if not r.stdout.strip(): raise RuntimeError("bq no rows. stderr:\n"+r.stderr[-1500:])
     return pd.read_csv(StringIO(r.stdout.strip()))
 
-# quality universe + always include VCS/DGC for validation
-fa=pd.read_csv(os.path.join(WORKDIR,"data/fa_ratings_lh.csv")).sort_values(["ticker","quarter"])
-fa["is_ab"]=fa["tier"].isin(["A","B"]).astype(int); fa["qn"]=fa.groupby("ticker").cumcount()+1
-fa["pct_AB"]=fa.groupby("ticker")["is_ab"].cumsum()/fa["qn"]*100
-last=fa.groupby("ticker").tail(1)
-univ=sorted(set(last[(last["pct_AB"]>=70)&(last["qn"]>=12)&(last["tier"].isin(["A","B"]))]["ticker"]) | {"VCS","DGC"})
+# quality universe (prefer current 8L rating<=3 + liquid; fall back to fa_ratings_lh if absent) + VCS/DGC
+_r8_path=os.path.join(WORKDIR,"data","rating_8l.csv")
+if os.path.exists(_r8_path):
+    _r8=pd.read_csv(_r8_path)
+    _uq=set(_r8[(_r8["rating"]<=3)&(_r8["liq_bn"].fillna(0)>=1.0)]["ticker"])
+else:
+    fa=pd.read_csv(os.path.join(WORKDIR,"data/fa_ratings_lh.csv")).sort_values(["ticker","quarter"])
+    fa["is_ab"]=fa["tier"].isin(["A","B"]).astype(int); fa["qn"]=fa.groupby("ticker").cumcount()+1
+    fa["pct_AB"]=fa.groupby("ticker")["is_ab"].cumsum()/fa["qn"]*100
+    last=fa.groupby("ticker").tail(1)
+    _uq=set(last[(last["pct_AB"]>=70)&(last["qn"]>=12)&(last["tier"].isin(["A","B"]))]["ticker"])
+univ=sorted(_uq | {"VCS","DGC"})
 tks="','".join(univ)
 
 df=bq(f"""SELECT t.ticker,t.quarter,t.time,t.NP_P0,t.CF_OA_P0,t.Cash_P0,t.OShares,t.totalAsset_P0,t.ROIC5Y

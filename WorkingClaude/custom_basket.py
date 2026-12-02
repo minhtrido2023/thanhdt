@@ -153,6 +153,7 @@ WEIGHT LEG — THE SHARE COUNT MUST STEP ON THE EX-DATE, NOT ON THE QUARTERLY RE
 import bisect
 import os
 import subprocess
+import sys
 import numpy as np
 import pandas as pd
 
@@ -270,6 +271,52 @@ def load_forensic_excludes():
         "[forensic exclude] TỪ CHỐI CHẠY — không đọc được registry forensic, và bỏ qua nó sẽ giữ",
         "lại trong universe những mã đã bị loại ở cây canonical (đo 2026-09-27: 8 mã, gồm",
         "PC1/VVS/KSF thuộc BANNED vĩnh viễn) mà chỉ in 'none'.",
+        f"  Nguồn tra: {src}",
+        "  Đã thử, kèm lỗi THẬT:",
+        *errs,
+        "  Cách thoát (chọn 1):",
+        "    - copy registry vào cây đang chạy:  cp <canonical>/" + FORENSIC_FLAGS_NAME + " "
+        + os.path.join(os.path.dirname(os.path.abspath(__file__)), FORENSIC_FLAGS_NAME),
+        "    - chỉ đúng file:  BASKET_FORENSIC_FLAGS=/duong/dan/forensic_flags.csv",
+        "    - KHAI muốn chạy KHÔNG lọc (số sẽ KHÁC pin):  BASKET_FORENSIC_FLAGS=  (rỗng)",
+    ]))
+
+
+def _import_rating_8l_core():
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import rating_8l_core
+    return rating_8l_core
+
+
+def load_forensic_exclude_windows():
+    """{TICKER: [(flag_date, cleared_date_or_None, flag_type, note), ...]} — FAIL-CLOSED + cleared_date PIT."""
+    if "BASKET_FORENSIC_FLAGS" in os.environ:
+        env_path = os.environ["BASKET_FORENSIC_FLAGS"]
+        if not env_path:
+            print("  [forensic exclude] TẮT TƯỜNG MINH (BASKET_FORENSIC_FLAGS= rỗng) — "
+                  "universe KHÔNG lọc forensic")
+            return {}
+        cands, src = [env_path], "env BASKET_FORENSIC_FLAGS"
+    else:
+        cands, src = _forensic_flags_candidates(), "mặc định (cây module → cây canonical)"
+    errs = []
+    for i, path in enumerate(cands):
+        try:
+            r8c = _import_rating_8l_core()
+            wins = r8c.load_forensic_windows(path)
+            tag = "cây canonical" if i > 0 else src
+            summary = {
+                k: [f"{w[0].date()}..{w[1].date() if w[1] is not None else 'active'}" for w in v]
+                for k, v in wins.items()
+            }
+            print(f"  [forensic exclude] {path} [{tag}] — custom30 universe drops in window: {summary}")
+            return wins
+        except Exception as e:
+            errs.append(f"    {path}" + os.linesep + f"      -> {type(e).__name__}: {e}")
+    raise SystemExit(os.linesep.join([
+        "[forensic exclude] TỪ CHỐI CHẠY — không đọc được registry forensic (windowed/cleared_date).",
         f"  Nguồn tra: {src}",
         "  Đã thử, kèm lỗi THẬT:",
         *errs,
@@ -730,13 +777,13 @@ GROUP BY t.ticker, q HAVING nd >= 20""")
 WHERE r.time <= DATE '{end_date}' ORDER BY r.ticker, r.time""")
     rat["time"] = pd.to_datetime(rat["time"])
     rat_by_tk = {tk: (list(g["time"]), list(g["rating"])) for tk, g in rat.groupby("ticker")}
-    # FORENSIC EXCLUDE (2026-06-20, date-aware, NO hindsight): a human-flagged 'exclude' name (related-party/
-    # manipulation, data/forensic_flags.csv) is forced rating 5 (fails gate<=3) ONLY from its flag date
-    # forward -> dropped from custom30/V2.3 going forward; historical rebals keep its real rating (PIT-honest).
-    _FORX = load_forensic_excludes()   # FAIL-CLOSED, xem docstring
+    # FORENSIC EXCLUDE (2026-06-20 + cleared_date PIT): a human-flagged 'exclude' name (related-party/
+    # manipulation, data/forensic_flags.csv) is forced rating 5 (fails gate<=3) ONLY inside [flag_date,
+    # cleared_date) -> dropped from custom30/V2.3 while active; historical & post-clear keep real rating.
+    _FORX_WIN = load_forensic_exclude_windows()   # FAIL-CLOSED, xem docstring
+    _FORX_EXCL = _import_rating_8l_core().is_forensic_excluded
     def rating_asof(tk, d):
-        fd = _FORX.get(tk)
-        if fd is not None and pd.Timestamp(d) >= fd: return 5.0   # forensic exclude, flag date onward
+        if _FORX_EXCL(_FORX_WIN, tk, pd.Timestamp(d)): return 5.0   # forensic exclude inside [flag_date, cleared_date)
         e = rat_by_tk.get(tk)
         if not e: return np.nan
         i = bisect.bisect_right(e[0], d) - 1

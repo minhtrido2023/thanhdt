@@ -38,27 +38,31 @@ import warnings; warnings.filterwarnings("ignore")
 import os, sys, subprocess, tempfile
 try: sys.stdout.reconfigure(encoding="utf-8")
 except Exception: pass
+from datetime import datetime
 from io import StringIO
+from zoneinfo import ZoneInfo
 import numpy as np, pandas as pd
+
+_HERE_8L = os.path.dirname(os.path.abspath(__file__))
+if _HERE_8L not in sys.path:
+    sys.path.insert(0, _HERE_8L)
+from rating_8l_core import (  # noqa: E402
+    COMMODITY_MAP, SUGAR_SET, CEMENT_SET,
+    HOLDING_OVERRIDE, REALESTATE_OVERRIDE, INSURANCE_ICB, SECURITIES_ICB,
+    route_of as _core_route_of,
+    real_lev, moat_tag, core_score, stability, redflag, bin_core,
+    eq_flag_detail,
+    rate_securities_detail as rate_securities,
+    rate_insurance_detail as rate_insurance,
+    rate_realestate_detail as rate_realestate,
+    rate_power_proxy_detail,
+    active_forensic_map,
+)
+eq_flag = eq_flag_detail
 
 WORKDIR = os.environ.get("WORKDIR_8L", r"/home/trido/thanhdt/WorkingClaude")
 PROJECT = "lithe-record-440915-m9"
 BQ_BIN  = os.environ.get("BQ_BIN", (r"bq" if os.name=="nt" else "bq"))
-
-COMMODITY_MAP = {
- "DRI":"rubber","PHR":"rubber","DPR":"rubber","GVR":"rubber","TRC":"rubber","HRC":"rubber",
- "HPG":"iron_ore","HSG":"iron_ore","NKG":"iron_ore","SMC":"iron_ore","POM":"iron_ore",
- "DCM":"urea","DPM":"urea",
- "DDV":"dap","LAS":"dap","DGC":"dap",
- "CSV":"caustic_soda"}  # CSV = chlor-alkali (NaOH+chlorine+PVC), NOT dap fertilizer — own caustic-soda cycle
-SUGAR_SET = {"SLS","SBT","LSS","KTS","QNS"}
-# Cement = commodity cyclical (clinker/coal cost, property-demand-driven, chronic VN overcapacity, no pricing
-# power) — route to CYCLICAL (cap 2 unless net-cash fortress) instead of COMPOUNDER. ICB 2353 is a grab-bag
-# (also holds quality non-cement: BMP/NTP plastic pipes, VCS quartz, NNC/DHA/VLB stone, VGC glass/tiles) so we
-# curate by ticker, NOT by ICB. Confirmed pure-cement only. Fortress (real_lev<=0.2 & ROIC3Y>=0.20) still
-# earns tier 1 — e.g. CLH (net-cash, ROIC3Y 24%) stays 1; weak/over-levered cement (XMC/SCJ) drops via the
-# trough-leverage gate. (Added 2026-06-05.)
-CEMENT_SET = {"CLH","HT1","HOM","BCC","HVX","SCJ","BTS","QNC","CCM"}
 # D&A_HEAVY value-route (2026-07-04, job Taylor_20260704_102937). NAME-LEVEL whitelist of capital-intensive
 # names whose heavy depreciation depresses reported earnings, so 1/PE understates value; EVEB (EV/EBITDA,
 # pre-D&A) is the cleaner value lens. Membership verified NAME-LEVEL (DA/Revenue>=5% TTM, job
@@ -106,7 +110,7 @@ FIN_SQL = """
 SELECT ticker, GPM_P0,GPM_P1,GPM_P2,GPM_P3,GPM_P4,GPM_P5,GPM_P6,GPM_P7,
        Revenue_P0,Revenue_P1,Revenue_P2,Revenue_P3,Revenue_P4,Revenue_P5,Revenue_P6,Revenue_P7,
        NP_P4,NP_P5,NP_P6,NP_P7, CF_OA_5Y, CF_OA_3Y,
-       ROE_Trailing, ROE3Y, STLTDebt_Eq_P0, UnearnRev_P0, totalAsset_P0,
+       ROE_Trailing, ROE3Y, STLTDebt_Eq_P0, STLTDebt_Eq_P4, Debt_Eq_P4, UnearnRev_P0, totalAsset_P0,
        (SELECT COUNTIF(n<0) FROM UNNEST([NP_P0,NP_P1,NP_P2,NP_P3,NP_P4,NP_P5,NP_P6,NP_P7]) n) AS neg_q
 FROM (
   SELECT t.*, ROW_NUMBER() OVER (PARTITION BY t.ticker ORDER BY t.time DESC) rn
@@ -114,18 +118,14 @@ FROM (
 WHERE rn = 1
 """
 
-INSURANCE_ICB  = lambda c: pd.notna(c) and 8530 <= c <= 8579   # 853x nonlife + 857x life insurance
-SECURITIES_ICB = lambda c: pd.notna(c) and 8770 <= c <= 8779   # 877x brokers / investment services
-# diversified holdings classified ICB 7535 but NOT pure power producers -> route as COMPOUNDER
-HOLDING_OVERRIDE = {"REE"}  # office leasing + M&E + water + power investments (user-confirmed multi-sector)
-# ICB-mislabeled real-estate (pivoted businesses still tagged by old ICB) -> route as REALESTATE
-REALESTATE_OVERRIDE = {"HHS"}  # Hoàng Huy: ICB 3353 (trucks, stale) but now a property/holding play (sister of TCH)
+# Sector router maps/lambdas (INSURANCE_ICB, SECURITIES_ICB, HOLDING_OVERRIDE, REALESTATE_OVERRIDE)
+# are imported from rating_8l_core.py (single source of truth).
 # 5F-AUDITED moat governance (user 2026-06-14, "siết A-mềm"): the quant moat_tag()=STRONG +1 notch (which
 # lifts a prelim-2/3 name to the top) may fire ONLY when the 5F competitive audit (data/moat_tags.csv,
 # moat_tier) rates the moat WIDE — a NARROW moat can erode (e.g. FPT −40% on AI fear despite stable
-# earnings) so it must NOT reach AAA via the notch. Registry NARROW/NONE -> NO notch (revert to scorecard).
-# Ticker ABSENT from registry -> notch kept (quant proxy, audit incrementally). NOTE: this only gates the
-# MOAT NOTCH; a quant-fortress (core_score>=10 -> prelim 1) still earns rating 1 on its own (moat-independent).
+# earnings) so it must NOT reach AAA via the notch. Registry NARROW/NONE -> NO notch (scorecard stands).
+# Ticker ABSENT from registry -> NO upgrade (marked 'moat_audit_cand' for 5F audit queue). NOTE: this only
+# gates the MOAT NOTCH; a quant-fortress (core_score>=10 -> prelim 1) still earns rating 1 (moat-independent).
 MOAT_TIER = {}   # {ticker: 'WIDE'/'NARROW'/'NONE'} loaded from data/moat_tags.csv in main()
 # FORENSIC OVERRIDE REGISTRY (2026-06-20): persists HUMAN forensic findings (related-party earnings,
 # manipulation, accounting/governance) that quant ratios can't reliably catch (e.g. KSF: 50% ROE but
@@ -176,175 +176,10 @@ def dt5g_freshness_flag(quiet=False):
     return DT5G_STALE
 
 
-# ---------- scorecards ----------
-def real_lev(r):
-    """Interest-bearing debt/equity (STLTDebt_Eq). Debt_Eq_P0 is TOTAL-liabilities/equity — it counts
-    customer advances (người mua trả tiền trước) + payables + deferred rev as 'debt', wildly overstating
-    leverage for real-estate/industrial-park (NTC 3.82 total-liab vs 0.03 real-debt). Fall back if null."""
-    v = r.get("STLTDebt_Eq_P0", np.nan)
-    return v if pd.notna(v) else r.get("Debt_Eq_P0", np.nan)
+# ---------- scorecards (imported from rating_8l_core.py) ----------
+# Note: rating_8l_core exports real_lev, moat_tag, core_score, stability, redflag, bin_core,
+# eq_flag_detail (aliased above as eq_flag for tuple compatibility), rate_securities, rate_insurance, rate_realestate.
 
-def moat_tag(r, roe5y):
-    """Moat = durable pricing power. Built from GPM LEVEL + GPM STABILITY (stable high margins across
-    8 quarters = pricing power that competitors can't erode) + ROE level. GPM/ROE are fractions in BQ.
-    User-prioritized signal for long-term holds -> upgrades rating (see rate_row)."""
-    gpms = [r.get("GPM_P%d"%i, np.nan) for i in range(8)]
-    gpms = [g for g in gpms if pd.notna(g)]
-    if not gpms: return "WEAK"
-    gmean = float(np.mean(gpms))
-    cv = (float(np.std(gpms))/gmean) if gmean > 0 else 9.0          # coefficient of variation
-    hi_level  = gmean >= 0.25                                       # high gross margin
-    stable    = (len(gpms) >= 4 and cv <= 0.20)                    # margins don't swing = pricing power
-    hi_roe    = pd.notna(roe5y) and roe5y >= 0.15
-    if gmean < 0.15 or (pd.notna(roe5y) and roe5y < 0.10): return "WEAK"
-    # STRONG = high stable margin + decent returns (durable moat); else MODERATE
-    if hi_level and stable and hi_roe: return "STRONG"
-    if (hi_level and (stable or hi_roe)) or (stable and hi_roe): return "MODERATE+"
-    return "MODERATE"
-
-def core_score(r):
-    """6-axis validated scorecard (max 12). Returns (score, cfo_np)."""
-    ttm_cfo = sum(r.get("CF_OA_P%d"%i, np.nan) for i in range(4))
-    ttm_np  = sum(r.get("NP_P%d"%i,    np.nan) for i in range(4))
-    cfo_np  = (ttm_cfo/ttm_np) if (pd.notna(ttm_np) and ttm_np != 0) else np.nan
-    # 3Y windows (not 5Y): hard 5Y-min junked COVID-hit monopolies (ACV/SAS ROIC_min5Y<0 but 3Y +13%/+11%).
-    # 3Y is responsive and excludes stale one-off shocks (user directive 2026-06-02).
-    roic, roicm, roe_tr, de, fs = r.get("ROIC3Y",np.nan), r.get("ROIC_Min3Y",np.nan), r.get("ROE_Trailing", np.nan), real_lev(r), r["FSCORE"]
-    s  = (2 if roic>=0.15 else 1 if roic>=0.10 else 0) if pd.notna(roic) else 0       # avg ROIC quality (3Y)
-    s += (2 if roicm>=0.10 else 1 if roicm>=0.05 else 0) if pd.notna(roicm) else 0    # ROIC floor (3Y, durability)
-    s += (2 if roe_tr>=0.18 else 1 if roe_tr>=0.12 else 0) if pd.notna(roe_tr) else 0 # CURRENT profitability (ROE_Trailing, not stale _Min5Y)
-    s += (2 if de<=0.3 else 1 if de<=1.0 else 0) if pd.notna(de) else 0
-    s += (2 if (pd.notna(cfo_np) and cfo_np>=1.0 and ttm_cfo>0) else 1 if (pd.notna(cfo_np) and cfo_np>=0.7) else 0)
-    s += (2 if fs>=8 else 1 if fs>=6 else 0) if pd.notna(fs) else 0
-    return s, (round(cfo_np,2) if pd.notna(cfo_np) else np.nan), ttm_np
-
-def stability(r):
-    """0.4..1.0 — how STABLE profitability is (the real moat). Penalizes (a) volatile gross margin and
-    (b) cyclical-peak earnings (trailing ROE >> 3Y avg = unsustainable peak, e.g. brokers in a bull mkt).
-    User 2026-06-02: stability matters more than a high current number (VIX/CTS high ROE ≠ moat)."""
-    s = 1.0
-    if r.get("route") not in ("BANK","INSURANCE","SECURITIES"):   # GPM meaningless for financials
-        gpms = [r.get("GPM_P%d"%i, np.nan) for i in range(8)]; gpms = [g for g in gpms if pd.notna(g)]
-        if len(gpms) >= 4:
-            m = float(np.mean(gpms))
-            if m > 0:
-                cv = float(np.std(gpms))/m
-                s = min(s, 1.0 if cv<=0.20 else 0.8 if cv<=0.40 else 0.55)   # margin volatility
-    rt, r3 = r.get("ROE_Trailing", np.nan), r.get("ROE3Y", np.nan)
-    if pd.notna(rt) and pd.notna(r3) and r3 > 0:
-        ratio = rt/r3
-        s = min(s, 1.0 if ratio<=1.3 else 0.75 if ratio<=1.8 else 0.5)   # cyclical-peak detection
-    return round(s, 2)
-
-def redflag(r, ttm_np):
-    # MINIMAL hard red-flags (user 2026-06-02: "hạn chế red-flag, để scorecard tự làm việc").
-    # A single weak QUARTER must not junk a name — judge on the ANNUAL/TTM result.
-    #   - ROIC_Min3Y<0 REMOVED: it's a quarterly-min artifact (PVS NP_TTM +1934bn but ROIC_min −0.016 → was 5).
-    #     Weak ROIC still costs scorecard points (0), so the rating system handles it without a cliff.
-    #   - Keep ONLY genuine structural distress: trailing-YEAR actually lost money, or extreme real leverage.
-    rs = []
-    if pd.notna(ttm_np) and ttm_np < 0: rs.append("NP_TTM<0")        # full-year loss = genuine
-    lev = real_lev(r)
-    if pd.notna(lev) and lev > 3: rs.append("debt/eq>3")             # interest-bearing debt >3x equity
-    return ",".join(rs)
-
-def bin_core(s):   # validated bins (max 12)
-    return 1 if s>=10 else 2 if s>=7 else 3 if s>=4 else 4 if s>=2 else 5
-
-def eq_flag(r):
-    """EARNINGS-QUALITY red flag for OPERATING routes (COMPOUNDER/CYCLICAL only — financials/RE have
-    their own lenses). Catches reported profit NOT generated by core operations (HAG forensic pattern):
-    net profit propped by NON-OPERATING / one-off items (divestments, FV revaluation of biological
-    assets, debt write-backs), or a positive NP printed on a gross loss.
-
-    TWO TIERS (the STRUCTURAL tier added 2026-06-17 fixes HAG's quarter-to-quarter flicker — the old
-    single-TTM test let HAG slip to rating 2 in 2026-02 because that TTM happened to look clean):
-      * IMPAIRED (5) = STRUCTURAL / chronic: 2-YEAR (8q) cumulative NP/GP >= 0.65 AND CF_OA_5Y <= 0,
-        in a levered firm. Both legs are slow-moving so it does NOT flicker: the 8q window catches lumpy
-        non-core gains whichever quarter they land in (HAG's gains arrive in cycles -> any single TTM can
-        look clean), and the 5Y operating-cash test (paper profit that never becomes cash) is immune to
-        one-off COVID scars. This is the BẢN CHẤT (structural nature), not a one-period event.
-      * SPECULATIVE (4) = TRANSIENT: current TTM (4q) NP/GP >= 0.90 in a levered firm whose 5Y cash is
-        still positive (a one-off non-core quarter not yet proven chronic) -> caution; self-resolves.
-
-    Leverage precondition (real_lev>=0.25): the 8L axis is permanent-capital-impairment risk; non-core
-    earnings in a NET-CASH company (VEA = Honda/Toyota JV associate income; PHR rubber+land) is NOT an
-    impairment risk. Validated full liquid universe 2026-06-17: structural tier flags HAG EVERY quarter
-    2023Q4->2026Q1 (incl. the 2025Q4 the old gate missed) + SMC + small non-core no-cash names; it spares
-    HPG/BSR (cyclical margin-trough but huge POSITIVE 5Y cash -> cash leg vetoes) and VJC/FRT/NKG/CTD
-    (operating losses then recovery -> low NP/GP -> non-core leg vetoes). Fail-safe: incomplete data ->
-    no flag (8q unavailable for young names falls back to the TTM-4 leg only). Returns (cap, note)."""
-    lev = real_lev(r)
-    if not (pd.notna(lev) and lev >= 0.25): return 0, ""          # net-cash -> not an impairment risk
-    def _npgp(n):
-        np_ = [r.get("NP_P%d"%i, np.nan) for i in range(n)]
-        rev = [r.get("Revenue_P%d"%i, np.nan) for i in range(n)]
-        gpm = [r.get("GPM_P%d"%i, np.nan) for i in range(n)]
-        if any(pd.isna(x) for x in np_ + rev + gpm): return None     # incomplete -> fail-safe
-        tot_np = sum(np_); tot_gp = sum(g*v for g, v in zip(gpm, rev))
-        if tot_np <= 0: return None                                  # losses handled by redflag()
-        return np.inf if tot_gp <= 0 else tot_np/tot_gp              # gross-loss + positive NP = extreme non-core
-    cf5 = r.get("CF_OA_5Y", np.nan)
-    nocash = pd.notna(cf5) and cf5 <= 0
-    r8 = _npgp(8)                                                    # 2-year cumulative (structural)
-    if r8 is not None and r8 >= 0.65 and nocash:
-        return 5, "eq:2yNP/GP≥.65+CFO5Y≤0+levered(structural non-core)"
-    r4 = _npgp(4)                                                    # TTM (transient)
-    if r4 is not None and r4 >= 0.90:
-        return (5, "eq:TTM-NP≈GP+CFO5Y≤0+levered") if nocash else (4, "eq:TTM-NP≈GP+levered(non-core)")
-    return 0, ""
-
-def rate_securities(r):
-    """ICB 877x brokers/securities. Financial business: ROIC low/meaningless, leverage = margin-funding
-    borrowings (operational, like a bank's), FSCORE/GPM/cash-conversion N/A. Earnings HIGHLY CYCLICAL
-    (track market turnover + margin balances) -> cap at 2. Rate on ROE level + consistency."""
-    roe = r.get("ROE_Trailing", np.nan)
-    if pd.isna(roe): roe = r.get("ROE3Y", np.nan)        # ROE_Trailing often missing for brokers
-    r3 = r.get("ROE3Y", np.nan)
-    if pd.isna(r3): r3 = roe
-    ttm_np = sum(r.get("NP_P%d"%i, np.nan) for i in range(4))
-    if (pd.notna(roe) and roe < 0) or (pd.notna(ttm_np) and ttm_np < 0): return 5, "sec: lossmaking"
-    if pd.notna(roe) and roe>=0.13 and pd.notna(r3) and r3>=0.11: return 2, "sec strong ROE"   # cap 2 (cyclical)
-    if pd.notna(roe) and roe>=0.09 and pd.notna(r3) and r3>=0.07: return 3, "sec ok ROE"
-    if pd.notna(roe) and roe>=0.05: return 4, "sec weak ROE"
-    return 5, "sec poor/trough"
-
-def rate_insurance(r):
-    """ICB 853x/857x. ROIC/GPM/FSCORE/Debt_Eq are ALL meaningless for insurers (capital = investment
-    portfolio + float; technical reserves are operational liabilities like a bank's deposits, not debt).
-    Cat-event losses (storms/accidents) spike one period then recover -> rate on ROE LEVEL + CONSISTENCY
-    (ROE_Trailing current + ROE3Y avg, which smooths a single cat year). User-requested own lens 2026-06-02."""
-    roe_tr = r.get("ROE_Trailing", np.nan)
-    if pd.isna(roe_tr): roe_tr = r.get("ROE_Min3Y", np.nan)         # fallback
-    if pd.notna(roe_tr) and roe_tr < 0: return 5, "ins: currently lossmaking"
-    r3 = r.get("ROE3Y", np.nan)
-    if pd.isna(r3): r3 = roe_tr
-    if pd.notna(roe_tr) and roe_tr>=0.15 and pd.notna(r3) and r3>=0.12: return 1, "ins elite ROE"
-    if pd.notna(roe_tr) and roe_tr>=0.11 and pd.notna(r3) and r3>=0.09: return 2, "ins strong ROE"
-    if pd.notna(roe_tr) and roe_tr>=0.07: return 3, "ins ok ROE"
-    if pd.notna(roe_tr): return 4, "ins weak ROE"
-    return 4, "ins no-data"
-
-def rate_realestate(r, cfo_np, ttm_np):
-    """ICB 8633 real-estate / industrial-park (L8 asset-play). The COMPOUNDER red-flags misfire here:
-    prepaid land-lease revenue is booked as LIABILITY (inflates D/E) and land-bank acquisition years
-    show NEGATIVE operating cash — neither is distress. So: red-flag only on genuine TTM losses,
-    grade ROE_Trailing (realized) + ROIC + LENIENT leverage + lumpy-tolerant cash; cap at 2 (cyclical/lumpy)."""
-    if pd.notna(ttm_np) and ttm_np < 0: return 5, "NP_TTM<0"
-    roe_tr, roic, de, fs, roicm = r.get("ROE_Trailing",np.nan), r.get("ROIC3Y",np.nan), real_lev(r), r["FSCORE"], r.get("ROIC_Min3Y",np.nan)
-    unearn, assets = r.get("UnearnRev_P0",np.nan), r.get("totalAsset_P0",np.nan)
-    pipeline = (unearn/assets) if (pd.notna(unearn) and pd.notna(assets) and assets>0) else np.nan
-    s  = (2 if (pd.notna(roe_tr) and roe_tr>=0.18) else 1 if (pd.notna(roe_tr) and roe_tr>=0.10) else 0)
-    s += (2 if (pd.notna(roic) and roic>=0.12) else 1 if (pd.notna(roic) and roic>=0.07) else 0)
-    s += (2 if (pd.notna(de) and de<=0.5) else 1 if (pd.notna(de) and de<=1.5) else 0)   # REAL debt (interest-bearing), not total-liab
-    s += (1 if (pd.notna(cfo_np) and cfo_np>=0.8) else 0)                                 # lumpy -> light weight
-    s += (1 if (pd.notna(fs) and fs>=6) else 0)
-    s += (1 if (pd.notna(roicm) and roicm>=0) else 0)                                     # never destroyed capital
-    s += (1 if (pd.notna(pipeline) and pipeline>=0.15) else 0)                            # người mua trả tiền trước = doanh thu tương lai đã bán
-    # capped at 2 (lumpy/cyclical earnings); FLOOR 4 — land-bank asset backing limits permanent
-    # impairment, so a profitable RE name never hits 5 (only genuine TTM losers, handled above)
-    rating = 2 if s>=6 else 3 if s>=4 else 4
-    return rating, f"RE asset-play (s{s})"
 
 def rate_row(r):
     """returns dict with rating + diagnostics."""
@@ -375,15 +210,16 @@ def rate_row(r):
         if rf: rating = 5; note = "redflag:"+rf
         else:
             prelim = bin_core(s)
-            # Moat notch (prelim 2/3 -> one better) fires ONLY for a 5F-WIDE moat (siết A-mềm, user
-            # 2026-06-14): NARROW moats can erode (forward competitive risk) so they don't earn AAA via
-            # the notch; registry NARROW/NONE -> no notch (scorecard stands). Absent-from-registry -> notch
-            # kept (quant, audit dần). Quant-fortress (prelim 1, core>=10) is unaffected (moat-independent).
+            # Moat notch (prelim 2/3 -> one better) fires ONLY for a 5F-WIDE moat (siết A-mềm): NARROW/NONE
+            # cannot earn AAA via the notch, and unaudited (absent from registry) cannot upgrade either
+            # (marked moat_audit_cand for 5F review). Quant-fortress (prelim 1, core>=10) is moat-independent.
             rating = prelim
             if moat=="STRONG" and prelim in (2,3):
                 _tier = MOAT_TIER.get(r.get("ticker"))
-                if _tier is None or _tier == "WIDE":
+                if _tier == "WIDE":
                     rating = prelim-1; note = "moat↑1"
+                elif _tier is None:
+                    note = "moat_audit_cand"
                 else:
                     note = f"moat↑1 REVOKED(5F:{_tier})"
             # Cyclical-peak / unstable-profitability cap: wire the EXISTING stability() metric into the
@@ -404,7 +240,7 @@ def rate_row(r):
     # levered company even if the scorecard looks fine (HAG: ROIC/ROE/FSCORE recovered -> rating 2, but
     # NP≈GP & CFO5Y<0 & levered). FLOOR (max = worse), never an upgrade; after moat so it can't be rescued.
     if route in ("COMPOUNDER", "CYCLICAL"):
-        eq, eqn = eq_flag(r)
+        eq, eqn = eq_flag_detail(r)
         if eq > rating: rating = eq; note = (note+" " if note else "")+eqn
     rf_disp = rf if route in ("COMPOUNDER", "CYCLICAL") else ""  # D/E doesn't apply to bank/power/realestate
     return dict(rating=rating, core_score=s, moat=moat, stab=stability(r), cfo_np=cfo_np, note=note, redflag=rf_disp)
@@ -437,7 +273,11 @@ def rate_bank(r):
 POWERD = {}
 def rate_power(r):
     p = POWERD.get(r["ticker"])
-    if not p: return 3, "power-nodata"
+    if not p:
+        ttm_np = sum(r.get(f"NP_P{i}", np.nan) for i in range(4))
+        if pd.notna(r.get("STLTDebt_Eq_P0")) or pd.notna(r.get("Debt_Eq_P0")):
+            return rate_power_proxy_detail(r, ttm_np)
+        return 3, "power-nodata"
     v = str(p["verdict"]).upper(); cfo = p.get("cfo_ttm_bn", np.nan)
     if "MATURE" in v: return 2, "MATURE_YIELD"
     if "PRE_INFLECTION" in v: return 3, "PRE_INFLECTION buy-zone"
@@ -533,11 +373,13 @@ def main():
     else:
         _fpath = _forx_env or os.path.join(WORKDIR, "data", "forensic_flags.csv")
         try:
-            _fg = pd.read_csv(_fpath)
-            FORENSIC = {r["ticker"]: (str(r["severity"]).strip(), str(r["flag_type"]).strip(), str(r["note"]))
-                        for _, r in _fg.iterrows()}
+            from datetime import datetime as _dt
+            from zoneinfo import ZoneInfo as _ZI
+            from rating_8l_core import active_forensic_map as _afm
+            _ict_today = _dt.now(_ZI("Asia/Ho_Chi_Minh")).strftime("%Y-%m-%d")
+            FORENSIC = _afm(_fpath, _ict_today)
             _excl = sorted(t for t,(s,_,_) in FORENSIC.items() if s == "exclude")
-            print(f"  [forensic-gov] {len(FORENSIC)} flagged ({len(_excl)} exclude: {_excl}); excluded from golden-floor + BUY/ACC")
+            print(f"  [forensic-gov] {len(FORENSIC)} flagged active@{_ict_today} ({len(_excl)} exclude: {_excl}); excluded from golden-floor + BUY/ACC")
         except Exception as e:
             # §29: trich exception THAT, khong doan nguyen nhan.
             raise SystemExit(
@@ -559,20 +401,11 @@ def main():
     try:
         power = pd.read_csv(os.path.join(WORKDIR,"data","power_lens.csv"))
         POWERD = {row["ticker"]: row.to_dict() for _, row in power.iterrows()}
-        power_set = set(power["ticker"]) - bank_set
     except Exception as e:
-        print("power lens load fail:", e); power_set = set()
+        print("power lens load fail:", e)
 
     def route_of(r):
-        if r["ticker"] in HOLDING_OVERRIDE: return "COMPOUNDER"   # diversified holdings (REE) misfiled as power
-        if r["ticker"] in REALESTATE_OVERRIDE: return "REALESTATE" # ICB-mislabeled RE (HHS)
-        if r["ticker"] in bank_set or r["ICB_Code"]==8355: return "BANK"
-        if INSURANCE_ICB(r["ICB_Code"]): return "INSURANCE"   # 853x/857x: own lens (ROE-based, ROIC meaningless)
-        if SECURITIES_ICB(r["ICB_Code"]): return "SECURITIES" # 877x brokers: ROE-based, cyclical cap 2
-        if r["ticker"] in power_set: return "POWER"
-        if r["ticker"] in COMMODITY_MAP or r["ticker"] in SUGAR_SET or r["ticker"] in CEMENT_SET: return "CYCLICAL"
-        if r["ICB_Code"]==8633: return "REALESTATE"   # L8 asset-play: deferred-rev/lumpy-CFO -> own lens
-        return "COMPOUNDER"
+        return _core_route_of(r["ticker"], r["ICB_Code"], bank_set=bank_set)
     df["route"] = df.apply(route_of, axis=1)
 
     res = df.apply(lambda r: pd.Series(rate_row(r)), axis=1)

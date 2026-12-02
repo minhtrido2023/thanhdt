@@ -70,6 +70,18 @@ except Exception: pass
 from io import StringIO
 import numpy as np, pandas as pd
 
+_HERE_8L_HIST = os.path.dirname(os.path.abspath(__file__))
+if _HERE_8L_HIST not in sys.path:
+    sys.path.insert(0, _HERE_8L_HIST)
+from rating_8l_core import (  # noqa: E402
+    COMMODITY_MAP, SUGAR_SET, CEMENT_SET,
+    HOLDING_OVERRIDE, REALESTATE_OVERRIDE, INSURANCE_ICB, SECURITIES_ICB,
+    route_of as _core_route_of,
+    real_lev, moat_tag, core_score, stability, redflag, bin_core, eq_flag,
+    rate_securities_detail, rate_insurance_detail, rate_realestate_detail,
+    rate_power_proxy_detail, apply_forensic_history_overrides,
+)
+
 # Ngay hieu luc (eff_date) cua 1 dong rating khi vendor THIEU Release_Date = q_time + NULL_RD_EFF_OFFSET_DAYS.
 # 2026-10-16 (user chi dao uoc luong ngay hieu luc; doi tu +45): do tren ticker_financial 2014+ — dong CO Release_Date
 # thi time == Release_Date o 99,2% (=> `time` chinh la ngay cong bo/co du lieu); dong NULL la placeholder (qend+32,
@@ -123,23 +135,12 @@ WORKDIR = os.environ.get("WORKDIR_8L", r"/home/trido/thanhdt/WorkingClaude")
 PROJECT = "lithe-record-440915-m9"
 BQ_BIN  = os.environ.get("BQ_BIN", (r"bq" if os.name=="nt" else "bq"))
 
-# --- router sets (identical to rating_8l.py) ---
-COMMODITY_MAP = {
- "DRI":"rubber","PHR":"rubber","DPR":"rubber","GVR":"rubber","TRC":"rubber","HRC":"rubber",
- "HPG":"iron_ore","HSG":"iron_ore","NKG":"iron_ore","SMC":"iron_ore","POM":"iron_ore",
- "DCM":"urea","DPM":"urea","DDV":"dap","LAS":"dap","DGC":"dap","CSV":"caustic_soda"}
-SUGAR_SET = {"SLS","SBT","LSS","KTS","QNS"}
-CEMENT_SET = {"CLH","HT1","HOM","BCC","HVX","SCJ","BTS","QNC","CCM"}
-HOLDING_OVERRIDE = {"REE"}
-REALESTATE_OVERRIDE = {"HHS"}
-INSURANCE_ICB  = lambda c: pd.notna(c) and 8530 <= c <= 8579
-SECURITIES_ICB = lambda c: pd.notna(c) and 8770 <= c <= 8779
+# --- router sets (imported from rating_8l_core.py, single source of truth) ---
 # 5F-audited moat governance (user 2026-06-14, "siết A-mềm"): the quant moat +1 notch is honored ONLY for
-# a 5F-WIDE moat (data/moat_tags.csv moat_tier); registry NARROW/NONE -> NO notch (NARROW can erode, must
-# not reach AAA via the notch). Absent-from-registry -> notch kept (quant, audit dần). Quant-fortress
-# (core>=10 -> prelim 1) is moat-independent and unaffected. PIT-honesty: the registry is a CURRENT (2026-06)
-# verdict, so the no-notch override applies ONLY to ratings effective >= MOAT_GOV_CUTOFF (trailing window);
-# deep history (2014-2024) keeps the point-in-time quant proxy. Bounded distortion: recent quarters only.
+# a 5F-WIDE moat (data/moat_tags.csv moat_tier); registry NARROW/NONE or unaudited -> NO notch from MOAT_GOV_CUTOFF
+# (NARROW can erode; absent names await 5F audit). Quant-fortress (core>=10 -> prelim 1) is moat-independent
+# and unaffected. PIT-honesty: the registry is a CURRENT verdict, so the gate applies ONLY to ratings with
+# eff_date >= MOAT_GOV_CUTOFF (trailing window); deep history (pre-2025-06) keeps point-in-time quant proxy.
 MOAT_TIER = {}
 MOAT_GOV_CUTOFF = pd.Timestamp("2025-06-01")
 
@@ -248,128 +249,15 @@ def attach_icb_pit(df, icb):
     return out.drop(columns=["_eff", "icb_from"]).reset_index(drop=True)
 
 
-# ---------- ported scorecards (faithful to rating_8l.py) ----------
-def real_lev(r):
-    v = r.get("STLTDebt_Eq_P0", np.nan)
-    return v if pd.notna(v) else r.get("Debt_Eq_P0", np.nan)
-
-def moat_tag(r, roe5y):
-    gpms = [r.get("GPM_P%d"%i, np.nan) for i in range(8)]
-    gpms = [g for g in gpms if pd.notna(g)]
-    if not gpms: return "WEAK"
-    gmean = float(np.mean(gpms))
-    cv = (float(np.std(gpms))/gmean) if gmean > 0 else 9.0
-    hi_level  = gmean >= 0.25
-    stable    = (len(gpms) >= 4 and cv <= 0.20)
-    hi_roe    = pd.notna(roe5y) and roe5y >= 0.15
-    if gmean < 0.15 or (pd.notna(roe5y) and roe5y < 0.10): return "WEAK"
-    if hi_level and stable and hi_roe: return "STRONG"
-    if (hi_level and (stable or hi_roe)) or (stable and hi_roe): return "MODERATE+"
-    return "MODERATE"
-
-def core_score(r):
-    ttm_cfo = sum(r.get("CF_OA_P%d"%i, np.nan) for i in range(4))
-    ttm_np  = sum(r.get("NP_P%d"%i,    np.nan) for i in range(4))
-    cfo_np  = (ttm_cfo/ttm_np) if (pd.notna(ttm_np) and ttm_np != 0) else np.nan
-    roic, roicm, roe_tr, de, fs = r.get("ROIC3Y",np.nan), r.get("ROIC_Min3Y",np.nan), r.get("ROE_Trailing", np.nan), real_lev(r), r.get("FSCORE", np.nan)
-    s  = (2 if roic>=0.15 else 1 if roic>=0.10 else 0) if pd.notna(roic) else 0
-    s += (2 if roicm>=0.10 else 1 if roicm>=0.05 else 0) if pd.notna(roicm) else 0
-    s += (2 if roe_tr>=0.18 else 1 if roe_tr>=0.12 else 0) if pd.notna(roe_tr) else 0
-    s += (2 if de<=0.3 else 1 if de<=1.0 else 0) if pd.notna(de) else 0
-    s += (2 if (pd.notna(cfo_np) and cfo_np>=1.0 and ttm_cfo>0) else 1 if (pd.notna(cfo_np) and cfo_np>=0.7) else 0)
-    s += (2 if fs>=8 else 1 if fs>=6 else 0) if pd.notna(fs) else 0
-    return s, (round(cfo_np,2) if pd.notna(cfo_np) else np.nan), ttm_np
-
-def stability(r):
-    s = 1.0
-    if r.get("route") not in ("BANK","INSURANCE","SECURITIES"):
-        gpms = [r.get("GPM_P%d"%i, np.nan) for i in range(8)]; gpms = [g for g in gpms if pd.notna(g)]
-        if len(gpms) >= 4:
-            m = float(np.mean(gpms))
-            if m > 0:
-                cv = float(np.std(gpms))/m
-                s = min(s, 1.0 if cv<=0.20 else 0.8 if cv<=0.40 else 0.55)
-    rt, r3 = r.get("ROE_Trailing", np.nan), r.get("ROE3Y", np.nan)
-    if pd.notna(rt) and pd.notna(r3) and r3 > 0:
-        ratio = rt/r3
-        s = min(s, 1.0 if ratio<=1.3 else 0.75 if ratio<=1.8 else 0.5)
-    return round(s, 2)
-
-def redflag(r, ttm_np):
-    rs = []
-    if pd.notna(ttm_np) and ttm_np < 0: rs.append("NP_TTM<0")
-    lev = real_lev(r)
-    if pd.notna(lev) and lev > 3: rs.append("debt/eq>3")
-    return ",".join(rs)
-
-def bin_core(s):
-    return 1 if s>=10 else 2 if s>=7 else 3 if s>=4 else 4 if s>=2 else 5
-
-def eq_flag(r):
-    """Earnings-quality gate for COMPOUNDER/CYCLICAL (identical logic to rating_8l.py.eq_flag, int return).
-    TWO TIERS (structural tier added 2026-06-17 to fix HAG quarter-to-quarter flicker):
-      * IMPAIRED(5) = STRUCTURAL: 2-year (8q) cumulative NP/GP >= 0.65 AND CF_OA_5Y <= 0, levered. Both
-        legs slow-moving -> catches HAG's lumpy non-core gains whichever quarter they land in, immune to
-        one-off COVID scars. Fires HAG every quarter 2023Q4->2026Q1 (incl. 2025Q4 the old gate missed).
-      * SPECULATIVE(4) = TRANSIENT: TTM (4q) NP/GP >= 0.90, levered, 5Y cash still positive.
-    Leverage precondition (real_lev>=0.25) spares net-cash holdcos (VEA/PHR). Cash leg vetoes cyclical
-    margin-troughs (HPG/BSR, positive 5Y cash); non-core leg vetoes operating-loss recoverers (VJC/FRT).
-    Fail-safe on missing data (8q unavailable -> TTM-4 leg only)."""
-    lev = real_lev(r)
-    if not (pd.notna(lev) and lev >= 0.25): return 0
-    def _npgp(n):
-        np_ = [r.get("NP_P%d"%i, np.nan) for i in range(n)]
-        rev = [r.get("Revenue_P%d"%i, np.nan) for i in range(n)]
-        gpm = [r.get("GPM_P%d"%i, np.nan) for i in range(n)]
-        if any(pd.isna(x) for x in np_ + rev + gpm): return None
-        tot_np = sum(np_); tot_gp = sum(g*v for g, v in zip(gpm, rev))
-        if tot_np <= 0: return None
-        return np.inf if tot_gp <= 0 else tot_np/tot_gp
-    cf5 = r.get("CF_OA_5Y", np.nan)
-    nocash = pd.notna(cf5) and cf5 <= 0
-    r8 = _npgp(8)
-    if r8 is not None and r8 >= 0.65 and nocash: return 5
-    r4 = _npgp(4)
-    if r4 is not None and r4 >= 0.90: return 5 if nocash else 4
-    return 0
-
+# ---------- scorecards imported from rating_8l_core.py (single source of truth) ----------
 def rate_securities(r):
-    roe = r.get("ROE_Trailing", np.nan)
-    if pd.isna(roe): roe = r.get("ROE3Y", np.nan)
-    r3 = r.get("ROE3Y", np.nan)
-    if pd.isna(r3): r3 = roe
-    ttm_np = sum(r.get("NP_P%d"%i, np.nan) for i in range(4))
-    if (pd.notna(roe) and roe < 0) or (pd.notna(ttm_np) and ttm_np < 0): return 5
-    if pd.notna(roe) and roe>=0.13 and pd.notna(r3) and r3>=0.11: return 2
-    if pd.notna(roe) and roe>=0.09 and pd.notna(r3) and r3>=0.07: return 3
-    if pd.notna(roe) and roe>=0.05: return 4
-    return 5
+    return rate_securities_detail(r)[0]
 
 def rate_insurance(r):
-    roe_tr = r.get("ROE_Trailing", np.nan)
-    if pd.isna(roe_tr): roe_tr = r.get("ROE_Min3Y", np.nan)
-    if pd.notna(roe_tr) and roe_tr < 0: return 5
-    r3 = r.get("ROE3Y", np.nan)
-    if pd.isna(r3): r3 = roe_tr
-    if pd.notna(roe_tr) and roe_tr>=0.15 and pd.notna(r3) and r3>=0.12: return 1
-    if pd.notna(roe_tr) and roe_tr>=0.11 and pd.notna(r3) and r3>=0.09: return 2
-    if pd.notna(roe_tr) and roe_tr>=0.07: return 3
-    if pd.notna(roe_tr): return 4
-    return 4
+    return rate_insurance_detail(r)[0]
 
 def rate_realestate(r, cfo_np, ttm_np):
-    if pd.notna(ttm_np) and ttm_np < 0: return 5
-    roe_tr, roic, de, fs, roicm = r.get("ROE_Trailing",np.nan), r.get("ROIC3Y",np.nan), real_lev(r), r.get("FSCORE", np.nan), r.get("ROIC_Min3Y",np.nan)
-    unearn, assets = r.get("UnearnRev_P0",np.nan), r.get("totalAsset_P0",np.nan)
-    pipeline = (unearn/assets) if (pd.notna(unearn) and pd.notna(assets) and assets>0) else np.nan
-    s  = (2 if (pd.notna(roe_tr) and roe_tr>=0.18) else 1 if (pd.notna(roe_tr) and roe_tr>=0.10) else 0)
-    s += (2 if (pd.notna(roic) and roic>=0.12) else 1 if (pd.notna(roic) and roic>=0.07) else 0)
-    s += (2 if (pd.notna(de) and de<=0.5) else 1 if (pd.notna(de) and de<=1.5) else 0)
-    s += (1 if (pd.notna(cfo_np) and cfo_np>=0.8) else 0)
-    s += (1 if (pd.notna(fs) and fs>=6) else 0)
-    s += (1 if (pd.notna(roicm) and roicm>=0) else 0)
-    s += (1 if (pd.notna(pipeline) and pipeline>=0.15) else 0)
-    return 2 if s>=6 else 3 if s>=4 else 4
+    return rate_realestate_detail(r, cfo_np, ttm_np)[0]
 
 # ---------- BANK asset quality, point-in-time (H1 wire 2026-09-27) ----------
 # Registry: mike/kb/data_registry/fundamentals/fiinprox_bank_ratios_quarterly.md (status DERIVED).
@@ -468,28 +356,10 @@ def rate_bank_proxy(r):
 
 def rate_power_proxy(r, ttm_np):
     """HISTORICAL proxy for the debt-paydown lifecycle: D/E trajectory (STLTDebt_Eq_P0 vs _P4) + TTM-NP."""
-    de0 = r.get("STLTDebt_Eq_P0", np.nan)
-    if pd.isna(de0): de0 = r.get("Debt_Eq_P0", np.nan)
-    de4 = r.get("STLTDebt_Eq_P4", np.nan)
-    if pd.isna(de4): de4 = r.get("Debt_Eq_P4", np.nan)
-    if pd.notna(ttm_np) and ttm_np < 0:
-        return 5 if (pd.notna(de0) and de0 > 1.0) else 4         # losing money: stress
-    if pd.isna(de0): return 3
-    if de0 <= 0.3 and (pd.isna(de4) or de0 <= de4): return 2     # mature / low-debt yield
-    if pd.notna(de4) and de0 < de4 - 0.05: return 3             # actively paying down = pre-inflection
-    if pd.notna(de4) and de0 > de4 + 0.10 and de0 > 1.0: return 4  # leveraging up + high debt = stress
-    return 3
+    return rate_power_proxy_detail(r, ttm_np)[0]
 
 def route_of(tk, icb):
-    if tk in HOLDING_OVERRIDE: return "COMPOUNDER"
-    if tk in REALESTATE_OVERRIDE: return "REALESTATE"
-    if icb == 8355: return "BANK"
-    if INSURANCE_ICB(icb): return "INSURANCE"
-    if SECURITIES_ICB(icb): return "SECURITIES"
-    if icb == 7535: return "POWER"
-    if tk in COMMODITY_MAP or tk in SUGAR_SET or tk in CEMENT_SET: return "CYCLICAL"
-    if icb == 8633: return "REALESTATE"
-    return "COMPOUNDER"
+    return _core_route_of(tk, icb)
 
 def rate_row(r):
     route = r["route"]
@@ -508,16 +378,16 @@ def rate_row(r):
         rating = prelim if prelim>=2 else (1 if fortress else 2)
         return max(rating, eq_flag(r))          # earnings-quality gate (downgrade-only)
     # COMPOUNDER
-    if rf: return 4   # red-flag -> impaired, but profitable->4 floor applies (5 only via... see live: 5->4)
+    if rf: return 5   # red-flag -> IMPAIRED (5 -> tier='E', matching rating_8l.py)
     prelim = bin_core(s)
     rating = prelim
     moat = moat_tag(r, r.get("ROE5Y", np.nan))
     if moat=="STRONG" and prelim in (2,3):
-        _eff = pd.to_datetime(r.get("Release_Date"), errors="coerce")
+        _eff = bank_eff_date(r)
         _recent = pd.notna(_eff) and _eff >= MOAT_GOV_CUTOFF
         _tier = MOAT_TIER.get(r.get("ticker"))
-        _revoke = _recent and (_tier is not None and _tier != "WIDE")   # 5F NARROW/NONE: no AAA notch (recent)
-        if not _revoke: rating = prelim-1
+        _allow = (_tier == "WIDE") if _recent else True   # recent >= cutoff: 5F WIDE only (matches rating_8l.py)
+        if _allow: rating = prelim-1
     stab_cap = stability(r)
     if pd.notna(stab_cap) and stab_cap <= 0.5 and rating < 3: rating = 3
     if rating == 5: rating = 4
@@ -828,24 +698,29 @@ def main():
     _live_run = _is_live_run(path, _canon, os.environ)
     # latest-snapshot bank rating -> live AQ (history proxy untouched); live_run: cảnh báo Discord + snapshot lens
     out = override_current_bank_aq(out, live_run=_live_run)
-    # FORENSIC EXCLUDE (2026-06-20, date-aware, NO hindsight): human-flagged 'exclude' (related-party/
-    # manipulation, data/forensic_flags.csv). The flagged name's latest rating row predates the flag date,
-    # so we APPEND an override row stamped at the flag date (rating 5/tier E) -> as-of-forward reads return 5
-    # for every fa_ratings_8l consumer (custom30, golive sizing, audits); all history before it untouched.
-    try:
-        _ff = pd.read_csv(os.path.join(WORKDIR,"data","forensic_flags.csv"))
-        _add = []
-        for _, fr in _ff.iterrows():
-            if str(fr["severity"]).strip() != "exclude": continue
-            tk = fr["ticker"]; fdate = str(pd.Timestamp(fr["date"]).date())
-            _rt = out.loc[out["ticker"] == tk, "route"]; rte = _rt.iloc[-1] if len(_rt) else "COMPOUNDER"
-            _add.append({"ticker": tk, "eff_date": fdate, "q_time": fdate, "route": rte,
-                         "rating": 5, "core_score": 0, "tier": "E"})
-        if _add:
-            out = pd.concat([out, pd.DataFrame(_add)], ignore_index=True)
-            print(f"  [forensic] appended {len(_add)} exclude override row(s) rating 5 @flag date: {[a['ticker'] for a in _add]}")
-    except Exception as e:
-        print("  forensic_flags load fail:", e)
+    # FORENSIC EXCLUDE (2026-06-20 + Phase 0 PIT window fix): human-flagged 'exclude' in [flag_date, cleared_date).
+    # Fail-closed unless R8L_HIST_FORENSIC_FLAGS="" explicitly opts out. Caps EVERY row inside active window to
+    # rating=5/tier='E', adds boundary row at flag_date if missing, and adds restore row at cleared_date if cleared.
+    _fhist_env = os.environ.get("R8L_HIST_FORENSIC_FLAGS")
+    if _fhist_env == "":
+        print("  [forensic-hist] TAT TUONG MINH (R8L_HIST_FORENSIC_FLAGS= rong) — KHONG overrides")
+    else:
+        _fpath = _fhist_env or os.path.join(WORKDIR, "data", "forensic_flags.csv")
+        try:
+            out, _fstat = apply_forensic_history_overrides(out, _fpath)
+            print(
+                f"  [forensic-hist] {_fpath} -> tickers={_fstat['tickers_capped']}, "
+                f"rows_capped={_fstat['rows_capped']}, boundary_added={_fstat['boundary_rows_added']}, "
+                f"restore_added={_fstat['restore_rows_added']}"
+            )
+        except Exception as e:
+            raise SystemExit(
+                "[forensic-hist] TU CHOI CHAY — khong doc/ap duoc registry forensic khi ghi lich su PIT; "
+                "bo qua se lam ma forensic loat qua cong rating<=3." + os.linesep
+                + f"  Duong dan: {_fpath}" + os.linesep
+                + f"  Loi that: {type(e).__name__}: {e}" + os.linesep
+                + '  Chay KHONG overrides mot cach co y: R8L_HIST_FORENSIC_FLAGS=""'
+            )
     # coding_guidelines §8: an A/B or selfcheck run must never be able to target the registry-pinned
     # data/rating_8l_history.csv nor REPLACE tav2_bq.fa_ratings_8l. Both are explicit opt-outs; with no
     # env set the canonical production invocation behaves byte-for-byte as before.

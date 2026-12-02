@@ -113,13 +113,33 @@ LAG_USER_EXCLUDED = {
 USER_EXCLUDE_TAG = "LAG_USER_EXCLUDED (user loại tường minh, chỉ book LAG)"
 
 
-def _load_forensic_excludes(csv_path):
-    """{ticker: Timestamp ngày hiệu lực} cho các dòng severity=exclude. Ném lỗi nếu đọc hỏng."""
+def _load_forensic_excludes(csv_path, asof=None):
+    """{ticker: Timestamp ngày hiệu lực} cho các dòng severity=exclude (còn hiệu lực tại `asof`).
+
+    Nếu có cột `cleared_date` và giá trị khác rỗng:
+      - `asof` được truyền: bỏ qua dòng nếu `cleared_date <= asof` (PIT: trước `cleared_date` vẫn chặn).
+      - `asof=None`: bỏ qua mọi dòng đã có `cleared_date`.
+    Ném lỗi nếu file đọc hỏng hoặc `cleared_date` sai định dạng.
+    """
     ff = pd.read_csv(csv_path)
+    has_cleared = "cleared_date" in ff.columns
+    asof_ts = None
+    if asof is not None:
+        _ts = pd.Timestamp(asof)
+        if pd.notna(_ts):
+            asof_ts = _ts.normalize()
     out = {}
     for _, r in ff.iterrows():
         if str(r["severity"]).strip().lower() != EXCLUDE_SEVERITY:
             continue
+        if has_cleared:
+            cd_raw = r["cleared_date"]
+            if pd.notna(cd_raw) and str(cd_raw).strip() and str(cd_raw).strip().lower() != "nan":
+                cd_ts = pd.Timestamp(str(cd_raw).strip()).normalize()
+                if pd.isna(cd_ts):
+                    raise ValueError(f"cleared_date không hợp lệ: {cd_raw!r}")
+                if asof_ts is None or cd_ts <= asof_ts:
+                    continue
         tk = str(r["ticker"]).strip()
         d = pd.Timestamp(r["date"])
         # Cùng mã có nhiều cờ exclude → lấy ngày SỚM NHẤT (bảo thủ: chặn từ cờ đầu tiên).
@@ -134,7 +154,8 @@ def lag_filter_forensic_banned(cand, asof, workdir=None, csv_path=None):
     Tham số:
       cand      DataFrame ứng viên LAG (cần cột `ticker`).
       asof      NGÀY RA QUYẾT ĐỊNH (live: phiên dữ liệu mới nhất). Cờ forensic chỉ áp khi
-                `flag_date <= asof` — xem docstring module về việc CỐ Ý khác engine.
+                `flag_date <= asof` và chưa qua `cleared_date` — xem docstring module về việc
+                CỐ Ý khác engine.
       workdir   thư mục gốc repo để dựng đường dẫn `data/forensic_flags.csv` (mặc định = cwd).
       csv_path  ghi đè hẳn đường dẫn CSV (dùng cho self-check).
 
@@ -146,20 +167,22 @@ def lag_filter_forensic_banned(cand, asof, workdir=None, csv_path=None):
     if cand is None or not len(cand):
         return cand, [], None
     path = csv_path or os.path.join(workdir or "", FORENSIC_CSV)
-    src_err = None
-    forx = {}
-    try:
-        forx = _load_forensic_excludes(path)
-    except Exception as ex:
-        src_err = f"{type(ex).__name__}: {ex}"
-        print(f"  WARNING: không đọc được {path} ({ex}) — cờ forensic KHÔNG được áp (fail-open); "
-              f"danh sách BANNED vĩnh viễn VẪN áp. Xem lag_forensic_filter_error trong status.json")
     try:
         asof_ts = pd.Timestamp(asof)
         if pd.isna(asof_ts):
             raise ValueError("asof là NaT")
+        asof_valid = True
     except Exception:
         asof_ts = pd.Timestamp.max      # fail-closed: mọi cờ coi như đã hiệu lực
+        asof_valid = False
+    src_err = None
+    forx = {}
+    try:
+        forx = _load_forensic_excludes(path, asof=(asof_ts if asof_valid else None))
+    except Exception as ex:
+        src_err = f"{type(ex).__name__}: {ex}"
+        print(f"  WARNING: không đọc được {path} ({ex}) — cờ forensic KHÔNG được áp (fail-open); "
+              f"danh sách BANNED vĩnh viễn VẪN áp. Xem lag_forensic_filter_error trong status.json")
     # Cờ đã hiệu lực TÍNH TỚI asof (điều kiện duy nhất — không dùng Release_Date, xem docstring).
     active = {tk for tk, fd in forx.items() if fd <= asof_ts}
 

@@ -21,21 +21,11 @@ from io import StringIO
 import numpy as np, pandas as pd
 WORKDIR=os.environ.get("WORKDIR_8L", r"/home/trido/thanhdt/WorkingClaude")
 PROJECT="lithe-record-440915-m9"; BQ_BIN=os.environ.get("BQ_BIN", (r"bq" if os.name=="nt" else "bq"))
-# commodity cyclicals → which commodity series drives them
-COMMODITY_MAP={
- "DRI":"rubber","PHR":"rubber","DPR":"rubber","GVR":"rubber","TRC":"rubber","HRC":"rubber",
- "HPG":"iron_ore","HSG":"iron_ore","NKG":"iron_ore","SMC":"iron_ore","POM":"iron_ore",
- "DCM":"urea","DPM":"urea",
- "DDV":"dap","LAS":"dap","DGC":"dap",  # DGC = phosphate-chain proxy (real P4 has no series)
- "CSV":"caustic_soda"}  # CSV = chlor-alkali (NaOH+chlorine+PVC), NOT dap fertilizer — own caustic-soda cycle
-
-# SUGAR group (ICB 3577) — a TREND cyclical, NOT contrarian (validated sugar_cyclical.py 2026-06):
-# WEAK+deep-dd = WORST bucket (1Y -4%/41%win), GOOD+deep-dd = BEST (+29%/72%win); spread negative
-# all 5/5 tickers. Structural deficit + import protection (quota + anti-dumping) => high prices
-# PERSIST and troughs are long value-traps (cane acreage rebuilds slowly). So BUY on a GOOD regime
-# (ideally a stock pullback = dip-in-uptrend), AVOID/WAIT on WEAK. Driver = world sugar (USD/kg).
-# DO NOT add to COMMODITY_MAP: eval_cyclical()'s contrarian logic would invert the signal.
-SUGAR_SET={"SLS","SBT","LSS","KTS","QNS"}  # QNS hybrid (Vinasoy ~half profit → weaker pure-sugar read)
+_HERE_UNI = os.path.dirname(os.path.abspath(__file__))
+if _HERE_UNI not in sys.path:
+    sys.path.insert(0, _HERE_UNI)
+# canonical commodity cyclicals & sugar sets imported from rating_8l_core (single source of truth)
+from rating_8l_core import COMMODITY_MAP, SUGAR_SET  # noqa: E402
 SUGAR_AD_EXPIRY="2026-06-15"  # Thai anti-dumping 47.64% end-of-term; MOIT review pending (binary catalyst)
 
 # OIL & GAS transmission lens (2026-06-05): Brent feeds each chain-position DIFFERENTLY
@@ -127,21 +117,26 @@ try:
         elif _p<=0.20: MARGIN[_r["tk"]]=("MARGIN_BOTTOM",_p)
 except Exception as e: print("RATE_CYCLICAL inject skipped:",e)
 
-# ---- quality universe (compounder candidates) from fa_ratings_lh ----
-fa=pd.read_csv(os.path.join(WORKDIR,"data/fa_ratings_lh.csv")).sort_values(["ticker","quarter"])
-# FIX (2026-05-31, TV1 case): 25/687 names have NaN score in the latest lh snapshot → default to tier E
-# (data-pipeline artifact, NOT a real fundamental fail). Fall back to the main 7-axis fundamental_rating
-# tier where the lh score is NaN, so a broken latest-quarter doesn't wrongly exclude a good company.
-try:
-    _m=pd.read_csv(os.path.join(WORKDIR,"data/fundamental_rating_latest.csv")).sort_values(["ticker","quarter"]).groupby("ticker").tail(1).set_index("ticker")["tier"].to_dict()
-    _nan=fa["score"].isna()
-    fa.loc[_nan,"tier"]=fa.loc[_nan,"ticker"].map(_m).fillna(fa.loc[_nan,"tier"])
-    print(f"FA NaN-score fallback applied to {int(_nan.sum())} rows (main-model tier)")
-except Exception as _e: print("FA fallback skipped:",_e)
-fa["is_ab"]=fa["tier"].isin(["A","B"]).astype(int); fa["qn"]=fa.groupby("ticker").cumcount()+1
-fa["pct_AB"]=fa.groupby("ticker")["is_ab"].cumsum()/fa["qn"]*100
-last=fa.groupby("ticker").tail(1)
-quality=set(last[(last["pct_AB"]>=70)&(last["qn"]>=12)&(last["tier"].isin(["A","B"]))]["ticker"])
+# ---- quality universe (compounder candidates; prefer 8L rating<=3 + liquid, fall back to fa_ratings_lh) ----
+_r8_u_path=os.path.join(WORKDIR,"data","rating_8l.csv")
+if os.path.exists(_r8_u_path):
+    _r8_u=pd.read_csv(_r8_u_path)
+    quality=set(_r8_u[(_r8_u["rating"]<=3)&(_r8_u["liq_bn"].fillna(0)>=1.0)]["ticker"])
+else:
+    fa=pd.read_csv(os.path.join(WORKDIR,"data/fa_ratings_lh.csv")).sort_values(["ticker","quarter"])
+    # FIX (2026-05-31, TV1 case): 25/687 names have NaN score in the latest lh snapshot → default to tier E
+    # (data-pipeline artifact, NOT a real fundamental fail). Fall back to the main 7-axis fundamental_rating
+    # tier where the lh score is NaN, so a broken latest-quarter doesn't wrongly exclude a good company.
+    try:
+        _m=pd.read_csv(os.path.join(WORKDIR,"data/fundamental_rating_latest.csv")).sort_values(["ticker","quarter"]).groupby("ticker").tail(1).set_index("ticker")["tier"].to_dict()
+        _nan=fa["score"].isna()
+        fa.loc[_nan,"tier"]=fa.loc[_nan,"ticker"].map(_m).fillna(fa.loc[_nan,"tier"])
+        print(f"FA NaN-score fallback applied to {int(_nan.sum())} rows (main-model tier)")
+    except Exception as _e: print("FA fallback skipped:",_e)
+    fa["is_ab"]=fa["tier"].isin(["A","B"]).astype(int); fa["qn"]=fa.groupby("ticker").cumcount()+1
+    fa["pct_AB"]=fa.groupby("ticker")["is_ab"].cumsum()/fa["qn"]*100
+    last=fa.groupby("ticker").tail(1)
+    quality=set(last[(last["pct_AB"]>=70)&(last["qn"]>=12)&(last["tier"].isin(["A","B"]))]["ticker"])
 
 # universe = quality compounders ∪ commodity cyclicals ∪ banks ∪ power ∪ sugar (trend-cyclical)
 universe=sorted(quality | set(COMMODITY_MAP) | bank_set | POWER_set | SUGAR_SET | OIL_SET | FREIGHT_SET)
@@ -219,10 +214,36 @@ def distressed(t):
 # ---- commodity regimes ----
 comm_state={}
 for com in set(COMMODITY_MAP.values()):
-    c=pd.read_csv(os.path.join(WORKDIR,"data",f"{com}_monthly.csv")); c.columns=["m","p"]
-    c["med36"]=c["p"].rolling(36,min_periods=18).median()
-    c["pctile5y"]=c["p"].rolling(60,min_periods=24).apply(lambda x:(x.iloc[-1]>=x).mean())
-    comm_state[com]={"good":bool(c["p"].iloc[-1]>c["med36"].iloc[-1]),"pctile":float(c["pctile5y"].iloc[-1])}
+    if com=="caustic_soda":
+        try:
+            c=bq("""
+                SELECT FORMAT_DATE('%Y-%m', DATE_TRUNC(observation_date, MONTH)) AS m,
+                       AVG(value) AS p
+                FROM tav2_bq.commodity_prices
+                WHERE source='sunsirs' AND metric_key='caustic_soda' AND value IS NOT NULL
+                GROUP BY 1 ORDER BY 1
+            """)
+            c["p"]=pd.to_numeric(c["p"],errors="coerce")
+            c=c.dropna(subset=["p"])
+            if len(c)>=18:
+                c["med36"]=c["p"].rolling(36,min_periods=18).median()
+                c["pctile5y"]=c["p"].rolling(60,min_periods=18).apply(lambda x:(x.iloc[-1]>=x).mean())
+                comm_state[com]={"good":bool(c["p"].iloc[-1]>c["med36"].iloc[-1]),"pctile":float(c["pctile5y"].iloc[-1])}
+            else:
+                comm_state[com]={"good":False,"pctile":np.nan}
+        except Exception as _ce:
+            print("caustic_soda BQ skipped:",_ce)
+            comm_state[com]={"good":False,"pctile":np.nan}
+        continue
+    try:
+        c=pd.read_csv(os.path.join(WORKDIR,"data",f"{com}_monthly.csv")); c.columns=["m","p"]
+        c["p"]=pd.to_numeric(c["p"],errors="coerce")
+        c["med36"]=c["p"].rolling(36,min_periods=18).median()
+        c["pctile5y"]=c["p"].rolling(60,min_periods=24).apply(lambda x:(x.iloc[-1]>=x).mean())
+        comm_state[com]={"good":bool(c["p"].iloc[-1]>c["med36"].iloc[-1]),"pctile":float(c["pctile5y"].iloc[-1])}
+    except Exception as _ce:
+        print(f"{com} CSV skipped:",_ce)
+        comm_state[com]={"good":False,"pctile":np.nan}
 # sugar regime (own series — trend-cyclical, deliberately NOT in COMMODITY_MAP)
 _sg=pd.read_csv(os.path.join(WORKDIR,"data","sugar_monthly.csv")); _sg.columns=["m","p"]
 _sg["med36"]=_sg["p"].rolling(36,min_periods=18).median()
@@ -258,6 +279,8 @@ def eval_cyclical(t):
     if t not in val.index: return (f"CYCLICAL/{com}","?","no stock data","")
     r=val.loc[t]; dd=r["dd52"]; pb=r["PB"]; deep=(pd.notna(dd) and dd<-0.25)
     pct=cs["pctile"]
+    if pd.isna(pct):
+        return (f"NO_DATA({com})","WAIT",f"{com} pctileN/A | stock dd{dd*100:+.0f}% PB{pb}","")
     # STRUCTURAL overlay (refinement 1): percentile × supply-structure × oil-anchor
     if t in CYC_STRUCT:
         sv,struct,_,_=CYC_STRUCT[t]
@@ -406,7 +429,9 @@ out["grade"]=out["rating"].apply(_grade)
 lines=[]; P=lambda s="":(print(s),lines.append(s))
 P("# Unified screener — auto-routed by company type (4 sector lenses)")
 P(f"universe {len(out)} | BANK {sum(out.route=='BANK')} · POWER {sum(out.route=='POWER')} · CYCLICAL {sum(out.route=='CYCLICAL')} · SUGAR {sum(out.route=='SUGAR')} · COMPOUNDER {sum(out.route=='COMPOUNDER')}")
-P("commodity regimes: "+", ".join(f"{k}={v['pctile']:.2f}{'GOOD' if v['good'] else 'WEAK'}" for k,v in comm_state.items()))
+P("commodity regimes: "+", ".join(
+    (f"{k}=N/A" if pd.isna(v["pctile"]) else f"{k}={v['pctile']:.2f}{'GOOD' if v['good'] else 'WEAK'}")
+    for k,v in comm_state.items()))
 P("")
 for route in ["COMPOUNDER","POWER","CYCLICAL","SUGAR","BANK"]:
     g=out[out["route"]==route]
@@ -436,7 +461,7 @@ P("")
 P("Engine: COMPOUNDER (cash + asset-growth + ROIC≥12% = multibagger candidate) | YIELD (cash-cow no runway, e.g. QTP — dividend not multibag) | LOWROIC_GROWTH (grows but ROIC<12, value-destructive) | ◆=strict cash-machine(CFO>NP TTM). Banks excluded from engine (own lens).")
 P("Routing: BANK=ICB8355(vnstock NPL-gate) | CYCLICAL=commodity map(CONTRARIAN trough+dislocation) | SUGAR=ICB3577(TREND: buy GOOD-regime dips, avoid WEAK — inverts contrarian) | COMPOUNDER=else(multi-lens cheap).")
 P("Grade (8L rating durability): IG=rating≤3 investment-grade (dip-buy +9-13%/win 61-67% 12M) | SPEC=4 speculative (+1.8-5%, catalyst-only) | AVOID=5 impaired (loss/extreme-leverage). Validated fa_rating_8l_pergroup_2026.")
-P("Caveat: valuation/liquidity = latest live session (ticker_1m); FA/bank caches ~2026-05-29; commodity monthly (iron_ore/urea/dap/rubber/sugar/brent) = World Bank Pink Sheet thru 2026-05 (authoritative, rebuild_commodity_wb.py); caustic_soda = SYNTHETIC ESTIMATE — no WB source, LOW CONFIDENCE (affects CSV only); screening not advice; banks from cached vnstock v3; DGC uses DAP proxy, CSV uses (synthetic) caustic; cyclical needs commodity at trough (most now mid/high except iron-ore).")
+P("Caveat: valuation/liquidity = latest live session (ticker_1m); quality universe = 8L rating<=3 & liq_bn>=1 (fallback fa_ratings_lh); commodity monthly (iron_ore/urea/dap/rubber/sugar/brent) = World Bank Pink Sheet; caustic_soda = SunSirs (tav2_bq.commodity_prices, synthetic removed); screening not advice; banks from bank_lens_v3.csv; DGC uses DAP proxy, CSV uses SunSirs caustic_soda.")
 out.drop(columns=["ar"]).to_csv(os.path.join(WORKDIR,"data","unified_screener.csv"),index=False)
 with open(os.path.join(WORKDIR,"data","unified_screener.md"),"w",encoding="utf-8") as f: f.write("\n".join(lines))
 P("Saved data/unified_screener.{md,csv}")

@@ -375,7 +375,7 @@ def anomaly_excluded(asof):
     return _anomaly_excluded_shared(asof, ttl_days=ANOMALY_TTL_DAYS)
 
 
-def capit_adv_caps(basket, asof):
+def capit_adv_caps(basket, asof, table=None):
     """Trần VND TUYỆT ĐỐI cho mỗi tên trong rổ CAPIT — chống market-impact khi sleeve lớn.
 
         cap_vnd_i = ADV_X * ADV20_i * ADV_D
@@ -426,10 +426,11 @@ def capit_adv_caps(basket, asof):
         return {}
     try:
         tl = ",".join(f"'{t}'" for t in basket)
+        _cap_tbl = table or ('ticker_prune' if CAPIT_POOL_SOURCE == 'prune' else 'ticker')
         a = bq(f"""WITH px AS (
   SELECT p.ticker, p.time, COALESCE(p.Price,p.Close)*p.Volume AS turn,
          ROW_NUMBER() OVER (PARTITION BY p.ticker ORDER BY p.time DESC) rn
-  FROM tav2_bq.{'ticker_prune' if CAPIT_POOL_SOURCE == 'prune' else 'ticker'} p
+  FROM tav2_bq.{_cap_tbl} p
   WHERE p.ticker IN ({tl}) AND p.time < DATE '{pd.Timestamp(asof).date()}'
     AND p.time >= DATE_SUB(DATE '{pd.Timestamp(asof).date()}', INTERVAL 90 DAY))
 SELECT ticker, APPROX_QUANTILES(turn, 2)[OFFSET(1)] AS adv20
@@ -962,6 +963,9 @@ capit_dd_skipped = {}   # cờ còn TTL nhưng gate KHÔNG áp dụng cho mã tr
 capit_user_dropped, capit_user_excl_error = {}, None   # mã user loại tay khỏi rổ CAPIT
 capit_caps_total, capit_caps, capit_shares, capit_share_mode, capit_share_detail = {}, {}, {}, "n/a", {}
 capit_targets = {}
+CAPIT_SELECTOR_MODE = os.environ.get("CAPIT_SELECTOR_MODE", "c4_primary")  # "c4_primary" | "legacy_c0"
+capit_v2_menu, capit_v2_error, capit_v2_menu_by_tk = None, None, {}
+capit_selector_mode_used = CAPIT_SELECTOR_MODE
 if capit_signal_today:
     wdays = br[br["oversold"] >= WASHOUT_GATE]["time"].tolist()
     bdates = br["time"].tolist(); i0 = len(bdates) - 1
@@ -973,29 +977,81 @@ if capit_signal_today:
     capit_size = base * (0.5 if capit_grind else 1.0)
     if capit_size > 0.005:
         bd = br["time"].iloc[-1]
-        e = bq(capit_pool_sql(bd.date()))
-        excl = anomaly_excluded(bd.date())
-        capit_dd_skipped = {t: f"cờ {a}: {why}" for t, (a, why) in sorted(_anomaly_skipped(bd.date()).items())
-                            if not e.empty and t in set(e["ticker"])}
-        if capit_dd_skipped:
-            print(f"  CAPIT due-diligence: KHÔNG loại dù có cờ: {capit_dd_skipped}")
-        hit = sorted(set(e["ticker"]) & excl) if not e.empty else []
-        if hit:
-            capit_dd_excluded = hit
-            print(f"  CAPIT due-diligence: loại {hit} khỏi pool (cờ bất thường <{ANOMALY_TTL_DAYS}d)")
-            e = e[~e["ticker"].isin(excl)]
-        e, capit_user_dropped, capit_user_excl_error = _capit_apply_user_exclusions(e, bd.date())
-        if capit_user_dropped:
-            print(f"  CAPIT: loại theo yêu cầu user {capit_user_dropped}")
-        if capit_user_excl_error:
-            print(f"  WARNING: {capit_user_excl_error}")
-        if not e.empty:
-            g = e[e["pbz"] < -1]; c = e[e["pbz"] < 0]
-            pick = g if len(g) >= 3 else (c if len(c) >= 3 else e)
-            pick = pick.nsmallest(15, "pbz") if len(pick) > 15 else pick
-            basket = sorted(pick["ticker"].tolist())
-            # trần TỔNG fleet cho mỗi mã → chia cho từng account đang deploy CAPIT.
-            capit_caps_total = capit_adv_caps(basket, bd)
+        _v2_done = False
+        if CAPIT_SELECTOR_MODE == "c4_primary":
+            try:
+                import capit_select_v2
+                capit_v2_menu = capit_select_v2.build_capit_v2_menu(
+                    str(bd.date()),
+                    primary="C4",
+                    secondary="C6",
+                    n_reserve=5,
+                    apply_user_exclusions=True,
+                    bq_fn=bq,
+                    universe_pit_table=UNIVERSE_PIT_TABLE,
+                )
+                capit_v2_menu_by_tk = {c["ticker"]: c for c in capit_v2_menu.get("candidates", [])}
+                basket = list(capit_v2_menu.get("primary_tickers") or [])
+                # Two-Tier Anti-False-Positive: anomaly_flags/crash20d CHỈ gắn badge mềm [INFO/CHECK], KHÔNG auto-exclude
+                capit_dd_excluded = []
+                capit_dd_skipped = {
+                    c["ticker"]: " · ".join(c["soft_badges"])
+                    for c in capit_v2_menu.get("candidates", [])
+                    if c.get("soft_badges")
+                }
+                capit_user_dropped = {
+                    b["ticker"]: b["reason"]
+                    for b in capit_v2_menu.get("hard_blocked", [])
+                    if "USER_EXCL" in b.get("reason", "")
+                }
+                _u_errs = [w for w in capit_v2_menu.get("warnings", []) if "user" in str(w).lower()]
+                capit_user_excl_error = "; ".join(_u_errs) if _u_errs else None
+                if capit_user_dropped:
+                    print(f"  CAPIT: loại theo yêu cầu user {capit_user_dropped}")
+                if capit_user_excl_error:
+                    print(f"  WARNING: {capit_user_excl_error}")
+                if capit_dd_skipped:
+                    print(f"  CAPIT v2 soft badges [INFO/CHECK — KHÔNG loại]: {capit_dd_skipped}")
+                if basket:
+                    # Trần %ADV cho TOÀN BỘ union (C4 U C6 U C0 U Reserve-5) trên tav2_bq.ticker (phủ cả BANK)
+                    cap_tickers = list(capit_v2_menu.get("union_tickers") or basket)
+                    capit_caps_total = capit_adv_caps(cap_tickers, bd, table="ticker")
+                    _v2_done = True
+                else:
+                    print("  WARNING: capit_select_v2 trả rổ C4 rỗng — fallback legacy_c0")
+                    capit_v2_error = "empty_c4_basket"
+                    capit_selector_mode_used = "legacy_c0_fallback"
+            except Exception as _v2_ex:
+                print(f"  WARNING: capit_select_v2 lỗi ({type(_v2_ex).__name__}: {_v2_ex}) — fallback legacy_c0")
+                capit_v2_error = f"{type(_v2_ex).__name__}: {_v2_ex}"
+                capit_selector_mode_used = "legacy_c0_fallback"
+
+        if not _v2_done:
+            e = bq(capit_pool_sql(bd.date()))
+            excl = anomaly_excluded(bd.date())
+            capit_dd_skipped = {t: f"cờ {a}: {why}" for t, (a, why) in sorted(_anomaly_skipped(bd.date()).items())
+                                if not e.empty and t in set(e["ticker"])}
+            if capit_dd_skipped:
+                print(f"  CAPIT due-diligence: KHÔNG loại dù có cờ: {capit_dd_skipped}")
+            hit = sorted(set(e["ticker"]) & excl) if not e.empty else []
+            if hit:
+                capit_dd_excluded = hit
+                print(f"  CAPIT due-diligence: loại {hit} khỏi pool (cờ bất thường <{ANOMALY_TTL_DAYS}d)")
+                e = e[~e["ticker"].isin(excl)]
+            e, capit_user_dropped, capit_user_excl_error = _capit_apply_user_exclusions(e, bd.date())
+            if capit_user_dropped:
+                print(f"  CAPIT: loại theo yêu cầu user {capit_user_dropped}")
+            if capit_user_excl_error:
+                print(f"  WARNING: {capit_user_excl_error}")
+            if not e.empty:
+                g = e[e["pbz"] < -1]; c = e[e["pbz"] < 0]
+                pick = g if len(g) >= 3 else (c if len(c) >= 3 else e)
+                pick = pick.nsmallest(15, "pbz") if len(pick) > 15 else pick
+                basket = sorted(pick["ticker"].tolist())
+                # trần TỔNG fleet cho mỗi mã → chia cho từng account đang deploy CAPIT.
+                capit_caps_total = capit_adv_caps(basket, bd)
+
+        if basket:
             capit_shares, capit_share_mode, capit_share_detail = capit_account_shares()
             capit_caps = {a: {t: v * s for t, v in capit_caps_total.items()}
                           for a, s in capit_shares.items()}
@@ -1024,6 +1080,7 @@ if capit_signal_today:
                     "nav_book_lag_vnd": round(_book), "capit_total_target_vnd": round(_tot),
                     "n_slots": len(basket),
                     "capit_slot_target_vnd": round(_tot / len(basket)),
+                    "slot_target_by_k": {str(_ki): round(_tot / _ki) for _ki in (6, 7, 8)},
                     "formula": "slot = active_nav × w_lag_target × capit_size / n_slots "
                                "(công thức booknav user chốt 2026-07-20). ĐÃ GỒM capit_size — "
                                "KHÔNG nhân capit_size hay weight_pct thêm lần nữa.",
@@ -1259,6 +1316,8 @@ for it in lag_recent:
                  "weight_pct": LAG_TW[it["tier"]]*100, "weight_base": "LAG_book",
                  "status": f"WINDOW_PASSED {it['entry']}"})
 for tk in basket:
+    _cinfo = capit_v2_menu_by_tk.get(tk) if capit_v2_menu_by_tk else None
+    _stag = _cinfo["strategy_tag"] if _cinfo else ""
     recs.append({"book": "CAPIT", "ticker": tk, "play_type": "CAPIT_GOLDEN",
                  "ta": None, "close_bq_stale_DO_NOT_USE_AS_REFPRICE": None, "sector": sec_map.get(tk),
                  "weight_pct": round(capit_size / max(len(basket), 1) * 100, 2),
@@ -1266,7 +1325,7 @@ for tk in basket:
                  # nhân capit_size sẵn. VND/slot đã tính sẵn ở status["capit_slot_targets"] —
                  # DÙNG THẲNG số đó, đừng lắp lại công thức từ cột này.
                  "weight_base": "NAV_book_LAG__DA_GOM_capit_size__KHONG_NHAN_LAI",
-                 "status": "WASHOUT",
+                 "status": f"WASHOUT {_stag}".strip(),
                  # TỔNG cả fleet — CSV này account-agnostic. Trần của TỪNG account (đã chia)
                  # nằm ở status["capit_adv_caps"][<label>] và đó mới là cái executor enforce.
                  "capit_cap_total_vnd": round(capit_caps_total[tk]) if tk in capit_caps_total else None})
@@ -1389,6 +1448,9 @@ status = {
     "n_bal_liq_excluded": len(bal_liq_dropped),
     "bal_liq_filter_error": bal_liq_error,
     "n_capit_basket": len(basket),
+    "capit_selector_mode": capit_selector_mode_used,
+    "capit_v2_error": capit_v2_error,
+    "capit_v2_candidates": capit_v2_menu,
     # Sổ episode (§6b) — TRẠNG THÁI ĐANG GIỮ, khác hẳn capit_signal_today (điều kiện của ngày
     # chạy). Mọi gate báo cáo phải nhìn `capit_signal_today OR capit_episode_open`.
     **capit_ep,
@@ -1568,6 +1630,14 @@ if capit_signal_today:
                      f"(NAV {nav.get('nav') or 0:,.0f}đ, {nav.get('source')}): "
                      + ", ".join(f"{t} {capit_caps[a][t]/1e6:,.0f}tr"
                                  for t in basket if t in capit_caps.get(a, {})))
+        if capit_v2_menu:
+            try:
+                import capit_select_v2 as _cs_md
+                _md_menu = _cs_md.format_menu_markdown(capit_v2_menu, capit_caps_total, capit_targets)
+                if _md_menu:
+                    L.append(_md_menu)
+            except Exception as _md_ex:
+                L.append(f"\n_WARNING: không render được bảng menu CAPIT v2 ({_md_ex})_")
     else:
         L.append("- Basket: <3 mã quality đạt chuẩn — sleeve không kích hoạt.")
 else:

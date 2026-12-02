@@ -24,8 +24,8 @@ except Exception: pass
 import os, subprocess, tempfile
 from io import StringIO
 import numpy as np, pandas as pd
-PROJECT="lithe-record-440915-m9"; BQ_BIN=r"bq"
-WORKDIR=r"/home/trido/thanhdt/WorkingClaude"
+PROJECT="lithe-record-440915-m9"; BQ_BIN=os.environ.get("BQ_BIN", r"bq" if os.name=="nt" else "bq")
+WORKDIR=os.environ.get("WORKDIR_8L", r"/home/trido/thanhdt/WorkingClaude")
 # converter (input-heavy) businesses → dominant input commodity
 CONSUMER={"BMP":"PVC resin","NTP":"PVC resin","DAG":"PVC/plastic",
           "DRC":"rubber+carbon black","CSM":"rubber+carbon black",
@@ -34,10 +34,11 @@ CONSUMER={"BMP":"PVC resin","NTP":"PVC resin","DAG":"PVC/plastic",
           "PTB":"wood/stone","VCS":"quartz/resin"}
 def bq(sql):
     with tempfile.NamedTemporaryFile(mode="w",suffix=".sql",delete=False,encoding="utf-8") as f: f.write(sql); tmp=f.name
-    try: r=subprocess.run(f'type "{tmp}" | "{BQ_BIN}" query --use_legacy_sql=false --project_id={PROJECT} --format=csv --max_rows=1000000',capture_output=True,text=True,timeout=300,shell=True)
+    try: r=subprocess.run(f'{"type" if os.name=="nt" else "cat"} "{tmp}" | "{BQ_BIN}" query --use_legacy_sql=false --project_id={PROJECT} --format=csv --max_rows=1000000',capture_output=True,text=True,timeout=300,shell=True)
     finally:
         try: os.unlink(tmp)
         except: pass
+    if not r.stdout.strip(): raise RuntimeError("bq no rows. stderr:\n"+r.stderr[-1500:])
     return pd.read_csv(StringIO(r.stdout.strip()))
 
 tks="','".join(CONSUMER)
