@@ -5,7 +5,7 @@ owner: Mike
 status: active
 updated: 2026-11-27
 format: OKF — 1 sự cố = 1 file, index tự đồng bộ bởi bin/incidents_index_sync.py
-entries: 258 file (116 sự cố + 141 RETRO + 1 mục open-items chung)
+entries: 260 file (117 sự cố + 142 RETRO + 1 mục open-items chung)
 ---
 
 # Incidents — Mike fleet
@@ -37,6 +37,12 @@ python3 mike/bin/incidents_index_sync.py --check   # --fix để tự đồng b�
 
 ## Sự cố (2 tháng gần nhất — mới nhất trước)
 
+### 2026-12
+
+| Ngày | Sự cố | status |
+|---|---|---|
+| 2026-12-02 | [2026-12-02 — host tắt 01/12 21:52 → 02/12 05:30 ICT: retro 01/12 + loạt cron đêm bị bỏ lỡ (không phải bug script)](2026-12/2026-12-02-host-downtime-missed-nightly-crons.md) | recovered |
+
 ### 2026-11
 
 | Ngày | Sự cố | status |
@@ -62,7 +68,7 @@ python3 mike/bin/incidents_index_sync.py --check   # --fix để tự đồng b�
 
 ## RETRO hằng ngày (14 bản mới nhất)
 
-> Kho đầy đủ (141 bản): [`retro/index.md`](retro/index.md) — tự đồng bộ bởi `bin/incidents_index_sync.py`.
+> Kho đầy đủ (142 bản): [`retro/index.md`](retro/index.md) — tự đồng bộ bởi `bin/incidents_index_sync.py`.
 
 | Ngày | Tóm tắt RETRO |
 |---|---|
@@ -80,4 +86,3 @@ python3 mike/bin/incidents_index_sync.py --check   # --fix để tự đồng b�
 | 2026-11-20 | [RETRO — 2026-11-20: 2 sự cố, 1 pattern xuyên suốt](retro/retro-2026-11-20.md) |
 | 2026-11-19 | [RETRO — 2026-11-19: 0 sự cố, 0 pattern xuyên suốt](retro/retro-2026-11-19.md) |
 | 2026-11-18 | [RETRO — 2026-11-18: 1 sự cố (đóng sớm câu hỏi bus DD VCB, arch-reviewer REFUTED), 0 pattern mới escalate](retro/retro-2026-11-18.md) |
-| 2026-11-17 | [RETRO — 2026-11-17: 1 sự cố (2 job DollarBill chạm usage limit, tự resume), 0 pattern xuyên suốt (1 pattern cũ ĐÃ ĐÓNG)](retro/retro-2026-11-17.md) |
