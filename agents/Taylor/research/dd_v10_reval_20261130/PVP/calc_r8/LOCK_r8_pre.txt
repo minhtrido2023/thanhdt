@@ -1,0 +1,2 @@
+9a73ef1b5efef224b37acac442bd865d  calc_r8/R8_assumptions.md
+2026-12-02T07:23:02+07:00

@@ -1,0 +1,14 @@
+{
+ "prev_rev": 10,
+ "verdict": "r4.json",
+ "center_pre": 23879,
+ "center_desc": "kỳ vọng trọng số lưới 270 kết cục = r7 (tâm r8 giữ r7: tỷ phần EBITDA Apollo và LDT từng tàu không có nguồn nên chỉ vào độ nhạy), sau CK 1,90% @5 tỷ",
+ "skeptic_final": "REFUTED_OPEN",
+ "verdict_label": "TRONG vùng: giá 16.950 (30/11) trong [16.323; 28.574], giá/tâm 0,724; luật 0,85×tâm=19.911 ĐẠT. r8: khối đội tàu theo từng chiếc (Apollo 2006, hết 2029); dải độ nhạy 35/36 ô âm (ô giữa −858 trước CK, −3,6%). Rủi ro số 1: tỷ phần EBITDA Apollo (chưa công bố)",
+ "correction_reason": "r8 (02/12): dựng khối đội tàu hiện hữu theo từng chiếc để trả lời phản biện r3; tâm KHÔNG đổi (tham số chưa có nguồn chỉ vào độ nhạy); báo cáo dải hai chiều",
+ "skeptic_status": "r8: skeptic r4 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM; lưu ý: giữ −30% NPV Aframax số 2 (không nguồn) trong khi loại s khỏi tâm (không nhất quán, gần bù nhau)",
+ "notes": "Tâm r8 = r7 (23.879 trước CK; 23.424 sau CK). Dải đội tàu: Δ −26…−3.763 (35/36 ô âm), ô giữa −858. Apollo đóng 2006 (vietstock trích công ty), tuổi tối đa 23 ⇒ hết 2029. Thiếu: LDT/DWT từng tàu, năm đóng Era/Pride, tỷ phần EBITDA Apollo. Chưa gửi email.",
+ "model": "calc_r8/model_r8.py",
+ "lock": "calc_r8/LOCK_r8_pre.txt",
+ "alt_quote_key": "**Tâm r8 = tâm r7: 23.879"
+}

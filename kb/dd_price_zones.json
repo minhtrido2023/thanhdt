@@ -10932,6 +10932,136 @@
    "center_alt": 23879,
    "center_alt_kind": "expected_weighted",
    "model_md5": "e6d8229094fc48e3c207b4664e7a81b7"
+  },
+  {
+   "ticker": "PVP",
+   "skeptic_final": "REFUTED_OPEN",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r4.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-10-29",
+   "rev": 11,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 16323,
+   "center": 23424,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 270 kết cục = r7 (tâm r8 giữ r7: tỷ phần EBITDA Apollo và LDT từng tàu không có nguồn nên chỉ vào độ nhạy), sau CK 1,90% @5 tỷ",
+   "zone_high": 28574,
+   "price_ref": 16950,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 16.950 (30/11) trong [16.323; 28.574], giá/tâm 0,724; luật 0,85×tâm=19.911 ĐẠT. r8: khối đội tàu theo từng chiếc (Apollo 2006, hết 2029); dải độ nhạy 35/36 ô âm (ô giữa −858 trước CK, −3,6%). Rủi ro số 1: tỷ phần EBITDA Apollo (chưa công bố)",
+   "skeptic_status": "r8: skeptic r4 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM; lưu ý: giữ −30% NPV Aframax số 2 (không nguồn) trong khi loại s khỏi tâm (không nhất quán, gần bù nhau)",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT_r8.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock_r7/POST_LOCK.md",
+     "quote": "| Tâm | 23.879 | **23.424** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock_r7/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 16.634 / 24.837 / 29.127 | **16.323 / 24.364 / 28.574** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock_r7/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **16.950** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.724; luật 0,85×tâm = 19.911 ĐẠT; 13.44% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT_r8.md",
+     "quote": "- **Tâm r8 = tâm r7: 23.879 (trước CK) / 23.424 (sau CK 5 tỷ); vùng P10–P90 16.323 – 28.574.** Lý do: luật \"chỉ dữ kiện có nguồn mới vào tâm\" — tỷ phần EBITDA của Apollo và LDT từng tàu **không có nguồn**, nên không vào tâm.",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/calc_r8/LOCK_r8_pre.txt",
+   "assumptions_md5": "7d2cbfba0132da3aa6a766b950ee429e",
+   "notes": "Tâm r8 = r7 (23.879 trước CK; 23.424 sau CK). Dải đội tàu: Δ −26…−3.763 (35/36 ô âm), ô giữa −858. Apollo đóng 2006 (vietstock trích công ty), tuổi tối đa 23 ⇒ hết 2029. Thiếu: LDT/DWT từng tàu, năm đóng Era/Pride, tỷ phần EBITDA Apollo. Chưa gửi email.",
+   "expires_on": "2027-02-26",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-02T07:30:23+07:00",
+   "supersedes": "PVP@2026-10-29#10",
+   "correction_reason": "r8 (02/12): dựng khối đội tàu hiện hữu theo từng chiếc để trả lời phản biện r3; tâm KHÔNG đổi (tham số chưa có nguồn chỉ vào độ nhạy); báo cáo dải hai chiều",
+   "report_md5": "048c251bc4dad43fffed71760295c51b",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 23879,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "d830c4cec615f6a5f6c1577eeb745996"
+  },
+  {
+   "ticker": "PVP",
+   "skeptic_final": "CONFIRMED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r4.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-10-29",
+   "rev": 12,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 16323,
+   "center": 23424,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số lưới 270 kết cục = r7 (tâm r8 giữ r7: tỷ phần EBITDA Apollo và LDT từng tàu không có nguồn nên chỉ vào độ nhạy), sau CK 1,90% @5 tỷ",
+   "zone_high": 28574,
+   "price_ref": 16950,
+   "price_date": "2026-11-30",
+   "verdict_label": "TRONG vùng: giá 16.950 (30/11) trong [16.323; 28.574], giá/tâm 0,724; luật 0,85×tâm=19.911 ĐẠT. r8: khối đội tàu theo từng chiếc (Apollo 2006, hết 2029); dải độ nhạy 35/36 ô âm (ô giữa −858 trước CK, −3,6%). Rủi ro số 1: tỷ phần EBITDA Apollo (chưa công bố)",
+   "skeptic_status": "CONFIRMED (phản biện lại 02/12/2026, agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/r4.json); lịch sử: r8: skeptic r4 DD_GENERAL CONFIRMED medium · model_integrity CONFIRMED · gap MEDIUM; lưu ý: giữ −30% NPV Aframax số 2 (không nguồn) trong khi loại s khỏi tâm (không nhất quán, gần bù nhau)",
+   "source_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT_r8.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock_r7/POST_LOCK.md",
+     "quote": "| Tâm | 23.879 | **23.424** |",
+     "fields": [
+      "center"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock_r7/POST_LOCK.md",
+     "quote": "| P10 / P50 / P90 | 16.634 / 24.837 / 29.127 | **16.323 / 24.364 / 28.574** |",
+     "fields": [
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/post_lock_r7/POST_LOCK.md",
+     "quote": "- Giá tham chiếu **16.950** (đóng cửa 2026-11-30, BQ): **TRONG vùng**; giá/tâm 0.724; luật 0,85×tâm = 19.911 ĐẠT; 13.44% trọng số kết cục dưới giá.",
+     "fields": [
+      "price_ref"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT_r8.md",
+     "quote": "- **Tâm r8 = tâm r7: 23.879 (trước CK) / 23.424 (sau CK 5 tỷ); vùng P10–P90 16.323 – 28.574.** Lý do: luật \"chỉ dữ kiện có nguồn mới vào tâm\" — tỷ phần EBITDA của Apollo và LDT từng tàu **không có nguồn**, nên không vào tâm.",
+     "fields": [
+      "center_alt"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_v10_reval_20261130/PVP/calc_r8/LOCK_r8_pre.txt",
+   "assumptions_md5": "7d2cbfba0132da3aa6a766b950ee429e",
+   "notes": "Tâm r8 = r7 (23.879 trước CK; 23.424 sau CK). Dải đội tàu: Δ −26…−3.763 (35/36 ô âm), ô giữa −858. Apollo đóng 2006 (vietstock trích công ty), tuổi tối đa 23 ⇒ hết 2029. Thiếu: LDT/DWT từng tàu, năm đóng Era/Pride, tỷ phần EBITDA Apollo. Chưa gửi email.",
+   "expires_on": "2027-02-26",
+   "expires_basis": "dd_date+120 (mặc định); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn đọc lúc chạy (PIT)",
+   "recorded_at": "2026-12-02T07:30:27+07:00",
+   "supersedes": "PVP@2026-10-29#11",
+   "correction_reason": "phản biện lại 02/12/2026: CONFIRMED",
+   "report_md5": "048c251bc4dad43fffed71760295c51b",
+   "center_range": null,
+   "null_reason": "center_range: nguồn không cho khoảng tâm",
+   "center_alt": 23879,
+   "center_alt_kind": "expected_weighted",
+   "model_md5": "d830c4cec615f6a5f6c1577eeb745996"
   }
  ],
  "center_kinds": [

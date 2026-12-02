@@ -1,0 +1,23 @@
+{
+  "round": 4,
+  "mode": "DD_GENERAL",
+  "verdict": "CONFIRMED",
+  "confidence": "medium",
+  "report_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/REPORT_r8.md",
+  "report_md5": "048c251bc4dad43fffed71760295c51b",
+  "brief_md5": "eb7f2da2114a5f0cf04537e75cb06ee2",
+  "model": "opus",
+  "cost_usd": 0.7628013999999999,
+  "started_at_ict": "2026-12-02T07:25:59+07:00",
+  "summary": "r8 tái lập đúng tâm r7 (23.879 trước chiết khấu thanh khoản); lưới độ nhạy theo từng tàu và các nguồn then chốt đều kiểm lại khớp, cầu vốn và tiền ròng khớp BCTC. Không có lỗi tính toán, đếm hai lần hay bỏ sót hạng mục đã công bố trên 5% tâm, nên model_integrity = CONFIRMED. Tỷ phần EBITDA của Apollo, LDT và năm đóng MR chưa được công bố; báo cáo đã bao chúng bằng dải và ghi điều kiện đổi số, nên khoảng trống thông tin ở mức MEDIUM. Điểm yếu thực sự là áp luật nguồn không nhất quán: loại s (dấu âm đã rõ, giữa −3,6%) khỏi tâm nhưng giữ −30% NPV tàu mới không nguồn (+4,2% nếu bỏ). Hai bên gần bù nhau nên tâm hiện tại hợp lý theo kết quả nhưng chưa vững về phương pháp. Không tra giá thị trường; báo cáo cũng không chứa giá thị trường.",
+  "verdict_raw_path": "agents/Taylor/research/dd_v10_reval_20261130/PVP/skeptic/skeptic/r4_raw.md",
+  "model_integrity": "CONFIRMED",
+  "disclosure_gap_tier": "MEDIUM",
+  "disclosure_gap_items": [
+    "Tỷ phần EBITDA/doanh thu của Pacific Apollo trong đội tàu (khong_cong_bo). Đã bao bằng dải s 0,25/0,40/0,55 và có trong bảng điều kiện đổi số §5, nhưng chỉ ở độ nhạy, không vào kịch bản có trọng số",
+    "LDT của Apollo, Era, Pride (chưa có nguồn registry/Equasis)",
+    "Năm đóng của Pacific Era và Pacific Pride",
+    "Nghị quyết ĐHĐCĐ 30/11/2026 đã ký (mới có dự thảo; DT-08 ≤80 tr USD, theo r7 đến −414)",
+    "Cơ cấu hợp đồng định hạn/giao ngay theo tàu và doanh thu vận tải cả năm 2025 theo mảng"
+  ]
+}
