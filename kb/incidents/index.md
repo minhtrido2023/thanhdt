@@ -5,7 +5,7 @@ owner: Mike
 status: active
 updated: 2026-11-27
 format: OKF — 1 sự cố = 1 file, index tự đồng bộ bởi bin/incidents_index_sync.py
-entries: 260 file (117 sự cố + 142 RETRO + 1 mục open-items chung)
+entries: 261 file (117 sự cố + 143 RETRO + 1 mục open-items chung)
 ---
 
 # Incidents — Mike fleet
@@ -68,10 +68,11 @@ python3 mike/bin/incidents_index_sync.py --check   # --fix để tự đồng b�
 
 ## RETRO hằng ngày (14 bản mới nhất)
 
-> Kho đầy đủ (142 bản): [`retro/index.md`](retro/index.md) — tự đồng bộ bởi `bin/incidents_index_sync.py`.
+> Kho đầy đủ (143 bản): [`retro/index.md`](retro/index.md) — tự đồng bộ bởi `bin/incidents_index_sync.py`.
 
 | Ngày | Tóm tắt RETRO |
 |---|---|
+| 2026-12-02 | [RETRO — 2026-12-02: 6 sự cố, 2 pattern xuyên suốt](retro/retro-2026-12-02.md) |
 | 2026-12-01 | [RETRO — 2026-12-01: 4 sự cố, 2 pattern xuyên suốt](retro/retro-2026-12-01.md) |
 | 2026-11-30 | [RETRO — 2026-11-30: 5 sự cố, 2 pattern xuyên suốt](retro/retro-2026-11-30.md) |
 | 2026-11-29 | [RETRO — 2026-11-29: 5 sự cố, 2 pattern xuyên suốt](retro/retro-2026-11-29.md) |
@@ -85,4 +86,3 @@ python3 mike/bin/incidents_index_sync.py --check   # --fix để tự đồng b�
 | 2026-11-21 | [RETRO — 2026-11-21: 1 sự cố (backup mike-fleet, đã đóng), 1 pattern xuyên suốt, 1 mục mở (báo cáo tuần INCOMPLETE)](retro/retro-2026-11-21.md) |
 | 2026-11-20 | [RETRO — 2026-11-20: 2 sự cố, 1 pattern xuyên suốt](retro/retro-2026-11-20.md) |
 | 2026-11-19 | [RETRO — 2026-11-19: 0 sự cố, 0 pattern xuyên suốt](retro/retro-2026-11-19.md) |
-| 2026-11-18 | [RETRO — 2026-11-18: 1 sự cố (đóng sớm câu hỏi bus DD VCB, arch-reviewer REFUTED), 0 pattern mới escalate](retro/retro-2026-11-18.md) |
