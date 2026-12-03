@@ -1,0 +1,442 @@
+--- a/WorkingClaude/trading_bot/brokers.py
++++ b/WorkingClaude/trading_bot/brokers.py
+@@ -19,6 +19,7 @@
+ import os
+ import sys
+ import time
++import unicodedata
+ import uuid
+ from zoneinfo import ZoneInfo
+ 
+@@ -82,6 +83,9 @@
+     return _PHS_FLASH_POOL[path]
+ 
+ 
++_CASH_PACKAGE_NAME = unicodedata.normalize("NFC", "GD Tiền mặt").casefold()
++
++
+ def qget(d, *names, default=None):
+     """Lấy giá trị đầu tiên khác None theo danh sách tên khóa (không phân biệt hoa/thường)."""
+     if not isinstance(d, dict):
+@@ -967,8 +971,10 @@
+         Chọn ID (query GET /accounts/{acc}/loan-packages?symbol=X):
+           - default account (_account_default_lp()) CÓ trong danh sách gói hợp lệ
+             của symbol → dùng default (BAL/LAG/CAPIT mainboard KHÔNG đổi hành vi).
+-          - default KHÔNG có (như TV1) → ưu tiên gói type='N' (thuần tiền mặt) trước
+-            type='M' (margin), rồi tới gói đầu tiên trong danh sách.
++          - default KHÔNG có (như TV1) → gói type='N' (thuần tiền mặt), rồi gói tên
++            "GD Tiền mặt" (1826 ZaloPay là type='M').
++          - Chỉ còn gói margin (vd DGC SpaceX: [1840 RocketX]) → raise
++            MARGIN_NOT_APPROVED, KHÔNG đặt lệnh. Margin chỉ khi user duyệt (2026-12-03).
+         Fail-safe: query lỗi/timeout/rỗng → trả về default account (KHÔNG bỏ trường —
+         thiếu loanPackageId = HTTP 400; well-formed request bị business-reject vẫn an
+         toàn hơn request thiếu trường bắt buộc). Cache theo symbol trong phiên (bot
+@@ -977,6 +983,7 @@
+             return self._loan_pkg_cache[symbol]
+         default = self._account_default_lp()
+         resolved = default
++        margin_only = None
+         try:
+             raw = self.client.loan_packages(self.account_id, symbol=symbol)
+             pkgs = self._extract_loan_pkgs(raw)
+@@ -988,8 +995,14 @@
+             elif ids:
+                 cash_pkgs = [p for p in pkgs
+                              if str(qget(p, "type", default="")).upper() == "N"]
+-                pick = (cash_pkgs or pkgs)[0]
+-                resolved = qget(pick, "id", "loanpackageid", "loanproductid")
++                cash_pkgs = cash_pkgs or [
++                    p for p in pkgs
++                    if unicodedata.normalize("NFC", str(qget(p, "name", default=""))).strip()
++                    .casefold() == _CASH_PACKAGE_NAME]
++                if cash_pkgs:
++                    resolved = qget(cash_pkgs[0], "id", "loanpackageid", "loanproductid")
++                else:
++                    resolved, margin_only = None, ids
+             # else: danh sách rỗng → giữ default (fail-safe)
+             self._log_raw("loan_packages_resolve",
+                           {"symbol": symbol, "default": default,
+@@ -997,6 +1010,10 @@
+         except Exception as e:
+             print(f"[dnse] ⚠ loan_packages {symbol} lỗi ({e}) → gói default {default}")
+             resolved = default
++        if margin_only is not None:      # không cache: mỗi lần hỏi lại broker
++            raise RuntimeError(
++                f"MARGIN_NOT_APPROVED: {symbol} chỉ có gói vay {margin_only}, không có gói tiền "
++                f"mặt — KHÔNG đặt lệnh; margin chỉ khi user duyệt")
+         self._loan_pkg_cache[symbol] = resolved
+         return resolved
+ 
+--- a/WorkingClaude/trading_bot/executor.py
++++ b/WorkingClaude/trading_bot/executor.py
+@@ -89,6 +89,8 @@
+         status là 4xx.
+     """
+     low = str(note or "").lower()
++    if low.startswith("margin_not_approved"):
++        return True
+     if any(k in low for k in _PLACE_FAIL_TRANSIENT_MARKERS):
+         return False
+     m = re.search(r"http\s*(\d{3})", low)
+@@ -358,7 +360,15 @@
+                                                     "dcf_check": o.dcf_check})
+                 return st
+             print(f"[exec:{self.label}] ⚠ plan đã đổi so với state cũ — state mới")
+-        return {"plan_date": self.plan.plan_date,
++            # Tạm dừng đòn bẩy sống qua việc đổi plan trong CÙNG ngày (state file theo ngày; ngày
++            # sau lớp chặn là MARGIN_NOT_APPROVED ở brokers).
++            if st.get("plan_date") == self.plan.plan_date and st.get("_lever_paused"):
++                carried = {"_lever_paused": st["_lever_paused"]}
++            else:
++                carried = {}
++        else:
++            carried = {}
++        return {**carried, "plan_date": self.plan.plan_date,
+                 "plan_created_at": self.plan.created_at,
+                 "px_hist": {},          # ticker -> [[ts, last], …] phục vụ r15 (dip-cross)
+                 "exchange_override": {},  # ticker -> "HOSE"|"HNX" học được sau 1 lần bị từ chối
+@@ -1461,6 +1471,9 @@
+             # vẫn treo mã đó cả ngày (arch-reviewer vòng 2, #4 — đã probe).
+             if u.filled_qty <= 0 and u.is_dead:
+                 continue
++            # Lệnh BÁN không tạo nợ vay (bán deal gói đòn bẩy là TRẢ nợ). Không rõ side → vẫn soi.
++            if str(qget(raw, "side", "orderside") or "").lower() in ("ns", "sell"):
++                continue
+             sym = qget(raw, "symbol", "instrument", "code")
+             if sym is None:
+                 continue
+@@ -1478,6 +1491,9 @@
+                                      f"nay (được cấp: {sorted(authorized.get(str(lp), set())) or 'KHÔNG MÃ NÀO'})")})
+         return pause, warns
+ 
++    def _lever_buy_paused(self, o):
++        return o.side == "buy" and o.ticker in self.state.get("_lever_paused", {})
++
+     def _would_be_unchanged(self, o, ps, c, now):
+         """True nếu huỷ lệnh con `c` ngay bây giờ rồi đặt lại (theo đúng logic _place_slices)
+         sẽ cho ra CÙNG giá + KL — khi đó huỷ+đặt-lại là vô nghĩa, chỉ mất ưu tiên FIFO.
+@@ -1981,6 +1997,8 @@
+                 continue
+             if o.ticker in ghost_tickers:
+                 continue  # idempotency guard — xem _ghost_tickers
++            if self._lever_buy_paused(o):
++                continue
+             if ps.get("place_blocked"):
+                 # Đã dừng vì lỗi CẤU TRÚC lặp lại (xem _place_fail_structural) — không thử
+                 # lại tới hết phiên/plan này. Bỏ ở ĐÂY (không phải ở chỗ bắt lỗi) để chặn
+@@ -2241,6 +2259,8 @@
+                 continue
+             if o.ticker in ghost_tickers:
+                 continue  # idempotency guard — xem _ghost_tickers
++            if self._lever_buy_paused(o):
++                continue
+             # `place_blocked` CỐ Ý không chặn ở đây: ATC là lần thử CUỐI cho lệnh đã bị dừng
+             # vòng slice (xem _count_place_fail). Dấu vết ATC_AFTER_BLOCK được ghi NGAY TRƯỚC
+             # lần đặt lệnh thật ở dưới — ghi ở đây là khẳng định "vẫn thử" trước khi đọc
+@@ -2454,7 +2474,12 @@
+             # Lưới an toàn ĐÒN BẨY CAPIT — gói vay thật trên sổ broker vs tập mã được cấp phép.
+             # Cùng đường TẠM DỪNG với ghost order (không tự huỷ lệnh, gọi người thật).
+             lever_pause, lever_warns = self._lever_package_audit(updates)
+-            ghost_tickers |= lever_pause
++            # Tạm dừng MUA, phải BỀN: lệnh gói lạ bị CANCEL_STALE (0 khớp) thì chu kỳ sau audit
++            # không còn thấy nó và bot đặt lại (SpaceX DGC 2026-12-02). Lưu vào state tới HẾT
++            # NGÀY hoặc người gỡ. Lệnh BÁN vẫn đi (_lever_buy_paused chỉ chặn mua).
++            paused = self.state.setdefault("_lever_paused", {})
++            for t in lever_pause - paused.keys():
++                paused[t] = now.isoformat(timespec="seconds")
+             for w in lever_warns:
+                 seen = self.state.setdefault("_lever_warned", {})
+                 if w["ticker"] in seen:
+@@ -2465,7 +2490,8 @@
+                     "account": self.label, "ticker": w["ticker"],
+                     "plan_date": self.plan.plan_date, "order_id": w["oid"],
+                     "loan_package_id": w["loan_package_id"], "in_plan": w["in_plan"],
+-                    "note": w["reason"] + " — Bot ĐÃ TỰ DỪNG đặt lệnh mới cho mã này. Đây là "
++                    "note": w["reason"] + " — Bot ĐÃ TỰ DỪNG đặt lệnh MUA mới cho mã này trong HÔM NAY (gỡ: "
++                            "kb/ops_runbook.md § LEVER_PACKAGE_UNAUTHORIZED). Đây là "
+                             "ĐÒN BẨY KHÔNG ĐƯỢC CẤP PHÉP (nợ vay thật): đối soát ngay với sổ "
+                             "lệnh DNSE trước khi cho chạy tiếp."
+                 })
+--- a/WorkingClaude/trading_bot/plan_funding_gate.py
++++ b/WorkingClaude/trading_bot/plan_funding_gate.py
+@@ -151,6 +151,9 @@
+ _EPS = 1e-9
+ 
+ 
++_MARGIN_BLOCKED = "blocked:margin_not_approved"
++
++
+ def _account_default_package(broker):
+     """Gói vay mặc định của account — ĐÚNG giá trị `DNSEBroker._validate_lever_package` trả về
+     khi gói chỉ định không dùng được (`DNSEBroker._account_default_lp()`: gói profile, không thì
+@@ -211,8 +214,9 @@
+             # nay giải gói theo MÃ cho MỌI lệnh MUA không có đòn bẩy chỉ định, nên gate phải
+             # giải y hệt — lệch chính là nguồn false positive mà docstring module cảnh báo.
+             return fn(order.ticker), "resolved:symbol"
+-        except Exception:
+-            pass
++        except Exception as ex:
++            if str(ex).startswith("MARGIN_NOT_APPROVED"):
++                return None, _MARGIN_BLOCKED
+     return None, "account_default"
+ 
+ 
+@@ -314,6 +318,39 @@
+     return remaining, True, "state cùng phiên, filled + open-child reservation đã kiểm"
+ 
+ 
++def _add_resting_sells(plan, remaining, execution_state, broker):
++    """Trả lại vào qty bán phần CHƯA KHỚP của lệnh con bán đang treo.
++
++    `_remaining_quantities` trừ cả lệnh con open — đúng cho MUA (broker đã giữ tiền, pp0Buy đã
++    trừ), sai cho BÁN: pp0Buy chỉ cộng phần ĐÃ KHỚP, phần treo không nằm ở đâu cả ⇒ chặn oan
++    (ZaloPay 2026-12-02). KL khớp phải lấy từ BROKER (state có thể trễ, cộng theo state sẽ đếm
++    tiền hai lần). Không đọc được / không thấy oid ⇒ giữ cách cũ (không cộng).
++    """
++    try:
++        sells = [o for o in plan.orders if str(o.side or "").lower() == "sell"]
++        open_children = {
++            str(o.id): [c for c in (execution_state["parents"][str(o.id)].get("children") or [])
++                        if c.get("status") == "open" and not c.get("released")]
++            for o in sells}
++        if not any(open_children.values()):
++            return remaining
++        updates = broker.poll_orders()
++        out = dict(remaining)
++        for o in sells:
++            for c in open_children[str(o.id)]:
++                u = updates.get(c.get("oid"))
++                if u is None:
++                    continue
++                broker_filled = u.filled_qty
++                if not c.get("filled", 0) <= broker_filled <= c["qty"]:
++                    continue
++                out[str(o.id)] += c["qty"] - broker_filled
++        return out
++    except Exception as ex:  # fail-closed: gate được gọi KHÔNG có try ở bot_execute
++        print(f"[funding-gate] ⚠ không cộng được phần bán đang treo ({type(ex).__name__}: {ex})")
++        return remaining
++
++
+ def check_plan_funding(plan, broker, account_mode, execution_state=None):
+     """Verdict cấp PLAN. KHÔNG tự chặn gì — caller đọc `action` và quyết định.
+ 
+@@ -340,16 +377,27 @@
+     # ── gom lệnh mua theo gói vay hiệu lực ────────────────────────────────────────────────
+     groups = {}
+     original_need = 0.0
++    margin_blocked = []     # lệnh sẽ KHÔNG BAO GIỜ được đặt ⇒ không đòi tiền cho nó
+     for o in buys:
+         lp, src = _effective_loan_package(o, broker)
++        if src == _MARGIN_BLOCKED:
++            margin_blocked.append(o.ticker)
++            continue
+         g = groups.setdefault(str(lp), {"lp": lp, "src": src, "orders": [], "need": 0.0})
+         g["orders"].append(o)
+         g["need"] += remaining_qty[str(o.id)] * _buy_cost_price(o) * (1.0 + FEE_RATE)
+         original_need += o.qty * _buy_cost_price(o) * (1.0 + FEE_RATE)
+ 
+     total_need = sum(g["need"] for g in groups.values())
+-
+-    jit_credit, n_jit_sells, min_buy_prio = _jit_sell_credit(plan, buys, remaining_qty)
++    if margin_blocked:
++        print(f"[funding-gate] ⚠ MARGIN_NOT_APPROVED {margin_blocked}: không có gói tiền mặt, "
++              f"bot sẽ không đặt — loại khỏi nhu cầu vốn")
++    if not groups:
++        return {"action": "SKIPPED", "need_vnd": 0.0, "buying_power_vnd": None,
++                "utilization": None, "groups": [], "fallback_bound_vnd": None,
++                "state_used": state_used, "state_note": state_note,
++                "margin_blocked": margin_blocked,
++                "reason": f"mọi lệnh MUA còn lại bị MARGIN_NOT_APPROVED: {margin_blocked}"}
+ 
+     # ── đo pp0Buy từng nhóm, bằng ĐÚNG gói vay của nhóm đó ────────────────────────────────
+     raw_util = 0.0          # Σ_g need_g/pp0Buy_g = phần HŨ CHUNG bị tiêu thụ (chưa tính JIT)
+@@ -382,6 +430,11 @@
+             unmeasured.append(rec)
+         out_groups.append(rec)
+ 
++    # Tính SAU khi đo pp0Buy: phần khớp xen giữa hai lần đọc chỉ làm tín dụng NHỎ đi.
++    sell_qty = (_add_resting_sells(plan, remaining_qty, execution_state, broker)
++                if state_used else remaining_qty)
++    jit_credit, n_jit_sells, min_buy_prio = _jit_sell_credit(plan, buys, sell_qty)
++
+     # HŨ CHUNG chỉ được đếm MỘT LẦN (bug 2026-08-10: `Σ pp0Buy_g` đếm cùng một hũ k lần —
+     # ZaloPay cash-only báo ra 11.637.708đ = 5.818.854 × 2). `min` là cận thận trọng: pp0Buy ≥
+     # tiền mặt luôn đúng, nên hũ thật ≤ min pp0Buy ⇒ H tính ra ≤ H thật ⇒ không bao giờ lỏng hơn.
+--- a/WorkingClaude/capit_lever_selfcheck.py
++++ b/WorkingClaude/capit_lever_selfcheck.py
+@@ -1068,7 +1068,8 @@
+         def loan_packages(self, acc, symbol=None):
+             if self.boom:
+                 raise RuntimeError("mạng lỗi")
+-            return [{"id": p} for p in self.pkgs]
++            return [{"id": p, "name": "RocketX" if p == 1840 else "GD Tiền mặt",
++                     "type": "N" if p == 1122 else "M"} for p in self.pkgs]
+ 
+         def place_order(self, acc, symbol, qty=None, side=None, order_type=None,
+                         price=None, loan_package_id=None):
+@@ -1280,17 +1281,51 @@
+           detail=str(ex4._ghost_tickers(_LeverPollBroker().poll_orders())))
+     seen = {}
+     ex4._place_slices = lambda now, phase, ghost_tickers=(), positions=None: \
+-        seen.update(place_slices=set(ghost_tickers))
++        seen.update(place_slices=set(ex4.state.get("_lever_paused", {})))
+     ex4._atc_sweep = lambda ghost_tickers=(), positions=None: \
+         seen.update(atc_sweep=set(ghost_tickers))
+     ex4.step(_dt.datetime(2099, 1, 2, 9, 20), "MORNING", True)
+     check("E6 step() THẬT chuyển mã bị lưới đòn bẩy bắt xuống tầng đặt lệnh dưới dạng TẠM "
+-          "DỪNG (mối nối `ghost_tickers |= lever_pause`, trước đây chỉ có văn xuôi bảo đảm)",
++          "DỪNG MUA (mối nối step() → state['_lever_paused'])",
+           seen.get("place_slices") == {"FPT"}, detail=str(seen))
+     check("E7 …và sự cố được ghi ra bus dưới dạng LEVER_PACKAGE_UNAUTHORIZED",
+           "_lever_warned" in ex4.state and "FPT" in ex4.state["_lever_warned"],
+           detail=str(ex4.state.get("_lever_warned")))
+ 
++    # E7b-E7g — tạm dừng phải BỀN, chỉ chặn MUA (SpaceX DGC 2026-12-02).
++    class _CancelledBroker(_NullBroker):
++        def poll_orders(self):
++            return {"9": OrderUpdate("9", "Canceled", 0, None,
++                                     raw={"symbol": "FPT", "loanPackageId": 1840})}
++
++    ex4.broker = _CancelledBroker()
++    ex4.state["parents"]["B1"]["children"][0]["status"] = "closed"
++    ex4.step(_dt.datetime(2099, 1, 2, 9, 40), "MORNING", True)
++    check("E7b lệnh gói lạ đã HUỶ 0 khớp → chu kỳ sau VẪN tạm dừng",
++          "FPT" in ex4.state.get("_lever_paused", {}))
++    ex4._save_state()
++    ex4b = mkexec([o("B1", "FPT", book="BAL")], TMP, account=TAG + "4")
++    ex4b.state = ex4b._load_state()
++    check("E7c restart cùng plan VẪN tạm dừng", "FPT" in ex4b.state.get("_lever_paused", {}))
++    ex4b.plan.created_at = "2099-01-02T10:00:00-moi"
++    ex4b.state = ex4b._load_state()
++    check("E7d plan ĐỔI trong cùng ngày VẪN tạm dừng",
++          "FPT" in ex4b.state.get("_lever_paused", {}) and not ex4b.state["parents"]["B1"]["children"])
++    try:
++        ex4b._place_slices(_dt.datetime(2099, 1, 2, 9, 20), "MORNING")
++        ex4b._atc_sweep()
++        check("E7e lệnh MUA của mã bị dừng không chạm broker", True)
++    except AssertionError as e:
++        check("E7e lệnh MUA của mã bị dừng không chạm broker", False, detail=str(e))
++    ex4b.plan.orders[0].side = "sell"
++    check("E7f lệnh BÁN của mã bị dừng KHÔNG bị chặn",
++          ex4b._lever_buy_paused(ex4b.plan.orders[0]) is False)
++    for side in ("NS", "sell"):
++        upd = {"s": OrderUpdate("s", "Filled", 1000, 20000,
++                                raw={"symbol": "FPT", "side": side, "loanPackageId": 1840})}
++        pause, warns = ex._lever_package_audit(upd)
++        check(f"E7g lệnh BÁN ({side}) mang gói 1840 → không tạm dừng", pause == set() and warns == [])
++
+     # ── E8-E10: LƯỚI ĐÒN BẨY × HYBRID (đúng cấu hình paper THẬT từ 2026-08-10) ─────────────
+     # Vì sao phải có: E1-E7 cố ý ghim HYBRID tắt để cô lập lưới. Nếu chỉ ghim mà không bù, bộ
+     # test sẽ mô tả một cấu hình KHÔNG ai chạy (paper thật đang bật HYBRID) và lần đổi cờ tiếp
+--- a/WorkingClaude/cash_only_loan_package_selfcheck.py
++++ b/WorkingClaude/cash_only_loan_package_selfcheck.py
+@@ -90,6 +90,7 @@
+     counts calls (cache test). place_order() captures the loan_package_id forwarded."""
+ 
+     def __init__(self, default, pkg_map, raise_symbols=()):
++        self.last_place = None
+         self.loan_package_id = default
+         self._pkg_map = pkg_map
+         self._raise = set(raise_symbols)
+@@ -148,6 +149,24 @@
+ check(cl.last_place["loan_package_id"] == 501,
+       "no default in list, {M:500,N:501} → prefer cash pkg 501")
+ 
++print("=== L2 (b'') chỉ có gói margin → KHÔNG đặt lệnh (DGC SpaceX 2026-12-02) ===")
++from trading_bot.executor import _place_fail_structural
++for cash_only in (True, False):
++    cl = FakeClient(1841, {"DGC": [{"id": 1840, "name": "RocketX", "type": "M"}]})
++    b = make_broker(cl)
++    try:
++        b.place_order("DGC", 100, "buy", price=50000, cash_only=cash_only)
++        err = ""
++    except RuntimeError as e:
++        err = str(e)
++    check(err.startswith("MARGIN_NOT_APPROVED") and not cl.last_place,
++          f"margin-only, cash_only={cash_only} → raise, không gửi lệnh")
++    check(_place_fail_structural(err), "lỗi được tính CẤU TRÚC ⇒ sẽ PLACE_FAIL_STOPPED + báo người")
++cl = FakeClient(1258, {"HPG": [{"id": 1769, "name": "RocketX", "type": "M"},
++                               {"id": 1826, "name": "GD Tiền mặt", "type": "M"}]})
++make_broker(cl).place_order("HPG", 100, "buy", price=20000)
++check(cl.last_place["loan_package_id"] == 1826, "ZaloPay HPG: chọn 'GD Tiền mặt' 1826 dù RocketX đứng trước")
++
+ print("=== L2 (c1) loan_packages ERROR → fall back to default 1841 (field kept) ===")
+ cl = FakeClient(1841, PKG_MAP, raise_symbols=("TV1",))
+ b = make_broker(cl)
+--- a/WorkingClaude/plan_funding_gate_selfcheck.py
++++ b/WorkingClaude/plan_funding_gate_selfcheck.py
+@@ -739,6 +739,73 @@
+ check("khoảng thiếu ≈ 1,15tr (làm tròn lên 0,1tr = 1,2tr), trước đây 1,33tr (→1,4tr)",
+       1_100_000 < _gap_z < 1_200_000, _gap_z)
+ 
++print("\n[S] SELL con đang treo: phần CHƯA khớp vẫn là tiền dự kiến (ZaloPay THẬT 2026-12-02)")
++_o = lambda i, t, side, q, px, pr: types.SimpleNamespace(
++    id=i, ticker=t, side=side, qty=q, ref_price=px, priority=pr, cash_only=side == "buy")
++_p = plan([_o("H", "HT1", "sell", 1600, 12700, 1), _o("V", "VPB", "sell", 700, 20700, 1),
++           _o("S", "SIP", "buy", 700, 42000, 3), _o("D", "DRI", "buy", 2300, 12500, 3)],
++          account="ZaloPay", plan_date="2026-12-02")
++_st = {"plan_date": "2026-12-02", "parents": {
++    "H": {"filled": 0, "children": [{"oid": 1, "status": "open", "qty": 400, "filled": 0}]},
++    "V": {"filled": 0, "children": [{"oid": 2, "status": "open", "qty": 100, "filled": 0}]},
++    "S": {"filled": 0, "children": []}, "D": {"filled": 0, "children": []}}}
++
++
++def _sb(updates=None, boom=False):
++    b = StubBroker({None: 30_158_818})
++
++    def _poll():
++        if boom:
++            raise RuntimeError("poll timeout")
++        return updates
++    b.poll_orders = _poll
++    return b
++
++
++_u = lambda n: types.SimpleNamespace(filled_qty=n)
++v = check_plan_funding(_p, _sb({1: _u(300), 2: _u(100)}), "live", _st)
++check("S1 broker khớp 300+100, state trễ → OK, tín dụng = (1300×12700 + 600×20700) net",
++      v["action"] == "OK" and abs(v["jit_sell_credit_vnd"] - 28_930_000 * (1 - FEE_RATE)) < 1,
++      (v["action"], v.get("jit_sell_credit_vnd")))
++_base = 27_660_000 * (1 - FEE_RATE)
++for _name, _b in (("S2 poll lỗi", _sb(boom=True)), ("S3 không thấy oid", _sb({})),
++                  ("S4 số khớp ngoài biên", _sb({1: _u(999), 2: _u(999)}))):
++    v = check_plan_funding(_p, _b, "live", _st)
++    check(f"{_name} → giữ cách cũ (không cộng), BLOCK",
++          v["action"] == "BLOCK" and abs(v["jit_sell_credit_vnd"] - _base) < 1,
++          (v["action"], v.get("jit_sell_credit_vnd")))
++v = check_plan_funding(_p, _sb({1: _u(400), 2: _u(100)}), "live", _st)
++check("S5 khớp HẾT mà state trễ → không cộng gì thêm (không đếm tiền hai lần)",
++      abs(v["jit_sell_credit_vnd"] - _base) < 1, v.get("jit_sell_credit_vnd"))
++
++for _name, _b, _s in (
++        ("S6 filled_qty None", _sb({1: _u(None), 2: _u(None)}), _st),
++        ("S7 oid không hash được", _sb({1: _u(300)}), {**_st, "parents": {
++            **_st["parents"], "H": {"filled": 0, "children": [
++                {"oid": [], "status": "open", "qty": 400, "filled": 0}]}}})):
++    try:
++        v = check_plan_funding(_p, _b, "live", _s)
++        check(f"{_name} → không nổ, không cộng thêm", v["jit_sell_credit_vnd"] <= _base + 1, v)
++    except Exception as e:
++        check(f"{_name} → không nổ", False, repr(e))
++
++
++def _raise_margin(symbol):
++    if symbol == "DGC":
++        raise RuntimeError("MARGIN_NOT_APPROVED: DGC chỉ có gói vay [1840]")
++    return None
++
++
++print("\n[T] lệnh MUA không có gói tiền mặt không được làm chặn cả plan")
++_b = StubBroker({None: 20_000_000})
++_b._resolve_loan_package_id = _raise_margin
++v = check_plan_funding(plan([order("DGC", 1000, 100_000), order("ACB", 400, 25_000)]), _b, "live")
++check("T1 DGC bị loại khỏi need, ACB vẫn OK",
++      v["action"] == "OK" and abs(v["need_vnd"] - 10_000_000 * (1 + FEE_RATE)) < 1, v)
++v = check_plan_funding(plan([order("DGC", 1000, 100_000)]), _b, "live")
++check("T2 chỉ có DGC → SKIPPED + margin_blocked",
++      v["action"] == "SKIPPED" and v.get("margin_blocked") == ["DGC"], v)
++
+ print("\n" + "=" * 78)
+ print(f"KẾT QUẢ: {PASS} PASS / {FAIL} FAIL")
+ print("=" * 78)

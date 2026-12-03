@@ -188,3 +188,12 @@ MẶC ĐỊNH của Phase 4.6 (mandate 2026-08-19) nên `_ext.md` không có tr�
 rà soát/nén tay khi cảnh báo tới, không có auto-fix cho ext (khác core — chưa rõ tách ext
 tiếp về đâu). Không phải arch-review bắt buộc (chỉ đụng nội dung KB, không đụng tooling).
 
+
+## LEVER_PACKAGE_UNAUTHORIZED / MARGIN_NOT_APPROVED (2026-12-03)
+
+Luật user: margin CHỈ khi user duyệt.
+- **MARGIN_NOT_APPROVED** (PLACE_FAIL_STOPPED): mã không có gói tiền mặt (vd DGC SpaceX chỉ có 1840 RocketX). Bot không đặt. Không sửa tay để lách; hỏi user.
+- **LEVER_PACKAGE_UNAUTHORIZED**: lệnh MUA mang gói đòn bẩy đã lên sàn ⇒ bot dừng MUA mã đó tới hết ngày (lệnh BÁN vẫn đi).
+  Gỡ (chỉ khi user đồng ý, sau khi đối soát sổ lệnh/nợ DNSE): (1) dừng bot của account đó; (2) xoá mã khỏi `_lever_paused` trong
+  `data/execution_logs/exec_<account>_<date>_state.json`; (3) chạy lại `bin/run_bot.sh --account <account> --auto-otp`.
+  Sửa file khi bot còn chạy sẽ bị `_save_state` ghi đè.

@@ -82,3 +82,7 @@ tiếp đủ 3 ratio, không cần đoán/tra biểu phí ngoài:
   `dnse_api_live.md` là **khi nào dùng nguồn nào**.
 - `coding_guidelines.md` §12 (lọc `account_no` khi đọc file dùng chung nhiều account) áp dụng y
   hệt nếu dashboard fan-out nhiều sub-account.
+
+**Đính chính 2026-12-03 (đo live `loan-packages?symbol=`):** tỷ lệ ký quỹ phụ thuộc CẢ MÃ, không chỉ gói. Gói 1840 RocketX:
+`initialRate=0,5` cho HPG nhưng `1.0` cho DGC (ZaloPay 1769 trên DGC cũng 1.0). DGC chỉ có gói RocketX (không có "GD Tiền mặt").
+`type='M'` không có nghĩa là vay (1841/1826 "GD Tiền mặt" cũng M). Luật user: RocketX là gói vay, chỉ dùng khi user duyệt.
