@@ -19,6 +19,7 @@ import math
 import os
 import sys
 import time
+import unicodedata
 import uuid
 from zoneinfo import ZoneInfo
 
@@ -80,6 +81,9 @@ def get_phs_flash_client(credentials_file=None):
     if path not in _PHS_FLASH_POOL:
         _PHS_FLASH_POOL[path] = PHSFlashClient.from_credentials_file(path=path)
     return _PHS_FLASH_POOL[path]
+
+
+_CASH_PACKAGE_NAME = unicodedata.normalize("NFC", "GD Tiền mặt").casefold()
 
 
 def qget(d, *names, default=None):
@@ -967,8 +971,10 @@ class DNSEBroker(BrokerBase):
         Chọn ID (query GET /accounts/{acc}/loan-packages?symbol=X):
           - default account (_account_default_lp()) CÓ trong danh sách gói hợp lệ
             của symbol → dùng default (BAL/LAG/CAPIT mainboard KHÔNG đổi hành vi).
-          - default KHÔNG có (như TV1) → ưu tiên gói type='N' (thuần tiền mặt) trước
-            type='M' (margin), rồi tới gói đầu tiên trong danh sách.
+          - default KHÔNG có (như TV1) → gói type='N' (thuần tiền mặt), rồi gói tên
+            "GD Tiền mặt" (1826 ZaloPay là type='M').
+          - Chỉ còn gói margin (vd DGC SpaceX: [1840 RocketX]) → raise
+            MARGIN_NOT_APPROVED, KHÔNG đặt lệnh. Margin chỉ khi user duyệt (2026-12-03).
         Fail-safe: query lỗi/timeout/rỗng → trả về default account (KHÔNG bỏ trường —
         thiếu loanPackageId = HTTP 400; well-formed request bị business-reject vẫn an
         toàn hơn request thiếu trường bắt buộc). Cache theo symbol trong phiên (bot
@@ -977,6 +983,7 @@ class DNSEBroker(BrokerBase):
             return self._loan_pkg_cache[symbol]
         default = self._account_default_lp()
         resolved = default
+        margin_only = None
         try:
             raw = self.client.loan_packages(self.account_id, symbol=symbol)
             pkgs = self._extract_loan_pkgs(raw)
@@ -988,8 +995,14 @@ class DNSEBroker(BrokerBase):
             elif ids:
                 cash_pkgs = [p for p in pkgs
                              if str(qget(p, "type", default="")).upper() == "N"]
-                pick = (cash_pkgs or pkgs)[0]
-                resolved = qget(pick, "id", "loanpackageid", "loanproductid")
+                cash_pkgs = cash_pkgs or [
+                    p for p in pkgs
+                    if unicodedata.normalize("NFC", str(qget(p, "name", default=""))).strip()
+                    .casefold() == _CASH_PACKAGE_NAME]
+                if cash_pkgs:
+                    resolved = qget(cash_pkgs[0], "id", "loanpackageid", "loanproductid")
+                else:
+                    resolved, margin_only = None, ids
             # else: danh sách rỗng → giữ default (fail-safe)
             self._log_raw("loan_packages_resolve",
                           {"symbol": symbol, "default": default,
@@ -997,6 +1010,10 @@ class DNSEBroker(BrokerBase):
         except Exception as e:
             print(f"[dnse] ⚠ loan_packages {symbol} lỗi ({e}) → gói default {default}")
             resolved = default
+        if margin_only is not None:      # không cache: mỗi lần hỏi lại broker
+            raise RuntimeError(
+                f"MARGIN_NOT_APPROVED: {symbol} chỉ có gói vay {margin_only}, không có gói tiền "
+                f"mặt — KHÔNG đặt lệnh; margin chỉ khi user duyệt")
         self._loan_pkg_cache[symbol] = resolved
         return resolved
 

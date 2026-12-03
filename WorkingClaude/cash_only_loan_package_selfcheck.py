@@ -90,6 +90,7 @@ class FakeClient:
     counts calls (cache test). place_order() captures the loan_package_id forwarded."""
 
     def __init__(self, default, pkg_map, raise_symbols=()):
+        self.last_place = None
         self.loan_package_id = default
         self._pkg_map = pkg_map
         self._raise = set(raise_symbols)
@@ -147,6 +148,24 @@ b = make_broker(cl)
 b.place_order("XYZ", 100, "buy", price=10000, cash_only=True)
 check(cl.last_place["loan_package_id"] == 501,
       "no default in list, {M:500,N:501} → prefer cash pkg 501")
+
+print("=== L2 (b'') chỉ có gói margin → KHÔNG đặt lệnh (DGC SpaceX 2026-12-02) ===")
+from trading_bot.executor import _place_fail_structural
+for cash_only in (True, False):
+    cl = FakeClient(1841, {"DGC": [{"id": 1840, "name": "RocketX", "type": "M"}]})
+    b = make_broker(cl)
+    try:
+        b.place_order("DGC", 100, "buy", price=50000, cash_only=cash_only)
+        err = ""
+    except RuntimeError as e:
+        err = str(e)
+    check(err.startswith("MARGIN_NOT_APPROVED") and not cl.last_place,
+          f"margin-only, cash_only={cash_only} → raise, không gửi lệnh")
+    check(_place_fail_structural(err), "lỗi được tính CẤU TRÚC ⇒ sẽ PLACE_FAIL_STOPPED + báo người")
+cl = FakeClient(1258, {"HPG": [{"id": 1769, "name": "RocketX", "type": "M"},
+                               {"id": 1826, "name": "GD Tiền mặt", "type": "M"}]})
+make_broker(cl).place_order("HPG", 100, "buy", price=20000)
+check(cl.last_place["loan_package_id"] == 1826, "ZaloPay HPG: chọn 'GD Tiền mặt' 1826 dù RocketX đứng trước")
 
 print("=== L2 (c1) loan_packages ERROR → fall back to default 1841 (field kept) ===")
 cl = FakeClient(1841, PKG_MAP, raise_symbols=("TV1",))

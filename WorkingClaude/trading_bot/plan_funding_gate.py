@@ -151,6 +151,9 @@ FALLBACK_LEVERAGE_MULT = 3.0
 _EPS = 1e-9
 
 
+_MARGIN_BLOCKED = "blocked:margin_not_approved"
+
+
 def _account_default_package(broker):
     """Gói vay mặc định của account — ĐÚNG giá trị `DNSEBroker._validate_lever_package` trả về
     khi gói chỉ định không dùng được (`DNSEBroker._account_default_lp()`: gói profile, không thì
@@ -211,8 +214,9 @@ def _effective_loan_package(order, broker):
             # nay giải gói theo MÃ cho MỌI lệnh MUA không có đòn bẩy chỉ định, nên gate phải
             # giải y hệt — lệch chính là nguồn false positive mà docstring module cảnh báo.
             return fn(order.ticker), "resolved:symbol"
-        except Exception:
-            pass
+        except Exception as ex:
+            if str(ex).startswith("MARGIN_NOT_APPROVED"):
+                return None, _MARGIN_BLOCKED
     return None, "account_default"
 
 
@@ -314,6 +318,39 @@ def _remaining_quantities(plan, execution_state):
     return remaining, True, "state cùng phiên, filled + open-child reservation đã kiểm"
 
 
+def _add_resting_sells(plan, remaining, execution_state, broker):
+    """Trả lại vào qty bán phần CHƯA KHỚP của lệnh con bán đang treo.
+
+    `_remaining_quantities` trừ cả lệnh con open — đúng cho MUA (broker đã giữ tiền, pp0Buy đã
+    trừ), sai cho BÁN: pp0Buy chỉ cộng phần ĐÃ KHỚP, phần treo không nằm ở đâu cả ⇒ chặn oan
+    (ZaloPay 2026-12-02). KL khớp phải lấy từ BROKER (state có thể trễ, cộng theo state sẽ đếm
+    tiền hai lần). Không đọc được / không thấy oid ⇒ giữ cách cũ (không cộng).
+    """
+    try:
+        sells = [o for o in plan.orders if str(o.side or "").lower() == "sell"]
+        open_children = {
+            str(o.id): [c for c in (execution_state["parents"][str(o.id)].get("children") or [])
+                        if c.get("status") == "open" and not c.get("released")]
+            for o in sells}
+        if not any(open_children.values()):
+            return remaining
+        updates = broker.poll_orders()
+        out = dict(remaining)
+        for o in sells:
+            for c in open_children[str(o.id)]:
+                u = updates.get(c.get("oid"))
+                if u is None:
+                    continue
+                broker_filled = u.filled_qty
+                if not c.get("filled", 0) <= broker_filled <= c["qty"]:
+                    continue
+                out[str(o.id)] += c["qty"] - broker_filled
+        return out
+    except Exception as ex:  # fail-closed: gate được gọi KHÔNG có try ở bot_execute
+        print(f"[funding-gate] ⚠ không cộng được phần bán đang treo ({type(ex).__name__}: {ex})")
+        return remaining
+
+
 def check_plan_funding(plan, broker, account_mode, execution_state=None):
     """Verdict cấp PLAN. KHÔNG tự chặn gì — caller đọc `action` và quyết định.
 
@@ -340,16 +377,27 @@ def check_plan_funding(plan, broker, account_mode, execution_state=None):
     # ── gom lệnh mua theo gói vay hiệu lực ────────────────────────────────────────────────
     groups = {}
     original_need = 0.0
+    margin_blocked = []     # lệnh sẽ KHÔNG BAO GIỜ được đặt ⇒ không đòi tiền cho nó
     for o in buys:
         lp, src = _effective_loan_package(o, broker)
+        if src == _MARGIN_BLOCKED:
+            margin_blocked.append(o.ticker)
+            continue
         g = groups.setdefault(str(lp), {"lp": lp, "src": src, "orders": [], "need": 0.0})
         g["orders"].append(o)
         g["need"] += remaining_qty[str(o.id)] * _buy_cost_price(o) * (1.0 + FEE_RATE)
         original_need += o.qty * _buy_cost_price(o) * (1.0 + FEE_RATE)
 
     total_need = sum(g["need"] for g in groups.values())
-
-    jit_credit, n_jit_sells, min_buy_prio = _jit_sell_credit(plan, buys, remaining_qty)
+    if margin_blocked:
+        print(f"[funding-gate] ⚠ MARGIN_NOT_APPROVED {margin_blocked}: không có gói tiền mặt, "
+              f"bot sẽ không đặt — loại khỏi nhu cầu vốn")
+    if not groups:
+        return {"action": "SKIPPED", "need_vnd": 0.0, "buying_power_vnd": None,
+                "utilization": None, "groups": [], "fallback_bound_vnd": None,
+                "state_used": state_used, "state_note": state_note,
+                "margin_blocked": margin_blocked,
+                "reason": f"mọi lệnh MUA còn lại bị MARGIN_NOT_APPROVED: {margin_blocked}"}
 
     # ── đo pp0Buy từng nhóm, bằng ĐÚNG gói vay của nhóm đó ────────────────────────────────
     raw_util = 0.0          # Σ_g need_g/pp0Buy_g = phần HŨ CHUNG bị tiêu thụ (chưa tính JIT)
@@ -381,6 +429,11 @@ def check_plan_funding(plan, broker, account_mode, execution_state=None):
             rec["utilization"] = None
             unmeasured.append(rec)
         out_groups.append(rec)
+
+    # Tính SAU khi đo pp0Buy: phần khớp xen giữa hai lần đọc chỉ làm tín dụng NHỎ đi.
+    sell_qty = (_add_resting_sells(plan, remaining_qty, execution_state, broker)
+                if state_used else remaining_qty)
+    jit_credit, n_jit_sells, min_buy_prio = _jit_sell_credit(plan, buys, sell_qty)
 
     # HŨ CHUNG chỉ được đếm MỘT LẦN (bug 2026-08-10: `Σ pp0Buy_g` đếm cùng một hũ k lần —
     # ZaloPay cash-only báo ra 11.637.708đ = 5.818.854 × 2). `min` là cận thận trọng: pp0Buy ≥

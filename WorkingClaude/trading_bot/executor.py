@@ -89,6 +89,8 @@ def _place_fail_structural(note):
         status là 4xx.
     """
     low = str(note or "").lower()
+    if low.startswith("margin_not_approved"):
+        return True
     if any(k in low for k in _PLACE_FAIL_TRANSIENT_MARKERS):
         return False
     m = re.search(r"http\s*(\d{3})", low)
@@ -358,7 +360,15 @@ class Executor:
                                                     "dcf_check": o.dcf_check})
                 return st
             print(f"[exec:{self.label}] ⚠ plan đã đổi so với state cũ — state mới")
-        return {"plan_date": self.plan.plan_date,
+            # Tạm dừng đòn bẩy sống qua việc đổi plan trong CÙNG ngày (state file theo ngày; ngày
+            # sau lớp chặn là MARGIN_NOT_APPROVED ở brokers).
+            if st.get("plan_date") == self.plan.plan_date and st.get("_lever_paused"):
+                carried = {"_lever_paused": st["_lever_paused"]}
+            else:
+                carried = {}
+        else:
+            carried = {}
+        return {**carried, "plan_date": self.plan.plan_date,
                 "plan_created_at": self.plan.created_at,
                 "px_hist": {},          # ticker -> [[ts, last], …] phục vụ r15 (dip-cross)
                 "exchange_override": {},  # ticker -> "HOSE"|"HNX" học được sau 1 lần bị từ chối
@@ -1461,6 +1471,9 @@ class Executor:
             # vẫn treo mã đó cả ngày (arch-reviewer vòng 2, #4 — đã probe).
             if u.filled_qty <= 0 and u.is_dead:
                 continue
+            # Lệnh BÁN không tạo nợ vay (bán deal gói đòn bẩy là TRẢ nợ). Không rõ side → vẫn soi.
+            if str(qget(raw, "side", "orderside") or "").lower() in ("ns", "sell"):
+                continue
             sym = qget(raw, "symbol", "instrument", "code")
             if sym is None:
                 continue
@@ -1477,6 +1490,9 @@ class Executor:
                                      f"nhưng mã này KHÔNG được cấp phép đòn bẩy trong plan hôm "
                                      f"nay (được cấp: {sorted(authorized.get(str(lp), set())) or 'KHÔNG MÃ NÀO'})")})
         return pause, warns
+
+    def _lever_buy_paused(self, o):
+        return o.side == "buy" and o.ticker in self.state.get("_lever_paused", {})
 
     def _would_be_unchanged(self, o, ps, c, now):
         """True nếu huỷ lệnh con `c` ngay bây giờ rồi đặt lại (theo đúng logic _place_slices)
@@ -1981,6 +1997,8 @@ class Executor:
                 continue
             if o.ticker in ghost_tickers:
                 continue  # idempotency guard — xem _ghost_tickers
+            if self._lever_buy_paused(o):
+                continue
             if ps.get("place_blocked"):
                 # Đã dừng vì lỗi CẤU TRÚC lặp lại (xem _place_fail_structural) — không thử
                 # lại tới hết phiên/plan này. Bỏ ở ĐÂY (không phải ở chỗ bắt lỗi) để chặn
@@ -2241,6 +2259,8 @@ class Executor:
                 continue
             if o.ticker in ghost_tickers:
                 continue  # idempotency guard — xem _ghost_tickers
+            if self._lever_buy_paused(o):
+                continue
             # `place_blocked` CỐ Ý không chặn ở đây: ATC là lần thử CUỐI cho lệnh đã bị dừng
             # vòng slice (xem _count_place_fail). Dấu vết ATC_AFTER_BLOCK được ghi NGAY TRƯỚC
             # lần đặt lệnh thật ở dưới — ghi ở đây là khẳng định "vẫn thử" trước khi đọc
@@ -2454,7 +2474,12 @@ class Executor:
             # Lưới an toàn ĐÒN BẨY CAPIT — gói vay thật trên sổ broker vs tập mã được cấp phép.
             # Cùng đường TẠM DỪNG với ghost order (không tự huỷ lệnh, gọi người thật).
             lever_pause, lever_warns = self._lever_package_audit(updates)
-            ghost_tickers |= lever_pause
+            # Tạm dừng MUA, phải BỀN: lệnh gói lạ bị CANCEL_STALE (0 khớp) thì chu kỳ sau audit
+            # không còn thấy nó và bot đặt lại (SpaceX DGC 2026-12-02). Lưu vào state tới HẾT
+            # NGÀY hoặc người gỡ. Lệnh BÁN vẫn đi (_lever_buy_paused chỉ chặn mua).
+            paused = self.state.setdefault("_lever_paused", {})
+            for t in lever_pause - paused.keys():
+                paused[t] = now.isoformat(timespec="seconds")
             for w in lever_warns:
                 seen = self.state.setdefault("_lever_warned", {})
                 if w["ticker"] in seen:
@@ -2465,7 +2490,8 @@ class Executor:
                     "account": self.label, "ticker": w["ticker"],
                     "plan_date": self.plan.plan_date, "order_id": w["oid"],
                     "loan_package_id": w["loan_package_id"], "in_plan": w["in_plan"],
-                    "note": w["reason"] + " — Bot ĐÃ TỰ DỪNG đặt lệnh mới cho mã này. Đây là "
+                    "note": w["reason"] + " — Bot ĐÃ TỰ DỪNG đặt lệnh MUA mới cho mã này trong HÔM NAY (gỡ: "
+                            "kb/ops_runbook.md § LEVER_PACKAGE_UNAUTHORIZED). Đây là "
                             "ĐÒN BẨY KHÔNG ĐƯỢC CẤP PHÉP (nợ vay thật): đối soát ngay với sổ "
                             "lệnh DNSE trước khi cho chạy tiếp."
                 })

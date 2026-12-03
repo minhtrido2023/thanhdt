@@ -739,6 +739,73 @@ _gap_z = v["need_vnd"] - _cash_z
 check("khoảng thiếu ≈ 1,15tr (làm tròn lên 0,1tr = 1,2tr), trước đây 1,33tr (→1,4tr)",
       1_100_000 < _gap_z < 1_200_000, _gap_z)
 
+print("\n[S] SELL con đang treo: phần CHƯA khớp vẫn là tiền dự kiến (ZaloPay THẬT 2026-12-02)")
+_o = lambda i, t, side, q, px, pr: types.SimpleNamespace(
+    id=i, ticker=t, side=side, qty=q, ref_price=px, priority=pr, cash_only=side == "buy")
+_p = plan([_o("H", "HT1", "sell", 1600, 12700, 1), _o("V", "VPB", "sell", 700, 20700, 1),
+           _o("S", "SIP", "buy", 700, 42000, 3), _o("D", "DRI", "buy", 2300, 12500, 3)],
+          account="ZaloPay", plan_date="2026-12-02")
+_st = {"plan_date": "2026-12-02", "parents": {
+    "H": {"filled": 0, "children": [{"oid": 1, "status": "open", "qty": 400, "filled": 0}]},
+    "V": {"filled": 0, "children": [{"oid": 2, "status": "open", "qty": 100, "filled": 0}]},
+    "S": {"filled": 0, "children": []}, "D": {"filled": 0, "children": []}}}
+
+
+def _sb(updates=None, boom=False):
+    b = StubBroker({None: 30_158_818})
+
+    def _poll():
+        if boom:
+            raise RuntimeError("poll timeout")
+        return updates
+    b.poll_orders = _poll
+    return b
+
+
+_u = lambda n: types.SimpleNamespace(filled_qty=n)
+v = check_plan_funding(_p, _sb({1: _u(300), 2: _u(100)}), "live", _st)
+check("S1 broker khớp 300+100, state trễ → OK, tín dụng = (1300×12700 + 600×20700) net",
+      v["action"] == "OK" and abs(v["jit_sell_credit_vnd"] - 28_930_000 * (1 - FEE_RATE)) < 1,
+      (v["action"], v.get("jit_sell_credit_vnd")))
+_base = 27_660_000 * (1 - FEE_RATE)
+for _name, _b in (("S2 poll lỗi", _sb(boom=True)), ("S3 không thấy oid", _sb({})),
+                  ("S4 số khớp ngoài biên", _sb({1: _u(999), 2: _u(999)}))):
+    v = check_plan_funding(_p, _b, "live", _st)
+    check(f"{_name} → giữ cách cũ (không cộng), BLOCK",
+          v["action"] == "BLOCK" and abs(v["jit_sell_credit_vnd"] - _base) < 1,
+          (v["action"], v.get("jit_sell_credit_vnd")))
+v = check_plan_funding(_p, _sb({1: _u(400), 2: _u(100)}), "live", _st)
+check("S5 khớp HẾT mà state trễ → không cộng gì thêm (không đếm tiền hai lần)",
+      abs(v["jit_sell_credit_vnd"] - _base) < 1, v.get("jit_sell_credit_vnd"))
+
+for _name, _b, _s in (
+        ("S6 filled_qty None", _sb({1: _u(None), 2: _u(None)}), _st),
+        ("S7 oid không hash được", _sb({1: _u(300)}), {**_st, "parents": {
+            **_st["parents"], "H": {"filled": 0, "children": [
+                {"oid": [], "status": "open", "qty": 400, "filled": 0}]}}})):
+    try:
+        v = check_plan_funding(_p, _b, "live", _s)
+        check(f"{_name} → không nổ, không cộng thêm", v["jit_sell_credit_vnd"] <= _base + 1, v)
+    except Exception as e:
+        check(f"{_name} → không nổ", False, repr(e))
+
+
+def _raise_margin(symbol):
+    if symbol == "DGC":
+        raise RuntimeError("MARGIN_NOT_APPROVED: DGC chỉ có gói vay [1840]")
+    return None
+
+
+print("\n[T] lệnh MUA không có gói tiền mặt không được làm chặn cả plan")
+_b = StubBroker({None: 20_000_000})
+_b._resolve_loan_package_id = _raise_margin
+v = check_plan_funding(plan([order("DGC", 1000, 100_000), order("ACB", 400, 25_000)]), _b, "live")
+check("T1 DGC bị loại khỏi need, ACB vẫn OK",
+      v["action"] == "OK" and abs(v["need_vnd"] - 10_000_000 * (1 + FEE_RATE)) < 1, v)
+v = check_plan_funding(plan([order("DGC", 1000, 100_000)]), _b, "live")
+check("T2 chỉ có DGC → SKIPPED + margin_blocked",
+      v["action"] == "SKIPPED" and v.get("margin_blocked") == ["DGC"], v)
+
 print("\n" + "=" * 78)
 print(f"KẾT QUẢ: {PASS} PASS / {FAIL} FAIL")
 print("=" * 78)

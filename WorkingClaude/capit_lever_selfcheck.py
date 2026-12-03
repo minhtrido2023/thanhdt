@@ -1068,7 +1068,8 @@ with tempfile.TemporaryDirectory() as TMP:
         def loan_packages(self, acc, symbol=None):
             if self.boom:
                 raise RuntimeError("mạng lỗi")
-            return [{"id": p} for p in self.pkgs]
+            return [{"id": p, "name": "RocketX" if p == 1840 else "GD Tiền mặt",
+                     "type": "N" if p == 1122 else "M"} for p in self.pkgs]
 
         def place_order(self, acc, symbol, qty=None, side=None, order_type=None,
                         price=None, loan_package_id=None):
@@ -1280,16 +1281,50 @@ with tempfile.TemporaryDirectory() as TMP:
           detail=str(ex4._ghost_tickers(_LeverPollBroker().poll_orders())))
     seen = {}
     ex4._place_slices = lambda now, phase, ghost_tickers=(), positions=None: \
-        seen.update(place_slices=set(ghost_tickers))
+        seen.update(place_slices=set(ex4.state.get("_lever_paused", {})))
     ex4._atc_sweep = lambda ghost_tickers=(), positions=None: \
         seen.update(atc_sweep=set(ghost_tickers))
     ex4.step(_dt.datetime(2099, 1, 2, 9, 20), "MORNING", True)
     check("E6 step() THẬT chuyển mã bị lưới đòn bẩy bắt xuống tầng đặt lệnh dưới dạng TẠM "
-          "DỪNG (mối nối `ghost_tickers |= lever_pause`, trước đây chỉ có văn xuôi bảo đảm)",
+          "DỪNG MUA (mối nối step() → state['_lever_paused'])",
           seen.get("place_slices") == {"FPT"}, detail=str(seen))
     check("E7 …và sự cố được ghi ra bus dưới dạng LEVER_PACKAGE_UNAUTHORIZED",
           "_lever_warned" in ex4.state and "FPT" in ex4.state["_lever_warned"],
           detail=str(ex4.state.get("_lever_warned")))
+
+    # E7b-E7g — tạm dừng phải BỀN, chỉ chặn MUA (SpaceX DGC 2026-12-02).
+    class _CancelledBroker(_NullBroker):
+        def poll_orders(self):
+            return {"9": OrderUpdate("9", "Canceled", 0, None,
+                                     raw={"symbol": "FPT", "loanPackageId": 1840})}
+
+    ex4.broker = _CancelledBroker()
+    ex4.state["parents"]["B1"]["children"][0]["status"] = "closed"
+    ex4.step(_dt.datetime(2099, 1, 2, 9, 40), "MORNING", True)
+    check("E7b lệnh gói lạ đã HUỶ 0 khớp → chu kỳ sau VẪN tạm dừng",
+          "FPT" in ex4.state.get("_lever_paused", {}))
+    ex4._save_state()
+    ex4b = mkexec([o("B1", "FPT", book="BAL")], TMP, account=TAG + "4")
+    ex4b.state = ex4b._load_state()
+    check("E7c restart cùng plan VẪN tạm dừng", "FPT" in ex4b.state.get("_lever_paused", {}))
+    ex4b.plan.created_at = "2099-01-02T10:00:00-moi"
+    ex4b.state = ex4b._load_state()
+    check("E7d plan ĐỔI trong cùng ngày VẪN tạm dừng",
+          "FPT" in ex4b.state.get("_lever_paused", {}) and not ex4b.state["parents"]["B1"]["children"])
+    try:
+        ex4b._place_slices(_dt.datetime(2099, 1, 2, 9, 20), "MORNING")
+        ex4b._atc_sweep()
+        check("E7e lệnh MUA của mã bị dừng không chạm broker", True)
+    except AssertionError as e:
+        check("E7e lệnh MUA của mã bị dừng không chạm broker", False, detail=str(e))
+    ex4b.plan.orders[0].side = "sell"
+    check("E7f lệnh BÁN của mã bị dừng KHÔNG bị chặn",
+          ex4b._lever_buy_paused(ex4b.plan.orders[0]) is False)
+    for side in ("NS", "sell"):
+        upd = {"s": OrderUpdate("s", "Filled", 1000, 20000,
+                                raw={"symbol": "FPT", "side": side, "loanPackageId": 1840})}
+        pause, warns = ex._lever_package_audit(upd)
+        check(f"E7g lệnh BÁN ({side}) mang gói 1840 → không tạm dừng", pause == set() and warns == [])
 
     # ── E8-E10: LƯỚI ĐÒN BẨY × HYBRID (đúng cấu hình paper THẬT từ 2026-08-10) ─────────────
     # Vì sao phải có: E1-E7 cố ý ghim HYBRID tắt để cô lập lưới. Nếu chỉ ghim mà không bù, bộ
