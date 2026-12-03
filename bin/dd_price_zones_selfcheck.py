@@ -31,6 +31,7 @@ LOCK_REQUIRED_FROM = "2026-11-08"  # entry ghi từ ngày này BẮT BUỘC có 
 SKEPTIC_FINAL_REQUIRED_FROM = "2026-11-23"  # entry ghi từ ngày này BẮT BUỘC có skeptic_final + audited_fy_missing (A2, 22/11); cũ được miễn
 SKEPTIC_PATH_REQUIRED_FROM = "2026-12-03"  # entry ghi từ ngày này BẮT BUỘC có skeptic_verdict_path → file rN.json do bin/dd_skeptic_run.py ghi (A4; user duyệt khoá cứng 02/12/2026 23:08 ICT)
 V5_ASSUMPTIONS_REQUIRED_FROM = "2026-12-03"  # DD có dd_date ≥ ngày này BẮT BUỘC dùng schema dd_assumptions_v2 + model_md5
+EXPIRY_ANCHOR_REQUIRED_FROM = "2026-12-03"  # dựng lại v5 với dd_date MỚI trên CÙNG bctc_quarter ⇒ expires_on không được muộn hơn entry cũ (plan chốt 03/12, A4)
 SKEPTIC_FINAL_ENUM = ("CONFIRMED", "FIXED_UNVERIFIED", "REFUTED_OPEN", "NONE")
 _TOK = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -112,6 +113,7 @@ def check(ledger_path, src_root=SRC_ROOT):
         errs += _center_adj_errs(tag, e, src_root, d["entries"][:i])
         errs += _skeptic_path_errs(tag, e, src_root)
         errs += _v5_assumptions_errs(tag, e, src_root)
+        errs += _expiry_anchor_errs(tag, e, d["entries"][:i])
         for fld in ("source_file",):
             if not os.path.exists(os.path.join(src_root, e[fld])):
                 errs.append(f"{tag}: source_file không tồn tại {e[fld]}")
@@ -299,6 +301,22 @@ def _v5_assumptions_errs(tag, e, src_root, required_from=None):
     return errs
 
 
+def _expiry_anchor_errs(tag, e, prior, required_from=None):
+    """DD dd_date MỚI (≥ mốc) dựng lại trên CÙNG bctc_quarter với DD cũ của mã ⇒ expires_on ≤ max(expires_on các entry cũ cùng quý):
+    dd_date mới để cổng v5 có hiệu lực, nhưng KHÔNG gia hạn ảo dữ liệu BCTC cũ (plan chốt 03/12/2026, A4)."""
+    if str(e.get("dd_date") or "") < (required_from or EXPIRY_ANCHOR_REQUIRED_FROM) or not e.get("bctc_quarter"):
+        return []
+    olds = [x.get("expires_on") for x in prior
+            if x.get("ticker") == e.get("ticker") and str(x.get("dd_date") or "") < str(e["dd_date"])
+            and x.get("bctc_quarter") == e.get("bctc_quarter") and isinstance(x.get("expires_on"), str)]
+    if not olds or not isinstance(e.get("expires_on"), str):
+        return []
+    cap = max(olds)
+    if e["expires_on"] > cap:
+        return [f"{tag}: dựng lại trên cùng BCTC {e['bctc_quarter']} nhưng expires_on={e['expires_on']} > {cap} của DD cũ — gia hạn ảo; đặt expires_on ≤ {cap}"]
+    return []
+
+
 def _expiry_errs(tag, e):
     """expires_on BẮT BUỘC là chuỗi ngày ISO hợp lệ — dd_price_zone_watch.expiry_of() đọc thẳng trường này;
     null ⇒ TypeError ⇒ cả lượt làm mới ứng viên sleeve chết (sự cố 16–19/11/2026, 11 entry null)."""
@@ -347,6 +365,12 @@ def _self_tests():
     r.append(("rev=2 thiếu correction_reason bị bắt", bool(_rev_errs("t", dict(base, rev=2, supersedes="AAA@2026-01-01#1"), 2, [r1]))))
     r.append(("quote_numbers: token ≥1000 không bị ×1000", 9950000 not in quote_numbers("tâm 9.950") and 9950 in quote_numbers("tâm 9.950")))
     r.append(("expires_on hợp lệ → sạch", not _expiry_errs("t", {"expires_on": "2027-03-19"})))
+    _old = {"ticker": "AAA", "dd_date": "2026-11-01", "bctc_quarter": "2026Q3", "expires_on": "2027-03-01"}
+    _new = {"ticker": "AAA", "dd_date": "2026-12-03", "bctc_quarter": "2026Q3"}
+    r.append(("v5 dd_date mới cùng quý, expires giữ mốc cũ → sạch", not _expiry_anchor_errs("t", dict(_new, expires_on="2027-03-01"), [_old])))
+    r.append(("v5 dd_date mới cùng quý, expires gia hạn ảo bị bắt", bool(_expiry_anchor_errs("t", dict(_new, expires_on="2027-04-02"), [_old]))))
+    r.append(("v5 dd_date mới, BCTC quý mới hơn → được gia hạn", not _expiry_anchor_errs("t", dict(_new, bctc_quarter="2026Q4", expires_on="2027-06-01"), [_old])))
+    r.append(("dd_date trước mốc → miễn", not _expiry_anchor_errs("t", dict(_new, dd_date="2026-12-02", expires_on="2027-04-02"), [_old])))
     r.append(("expires_on null bị bắt", bool(_expiry_errs("t", {"expires_on": None}))))
     r.append(("expires_on thiếu bị bắt", bool(_expiry_errs("t", {}))))
     r.append(("expires_on sai định dạng bị bắt", bool(_expiry_errs("t", {"expires_on": "19/03/2027"}))))

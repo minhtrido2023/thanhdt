@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "stem": "ZaloPay_daily_report_2026-12-03",
+ "cadence": "daily",
+ "account": "ZaloPay",
+ "pdf": "ZaloPay_daily_report_2026-12-03.pdf",
+ "pdf_sha256": "e176c9eb44236773dbc4a07618ccfea5bcc40837ced6069eae6001dd87b509f7",
+ "html": "ZaloPay_daily_report_2026-12-03_email.html",
+ "html_sha256": "613dc457cd0f1d9285d57b1cbc85597ec5be9357ba8f72a82a0793f920a201e6",
+ "cid": {
+  "banner": {
+   "file": "00_banner.png",
+   "sha256": "ca5b7e76e3fa60f054011933cf4299e1b5a576ec35a07d39ba515151ddc789b3"
+  },
+  "fig1": {
+   "file": "03_pair.png",
+   "sha256": "29d61e3fc1c19005d1197b6206f00c1e8916e83c2afd4d9241777a9a7eed8e94"
+  }
+ },
+ "pages": 1,
+ "page_cap": 1,
+ "lint": {
+  "pages": 1,
+  "words_total": 224,
+  "raw_markdown_hits": [],
+  "fonts": [
+   "Be Vietnam Pro Bold",
+   "Be Vietnam Pro Regular"
+  ],
+  "non_bvp_fonts": []
+ },
+ "recon": [
+  [
+   "Cầu NAV: đầu ngày + lãi/lỗ + nạp/rút so với NAV cuối ngày",
+   935652358.0,
+   935652358.0,
+   0.0
+  ]
+ ],
+ "positions": [
+  [
+   "DRI",
+   2300.0,
+   "−1,09%"
+  ],
+  [
+   "VGS",
+   1500.0,
+   "−4,50%"
+  ],
+  [
+   "GAS",
+   400.0,
+   "+3,09%"
+  ],
+  [
+   "PVT",
+   1500.0,
+   "+1,53%"
+  ],
+  [
+   "VNM",
+   500.0,
+   "+4,82%"
+  ],
+  [
+   "MCH",
+   200.0,
+   "−6,09%"
+  ],
+  [
+   "QNS",
+   500.0,
+   "+1,01%"
+  ],
+  [
+   "FPT",
+   500.0,
+   "−9,01%"
+  ],
+  [
+   "SIP",
+   400.0,
+   "−0,84%"
+  ],
+  [
+   "NNC",
+   300.0,
+   "−4,79%"
+  ],
+  [
+   "MBB",
+   52.0,
+   "−10,54%"
+  ],
+  [
+   "VPB",
+   30.0,
+   "−11,21%"
+  ],
+  [
+   "VIB",
+   19.0,
+   "−2,99%"
+  ]
+ ],
+ "period": "2026-12-03",
+ "report_date": "2026-12-03",
+ "nav_date": "2026-12-03",
+ "numbers": {
+  "day_pct": 0.664,
+  "mtd_pct": 3.569,
+  "inception_pct": -6.602,
+  "nav1": 935652358.0,
+  "pnl_vnd": 6176013.0,
+  "flow_vnd": 0.0,
+  "n_traded": 1
+ },
+ "fills_error": null,
+ "positions_error": null,
+ "narrative": false
+}

@@ -58,6 +58,9 @@ Quy tắc bắt buộc (chuẩn Taylor-Mason v5 — Luật V11):
 - KHÔNG truy vấn hay suy diễn từ thị giá cổ phiếu, vốn hoá thị trường, bội số giao dịch, dữ liệu khối lượng hoặc sổ mức giá trước khi hoàn tất file khoá giả định.
 - BẮT BUỘC chạy đủ 3 cổng trước khi bàn giao: `bin/dd_accounting_reconcile.py --strict`, `bin/dd_assumptions_lint.py --strict`, và `/usr/bin/python3 bin/dd_dcf_audit.py --model <model_v5.py> --assumptions <assumptions_v2.json> --output <model_v5_out.json> --strict` (0 vi phạm), kèm kiểm tái lập trùng byte MD5 trên 3 múi giờ (`unset TZ`, `America/New_York`, `Asia/Ho_Chi_Minh`).
 - Bất kỳ số liệu nào doanh nghiệp chưa công bố rõ phải ghi theo chuẩn `khong_cong_bo` kèm `searched` và Bảng điều kiện đổi số hai chiều, tuyệt đối không bịa.
+- CẤM đặt/chỉnh tham số chỉ để lọt ngưỡng của cổng kiểm toán (V11f): vượt ngưỡng mềm thật ⇒ khai `*_override_reason` có nguồn (vd `fcf_bridge_rules.maint_capex_override_reason`); phản biện sẽ bác mô hình bất kể độ lớn.
+- Sau 3 cổng: khoá vòng bằng `bin/dd_lock_round.py lock` (LOCK_rN.txt, đủ 4 file, không ghi đè). KHÔNG chạy bước so giá (`post_lock`) và KHÔNG đưa giá vào REPORT — so giá chỉ chạy sau khi phản biện xác nhận mô hình, qua `bin/dd_lock_round.py gate-post-lock`, ghi file riêng `POST_LOCK_v5.md`.
+- REPORT in bảng tồn đọng theo TỪNG chiều (V11g); tham số chính sách (r theo V1, dải Ke hiển thị, RONIC cuối = Ke) không dùng để bù trừ.
 """
 
 

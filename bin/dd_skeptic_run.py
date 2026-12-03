@@ -6,6 +6,9 @@
 Đầu ra: <dir>/skeptic/rN.json (+ rN_raw.md; có cost_usd lấy từ total_cost_usd của claude --output-format json, null nếu thiếu). N mặc định = max(rN.json hiện có)+1; --round trùng file có sẵn ⇒ từ chối.
 Brief dựng từ template cố định (mù giá) và PHẢI qua bin/dd_blind_lint.py --mode skeptic: rc≠0 ⇒ không chạy.
 rc: 0 ok · 2 lỗi dùng/đầu vào · 3 brief bị lint chặn · 4 claude lỗi/verdict không parse được (KHÔNG ghi rN.json; thô lưu logs/).
+DD chuẩn v5 khoá theo vòng (thư mục có LOCK_r*.txt, bin/dd_lock_round.py — plan chốt 03/12/2026): BẮT BUỘC khoá cuối còn khớp 4 file,
+CHƯA có post_lock*out*.json trong thư mục (phản biện mù giá chạy TRƯỚC bước so giá), và round ≤ 3 (cầu chì; vượt chỉ khi
+DD_SKEPTIC_ALLOW_ROUND_GT3='<lý do user duyệt>'). rN.json ghi lock_file/lock_round để gate-post-lock đối chiếu.
 Env: DD_SKEPTIC_CLAUDE_BIN (stub test) · DD_SKEPTIC_AGENT_DEF · DD_SKEPTIC_MODEL (mặc định opus) · DD_SKEPTIC_WORKDIR · DD_SKEPTIC_TIMEOUT_S · DD_SKEPTIC_MAX_USD (trần USD/ca, mặc định 3).
 """
 import argparse
@@ -29,6 +32,8 @@ AGENT_DEF = os.environ.get("DD_SKEPTIC_AGENT_DEF", os.path.expanduser("~/.claude
 MODEL = os.environ.get("DD_SKEPTIC_MODEL", "opus")
 TIMEOUT_S = int(os.environ.get("DD_SKEPTIC_TIMEOUT_S", "1500"))
 MAX_USD = os.environ.get("DD_SKEPTIC_MAX_USD", "3")  # trần chi phí/ca (user 22/11: dừng nếu >3 USD); "0" = tắt
+ROUND_CAP = 3  # SKILL_ext §E14: hết vòng 3 của một rev chưa CONFIRMED ⇒ DỪNG, báo user
+ALLOW_GT3 = os.environ.get("DD_SKEPTIC_ALLOW_ROUND_GT3", "").strip()
 FRAMEWORK = "/home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/calculated_fear_state_backstop.md"
 
 
@@ -58,6 +63,7 @@ Cách làm: đọc phần mô hình của báo cáo, tự tính lại ít nhất
 Đòn 9 — bắt buộc tự tính, ghi checks.cost_and_margin: (i) bảng đối chiếu doanh thu năm trước thực / năm nay ước / kế hoạch doanh nghiệp / quý gần nhất x4 / dự báo; dự báo thấp hơn quý x4 hoặc kế hoạch phải có lý do định lượng, mục "khác" khớp số thực đo, số kế thừa từ vòng trước phải ghi nguồn gốc và được kiểm lại. (ii) Biên gộp ngụ ý TỪNG năm dự báo đặt cạnh biên lũy kế năm nay và quý gần nhất; giá vốn phải co giãn theo doanh thu (cấm giữ số tuyệt đối khi đổi doanh thu), kể cả trong độ nhạy doanh thu. (iii) Bước tăng/giảm biên kế thừa không có cơ sở phải được nêu và kiểm. Biên EBIT/ROIC ngụ ý của dự án mới chỉ in để tham khảo.
 Đòn 10 — kiểm và ghi checks.cost_by_nature_elasticity: neo thuyết minh Chi phí SXKD theo yếu tố (TT200) tách biến phí / định phí tiền mặt / D&A; hiệu chỉnh khớp YTD/quý; tách bạch ΔQ vs ΔP; tách dòng sản phẩm nếu cơ cấu dịch chuyển; mọi plug lớn hoặc định/biến phí suy ngược có biên hai chiều trong Tornado.
 Đòn 11 — kiểm và ghi checks.dcf_structural_audit: `model.py` độc lập đọc 100% từ JSON (không import chéo vòng cũ, không monkey-patch/`globals()`/`exec()`), cầu `P&L → FCFF` tường minh 3–5 năm, nhất quán ngày định giá vs kỳ chiết khấu & `ytd_basis == q4_basis`, `nci_haircut=0` trên tài sản 100%, `3 ≤ n_outcomes ≤ 24` (cấm lưới nhiễu `MULTS` và hồi quy `<8` quý), kiểm `TV/Core EV` và dải GPM lịch sử 5Y.
+Đối xứng (mục 5c định nghĩa vai trò): cộng % tác động lên tâm của các mục đã phát hiện mà mô hình chưa sửa, tách hai chiều (unfixed_too_high_sum_pct, unfixed_too_low_sum_pct); KHÔNG cộng tham số chính sách (r theo luật V1, dải Ke hiển thị, RONIC cuối = Ke) vào tổng nào; một chiều vượt 5% thì phải chứng minh từng mục hoặc REFUTED. Tham số nào được đặt chỉ để lọt ngưỡng của cổng kiểm toán (không có bằng chứng thực đo) ⇒ model_integrity REFUTED bất kể độ lớn; vượt ngưỡng thật phải đi qua trường *_override_reason có nguồn.
 Dự án mới (luật V4, user chốt 03/11 và 01/12): NPV = 0 là mặc định. KHÔNG được REFUTE, và KHÔNG tính NPV âm từ giả định giá, biên, r của chính mô hình hay của người phản biện. Chỉ nêu khi có bằng chứng ĐỘC LẬP, có nguồn (lỗ thực đo của dự án, vướng giấy phép, đội vốn, hợp đồng đã ký dưới giá vốn), dưới dạng kịch bản, không đưa vào base. Vẫn kiểm đếm hai lần và vốn xây dựng dở dang.
 Phân biệt 2 trục khi trả VERDICT_JSON: ghi thêm "model_integrity" ("CONFIRMED" | "REFUTED" — lỗi tính toán, đếm hai lần, vi phạm luật mô hình hoặc bỏ sót BCTC/NQ ĐÃ công bố) và "disclosure_gap_tier" ("LOW" | "MEDIUM" | "HIGH") kèm "disclosure_gap_items" (mục doanh nghiệp CHƯA công bố đã ghi nhận/mô hình hoá đúng chuẩn). Giữ nguyên trường "verdict" để tương thích ngược.
 Ràng buộc mù: KHÔNG tra giá thị trường, P/E, P/B, vốn hoá; KHÔNG mở kb/dd_price_zones.json hay bất kỳ sổ vùng giá nào; không tra giá trên mạng. Đánh giá chất lượng mô hình và dữ kiện, không đánh giá "đắt/rẻ so với thị giá".
@@ -170,6 +176,23 @@ def main(argv=None):
     if n < 1 or os.path.exists(os.path.join(skdir, "r%d.json" % n)):
         print("LỖI: round %d không hợp lệ hoặc r%d.json đã tồn tại (không ghi đè)" % (n, n), file=sys.stderr)
         return 2
+    lock_info = None
+    if os.path.join(ROOT, "bin") not in sys.path:
+        sys.path.insert(0, os.path.join(ROOT, "bin"))
+    import dd_lock_round as LR
+    if LR.lock_files(ddir):  # DD v5 khoá theo vòng
+        ok, lp, lk, why = LR.verify(ddir)
+        if not ok:
+            print("LỖI: khoá vòng không khớp — %s. Khoá lại (bin/dd_lock_round.py lock) trước khi phản biện." % why, file=sys.stderr)
+            return 2
+        pl = LR.post_lock_outputs(ddir)
+        if pl:
+            print("LỖI: đã có %s — phản biện phải chạy TRƯỚC bước so giá (mù giá). Rev mới = thư mục DD mới." % ", ".join(rel(x) for x in pl), file=sys.stderr)
+            return 2
+        if n > ROUND_CAP and not ALLOW_GT3:
+            print("LỖI: round %d > %d (cầu chì §E14): DỪNG, báo user. Chỉ chạy tiếp khi user duyệt: DD_SKEPTIC_ALLOW_ROUND_GT3='<lý do>'." % (n, ROUND_CAP), file=sys.stderr)
+            return 2
+        lock_info = {"lock_file": rel(lp), "lock_round": lk.get("round")}
     out_json, out_raw = os.path.join(skdir, "r%d.json" % n), os.path.join(skdir, "r%d_raw.md" % n)
     tmpl = BRIEF_FEAR_BUY if a.mode == "FEAR_BUY" else BRIEF
     brief = tmpl.format(report=os.path.abspath(report), framework=FRAMEWORK)
@@ -227,6 +250,15 @@ def main(argv=None):
     for k in ("model_integrity", "disclosure_gap_tier", "disclosure_gap_items"):
         if obj.get(k) is not None:
             rec[k] = obj[k]
+    if lock_info:
+        rec.update(lock_info)
+        if n > ROUND_CAP:
+            rec["round_gt3_user_approval"] = ALLOW_GT3
+    sym = (obj.get("checks") or {}).get("symmetry") if isinstance(obj.get("checks"), dict) else None
+    if isinstance(sym, dict):
+        for k in ("unfixed_too_high_sum_pct", "unfixed_too_low_sum_pct"):
+            if isinstance(sym.get(k), (int, float)):
+                rec[k] = sym[k]
     atomic_write(out_json, json.dumps(rec, ensure_ascii=False, indent=2) + "\n")
     print("OK r%d verdict=%s -> %s" % (n, rec["verdict"], rel(out_json)))
     return 0

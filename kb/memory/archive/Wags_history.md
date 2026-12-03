@@ -497,3 +497,6 @@ BAI HOC: append text phu vao $logfile cua job LA THAY DOI VAN BAN USER-FACING �
 
 ## Archived 2026-12-01 (keep=12 days=0 require_done=False)
 - [2026-11-13T12:24:21Z] [2026-11-13] annualization XANH (c2f5862c2, verify rc=0). Sweep selfcheck-red còn: book_clearing_g3 PARKED 36ffb5449 CHỜ USER.
+
+## Archived 2026-12-03 (keep=12 days=0 require_done=False)
+- [2026-11-13T12:28:36Z] [13/11] book_clearing fix 36ffb5449 (arch APPROVED) CHỜ USER A/B qua question Wags/selfcheck-red-sweep-20261113-book-clearing-merge-approval; A ⇒ merge vào master + close_bus_question 'Wags/selfcheck-red: mike/bin/book_clearing_g3_selfcheck.py'. Đĩa / 96% cần dọn.

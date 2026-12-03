@@ -11452,6 +11452,106 @@
    "center_alt_kind": "expected_weighted",
    "model_md5": "ab7865713f4cb280619587813581572e",
    "notes": "Ke 12,3%/13,4% → trước CK 60.949/57.630 (RONIC 17,7% → 59.330). Tornado chính: ΔP ±10% 34.806/81.272; ΔQ ±10% 52.068/64.009; tăng trưởng ±2pp 53.092/61.918; Capex 8,17%/5,07% 55.071/59.638; trượt định phí 5–10% 55.654/60.573; thuế 20% FTEL+FRT −2.266; ESOP w 0/80/100% 58.713/56.539/55.996; CK FTEL 15% −1.387; FRT ±20% ∓1.233. Skeptic r4 followup: neo rõ ngày định giá 31/12/2026 vs 30/09 (−1,9%), EBITM 15,04% vs 9M 14,74% (−1,9%), trả trước khách hàng 3.199 (+1,2%)."
+  },
+  {
+   "ticker": "FPT",
+   "skeptic_final": "FIXED_UNVERIFIED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_FPT_20261203/skeptic/r1.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-12-03",
+   "rev": 1,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 45707,
+   "center": 52766,
+   "zone_high": 59485,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số 6 kết cục DD v5 dựng lại sạch 03/12 (3 mảng tăng trưởng riêng, D&A cuộn nguyên giá — bỏ số mũ 0,78, EBIT Y1 neo 9T, chiết khấu về 30/09/2026, r 13,5%), sau CK 0,19% @5 tỷ",
+   "price_ref": 45100,
+   "price_date": "2026-12-02",
+   "verdict_label": "Vùng sau CK [45.707 ; 59.485] — giá/tâm 0.855 · luật 0,85×tâm = 44.851 CHƯA ĐẠT · nhãn **DƯỚI** (12.5% trọng số dưới giá)",
+   "skeptic_status": "bước 1/2 ghi sổ bản v5 dựng lại (LOCK_r1); phản biện mù giá r1 DD_GENERAL đã chạy trước bước so giá — nâng nhãn qua dd_ledger_append_confirmed",
+   "source_file": "agents/Taylor/research/dd_FPT_20261203/REPORT_v5.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_FPT_20261203/POST_LOCK_v5.md",
+     "quote": "- Tâm sau CK: **52.766** · P10 / P50 / P90 sau CK: **45.707 / 53.003 / 59.485** đ/cp",
+     "fields": [
+      "center",
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_FPT_20261203/POST_LOCK_v5.md",
+     "quote": "- Giá tham chiếu: **45.100** đ/cp (Close phiên 2026-12-02, BQ cache sau sync) · ADV trung vị 250 phiên 559.2 tỷ · σ ngày 2.03% · CK thanh khoản @5 tỷ **0.19%**",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_FPT_20261203/assumptions_v2.json",
+   "assumptions_md5": "c0178578e7d2f58005ba1d647dc1cfb4",
+   "model_md5": "3c7a253a0ae4790d22f6ea85ad4b7a92",
+   "lock_file": "agents/Taylor/research/dd_FPT_20261203/LOCK_r1.txt",
+   "expires_on": "2027-03-01",
+   "expires_basis": "giữ mốc DD cũ cùng BCTC 2026Q3 (không gia hạn ảo, A4 03/12); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn (PIT)",
+   "recorded_at": "2026-12-03T01:01:01+07:00",
+   "report_md5": "17d15722b9aafbc0f0ffcc28fa1cb27d",
+   "center_range": null,
+   "null_reason": "center_range: kỳ vọng trọng số 6 kết cục, không cho khoảng tâm",
+   "notes": "Thay bản thử nghiệm v5.4 (FPT@2026-11-01#10, tâm 57.245): -7.8%. Tâm trước CK 52.867; tồn đọng r1: chiều đắt −3,27% / chiều rẻ +3,45%. Giá ref = Close phiên 02/12 từ BQ cache sau sync."
+  },
+  {
+   "ticker": "FPT",
+   "skeptic_final": "CONFIRMED",
+   "skeptic_final_basis": "skeptic_run",
+   "skeptic_verdict_path": "agents/Taylor/research/dd_FPT_20261203/skeptic/r1.json",
+   "audited_fy_missing": false,
+   "dd_date": "2026-12-03",
+   "rev": 2,
+   "bctc_quarter": "2026Q3",
+   "zone_low": 45707,
+   "center": 52766,
+   "zone_high": 59485,
+   "center_kind": "expected_weighted",
+   "center_desc": "kỳ vọng trọng số 6 kết cục DD v5 dựng lại sạch 03/12 (3 mảng tăng trưởng riêng, D&A cuộn nguyên giá — bỏ số mũ 0,78, EBIT Y1 neo 9T, chiết khấu về 30/09/2026, r 13,5%), sau CK 0,19% @5 tỷ",
+   "price_ref": 45100,
+   "price_date": "2026-12-02",
+   "verdict_label": "Vùng sau CK [45.707 ; 59.485] — giá/tâm 0.855 · luật 0,85×tâm = 44.851 CHƯA ĐẠT · nhãn **DƯỚI** (12.5% trọng số dưới giá)",
+   "skeptic_status": "CONFIRMED (phản biện lại 03/12/2026, agents/Taylor/research/dd_FPT_20261203/skeptic/r1.json); lịch sử: bước 1/2 ghi sổ bản v5 dựng lại (LOCK_r1); phản biện mù giá r1 DD_GENERAL đã chạy trước bước so giá — nâng nhãn qua dd_ledger_append_confirmed",
+   "source_file": "agents/Taylor/research/dd_FPT_20261203/REPORT_v5.md",
+   "evidence": [
+    {
+     "file": "agents/Taylor/research/dd_FPT_20261203/POST_LOCK_v5.md",
+     "quote": "- Tâm sau CK: **52.766** · P10 / P50 / P90 sau CK: **45.707 / 53.003 / 59.485** đ/cp",
+     "fields": [
+      "center",
+      "zone_low",
+      "zone_high"
+     ]
+    },
+    {
+     "file": "agents/Taylor/research/dd_FPT_20261203/POST_LOCK_v5.md",
+     "quote": "- Giá tham chiếu: **45.100** đ/cp (Close phiên 2026-12-02, BQ cache sau sync) · ADV trung vị 250 phiên 559.2 tỷ · σ ngày 2.03% · CK thanh khoản @5 tỷ **0.19%**",
+     "fields": [
+      "price_ref"
+     ]
+    }
+   ],
+   "assumptions_file": "agents/Taylor/research/dd_FPT_20261203/assumptions_v2.json",
+   "assumptions_md5": "c0178578e7d2f58005ba1d647dc1cfb4",
+   "model_md5": "3c7a253a0ae4790d22f6ea85ad4b7a92",
+   "lock_file": "agents/Taylor/research/dd_FPT_20261203/LOCK_r1.txt",
+   "expires_on": "2027-03-01",
+   "expires_basis": "giữ mốc DD cũ cùng BCTC 2026Q3 (không gia hạn ảo, A4 03/12); công cụ ghi đè bằng ngày công bố BCTC quý mới hơn (PIT)",
+   "recorded_at": "2026-12-03T01:01:05+07:00",
+   "report_md5": "17d15722b9aafbc0f0ffcc28fa1cb27d",
+   "center_range": null,
+   "null_reason": "center_range: kỳ vọng trọng số 6 kết cục, không cho khoảng tâm",
+   "notes": "Thay bản thử nghiệm v5.4 (FPT@2026-11-01#10, tâm 57.245): -7.8%. Tâm trước CK 52.867; tồn đọng r1: chiều đắt −3,27% / chiều rẻ +3,45%. Giá ref = Close phiên 02/12 từ BQ cache sau sync.",
+   "supersedes": "FPT@2026-12-03#1",
+   "correction_reason": "phản biện lại 03/12/2026: CONFIRMED"
   }
  ],
  "center_kinds": [

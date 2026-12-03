@@ -1,8 +1,6 @@
 # Working memory — DollarBill
 > Cập nhật mỗi khi đổi mạch việc. Bơm vào đầu phiên của DollarBill.
 
-- [2026-11-26T13:21:25Z] [2026-11-26 20:2x ICT] Plan ZaloPay 11-27 XONG: CAPIT-2026-11-26 4 lenh mua ~103tr, egg>=93,9tr; cho duyet truoc 08:45 27/11 (job DollarBill_20261126_132002). Plan SpaceX 11-27 luc 20:2x CHUA co file (job rieng)
-- [2026-11-26T13:21:45Z] [2026-11-26 20:2x ICT] Plan SpaceX 11-27 XONG: 4 BUY CAPIT 166,1tr (GAS/QNS/VGC/VNM), chuyen egg >=166,3tr (goi y 177tr); cho user duyet truoc 08:45 27/11 (job DollarBill_20261126_132005)
 - [2026-11-27T12:04:09Z] [2026-11-27 19:xx ICT] Plan SpaceX 11-30 XONG HOLD 0 lenh; no margin 78,6tr (goi y chuyen egg ~79tr); HT1/VPB LAG den T+25 ngay 01/12; cho duyet truoc 08:45 30/11 (job DollarBill_20261127_120309)
 - [2026-11-27T12:04:16Z] [27/11 19:1x ICT] Plan ZaloPay 11-30 XONG HOLD ALL 0 lenh; hoi user NNC (44.750 <= tran 46.000) co mua not ~300cp; cho duyet truoc 08:45 30/11 (job DollarBill_20261127_120307)
 - [2026-11-30T12:04:05Z] [30/11 19:1x ICT] Plan ZaloPay 12-01 XONG HOLD 0 lenh; NNC 300cp cho user quyet; HT1/VPB LAG du 25 phien 01/12 -> ky vong de xuat ban o plan 12-02; cho duyet (job DollarBill_20261130_120304)
@@ -13,3 +11,5 @@
 - [2026-12-02T01:35:01Z] [02/12 08:35] Plan SpaceX 02/12 da them DGC 1300cp; egg >=58.382.109 truoc 09:05; bao cao da gui, CHO user duyet truoc 09:15 (job DollarBill_20261202_013330)
 - [2026-12-02T12:03:31Z] [02/12 19:xx] Plan ZaloPay 12-03 XONG HOLD 0 lenh; NNC 300cp cho user; cho duyet truoc 08:45 03/12 (job DollarBill_20261202_120257)
 - [2026-12-02T12:04:23Z] [02/12 19:1x ICT] Plan SpaceX 12-03 XONG HOLD 0 lenh; DGC 02/12 khong khop (cho user chi dao); cho duyet truoc 08:45 03/12 (job DollarBill_20261202_120300)
+- [2026-12-03T12:04:06Z] [03/12 19:1x ICT] Plan SpaceX 12-04 XONG HOLD 0 lenh; DGC chua mua (cho user: trần gia moi + diff v3 goi 1840); cho duyet truoc 08:45 04/12 (job DollarBill_20261203_120311)
+- [2026-12-03T12:04:10Z] [03/12 19:xx] Plan ZaloPay 12-04 XONG HOLD 0 lenh; cho user quyet SIP 300cp chua khop + NNC 300cp; cho duyet truoc 08:45 04/12 (job DollarBill_20261203_120309)
