@@ -1,6 +1,6 @@
 # Unified screener — auto-routed by company type (4 sector lenses)
 universe 198 | BANK 18 · POWER 52 · CYCLICAL 17 · SUGAR 5 · COMPOUNDER 106
-commodity regimes: rubber=0.98GOOD, iron_ore=0.02WEAK, caustic_soda=0.03WEAK, dap=0.95GOOD, urea=0.58GOOD
+commodity regimes: urea=0.58GOOD, caustic_soda=0.03WEAK, rubber=0.98GOOD, iron_ore=0.02WEAK, dap=0.95GOOD
 
 ## COMPOUNDER  (106)
 tkr   R  grade verdict        engine        action                  liqB  detail
