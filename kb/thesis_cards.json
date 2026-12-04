@@ -2836,6 +2836,193 @@
       "recorded_at": "2026-12-04T12:45:00+07:00",
       "approved_by": "decided_by: user (uỷ quyền qua điều phối viên tab Strategy Review Council, 04/12/2026 — cùng luật FPT rev4: sổ giá CONFIRMED ⇒ đồng bộ dd_ref)",
       "supersedes_note": "rev5: đồng bộ dd_ref theo sổ giá rev9 CONFIRMED (DCF audit 02/12: tâm 26.526 → 30.923, vùng 19.393–34.722 → 18.611–40.246). rev4 đã chép nhầm dd_ref cũ. KHÔNG đổi luận điểm/exit/mốc/WARNING tiền SDĐ."
+    },
+    {
+      "ticker": "DRI",
+      "rev": 2,
+      "accounts": [
+        "SpaceX",
+        "ZaloPay"
+      ],
+      "deal_type": "value_long",
+      "exit_policy": {
+        "kind": "user_decides",
+        "approval_ref": "Điều phối viên tab Strategy Review Council — user uỷ quyền trực tiếp 04/12/2026 (\"thay mặt tôi trả lời cho mike\"); xác minh trong lịch sử tab đó: DUYỆT value_long / user_decides (nhất quán FPT/NNC/VGS), giữ drawdown_review 15% rà 48h. Lệnh MUA 02/12: plan_*_2026-12-02.json approved_by.",
+        "note": "Đề xuất value_long: thoát do user quyết. data/discretionary_exit_rules.json không có dòng cho mã này (grep 04/12)."
+      },
+      "entry": {
+        "date": "2026-12-02",
+        "cost": {
+          "SpaceX": {
+            "qty": 3300,
+            "cost_price": 12739.3939
+          },
+          "ZaloPay": {
+            "qty": 2300,
+            "cost_price": 12739.1304
+          }
+        },
+        "source": "data/execution_logs/dnse_raw_2026-12-03.jsonl positions costPrice (DNSE, bản 23:30)"
+      },
+      "thesis": [
+        "Lý do mua (user, 02/12): giá dưới tâm DD ≥15% (quy tắc 4, 02/11). Tâm 15.257, vùng 12.908–17.549; vốn ≈12.739 dưới 0,85×tâm = 12.969 và sát dưới 0,85×tâm adj E17 = 12.889 (plan_SpaceX_2026-12-02.json:160-180).",
+        "Rủi ro khung: price-taker cao su, lợi nhuận TTM ở đỉnh (ROE TTM/5Y 1,80), đất tô nhượng Lào (dd_recheck_20261124/DRI/REPORT_recheck_DRI.md:15,62).",
+        "Skeptic recheck 24/11 INCONCLUSIVE (medium), sổ giá ghi REFUTED_OPEN: quyền đất tô nhượng/nghĩa vụ rừng bảo tồn chưa định lượng (dd_recheck_20261124/DRI/skeptic/r1.json)."
+      ],
+      "dd_ref": {
+        "ticker": "DRI",
+        "dd_date": "2026-11-03",
+        "rev": 5,
+        "center": 15257,
+        "zone_low": 12908,
+        "zone_high": 17549,
+        "source": "kb/dd_price_zones.json (rev cuối; skeptic_final REFUTED_OPEN)"
+      },
+      "milestones": [
+        {
+          "id": "DRI-M1",
+          "date": "2026-12-31",
+          "date_basis": "tháng 12/2026 theo nguồn; ngày = mốc rà",
+          "metric": "HĐQT xét mua Dakruwood từ Dakruco",
+          "threshold": "tích cực: không mua / giá ≤ sổ sách có thẩm định; xấu: mua giá cao từ cổ đông lớn",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:103",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "DRI-M2",
+          "date": "2026-12-31",
+          "date_basis": "Q4/2026 theo nguồn",
+          "metric": "Kết quả đấu giá 1.975 ha",
+          "threshold": "tích cực: giá trúng > khởi điểm, bên thứ ba; xấu: bên trúng = Dakruco/Dakruwood hoặc huỷ",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:101",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "DRI-M3",
+          "date": "2027-01-20",
+          "date_basis": "~20/01/2027 theo nguồn",
+          "metric": "BCTC Q4/2026",
+          "threshold": "tích cực: tồn kho giảm, CFO ≥ LNST, GPM trên peer; xấu: GPM về gần peer",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:105",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "DRI-M4",
+          "date": "2026-12-31",
+          "date_basis": "nguồn ghi 'đến hạn' — ngày = mốc rà (ước lượng)",
+          "metric": "Khoản vay Dakruco 40 tỷ",
+          "threshold": "tích cực: trả đủ; xấu: gia hạn thêm / không lãi",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:104",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": "ngày đáo hạn chưa kiểm"
+        },
+        {
+          "id": "DRI-M5",
+          "date": "2026-12-31",
+          "date_basis": "khi có công bố; ngày = mốc rà (ước lượng)",
+          "metric": "Mật độ/năng suất khối vườn thanh lý",
+          "threshold": "tích cực: q đo <0,85; xấu: q ≈1 (−652 đ/cp)",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:102",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        }
+      ],
+      "abandon_triggers": [
+        {
+          "id": "DRI-A1",
+          "condition": "Mua Dakruwood/tài sản Dakruco giá > sổ sách hoặc không có thẩm định độc lập",
+          "how_measured": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:108",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — chạm trigger ⇒ CẢNH BÁO để user quyết bán, bot KHÔNG tự bán"
+        },
+        {
+          "id": "DRI-A2",
+          "condition": "Khoản vay Dakruco quá hạn, hoặc gia hạn lần nữa không lãi",
+          "how_measured": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:108",
+          "current_status": "không chạm (kiểm 04/12/2026: chưa đến hạn 22/05/2028, vẫn tính lãi 9% tới 30/09/2026)",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — chạm trigger ⇒ CẢNH BÁO để user quyết bán, bot KHÔNG tự bán"
+        },
+        {
+          "id": "DRI-A3",
+          "condition": "Bên trúng đấu giá là bên liên quan với giá ≈ khởi điểm",
+          "how_measured": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:108",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — chạm trigger ⇒ CẢNH BÁO để user quyết bán, bot KHÔNG tự bán"
+        },
+        {
+          "id": "DRI-A4",
+          "condition": "Vụ án Dakruco mở rộng sang nhân sự/giao dịch DRI",
+          "how_measured": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:108",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — chạm trigger ⇒ CẢNH BÁO để user quyết bán, bot KHÔNG tự bán"
+        },
+        {
+          "id": "DRI-A5",
+          "condition": "Bobby (macro-strategist) xếp chu kỳ cao su → TROUGH, hoặc sự kiện pháp lý/thuế/ngoại hối tại Lào ảnh hưởng mảng chính",
+          "how_measured": "kb/projects/dri-triggers-20261027.md (rủi ro cấu trúc giữ lại từ vị thế cũ) + Bobby registry",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — cảnh báo, user quyết"
+        },
+        {
+          "id": "DRI-A6",
+          "condition": "Quỹ TDND vượt >70 tỷ, hoặc kiểm toán ngoại trừ liên quan khả năng thu hồi",
+          "how_measured": "BCTC quý/kiểm toán năm — kb/projects/dri-triggers-20261027.md:48",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — cảnh báo, user quyết"
+        }
+      ],
+      "open_items": [
+        "Giấy nhượng đất 2016 (mốc 2054) + phần đất quy hoạch rừng bảo tồn chưa xác minh — agents/Taylor/research/dd_recheck_20261124/DRI/REPORT_recheck_DRI.md:76",
+        "Dakruco vay: TSĐB là 6 triệu cp DRI — agents/Taylor/research/dd_recheck_20261124/DRI/REPORT_recheck_DRI.md:77",
+        "DD 24/11 đề xuất 2% NAV nếu mua lại (agents/Taylor/research/dd_recheck_20261124/DRI/REPORT_recheck_DRI.md:73) — thực mua ≈5%",
+        "SXKD tháng 11/2026: chưa công bố (dri.com.vn mới tới BC 10 tháng, xem 04/12) — agents/Taylor/research/dd_recheck_20261124/DRI/OPEN_ITEMS_20261204.md (job Taylor_20261204_042111)",
+        "Điều khoản gia hạn HĐ vay 01/2023/HĐVV (Dakruco 40 tỷ): chưa tìm được nguồn — agents/Taylor/research/dd_recheck_20261124/DRI/OPEN_ITEMS_20261204.md (job Taylor_20261204_042111)"
+      ],
+      "sizing_note": "Mức 5% NAV ngày 02/12 là ngoại lệ từng lệnh đã duyệt, trần chuẩn 2–4% NAV/mã; KHÔNG ép trim; mua thêm vượt 4% aNAV phải ghi 'ngoại lệ sizing' để user duyệt",
+      "sizing_fact": "Lúc mua ≈4,98% (SpaceX, aNAV 844,1tr) / ≈4,89% (ZaloPay, 598,6tr), tính từ vốn broker / active_nav ghi trong plan",
+      "shadow_v22_display": {
+        "asof": "2026-12-01",
+        "route": "CYCLICAL",
+        "p2_quartile": "NA_SMALL_ROUTE",
+        "potential_score": 83.3,
+        "risk_flags": "L2_STALE",
+        "use": "CHỈ HIỂN THỊ, không phải trigger",
+        "source": "agents/Taylor/research/pillar2_rating_eval_20261203/out/pillar2_v22_descriptive_shadow_current.csv:302"
+      },
+      "drawdown_review": {
+        "pct": 15,
+        "protocol": "rà 48 giờ theo thẻ — KHÔNG phải lệnh bán, KHÔNG phải stop",
+        "reviewer": "user (Mike nhắc)"
+      },
+      "last_review_at": "2026-12-04",
+      "status": "active",
+      "recorded_at": "2026-12-04T13:00:00+07:00",
+      "resolved_items": [
+        "Trigger giá của lô CŨ 27/10 (GIẢM 50%/GIẢM NỐT): BỎ — lô cũ đã bán sạch 03/11; giữ 2 rủi ro cấu trúc thành DRI-A5/A6 (04/12, điều phối viên)",
+        "Cron dri_buy_gate_watch.py: ĐÃ TẮT 04/12 (dòng crontab comment) — DRI đã ≈5% aNAV > trần 2–4%",
+        "SXKD tháng 10/2026 (BC 33/BC-CT 10/11/2026): xuất bán 1.664,08 t (ngưỡng xấu <1.000 t) ⇒ KHÔNG xấu; LNTT 10T 221,25 tỷ = 148% KH; số công ty tự công bố, chưa kiểm toán — agents/Taylor/research/dd_recheck_20261124/DRI/OPEN_ITEMS_20261204.md (job Taylor_20261204_042111)",
+        "Khoản vay Dakruco 40 tỷ (HĐ 01/2023/HĐVV 22/05/2023, 9%/năm, 60 tháng, TSĐB 6 triệu cp DRI): đáo hạn TÍNH RA 22/05/2028; lãi Q3/2026 ghi nhận đúng 40 tỷ×9%×92/365 ⇒ DRI-A2 KHÔNG chạm. Tiền lệ 'gia hạn' (REPORT_r3.md:81) là HĐ 01/2022, không phải khoản đang dư — agents/Taylor/research/dd_recheck_20261124/DRI/OPEN_ITEMS_20261204.md (job Taylor_20261204_042111)"
+      ],
+      "approved_by": "decided_by: user (uỷ quyền qua điều phối viên tab Strategy Review Council, 04/12/2026 — user: \"thay mặt tôi trả lời cho mike\"; Mike đã xác minh trong lịch sử tab)",
+      "supersedes_note": "rev2: chấm 2 open_items (SXKD T10 không xấu; vay Dakruco đáo hạn 22/05/2028, A2 không chạm) theo nguồn gốc công ty; KHÔNG đổi luận điểm/exit/trigger."
     }
   ]
 }
