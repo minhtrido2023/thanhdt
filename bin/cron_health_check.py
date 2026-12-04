@@ -375,8 +375,11 @@ def main():
         # Trước 2026-11-14 bộ kiểm resolve theo CWD của chính nó ⇒ 10 job báo LOG_MISSING giả
         # VÀ không bao giờ được quét lỗi (điểm mù, weekly ops audit 2026-11-14).
         if not os.path.isabs(log_target):
-            cd_m = re.match(r"^\s*cd\s+(\S+)\s*&&", j["cmd"])
-            base = cd_m.group(1) if cd_m else os.path.expanduser("~")
+            # `cd` có thể đứng SAU một guard (vd `[ "$(date -u +%Y)" = 2026 ] && cd X && ...`,
+            # one-shot cron 15/12) — re.match neo ^ bỏ sót ⇒ LOG_MISSING giả (weekly audit 05/12).
+            # Lấy `cd` CUỐI CÙNG ở ranh giới lệnh (đầu dòng / sau && ; ||).
+            cds = re.findall(r"(?:^|&&|;|\|\|)\s*cd\s+([^\s;&|]+)\s*(?:&&|;)", j["cmd"])
+            base = cds[-1] if cds else os.path.expanduser("~")
             log_target = os.path.join(base, log_target)
         paths = resolve_log_paths(log_target, script)
         if not paths:
