@@ -42,9 +42,25 @@ def prompt_text(d):
     return " ".join(b.get("text", "") for b in c if isinstance(b, dict))
 
 
+def is_prompt_hook_attachment(d):
+    """Bản ghi attachment hook UserPromptSubmit đi kèm prompt (sửa 2026-12-05, weekly ops audit).
+
+    Claude Code mới lưu additionalContext của hook UserPromptSubmit thành bản ghi RIÊNG
+    `{"type":"attachment","attachment":{"type":"hook_success","hookEvent":"UserPromptSubmit",...}}`
+    NGAY SAU prompt, không còn ghép vào text prompt. Đo thật trên 63366965...jsonl (03/12):
+    5/5 prompt Discord có attachment chứa "[now:" nhưng text prompt không có ⇒ cả 3 topic FAIL GIẢ.
+    Chỉ tính attachment nằm SAU prompt gần nhất và TRƯỚC prompt kế tiếp (reset khi gặp prompt mới).
+    """
+    if d.get("type") != "attachment":
+        return False
+    a = d.get("attachment") or {}
+    return a.get("hookEvent") == "UserPromptSubmit"
+
+
 def main():
     path = sys.argv[1]
     last = None
+    hook_now = False
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
@@ -56,10 +72,13 @@ def main():
                 continue
             if is_real_prompt(d):
                 last = d
+                hook_now = False
+            elif last is not None and is_prompt_hook_attachment(d) and "[now:" in json.dumps(d, ensure_ascii=False):
+                hook_now = True
     if last is None:
         print("NO_PROMPT")
         return 2
-    if "[now:" in prompt_text(last):
+    if "[now:" in prompt_text(last) or hook_now:
         print("OK")
         return 0
     print("NO_NOW")
