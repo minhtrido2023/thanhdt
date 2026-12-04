@@ -4,12 +4,23 @@ status: PARTIAL
 source: data/bank_lens_v3.csv
 group: rating-8l
 note: migrated off broken finance.ratio() 2026-08-28 (job Taylor_20260828_084735) — ROE/NIM/CIR/loanG/PB refreshed real; NPL_4q/NPL_slope/CAR/CASA structurally unavailable (need BCTC thuyet minh, not in vnstock balance_sheet/income_statement); NPL+coverage OCR'd 9/18 mã 2026-08-28 (job Taylor_20260828_110001, xem §NPL/coverage dưới); KBS-source cross-check 2026-08-28 (job Taylor_20260828_092753) confirms self-calc correct, KBS vendor ROE unreliable for loss-quarter banks — kept self-calc, question closed
-writer: bank_lens_v3.py (repo root) — pull vnstock balance_sheet+income_statement+company.overview per ticker + merge data/bank_npl_coverage_primary_20260828.csv, ad-hoc chạy tay
+writer: bank_lens_v3.py (repo root) — pull vnstock balance_sheet+income_statement+company.overview per ticker + merge data/bank_npl_coverage_primary_2026Q3.csv (từ 2026-12-04; trước đó _20260828), ad-hoc chạy tay. Lần ghi 2026-12-04 qua mike/agents/Taylor/research/bank_lens_2026q3_ab/apply_via_cache.py (cache VCI)
+updated: 2026-12-04
 ---
 
 # data/bank_lens_v3.csv (+ bank_lens_v3.md — cùng builder, cùng lần chạy)
 
-**Status: PARTIAL (real data, refreshed 2026-08-28, nhưng 6/11 cột gốc không tái lập được)**
+**Status: PARTIAL (real data, refreshed 2026-08-28; NPL/coverage Q3/2026 18/18 mã từ 2026-12-04 — xem mục REFRESH 2026-12-04; CAR/CASA/NPL_4q/NPL_slope vẫn không tái lập được)**
+
+## REFRESH 2026-12-04 — NPL/coverage Q3/2026 18/18 mã (Bước 2.1b council prod_strat_8l_v22) — ĐỌC TRƯỚC
+
+- **Duyệt:** user trực tiếp 04/12/2026 13:45 ICT ("Duyệt áp; ưu tiên gọi VCI thật, cache dùng tạm"); arch-reviewer 2.1b vòng 2 CONFIRMED (`/tmp/ar_2_1b_r2.out`, hồ sơ `mike/agents/Taylor/research/bank_lens_2026q3_ab/REPORT.md`).
+- **Nguồn ROE/NIM/CIR/loanG: CACHE VCI, KHÔNG phải gọi VCI sống.** VCI `Company` trả `KeyError('data')` (dry-run VCI thật 13:45 treo hết 25', thử lại 14:10 vẫn lỗi) ⇒ CSV dựng bằng `bank_lens_v3_fromcache.py` từ `bank_aq_ocr_2026q3/out/vnstock_vci_cache.json` (lấy ~12:02 ICT 04/12, sha256 `7c6cdb1c…`); công thức = `pull()` prod (selfcheck_pull_vs_fromcache 22/0). `loanG_basis` = `2025-Q4->2026-Q3` cả 18 dòng. **PB mang từ lens 2026-08-28** (cache không có overview; `rate_bank()` không đọc PB, chỉ xếp hạng .md). MD dựng lại theo đúng khối in của `bank_lens_v3.py`.
+- **NPL/coverage:** `data/bank_npl_coverage_primary_2026Q3.csv` (sha256 `5e79ccf6…`, OCR BCTC Q3/2026 18/18 mã, nguồn Bước 2.1a) — `npl_source = OCR_thuyetminh_2026Q3_verified`.
+- **sha256:** `data/bank_lens_v3.csv` mới `2933732c…` (trùng byte `wd_B` đã A/B) · `.md` mới `726b4db4…` · backup `data/bank_lens_v3.csv.bak_2026Q2` `fea1b2fa…` / `.md.bak_2026Q2` `ca54b343…` · `bank_lens_v3.py` `90d26846…` → `888810bd…` (đúng 2 dòng: `NPL_COVERAGE_CSV` + nhãn `npl_source`; commit repo ngoài `06cecd6c3`).
+- **Tác động rating_8l** (chạy lại 14:11 ICT): trong 656 mã chung chỉ **MBB 2→3** (coverage 93,6%→84,7% <90%, NPL 1,45%→1,67%); MBB/VIB/VPB vẫn ≤3 ⇒ đường lệnh không đổi. `rating_8l_bank_nodata_selfcheck.py` 14/0 (env -u TZ, Kiritimati). Universe đổi 750→742 là do `tav2_bq.ticker_1m` được bq_admin nạp lại 13:16 ICT (MAX 12-01→12-03), KHÔNG do lens.
+- **Việc còn mở:** backlog F13 (`kb/projects/prod-strat-8l-v22-followups-20261204.md`) — chạy lại bằng VCI sống khi `Company` hồi, TRƯỚC mùa BCTC Q4 (~20/01/2027), kiểm `loanG_basis`.
+- **Rollback:** `apply_bank_lens_q3.py --rollback --apply` (khôi phục csv/md từ `.bak_2026Q2` + bỏ vá .py, kiểm sha), rồi `git revert` commit registry này, chạy lại `pt_8l_daily.sh` NGOÀI 18:30–20:00; `fa_ratings_8l` tự lành ở refresh T7 08:30.
 
 ## Là gì
 Sector lens 18 mã bank (VCB BID CTG TCB MBB ACB VPB VIB HDB STB SHB TPB MSB OCB LPB EIB NAB SSB) —
