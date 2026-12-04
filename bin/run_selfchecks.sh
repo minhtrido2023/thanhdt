@@ -149,6 +149,9 @@ for f in "${FILES[@]}"; do
     # (máy có 2 bản chạy song song lúc đo ⇒ số đo bi quan).
     *due_diligence_corp_flags_selfcheck.py) t=300 ;;
     *report_v2_selfcheck.py) t=1800 ;;
+    # sweep selfcheck-red 05/12 (Wags_20261204_215524): lag_dd_gate 193s rc=0, 107/107 mutant chet —
+    # TIMEOUT 150s la do gia; khop slow_files selfcheck_baseline.json.
+    *lag_dd_gate_selfcheck.py) t=480 ;;
     # sweep selfcheck-red 20/11 (Wags_20261120_093002): ai_momentum_cron 159-160s rc=0 (TZ=ICT/UTC) —
     # đồng bộ với kb/selfcheck_baseline.json slow_files (runner selfcheck_weekly_baseline_check.sh).
     *ai_momentum_cron_selfcheck.sh) t=360 ;;

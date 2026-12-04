@@ -21,6 +21,7 @@
       "basket_price_basis_selfcheck.py": 300,
       "immutable_publish_selfcheck.py": 720,
       "mike/bin/cli_provider_selfcheck.sh": 240,
+      "mike/bin/lag_dd_gate_selfcheck.py": 480,
       "mike/bin/dispatch_discord_topic_selfcheck.sh": 240,
       "_comment_mike_bin": "Khoá = ĐƯỜNG DẪN runner thấy (cwd WorkingClaude ⇒ mike/bin/x), KHÔNG phải basename — 2 khoá trên viết basename từ 2026-08-21 nên chưa từng khớp (sửa 2026-10-23). Đo thật 2026-10-23 (DNA_PYEXE, máy có tải song song): sunday_plan_round 713s (717 assertion x3 TZ + 43 mutant), livermore 412s (3 TZ + 36 mutant) — cả hai rc=0; TIMEOUT 150s là ĐỎ GIẢ. Trần ~2x đo.",
       "mike/bin/sunday_plan_round_selfcheck.sh": 1500,
@@ -61,46 +62,6 @@
       "ack_pending": false,
       "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
     },
-    "freshness_ops_selfcheck.py": {
-      "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
-      "since": "2026-11-29T23:33:59Z",
-      "status": "FAIL",
-      "auto": true,
-      "topic": "selfcheck-red: freshness_ops_selfcheck.py",
-      "escalated_utc": "2026-11-29T23:33:59Z",
-      "ack_pending": false,
-      "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
-    },
-    "mike/bin/thesis_cards_selfcheck.py": {
-      "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
-      "since": "2026-11-29T23:33:59Z",
-      "status": "FAIL",
-      "auto": true,
-      "topic": "selfcheck-red: mike/bin/thesis_cards_selfcheck.py",
-      "escalated_utc": "2026-11-29T23:33:59Z",
-      "ack_pending": false,
-      "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
-    },
-    "mike/bin/thesis_cards_sync_ddref_selfcheck.py": {
-      "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
-      "since": "2026-11-29T23:33:59Z",
-      "status": "FAIL",
-      "auto": true,
-      "topic": "selfcheck-red: mike/bin/thesis_cards_sync_ddref_selfcheck.py",
-      "escalated_utc": "2026-11-29T23:33:59Z",
-      "ack_pending": false,
-      "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
-    },
-    "mike/bin/nav_unit_ledger_selfcheck.py": {
-      "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
-      "since": "2026-11-30T23:34:23Z",
-      "status": "FAIL",
-      "auto": true,
-      "topic": "selfcheck-red: mike/bin/nav_unit_ledger_selfcheck.py",
-      "escalated_utc": "2026-11-30T23:34:23Z",
-      "ack_pending": false,
-      "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
-    },
     "mike/bin/production_manifest_selfcheck.sh": {
       "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
       "since": "2026-11-30T23:34:24Z",
@@ -108,16 +69,6 @@
       "auto": true,
       "topic": "selfcheck-red: mike/bin/production_manifest_selfcheck.sh",
       "escalated_utc": "2026-11-30T23:34:24Z",
-      "ack_pending": false,
-      "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
-    },
-    "failopen_telegram_refresh_selfcheck.py": {
-      "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
-      "since": "2026-12-02T23:36:30Z",
-      "status": "FAIL",
-      "auto": true,
-      "topic": "selfcheck-red: failopen_telegram_refresh_selfcheck.py",
-      "escalated_utc": "2026-12-02T23:36:30Z",
       "ack_pending": false,
       "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
     },
@@ -131,36 +82,6 @@
       "ack_pending": false,
       "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
     },
-    "mike/bin/commodity_sue_decomp_forward_tracker_selfcheck.py": {
-      "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
-      "since": "2026-12-02T23:36:31Z",
-      "status": "FAIL",
-      "auto": true,
-      "topic": "selfcheck-red: mike/bin/commodity_sue_decomp_forward_tracker_selfcheck.py",
-      "escalated_utc": "2026-12-02T23:36:31Z",
-      "ack_pending": false,
-      "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
-    },
-    "mike/bin/fill_timing_monitor_selfcheck.py": {
-      "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
-      "since": "2026-12-02T23:36:31Z",
-      "status": "FAIL",
-      "auto": true,
-      "topic": "selfcheck-red: mike/bin/fill_timing_monitor_selfcheck.py",
-      "escalated_utc": "2026-12-02T23:36:31Z",
-      "ack_pending": false,
-      "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
-    },
-    "mike/bin/auto_exit_disc_selfcheck.py": {
-      "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
-      "since": "2026-12-03T23:36:29Z",
-      "status": "FAIL",
-      "auto": true,
-      "topic": "selfcheck-red: mike/bin/auto_exit_disc_selfcheck.py",
-      "escalated_utc": "2026-12-03T23:36:29Z",
-      "ack_pending": false,
-      "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
-    },
     "mike/bin/now_injection_selfcheck.sh": {
       "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
       "since": "2026-12-03T23:36:29Z",
@@ -168,6 +89,16 @@
       "auto": true,
       "topic": "selfcheck-red: mike/bin/now_injection_selfcheck.sh",
       "escalated_utc": "2026-12-03T23:36:29Z",
+      "ack_pending": false,
+      "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
+    },
+    "mike/bin/lag_dd_gate_selfcheck.py": {
+      "reason": "TỰ PHÁT HIỆN bởi selfcheck_baseline_diff.py — CHƯA AI TRIAGE. Đây KHÔNG phải 'đỏ đã chấp nhận': nó nằm đây chỉ để không báo động lặp mỗi ngày. Xử lý xong thì XOÁ entry này.",
+      "since": "2026-12-04T21:23:17Z",
+      "status": "TIMEOUT",
+      "auto": true,
+      "topic": "selfcheck-red: mike/bin/lag_dd_gate_selfcheck.py",
+      "escalated_utc": "2026-12-04T21:23:17Z",
       "ack_pending": false,
       "fix_needed": "chủ sở hữu file xác định assertion lỗi thời vs production hỏng"
     }
