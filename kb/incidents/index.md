@@ -5,7 +5,7 @@ owner: Mike
 status: active
 updated: 2026-11-27
 format: OKF — 1 sự cố = 1 file, index tự đồng bộ bởi bin/incidents_index_sync.py
-entries: 264 file (118 sự cố + 145 RETRO + 1 mục open-items chung)
+entries: 265 file (119 sự cố + 145 RETRO + 1 mục open-items chung)
 ---
 
 # Incidents — Mike fleet
@@ -41,6 +41,7 @@ python3 mike/bin/incidents_index_sync.py --check   # --fix để tự đồng b�
 
 | Ngày | Sự cố | status |
 |---|---|---|
+| 2026-12-05 | [2026-12-05 — cron_health_check resolve log tương đối sai gốc khi `cd` đứng sau guard (LOG_MISSING trỏ /home/trido/mike/logs)](2026-12/2026-12-05-cron-health-relative-log-cd-after-guard.md) | fixed |
 | 2026-12-03 | [2026-12-03 — verify_account_snapshot.py sinh vị thế ma SCL/DRI (bỏ sót lệnh tay order_history)](2026-12/2026-12-03-verify-snapshot-phantom-positions.md) | fixed |
 | 2026-12-02 | [2026-12-02 — host tắt 01/12 21:52 → 02/12 05:30 ICT: retro 01/12 + loạt cron đêm bị bỏ lỡ (không phải bug script)](2026-12/2026-12-02-host-downtime-missed-nightly-crons.md) | recovered |
 
