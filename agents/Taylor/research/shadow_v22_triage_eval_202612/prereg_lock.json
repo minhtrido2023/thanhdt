@@ -1,0 +1,77 @@
+{
+  "STATUS": "LOCKED",
+  "sha256": "1bb5aedfa3da52a1fbc0dbeb28c30e9c1e05844d1efdd3838c8e25c9055c5ae8",
+  "locked_at": "2026-12-04T12:26:45+07:00",
+  "approved_by": "dieu phoi vien council, user uy quyen 04/12/2026",
+  "locked_job": "Taylor_20261204_052612",
+  "prereg_file": "PREREG_TRIAGE_EVAL.md",
+  "source_plan": "mike/agents/Mike/council/prod_strat_8l_v22_20261203/FINAL_PLAN.md §3 1B.1/1B.2/1B.3/3.4, §9.1 Q1",
+  "drafted_job": "Taylor_20261204_050016",
+  "n_trials": 3,
+  "confirmatory_family": {
+    "groups": [
+      "G_Q1",
+      "G_RLM",
+      "G_OIG"
+    ],
+    "metrics": [
+      "fwd_excess_12m",
+      "crash30_12m"
+    ],
+    "correction": "BH q=0.10 over 6 tests"
+  },
+  "checkpoints": {
+    "2027-04-06": "chi giu/bo nhan hien thi (kem ngoai le cuc doan §7.1)",
+    "2028-01-31": "xac nhan chinh thuc: quyet PREREG v3 cho discretionary_dd_pick.py (12M forward truong thanh)"
+  },
+  "permutation": {
+    "scheme": "stratified by episode entry month",
+    "n": 10000,
+    "seed": 20261204
+  },
+  "log_schemas": {
+    "triage_eval_log.csv": [
+      "asof",
+      "ticker",
+      "lane",
+      "route",
+      "shadow_asof",
+      "shadow_stale",
+      "p2_q_route",
+      "p2_score",
+      "itf_arch",
+      "out_of_ig",
+      "dilution_3y",
+      "crp",
+      "insider_warn",
+      "picked_dd",
+      "skeptic_verdict",
+      "fwd_12m_due",
+      "logged_at"
+    ],
+    "lag_shadow_log.csv": [
+      "asof",
+      "ticker",
+      "release_date",
+      "lag_status",
+      "flags_hash",
+      "shadow_asof",
+      "shadow_stale",
+      "p2_q_route",
+      "p2_score",
+      "itf_arch",
+      "out_of_ig",
+      "dilution_3y",
+      "crp",
+      "insider_warn",
+      "fwd_25td_due",
+      "logged_at"
+    ]
+  },
+  "log_dir": "/home/trido/thanhdt/WorkingClaude/data/shadow_v22_logs/",
+  "aux_files_sha256": {
+    "mde_calc.py": "310839a2daa97db8c6d2e4cbd6e518b1a7f0dc4e4609ac565bed3539b6c5a047",
+    "mde_calc.out": "3b58ad76917ab54ddc0e0eda41d94d51fb49cae381829a1f6a58ba03f6b04ac3"
+  },
+  "lock_procedure": "LOCKED; must precede first row of triage_eval_log.csv; later changes only via ERRATA_*.md append-only"
+}

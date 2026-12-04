@@ -1,0 +1,11 @@
+P0 0.7647
+verdict n1=6 n0=24 [(0.9, np.float64(0.01)), (0.95, np.float64(0.01)), (1.0, np.float64(0.02))]
+verdict n1=10 n0=40 [(0.9, np.float64(0.07)), (0.95, np.float64(0.12)), (1.0, np.float64(0.22))]
+verdict n1=15 n0=45 [(0.9, np.float64(0.16)), (0.95, np.float64(0.33)), (1.0, np.float64(0.65))]
+verdict n1=20 n0=60 [(0.9, np.float64(0.25)), (0.95, np.float64(0.52)), (1.0, np.float64(0.92))]
+MDE_sd one-sided a=.05 pw=.8 n1=10 n0=40 0.88
+MDE_sd one-sided a=.05 pw=.8 n1=20 n0=80 0.62
+MDE_sd one-sided a=.05 pw=.8 n1=40 n0=160 0.44
+crash n1=10 n0=40 [(0.25, np.float64(0.24)), (0.35, np.float64(0.45))]
+crash n1=20 n0=80 [(0.25, np.float64(0.41)), (0.35, np.float64(0.75))]
+crash n1=40 n0=160 [(0.25, np.float64(0.68)), (0.35, np.float64(0.95))]
