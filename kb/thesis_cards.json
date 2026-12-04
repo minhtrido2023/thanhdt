@@ -1663,6 +1663,598 @@
       "recorded_at": "2026-11-24T19:45:00+07:00",
       "approved_by": "user 22/11/2026 23:28 ICT (decided_by: user)",
       "supersedes_note": "rev3: chỉ đồng bộ dd_ref theo sổ giá rev 4 (không đổi luận điểm/exit/mốc; mechanical)"
+    },
+    {
+      "ticker": "DRI",
+      "rev": 1,
+      "accounts": [
+        "SpaceX",
+        "ZaloPay"
+      ],
+      "deal_type": "value_long",
+      "exit_policy": {
+        "kind": "user_decides",
+        "approval_ref": "Điều phối viên tab Strategy Review Council — user uỷ quyền trực tiếp 04/12/2026 (\"thay mặt tôi trả lời cho mike\"); xác minh trong lịch sử tab đó: DUYỆT value_long / user_decides (nhất quán FPT/NNC/VGS), giữ drawdown_review 15% rà 48h. Lệnh MUA 02/12: plan_*_2026-12-02.json approved_by.",
+        "note": "Đề xuất value_long: thoát do user quyết. data/discretionary_exit_rules.json không có dòng cho mã này (grep 04/12)."
+      },
+      "entry": {
+        "date": "2026-12-02",
+        "cost": {
+          "SpaceX": {
+            "qty": 3300,
+            "cost_price": 12739.3939
+          },
+          "ZaloPay": {
+            "qty": 2300,
+            "cost_price": 12739.1304
+          }
+        },
+        "source": "data/execution_logs/dnse_raw_2026-12-03.jsonl positions costPrice (DNSE, bản 23:30)"
+      },
+      "thesis": [
+        "Lý do mua (user, 02/12): giá dưới tâm DD ≥15% (quy tắc 4, 02/11). Tâm 15.257, vùng 12.908–17.549; vốn ≈12.739 dưới 0,85×tâm = 12.969 và sát dưới 0,85×tâm adj E17 = 12.889 (plan_SpaceX_2026-12-02.json:160-180).",
+        "Rủi ro khung: price-taker cao su, lợi nhuận TTM ở đỉnh (ROE TTM/5Y 1,80), đất tô nhượng Lào (dd_recheck_20261124/DRI/REPORT_recheck_DRI.md:15,62).",
+        "Skeptic recheck 24/11 INCONCLUSIVE (medium), sổ giá ghi REFUTED_OPEN: quyền đất tô nhượng/nghĩa vụ rừng bảo tồn chưa định lượng (dd_recheck_20261124/DRI/skeptic/r1.json)."
+      ],
+      "dd_ref": {
+        "ticker": "DRI",
+        "dd_date": "2026-11-03",
+        "rev": 5,
+        "center": 15257,
+        "zone_low": 12908,
+        "zone_high": 17549,
+        "source": "kb/dd_price_zones.json (rev cuối; skeptic_final REFUTED_OPEN)"
+      },
+      "milestones": [
+        {
+          "id": "DRI-M1",
+          "date": "2026-12-31",
+          "date_basis": "tháng 12/2026 theo nguồn; ngày = mốc rà",
+          "metric": "HĐQT xét mua Dakruwood từ Dakruco",
+          "threshold": "tích cực: không mua / giá ≤ sổ sách có thẩm định; xấu: mua giá cao từ cổ đông lớn",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:103",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "DRI-M2",
+          "date": "2026-12-31",
+          "date_basis": "Q4/2026 theo nguồn",
+          "metric": "Kết quả đấu giá 1.975 ha",
+          "threshold": "tích cực: giá trúng > khởi điểm, bên thứ ba; xấu: bên trúng = Dakruco/Dakruwood hoặc huỷ",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:101",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "DRI-M3",
+          "date": "2027-01-20",
+          "date_basis": "~20/01/2027 theo nguồn",
+          "metric": "BCTC Q4/2026",
+          "threshold": "tích cực: tồn kho giảm, CFO ≥ LNST, GPM trên peer; xấu: GPM về gần peer",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:105",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "DRI-M4",
+          "date": "2026-12-31",
+          "date_basis": "nguồn ghi 'đến hạn' — ngày = mốc rà (ước lượng)",
+          "metric": "Khoản vay Dakruco 40 tỷ",
+          "threshold": "tích cực: trả đủ; xấu: gia hạn thêm / không lãi",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:104",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": "ngày đáo hạn chưa kiểm"
+        },
+        {
+          "id": "DRI-M5",
+          "date": "2026-12-31",
+          "date_basis": "khi có công bố; ngày = mốc rà (ước lượng)",
+          "metric": "Mật độ/năng suất khối vườn thanh lý",
+          "threshold": "tích cực: q đo <0,85; xấu: q ≈1 (−652 đ/cp)",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:102",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        }
+      ],
+      "abandon_triggers": [
+        {
+          "id": "DRI-A1",
+          "condition": "Mua Dakruwood/tài sản Dakruco giá > sổ sách hoặc không có thẩm định độc lập",
+          "how_measured": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:108",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — chạm trigger ⇒ CẢNH BÁO để user quyết bán, bot KHÔNG tự bán"
+        },
+        {
+          "id": "DRI-A2",
+          "condition": "Khoản vay Dakruco quá hạn, hoặc gia hạn lần nữa không lãi",
+          "how_measured": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:108",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — chạm trigger ⇒ CẢNH BÁO để user quyết bán, bot KHÔNG tự bán"
+        },
+        {
+          "id": "DRI-A3",
+          "condition": "Bên trúng đấu giá là bên liên quan với giá ≈ khởi điểm",
+          "how_measured": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:108",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — chạm trigger ⇒ CẢNH BÁO để user quyết bán, bot KHÔNG tự bán"
+        },
+        {
+          "id": "DRI-A4",
+          "condition": "Vụ án Dakruco mở rộng sang nhân sự/giao dịch DRI",
+          "how_measured": "agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:108",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — chạm trigger ⇒ CẢNH BÁO để user quyết bán, bot KHÔNG tự bán"
+        },
+        {
+          "id": "DRI-A5",
+          "condition": "Bobby (macro-strategist) xếp chu kỳ cao su → TROUGH, hoặc sự kiện pháp lý/thuế/ngoại hối tại Lào ảnh hưởng mảng chính",
+          "how_measured": "kb/projects/dri-triggers-20261027.md (rủi ro cấu trúc giữ lại từ vị thế cũ) + Bobby registry",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — cảnh báo, user quyết"
+        },
+        {
+          "id": "DRI-A6",
+          "condition": "Quỹ TDND vượt >70 tỷ, hoặc kiểm toán ngoại trừ liên quan khả năng thu hồi",
+          "how_measured": "BCTC quý/kiểm toán năm — kb/projects/dri-triggers-20261027.md:48",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — cảnh báo, user quyết"
+        }
+      ],
+      "open_items": [
+        "Giấy nhượng đất 2016 (mốc 2054) + phần đất quy hoạch rừng bảo tồn chưa xác minh — agents/Taylor/research/dd_recheck_20261124/DRI/REPORT_recheck_DRI.md:76",
+        "Dakruco vay: TSĐB là 6 triệu cp DRI — agents/Taylor/research/dd_recheck_20261124/DRI/REPORT_recheck_DRI.md:77",
+        "SXKD tháng 10 (~10/11; <1.000 t là xấu, agents/Taylor/research/dd_redo_20261105/DRI/REPORT_r3.md:100): chưa kiểm",
+        "DD 24/11 đề xuất 2% NAV nếu mua lại (agents/Taylor/research/dd_recheck_20261124/DRI/REPORT_recheck_DRI.md:73) — thực mua ≈5%",
+        "Ngày đáo hạn khoản vay Dakruco 40 tỷ: chưa kiểm (điều phối viên yêu cầu kiểm sớm)"
+      ],
+      "sizing_note": "Mức 5% NAV ngày 02/12 là ngoại lệ từng lệnh đã duyệt, trần chuẩn 2–4% NAV/mã; KHÔNG ép trim; mua thêm vượt 4% aNAV phải ghi 'ngoại lệ sizing' để user duyệt",
+      "sizing_fact": "Lúc mua ≈4,98% (SpaceX, aNAV 844,1tr) / ≈4,89% (ZaloPay, 598,6tr), tính từ vốn broker / active_nav ghi trong plan",
+      "shadow_v22_display": {
+        "asof": "2026-12-01",
+        "route": "CYCLICAL",
+        "p2_quartile": "NA_SMALL_ROUTE",
+        "potential_score": 83.3,
+        "risk_flags": "L2_STALE",
+        "use": "CHỈ HIỂN THỊ, không phải trigger",
+        "source": "agents/Taylor/research/pillar2_rating_eval_20261203/out/pillar2_v22_descriptive_shadow_current.csv:302"
+      },
+      "drawdown_review": {
+        "pct": 15,
+        "protocol": "rà 48 giờ theo thẻ — KHÔNG phải lệnh bán, KHÔNG phải stop",
+        "reviewer": "user (Mike nhắc)"
+      },
+      "last_review_at": "2026-12-04",
+      "status": "active",
+      "recorded_at": "2026-12-04T12:00:00+07:00",
+      "resolved_items": [
+        "Trigger giá của lô CŨ 27/10 (GIẢM 50%/GIẢM NỐT): BỎ — lô cũ đã bán sạch 03/11; giữ 2 rủi ro cấu trúc thành DRI-A5/A6 (04/12, điều phối viên)",
+        "Cron dri_buy_gate_watch.py: ĐÃ TẮT 04/12 (dòng crontab comment) — DRI đã ≈5% aNAV > trần 2–4%"
+      ],
+      "approved_by": "decided_by: user (uỷ quyền qua điều phối viên tab Strategy Review Council, 04/12/2026 — user: \"thay mặt tôi trả lời cho mike\"; Mike đã xác minh trong lịch sử tab)"
+    },
+    {
+      "ticker": "SIP",
+      "rev": 1,
+      "accounts": [
+        "SpaceX",
+        "ZaloPay"
+      ],
+      "deal_type": "value_long",
+      "exit_policy": {
+        "kind": "user_decides",
+        "approval_ref": "Điều phối viên tab Strategy Review Council — user uỷ quyền trực tiếp 04/12/2026 (\"thay mặt tôi trả lời cho mike\"); xác minh trong lịch sử tab đó: DUYỆT value_long / user_decides (nhất quán FPT/NNC/VGS), giữ drawdown_review 15% rà 48h. Lệnh MUA 02/12: plan_*_2026-12-02.json approved_by.",
+        "note": "Đề xuất value_long: thoát do user quyết. data/discretionary_exit_rules.json không có dòng cho mã này (grep 04/12)."
+      },
+      "entry": {
+        "date": "2026-12-02",
+        "cost": {
+          "SpaceX": {
+            "qty": 600,
+            "cost_price": 41816.6667
+          },
+          "ZaloPay": {
+            "qty": 400,
+            "cost_price": 41850.0
+          }
+        },
+        "source": "data/execution_logs/dnse_raw_2026-12-03.jsonl positions costPrice (DNSE, bản 23:30)"
+      },
+      "thesis": [
+        "Lý do mua (user, 02/12): giá dưới tâm DD ≥15% (quy tắc 4). Tâm sau quyền và CK 51.193, vùng 40.006–66.436; vốn ≈41.8k ≤ 0,85×tâm = 43.514 (kb/dd_price_zones.json; plan_SpaceX_2026-12-02.json:137-157).",
+        "Phản biện 29/11 CONFIRMED (medium) về mô hình, thiếu công bố HIGH: bên vay CTCK, giá đất ròng bậc C, ha cho thuê, NCI (dd_SIP_20261129/skeptic/r1.json).",
+        "Điểm yếu: cho CTCK vay 4.223,4 tỷ + trái phiếu 1.792,4 tỷ; tạm ứng BLQ cá nhân 635,5 tỷ (dd_SIP_20261129/REPORT.md:83-84)."
+      ],
+      "dd_ref": {
+        "ticker": "SIP",
+        "dd_date": "2026-11-01",
+        "rev": 7,
+        "center": 51193,
+        "zone_low": 40006,
+        "zone_high": 66436,
+        "source": "kb/dd_price_zones.json (rev cuối; skeptic_final CONFIRMED)"
+      },
+      "milestones": [
+        {
+          "id": "SIP-M1",
+          "date": "2026-12-31",
+          "date_basis": "tháng 12/2026 theo nguồn; ngày = mốc rà",
+          "metric": "Lấy ý kiến cổ đông bằng văn bản 12/2026",
+          "threshold": "tích cực: cổ tức/chia thêm, không phát hành; xấu: phát hành pha loãng, đầu tư ngoài ngành, bảo lãnh",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_SIP_20261129/REPORT.md:111",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "SIP-M2",
+          "date": "2027-01-30",
+          "date_basis": "~30/01/2027 theo nguồn",
+          "metric": "BCTC Q4/2026",
+          "threshold": "GPM ≥15,5% vs về ~14,6%; VAT khấu trừ giảm thành tiền vs tăng tiếp; DP tín dụng/trái phiếu",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_SIP_20261129/REPORT.md:108; ngày: kb/projects/sip-dd-20261101.md:14",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "SIP-M3",
+          "date": "2027-03-31",
+          "date_basis": "~31/03/2027 theo nguồn",
+          "metric": "BCTC kiểm toán 2026",
+          "threshold": "tạm ứng BLQ thu hồi vs ý kiến ngoại trừ / DP tín dụng",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_SIP_20261129/REPORT.md:108; ngày: kb/projects/sip-dd-20261101.md:14",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "SIP-M4",
+          "date": "2027-03-31",
+          "date_basis": "theo BCTC kiểm toán (ước lượng)",
+          "metric": "Số ha cho thuê 2026",
+          "threshold": "<21,5 ha hoặc giá/ha ngụ ý cao vs >43 ha ở giá <30 tỷ/ha gộp",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_SIP_20261129/REPORT.md:109",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "SIP-M5",
+          "date": "2027-03-31",
+          "date_basis": "khi có; ngày = mốc rà (ước lượng)",
+          "metric": "Danh tính/TSĐB bên vay CTCK, trái phiếu",
+          "threshold": "tổ chức có TSĐB, đáo hạn đúng hạn vs liên quan cổ đông/HĐQT, gia hạn (tới −4.100 đ/cp)",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_SIP_20261129/REPORT.md:110",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "SIP-M6",
+          "date": "2027-01-31",
+          "date_basis": "C&W Q3–Q4/2026; ngày = mốc rà (ước lượng)",
+          "metric": "Giá thuê KCN vùng (Tây Ninh)",
+          "threshold": "lấp đầy/giá tăng vs giá giảm, hấp thụ yếu",
+          "direction": "two_sided",
+          "source": "agents/Taylor/research/dd_SIP_20261129/REPORT.md:112",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        }
+      ],
+      "abandon_triggers": [
+        {
+          "id": "SIP-A1",
+          "condition": "Bên vay CTCK/trái phiếu hoá ra liên quan cổ đông/HĐQT và gia hạn (ĐỀ XUẤT từ chiều XUỐNG; DD không đặt hard abandon)",
+          "how_measured": "agents/Taylor/research/dd_SIP_20261129/REPORT.md:110",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — chạm trigger ⇒ CẢNH BÁO để user quyết bán, bot KHÔNG tự bán"
+        },
+        {
+          "id": "SIP-A2",
+          "condition": "Lấy ý kiến cổ đông: phát hành pha loãng / đầu tư ngoài ngành / bảo lãnh (ĐỀ XUẤT)",
+          "how_measured": "agents/Taylor/research/dd_SIP_20261129/REPORT.md:111",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — chạm trigger ⇒ CẢNH BÁO để user quyết bán, bot KHÔNG tự bán"
+        },
+        {
+          "id": "SIP-A3",
+          "condition": "Kiểm toán 2026 ngoại trừ, hoặc dự phòng tín dụng/trái phiếu (ĐỀ XUẤT)",
+          "how_measured": "agents/Taylor/research/dd_SIP_20261129/REPORT.md:108",
+          "current_status": "chưa kiểm",
+          "approval": "duyệt 04/12/2026 (điều phối viên, user uỷ quyền) — chạm trigger ⇒ CẢNH BÁO để user quyết bán, bot KHÔNG tự bán"
+        }
+      ],
+      "open_items": [
+        "Thu hồi tạm ứng BLQ 635,5 tỷ (biến thể mất trọn −2.659 đ/cp) — agents/Taylor/research/dd_SIP_20261129/skeptic/r1.json disclosure_gap_items",
+        "Nội dung lấy ý kiến cổ đông 12/2026 chưa công bố — agents/Taylor/research/dd_SIP_20261129/skeptic/r1.json",
+        "Phân bổ NCI theo công ty con; thời điểm thu hồi VAT 890,5 tỷ — agents/Taylor/research/dd_SIP_20261129/skeptic/r1.json",
+        "Quét pháp lý HOSE/UBCK (G5): chưa kiểm — kb/projects/sip-dd-20261101.md:15",
+        "Chi phí hạ tầng tương lai/đền bù (recover 60% = −2.656) — agents/Taylor/research/dd_SIP_20261129/REPORT.md:113",
+        "Ghi chú plan 02/12 trừ cổ tức 4.500đ HAI LẦN (tâm 51.193 đã sau quyền; '≈46.693' là sai) — agents/Taylor/research/dd_SIP_20261129/REPORT.md:9, kb/dd_price_zones.json center_desc"
+      ],
+      "sizing_note": "Mức 5% NAV ngày 02/12 là ngoại lệ từng lệnh đã duyệt, trần chuẩn 2–4% NAV/mã; KHÔNG ép trim; mua thêm vượt 4% aNAV phải ghi 'ngoại lệ sizing' để user duyệt",
+      "sizing_fact": "Khớp một phần (plan 1.000/700 cp): ≈2,97% (SpaceX) / ≈2,80% (ZaloPay) aNAV plan; phần chưa khớp không tự chuyển sang phiên sau theo thẻ này",
+      "shadow_v22_display": {
+        "asof": "2026-12-01",
+        "route": "REALESTATE",
+        "p2_quartile": "Q4",
+        "potential_score": 91.8,
+        "risk_flags": "L2_STALE",
+        "use": "CHỈ HIỂN THỊ, không phải trigger",
+        "source": "agents/Taylor/research/pillar2_rating_eval_20261203/out/pillar2_v22_descriptive_shadow_current.csv:939"
+      },
+      "drawdown_review": {
+        "pct": 15,
+        "protocol": "rà 48 giờ theo thẻ — KHÔNG phải lệnh bán, KHÔNG phải stop",
+        "reviewer": "user (Mike nhắc)"
+      },
+      "last_review_at": "2026-12-04",
+      "status": "active",
+      "recorded_at": "2026-12-04T12:00:00+07:00",
+      "approved_by": "decided_by: user (uỷ quyền qua điều phối viên tab Strategy Review Council, 04/12/2026 — user: \"thay mặt tôi trả lời cho mike\"; Mike đã xác minh trong lịch sử tab)"
+    },
+    {
+      "ticker": "VGS",
+      "rev": 4,
+      "accounts": [
+        "SpaceX",
+        "ZaloPay"
+      ],
+      "deal_type": "value_long",
+      "exit_policy": {
+        "kind": "user_decides",
+        "approval_ref": "user ĐÃ DUYỆT (decided_by: user, 22/11/2026 23:28 ICT, Discord topic DD nâng cấp giai đoạn 2): (2) MIỄN exit cố định (áp cho NNC/VGS như FPT); (6) DUYỆT 3 thẻ nháp FPT/NNC/VGS",
+        "note": "value_long: thoát do user quyết; KHÔNG stop/TIME/target cố định. Thẻ chỉ hiển thị/nhắc.",
+        "legacy_rules_note": "VGS (SpaceX+ZaloPay) đã gỡ khỏi data/discretionary_exit_rules.json 22/11/2026 23:28 (bak_20261122_nnc_vgs_exempt); quy tắc cũ rev1 = +15%/−10%/25 phiên — không còn hiệu lực, thoát do user quyết."
+      },
+      "entry": {
+        "date": "2026-11-12",
+        "cost": {
+          "SpaceX": {
+            "qty": 2300,
+            "cost_price": 20000.0
+          },
+          "ZaloPay": {
+            "qty": 1500,
+            "cost_price": 20000.0
+          }
+        },
+        "source": "data/execution_logs/dnse_raw_2026-11-20.jsonl positions costPrice (DNSE)"
+      },
+      "thesis": [
+        "Tâm 26.526 (r2, kỳ vọng trọng số 18 kết cục), vùng 19.393–34.722; giá vào ≈ sát P10 ở cỡ ≤1 tỷ (MONG MANH).",
+        "Skeptic r1 INCONCLUSIVE (medium, 22/11): số khớp BCTC nhưng thiếu Legend City/capex thay thế/quỹ khen thưởng…; chiều xuống ≈−14…−16% (ước lượng) vs lên +2…+5%.",
+        "Nguồn: agents/Taylor/research/dd_VGS_20261110/REPORT.md + skeptic/r1.json."
+      ],
+      "dd_ref": {
+        "ticker": "VGS",
+        "dd_date": "2026-11-10",
+        "rev": 4,
+        "center": 26526,
+        "zone_low": 19393,
+        "zone_high": 34722,
+        "source": "kb/dd_price_zones.json (đồng bộ lại từ sổ giá 24/11/2026; rev 1→4, số center/vùng không đổi; tâm adj E17 nằm ở sổ giá, thẻ không dùng)"
+      },
+      "milestones": [
+        {
+          "id": "VGS-M1",
+          "date": "2027-01-31",
+          "date_basis": "công bố/hạn theo nguồn",
+          "metric": "Lãi liên kết Q4/2026",
+          "threshold": "≥35 tỷ tích cực; <25 tỷ hai quý liền (Q4/26,Q1/27) hoặc <22,8 ⇒ xấu; <10 tỷ nặng",
+          "direction": "two_sided",
+          "source": "REPORT.md §8 M1 (ngưỡng là ước lượng)",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "VGS-M2",
+          "date": "2027-01-31",
+          "date_basis": "công bố/hạn theo nguồn",
+          "metric": "Biên gộp hợp nhất Q4/2026",
+          "threshold": "≥4,5% hai quý liền / <3,0% hai quý liền",
+          "direction": "two_sided",
+          "source": "REPORT.md §8 M2",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "VGS-M3",
+          "date": "2027-03-31",
+          "date_basis": "công bố/hạn theo nguồn",
+          "metric": "Phải thu KH 31/12/2026",
+          "threshold": "≤400 tỷ không dự phòng / >800 tỷ hoặc trích dự phòng 2 khách lớn",
+          "direction": "two_sided",
+          "source": "REPORT.md §8 M3",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "VGS-M4",
+          "date": "2027-12-31",
+          "date_basis": "công bố/hạn theo nguồn",
+          "metric": "Legend City: CBTT mở bán / doanh thu NOXH GĐ1",
+          "threshold": "có giá bán kiểm được / XDCB tăng tiếp không bán ⇒ base ×0,85",
+          "direction": "two_sided",
+          "source": "REPORT.md §8 M4",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "VGS-M5",
+          "date": "2027-03-31",
+          "date_basis": "công bố/hạn theo nguồn",
+          "metric": "Ý kiến kiểm toán BCTC 2026 + giải trình cổ tức liên kết 2025 (W2)",
+          "threshold": "chấp nhận toàn phần / ngoại trừ-điều chỉnh hồi tố",
+          "direction": "two_sided",
+          "source": "REPORT.md §8 M5",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "VGS-M6",
+          "date": "2026-12-31",
+          "date_basis": "liên tục — ngày = mốc rà",
+          "metric": "Lãi huy động 12T (effective_deposit_rate)",
+          "threshold": "−50bp tích cực / +50bp tiêu cực",
+          "direction": "two_sided",
+          "source": "REPORT.md §8 M6",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "VGS-M7",
+          "date": "2027-03-31",
+          "date_basis": "công bố/hạn theo nguồn",
+          "metric": "Thuế AD HRC TQ còn hiệu lực (Bobby F8, P 0,90)",
+          "threshold": "bị huỷ ⇒ kịch bản xấu nặng hơn",
+          "direction": "lower_if_cancelled",
+          "source": "REPORT.md §8 M7",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "VGS-O1",
+          "date": "2026-12-31",
+          "date_basis": "ước lượng (mốc rà)",
+          "metric": "Lấy Tờ trình 05/2026/TT-ĐHĐCĐ-VGP (Legend City: tổng mức đầu tư, tiến độ) + Tờ trình 02/2026 (trích quỹ)",
+          "threshold": "đã có/chưa",
+          "direction": "open_item",
+          "source": "skeptic/r1.json recommended_followups[0]",
+          "owner": "Taylor",
+          "status": "checked_ok",
+          "checked_at": "2026-12-04",
+          "note": "[đóng một phần — phần còn mở chuyển sang VGS-O1b] TT05/2026 (TL ĐHĐCĐ tr.PDF 90-97): gia hạn GĐ1+GĐ2, NOXH chỉ KD sau điều chỉnh 1/500, tổng mức NOXH sẽ tăng; KHÔNG công bố tổng mức đầu tư/mốc mới (chưa tìm được nguồn bậc A). TT02/2026 (tr.PDF 82-85): quỹ KT+PL 2025 = 2,20 tỷ, ĐTPT 3%; 2026 trần KT 5%/PL 5%/ĐTPT 10% LNST; cổ tức 10% tiền. Không đổi tâm. Mở VGS-O1b."
+        },
+        {
+          "id": "VGS-O2",
+          "date": "2026-12-31",
+          "date_basis": "ước lượng (mốc rà)",
+          "metric": "Tình trạng tiền sử dụng đất QĐ 1829/2020, 2954/2021, 341/2024",
+          "threshold": "đã nộp/treo",
+          "direction": "open_item",
+          "source": "skeptic/r1.json recommended_followups[1]",
+          "owner": "Taylor",
+          "status": "checked_ok",
+          "checked_at": "2026-12-04",
+          "note": "[đóng một phần — phần còn mở chuyển sang VGS-O2b] QĐ gốc UBND: chưa tìm được nguồn. BCTN25 tr.27 'đã nộp đủ' vs TT05/2026 tr.95 (mới hơn) 'tỉnh chưa xác định giá đất cụ thể 21,44 ha theo QĐ 341/2024'; BCTC HN 9T26 tr.18 GPMB 'trừ vào tiền SDĐ phải nộp' ⇒ coi là TREO. Giữ WARNING + độ nhạy 50/100/200 tỷ; không đổi tâm. Mở VGS-O2b."
+        },
+        {
+          "id": "VGS-O3",
+          "date": "2026-12-31",
+          "date_basis": "ước lượng (mốc rà)",
+          "metric": "Thuyết minh dự phòng phải trả (31,4→10,0): −21,1 tỷ là hoàn nhập vào lãi lỗ?",
+          "threshold": "nếu hoàn nhập ⇒ GPM kịch bản tốt về ≈4,05%",
+          "direction": "open_item",
+          "source": "skeptic/r1.json recommended_followups[2]",
+          "owner": "Taylor",
+          "status": "checked_ok",
+          "checked_at": "2026-12-04",
+          "note": "Dự phòng 31,37 tỷ lập Q4/25, 9T26 giảm 21,35 — BCTC không tách dùng/hoàn nhập; TTM chứa cả lập lẫn giảm ⇒ ròng vẫn là chi phí ≥10 tỷ; GPM TTM 4,315% (sạch 4,443%). GIỮ GPM kịch bản tốt 4,3%; không đổi tâm."
+        },
+        {
+          "id": "VGS-O1b",
+          "date": "2027-06-30",
+          "date_basis": "ước lượng (mốc rà)",
+          "metric": "Hồ sơ điều chỉnh chủ trương Legend City (QĐ UBND Phú Thọ sau ĐHĐCĐ 2026): tổng mức đầu tư + vốn VGP còn phải góp",
+          "threshold": "đã có/chưa",
+          "direction": "open_item",
+          "source": "agents/Taylor/research/dd_VGS_20261129/OPEN_ITEMS_CLOSE_20261204.md",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": ""
+        },
+        {
+          "id": "VGS-O2b",
+          "date": "2027-06-30",
+          "date_basis": "ước lượng (mốc rà)",
+          "metric": "QĐ phê duyệt giá đất cụ thể 21,44 ha (UBND Phú Thọ) hoặc thông báo nộp tiền SDĐ của Cục thuế",
+          "threshold": "đã có/chưa + số tiền",
+          "direction": "open_item",
+          "source": "agents/Taylor/research/dd_VGS_20261129/OPEN_ITEMS_CLOSE_20261204.md",
+          "owner": "Taylor",
+          "status": "pending",
+          "checked_at": null,
+          "note": "nguồn rà: CBTT/BCTC VGS, phutho.gov.vn"
+        }
+      ],
+      "abandon_triggers": [
+        {
+          "id": "VGS-A1",
+          "condition": "Kiểm toán ngoại trừ/điều chỉnh hồi tố cổ tức liên kết 2025",
+          "how_measured": "BCTC kiểm toán 2026 (31/03/2027) — REPORT.md §8 M5",
+          "current_status": "chưa kiểm"
+        },
+        {
+          "id": "VGS-A2",
+          "condition": "Thuế AD HRC TQ bị huỷ",
+          "how_measured": "CBTT Bộ Công Thương — REPORT.md §8 M7",
+          "current_status": "chưa kiểm"
+        },
+        {
+          "id": "VGS-A3",
+          "condition": "Legend City: XDCB tăng tiếp, không bán, không xong GPMB",
+          "how_measured": "BCTC + CBTT dự án — REPORT.md §8 M4",
+          "current_status": "chưa kiểm"
+        }
+      ],
+      "open_items": [
+        "Skeptic r1 INCONCLUSIVE: Legend City cam kết vốn/tiền sử dụng đất không lượng hoá được; nhà máy ống khấu hao 82%; quỹ khen thưởng ≈5,9 tỷ/năm; thuê đất tới 2051 — skeptic/r1.json missing_items",
+        "Liên kết 28,6% định giá 1,65× sổ không có BCTC liên kết; TTM đếm Q4/25 hai lần"
+      ],
+      "drawdown_review": {
+        "pct": 15,
+        "protocol": "rà 48 giờ theo thẻ — KHÔNG phải lệnh bán, KHÔNG phải stop",
+        "reviewer": "user (Mike nhắc)"
+      },
+      "last_review_at": "2026-12-04",
+      "status": "active",
+      "recorded_at": "2026-12-04T12:00:00+07:00",
+      "approved_by": "decided_by: user (uỷ quyền qua điều phối viên tab Strategy Review Council, 04/12/2026 — user: \"thay mặt tôi trả lời cho mike\"; Mike đã xác minh trong lịch sử tab)",
+      "supersedes_note": "rev4: đóng VGS-O1/O2 (closed_partial) + O3 (closed) theo OPEN_ITEMS_CLOSE_20261204.md (job Taylor_20261204_023358); mở VGS-O1b/O2b hạn 2027-06-30; KHÔNG đổi luận điểm/tâm/exit; giữ WARNING tiền SDĐ 21,44 ha."
     }
   ]
 }

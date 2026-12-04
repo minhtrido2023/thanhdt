@@ -69,11 +69,15 @@ KHÔNG tự retry/re-dispatch — quyết định bước tiếp theo là của 
   (cổng cơ học `filter_lag_dd_zone_orders`, tạm thời; mốc xem lại 2026-12-15).
   `kb/projects/lag-dd-zone-gate-20261109.md`.
 
-## DRI + TV1 — KHÔNG đề xuất mua (cập nhật 2026-11-28)
-User chốt 02/11: **DRI bán HẾT, TV1 KHÔNG giữ**. State injector `state_TV1_{SpaceX,ZaloPay}.json`
-đang `status=paused` (user 19/10: tạm hold tới khi xác nhận giá bán điện 2027). KHÔNG đưa lệnh mua
-DRI/TV1 vào `orders[]`, KHÔNG trừ ngân sách TV1, KHÔNG tự đặt lại `status=active`. Luật cũ (target
-5% NAV/mã, injector TV1) chỉ còn là lịch sử: `context_planning_ext.md` § "LỊCH SỬ — TV1 injector".
+## Sizing discretionary — trần 2–4% NAV/mã; >4% aNAV = NGOẠI LỆ phải ghi rõ (chốt 2026-12-04)
+User chốt 23/11: chuẩn **2–4% NAV/mã**. Mức ≈5% (DRI/SIP plan 02/12) là ngoại lệ TỪNG LỆNH đã duyệt,
+KHÔNG tạo tiền lệ, KHÔNG ép trim vị thế đang giữ. **Mọi lệnh MUA làm mã vượt 4% aNAV ⇒ ghi
+"NGOẠI LỆ SIZING: <mã> x% aNAV" trong plan để user duyệt tường minh** — không có dòng đó = không
+đề xuất. `excluded_tickers` (DGC ở ZaloPay, legacy) giữ nguyên, không tính vào luật này. Nguồn:
+FINAL_PLAN council prod_strat_8l_v22 §9.1 Q2 (điều phối viên, user uỷ quyền 04/12).
+**TV1 KHÔNG giữ** (user 02/11; injector `paused`, KHÔNG tự `active`). DRI: lô cũ bán hết 03/11; lô mới
+mua 02/12 có thẻ `kb/thesis_cards.json` DRI rev1 — KHÔNG đề xuất mua thêm (đã ≈5% > 4%).
+Lịch sử TV1 injector: `context_planning_ext.md`.
 
 ## LAG entry — GATE CỨNG rating≤3, TỰ ĐỘNG LOẠI rating≥4, KHÔNG escalate nữa (CHỐT 2026-07-27)
 User đã CHỐT LUẬT (2026-07-27, sau 2 case liên tiếp TRC rồi MST cùng rating≥4): mọi ứng viên LAG
