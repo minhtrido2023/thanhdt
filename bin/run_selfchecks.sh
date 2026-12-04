@@ -68,6 +68,7 @@ mapfile -t FILES < <(cd "$WC_ROOT" && find . \( -iname "*selfcheck*.py" -o -inam
   | grep -vE "^\./(archive|tbot)/" \
   | grep -vE "/patch_[^/]*_selfcheck\.py$" \
   | grep -vE "/(run_selfchecks\.sh|selfcheck_baseline_diff\.py|selfcheck_scope_map\.sh|selfcheck_weekly_baseline_check\.sh)$" \
+  | grep -vE "/mike/bin/pillar2_live/selfcheck_parity\.py$" \
   | sed 's|^\./||' | sort)
 
 echo "Tìm thấy ${#FILES[@]} selfcheck (đã loại exp_*/job_2026*/v4final_exp + wt-*/pending_*/.claude/worktrees/* + mike_paseo/ + 4 harness — không phải production HEAD)."
@@ -160,6 +161,10 @@ for f in "${FILES[@]}"; do
     # rc=124 dưới trần 60s là giả.
     *cpi_vn_tier15_selfcheck.py) t=240 ;;
     *snapshot_macro_commodity_vintage_selfcheck.py) t=240 ;;
+    # weekly ops audit 2026-12-05 (job Mike_20261204_222225): selfcheck_macro_snapshot_asof đo một
+    # mình 48,6s ALL PASS (chạm BQ) — rc=124 dưới trần 60s khi chạy song song là giả.
+    # (Cùng lượt loại pillar2_live/selfcheck_parity.py khỏi khám phá: CLI so 2 CSV, thiếu tham số ⇒ rc=2 usage.)
+    *selfcheck_macro_snapshot_asof.py) t=240 ;;
   esac
   # Ngoại lệ thứ 2 — ĐO THẬT (weekly ops audit 2026-09-19): report_return_gate_selfcheck.py
   # tự khai trong docstring "~8-10 phút, chạm BQ" cho bộ 4 test, nên dưới trần 60s nó rc=124
