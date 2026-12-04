@@ -250,8 +250,10 @@ def fills(acct, start_excl, end):
                         if o.get("id") is not None:
                             (hist_by_id if kind == "order_history" else by_id)[o["id"]] = o
             day_fills = []
-            # Ngày có order_history: chỉ dùng nó (đầy đủ, gồm lệnh tay) — `id` của bản ghi `orders`
-            # trong phiên KHÔNG trùng hệ id của order_history (đo 29/10: MCH bị đếm 2 lần khi hợp).
+            # Ngày có order_history: chỉ dùng nó (đầy đủ, gồm lệnh tay). Hai kind CÙNG một lệnh nhưng
+            # khác DẠNG id (`orders`: 223251; `order_history`: "20261029_223251") ⇒ hợp thẳng theo id
+            # sẽ đếm 2 lần (đo 29/10: MCH). verify_account_snapshot chuẩn hoá id (`_norm_order_id`)
+            # rồi hợp; ở đây chọn cách thay hẳn bằng history — hai cách cho cùng kết quả khi history đủ.
             if has_hist:
                 by_id = hist_by_id
             for o in by_id.values():

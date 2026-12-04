@@ -199,6 +199,47 @@ def build_cost_books(events_by_date, asof, corp_actions, recover_legacy=False):
     return books
 
 
+QTY_TOL = 1.0   # <1cp: phần lẻ do nhân hệ số corp-action (vd VIB 47,5 vs broker 47, lẻ trả tiền)
+
+
+def broker_qty_invariant(book_qty, asof_positions, acks, asof):
+    """BẤT BIẾN fail-closed (Bước 0.1, sự cố 2026-12-03): KL sổ dựng lại == KL broker.
+
+    `book_qty` = {ticker: qty sổ dựng lại} cho MỌI mã sổ còn giữ (qty>0) — tính TRƯỚC khi lọc
+    giá BQ / candidate, để mã thiếu giá hay lệch candidate không lọt khỏi bất biến.
+    Trả list cảnh báo; mọi lệch đều mang tiền tố "WARN qty" ⇒ verified=False.
+
+    - Thiếu bản ghi positions broker ngày asof mà sổ có vị thế ⇒ WARN qty (không kiểm được =
+      không được coi là đúng).
+    - Lệch đã khai báo còn hạn (`known_position_discrepancies.json`, cùng ngữ nghĩa "raw thiếu
+      N cp": broker − sổ == qty_delta) ⇒ INFO, giống call site journal↔raw.
+    Trước bản vá chỉ có cross-check dnse_raw↔journal — cả hai cùng thiếu lệnh tay nên khớp nhau
+    mà vẫn sai (SCL ma 800/500).
+    """
+    out = []
+    held = {tk: q for tk, q in book_qty.items() if q > 0}
+    if asof_positions is None:
+        if held:
+            out.append(f"WARN qty mismatch vs broker: thiếu bản ghi positions broker ngày {asof} — "
+                       f"không kiểm được {len(held)} mã sổ đang giữ ({', '.join(sorted(held))})")
+        return out
+    for tk in sorted(held):
+        q = held[tk]
+        bq_ = (asof_positions.get(tk) or {}).get("qty", 0.0)
+        if abs(q - bq_) < QTY_TOL:
+            continue
+        ack = (acks or {}).get(tk)
+        # cùng dung sai với bước khớp thường: KL sổ mang phần lẻ corp-action (ZaloPay MBB
+        # 32,3 vs broker 52, khai báo 20 — so 1e-6 sẽ WARN giả; arch-review r2).
+        if ack and abs((bq_ - q) - ack["qty_delta"]) < QTY_TOL:
+            out.append(f"INFO qty mismatch vs broker {tk} ĐÃ KHAI BÁO (hết hiệu lực "
+                       f"{ack['expires_at']}): sổ dựng lại={q:.0f} broker={bq_:.0f} — {ack['reason']}")
+            continue
+        out.append(f"WARN qty mismatch vs broker {tk}: sổ dựng lại={q:.0f} broker={bq_:.0f} "
+                   f"— vị thế ma/thiếu lệnh")
+    return out
+
+
 def select_live_book(raw_qty, normal_book, candidate_book, broker_qty):
     """Chọn lô P&L, chỉ promote legacy-reopen khi snapshot khớp tuyệt đối.
 
@@ -227,22 +268,54 @@ def aggregate_events(events):
     return {tk: tuple(v) for tk, v in agg.items()}
 
 
-def dnse_fill_events(account_no, date):
-    """Trả về ([(ts, order_id, ticker, side, qty, price)], err) — ĐÃ SẮP THEO THỜI GIAN.
+# (account_no, date) -> [mô tả] bản ghi order_history bị bỏ vì thiếu/mâu thuẫn tag account.
+# main() đọc để phát WARN (không im lặng — arch-review r2). Tag hẳn của account KHÁC thì không tính.
+TAG_ISSUES = {}
 
-    Nguồn sự thật của giá vốn: `averagePrice`/`fillQuantity` do chính DNSE trả về, dedupe
-    theo order id (giữ bản ghi mới nhất). Giữ TỪNG fill rời (thay vì gộp sẵn theo ngày như
-    trước) để CostBook áp được đúng trình tự mua/bán — điều kiện cần để phát hiện vị thế
-    về 0 giữa ngày, không chỉ giữa các ngày.
 
-    `ts` = `modifiedDate` (thời điểm bản ghi order mới nhất), KHÔNG phải dấu thời gian khớp
-    từng phần — nên thứ tự TRONG ngày là xấp xỉ (đủ tốt: order bán/mua cùng mã trong 1 ngày
-    tách nhau hàng phút). Thứ tự GIỮA các ngày luôn chính xác vì tách theo file ngày.
+def _utc_z_to_ict_naive(ts):
+    """'2026-10-29T07:26:56.36Z' (UTC, modifiedDate DNSE) → '2026-10-29T14:26:56' (ICT naive,
+    quy ước ts của journal). Không parse được ⇒ trả nguyên (thứ tự xấp xỉ, không đoán)."""
+    try:
+        t = _dt.datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            return str(ts)
+        return t.astimezone(_ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%Y-%m-%dT%H:%M:%S")
+    except (ValueError, TypeError):
+        return str(ts)
+
+
+def _norm_order_id(oid):
+    """Chuẩn hoá order id giữa 2 kind của dnse_raw.
+
+    `orders`/`place_order` trả id số (vd 78251); `order_history` (lịch sử lệnh, gồm cả lệnh
+    user đặt TAY trên app) trả `"YYYYMMDD_<id>"` (vd "20261029_78251") — CÙNG một lệnh. Không
+    chuẩn hoá thì cùng 1 fill bị đếm 2 lần (đo thật 2026-10-29: VPB/MCH có ở cả 2 kind).
+    """
+    s = str(oid)
+    if "_" in s:
+        s = s.rsplit("_", 1)[1]
+    return s
+
+
+def dnse_fill_events_tagged(account_no, date):
+    """Như `dnse_fill_events` nhưng trả thêm tập id CHỈ thấy trong `order_history`.
+
+    Trả `(events, history_only_ids, err)`. `history_only_ids` = các lệnh không có trong
+    `orders`/`place_order` của bot ⇒ ứng viên lệnh NGOÀI BOT (user đặt tay); main() đối
+    chiếu thêm với journal trước khi coi là lệnh ngoài bot.
+
+    Sự cố 2026-12-03 (FINAL_PLAN council prod_strat_8l_v22, Bước 0.1): bản cũ bỏ qua hẳn
+    kind `order_history` ⇒ lệnh bán tay DRI 21/10 (1.200/600) và SCL 29/10 (800/500) không
+    được trừ ⇒ snapshot sinh vị thế ma SCL 800/500, DRI thừa 1.200/600.
+    `order_history` để `accountNo` ở cấp payload (từng lệnh `accountNo=None`) ⇒ lọc theo payload.
     """
     path = os.path.join(EXEC_DIR, f"dnse_raw_{date}.jsonl")
     if not os.path.exists(path):
-        return None, f"missing dnse_raw_{date}.jsonl"
+        return None, set(), f"missing dnse_raw_{date}.jsonl"
     latest_by_id = {}
+    bot_ids, hist_ids = set(), set()
+    TAG_ISSUES.pop((account_no, date), None)
     with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
@@ -252,23 +325,46 @@ def dnse_fill_events(account_no, date):
                 rec = json.loads(line)
             except json.JSONDecodeError:
                 continue
+            kind = rec.get("kind")
             orders = []
-            if rec.get("kind") == "orders":
+            if kind == "orders":
                 orders = rec.get("payload", {}).get("orders") or []
-            elif rec.get("kind") == "place_order":
+            elif kind == "place_order":
                 r = rec.get("payload", {}).get("resp") or {}
                 if r.get("id") is not None:
                     orders = [r]
+            elif kind == "order_history":
+                pl = rec.get("payload", {}) or {}
+                # File dùng chung 2 account: tag ở cấp bản ghi (`account_no`) hoặc payload
+                # (`accountNo`); thiếu cả hai / mâu thuẫn ⇒ KHÔNG đoán (§12).
+                tags = {t for t in (rec.get("account_no"), pl.get("accountNo")) if t}
+                if account_no and tags != {account_no}:
+                    if not tags or (account_no in tags):   # thiếu tag / mâu thuẫn có dính TK này
+                        TAG_ISSUES.setdefault((account_no, date), []).append(
+                            "thiếu tag account" if not tags else f"tag mâu thuẫn {sorted(tags)}")
+                    continue
+                # Trang lịch sử có thể chứa lệnh ngày khác ⇒ chỉ nhận lệnh đúng ngày của file
+                # (cùng luật `report_v2/data_sources.py`). Thiếu transDate ⇒ giữ (không đoán).
+                orders = [x for x in (pl.get("data") or [])
+                          if str(x.get("transDate") or date) == str(date)]
             for o in orders:
                 oid = o.get("id")
                 if oid is None:
                     continue
-                if account_no and o.get("accountNo") not in (None, account_no):
+                if kind != "order_history" and account_no and \
+                        o.get("accountNo") not in (None, account_no):
                     continue
-                latest_by_id[oid] = o  # ghi đè -> bản ghi mới nhất mỗi order id
+                key = _norm_order_id(oid)
+                (hist_ids if kind == "order_history" else bot_ids).add(key)
+                prev = latest_by_id.get(key)
+                # fillQuantity chỉ TĂNG theo thời gian ⇒ giữ bản ghi khớp nhiều nhất (hoà thì
+                # bản mới hơn). Lần poll `orders` cuối của bot có thể dừng giữa chừng khớp
+                # từng phần, `order_history` cuối ngày khi đó đầy đủ hơn.
+                if prev is None or (o.get("fillQuantity") or 0) >= (prev.get("fillQuantity") or 0):
+                    latest_by_id[key] = o
 
     events = []
-    for oid, o in latest_by_id.items():
+    for key, o in latest_by_id.items():
         fq = o.get("fillQuantity") or 0
         if fq <= 0:
             continue
@@ -276,10 +372,66 @@ def dnse_fill_events(account_no, date):
         # NS (Normal Sell) = bán; NB (Normal Buy) hoặc side khác chưa gặp -> coi là mua
         side = "sell" if (raw_side.startswith("NS") or raw_side == "SELL") else "buy"
         ts = o.get("modifiedDate") or o.get("createdDate") or ""
-        events.append((ts, oid, o.get("symbol"), side, float(fq),
+        events.append((ts, key, o.get("symbol"), side, float(fq),
                        float(o.get("averagePrice") or o.get("price") or 0)))
     events.sort(key=lambda e: (e[0], str(e[1])))
-    return events, None
+    return events, hist_ids - bot_ids, None
+
+
+def dnse_fill_events(account_no, date):
+    """Trả về ([(ts, order_id, ticker, side, qty, price)], err) — ĐÃ SẮP THEO THỜI GIAN.
+
+    Nguồn sự thật của giá vốn: `averagePrice`/`fillQuantity` do chính DNSE trả về, dedupe
+    theo order id ĐÃ CHUẨN HOÁ (`_norm_order_id`). Đọc cả `orders`/`place_order` (lệnh bot)
+    LẪN `order_history` (gồm lệnh user đặt tay) — xem `dnse_fill_events_tagged`.
+    Giữ TỪNG fill rời để CostBook áp đúng trình tự mua/bán.
+
+    `ts` = `modifiedDate` (thời điểm bản ghi order mới nhất), KHÔNG phải dấu thời gian khớp
+    từng phần — nên thứ tự TRONG ngày là xấp xỉ (đủ tốt: order bán/mua cùng mã trong 1 ngày
+    tách nhau hàng phút). Thứ tự GIỮA các ngày luôn chính xác vì tách theo file ngày.
+    """
+    events, _hist_only, err = dnse_fill_events_tagged(account_no, date)
+    return events, err
+
+
+def external_fill_dates(account_no, start, end):
+    """Ngày trong [start, end] có lệnh KHỚP ghi ở `order_history` cho account này.
+
+    Danh sách `--dates` của caller lấy từ journal của bot (`_dates_with_fills`,
+    `daily_nav_snapshot.trading_dates_with_fills`) ⇒ ngày user chỉ giao dịch TAY (bot không
+    chạy, không có journal — vd 2026-10-21) bị bỏ sót hoàn toàn. main() tự bổ sung các ngày này.
+    Lọc rẻ bằng chuỗi trước khi parse JSON (file dnse_raw có thể vài chục MB).
+    """
+    out = []
+    for path in sorted(glob.glob(os.path.join(EXEC_DIR, "dnse_raw_*.jsonl"))):
+        d = os.path.basename(path)[len("dnse_raw_"):-len(".jsonl")]
+        if len(d) != 10 or d < start or d > end:
+            continue
+        found = False
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if '"order_history"' not in line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                pl = rec.get("payload", {}) or {}
+                tags = {t for t in (rec.get("account_no"), pl.get("accountNo")) if t}
+                if rec.get("kind") != "order_history":
+                    continue
+                if tags != {account_no}:
+                    if not tags or account_no in tags:
+                        TAG_ISSUES.setdefault((account_no, d), []).append(
+                            "thiếu tag account" if not tags else f"tag mâu thuẫn {sorted(tags)}")
+                    continue
+                if any((o.get("fillQuantity") or 0) > 0 and str(o.get("transDate") or d) == d
+                       for o in (pl.get("data") or [])):
+                    found = True
+                    break
+        if found:
+            out.append(d)
+    return out
 
 
 def broker_positions_from_raw(account_no, asof):
@@ -718,14 +870,33 @@ def main():
     # lộn xộn mà không sắp sẽ cho giá vốn sai (reset-khi-về-0 phụ thuộc trình tự).
     dates = sorted({d.strip() for d in args.dates.split(",") if d.strip()})
     warnings = []
+    # Ngày user chỉ giao dịch TAY (không có journal bot) không nằm trong --dates của caller
+    # (lấy từ journal) ⇒ tự bổ sung từ `order_history` (sự cố 2026-12-03, Bước 0.1).
+    external_dates = set()
+    if dates:
+        for d in external_fill_dates(args.account_no, dates[0], args.asof):
+            if d not in dates:
+                external_dates.add(d)
+                warnings.append(f"INFO ngày {d}: có lệnh khớp ngoài bot (order_history) nhưng "
+                                f"không có trong --dates — tự bổ sung")
+        dates = sorted(set(dates) | external_dates)
 
     corp_actions = load_corp_actions()
+
+    # Quyền mua đã khai trong rights_subscription (nguồn chuẩn duy nhất) ⇒ dòng journal TAY cũ kiểu
+    # `MBB-RIGHTS-SPACEX-2026-08-28` (ghi trước khi có sổ khai báo) là BẢN SAO của cùng lô — bỏ
+    # khỏi journal để không đếm 2 lần (journal 175+110=285 vs broker 175, đo 04/12/2026).
+    rights_declared = defaultdict(list)   # ticker -> [qty khai báo]
+    for _d, _evs in rights_sub.fill_events(args.account, upto=args.asof,
+                                           account_no=args.account_no).items():
+        for _ev in _evs:
+            rights_declared[_ev[2]].append(float(_ev[4]))
 
     raw_agg = defaultdict(lambda: [0.0, 0.0, 0.0])      # ticker -> [net_qty, buy_qty, buy_value]
     journal_agg = defaultdict(lambda: [0.0, 0.0, 0.0])
     raw_events, journal_events = {}, {}
     for date in dates:
-        rev, err = dnse_fill_events(args.account_no, date)
+        rev, hist_only_ids, err = dnse_fill_events_tagged(args.account_no, date)
         if rev is None:
             warnings.append(f"FATAL: {err} — không có nguồn broker thật cho {date}")
             continue
@@ -738,14 +909,45 @@ def main():
 
         jev, jerr = journal_fill_events(args.account, date)
         if jev is None:
-            warnings.append(f"WARN: {jerr} — bỏ qua cross-check journal cho {date}")
-        else:
+            if date not in external_dates:
+                warnings.append(f"WARN: {jerr} — bỏ qua cross-check journal cho {date}")
+            jev = []
+        _kept = []
+        for e in jev:
+            _q = rights_declared.get(e[2]) or []
+            if (str(e[1]).upper().startswith(f"{e[2]}-RIGHTS") and e[3] == "buy"
+                    and any(abs(e[4] - x) < 1e-6 for x in _q)):
+                _q.remove(next(x for x in _q if abs(e[4] - x) < 1e-6))
+                warnings.append(f"INFO {e[2]}: dòng journal tay {e[1]} ({e[4]:,.0f}cp) đã thay bằng "
+                                f"khai báo rights_subscription — bỏ khỏi journal, không đếm 2 lần")
+                continue
+            _kept.append(e)
+        jev = _kept
+        # Lệnh NGOÀI BOT = chỉ có trong `order_history` VÀ id không có trong journal bot.
+        # Journal không bao giờ biết lệnh user đặt tay ⇒ cộng vào CẢ HAI nguồn (cùng cách
+        # với quyền mua bên dưới); kiểm độc lập bằng KL broker (bất biến cuối main()).
+        journal_ids = {str(e[1]) for e in jev}
+        # ts lệnh broker là UTC 'Z'; journal là ICT naive ⇒ đổi trước khi trộn/sắp (arch-review r2).
+        ext = [(_utc_z_to_ict_naive(e[0]),) + tuple(e[1:]) for e in rev
+               if str(e[1]) in hist_only_ids and str(e[1]) not in journal_ids]
+        for e in ext:
+            warnings.append(f"INFO {e[2]}: lệnh ngoài bot (order_history) ngày {date} — "
+                            f"{e[3]} {e[4]:,.0f}cp @{e[5]:,.0f} (id {e[1]})")
+        jev = sorted(list(jev) + ext, key=lambda e: (e[0], str(e[1])))
+        if jev:
             journal_events[date] = jev
             for tk, (nq, bq, bv) in aggregate_events(jev).items():
                 m = corp_action_multiplier(tk, date, args.asof, corp_actions)
                 journal_agg[tk][0] += nq * m
                 journal_agg[tk][1] += bq * m
                 journal_agg[tk][2] += bv
+
+    for (_acc, _d), _iss in sorted(TAG_ISSUES.items()):
+        # mọi ngày trong cửa sổ [dates[0], asof] (kể cả ngày CHỈ có bản ghi thiếu tag, không vào
+        # dates) — arch-review r3: lọc `_d in dates` nuốt mất cảnh báo đúng ngày cần nhất.
+        if _acc == args.account_no and dates and dates[0] <= _d <= args.asof:
+            warnings.append(f"WARN: dnse_raw_{_d} có {len(_iss)} bản ghi order_history bị bỏ "
+                            f"({'; '.join(sorted(set(_iss)))}) — lệnh tay có thể bị thiếu")
 
     # N1: CP quyền mua USER đã khai (rights_subscription.py) — không có lệnh sàn ở CẢ 2 nguồn, nên
     # cộng vào CẢ HAI (không phải cross-check journal↔dnse_raw); kiểm độc lập bằng KL broker bên dưới.
@@ -844,7 +1046,7 @@ def main():
                             f"{args.asof} để kiểm")
             continue
         bq_ = (asof_positions.get(tk) or {}).get("qty", 0.0)
-        if abs(raw_agg[tk][0] - bq_) > 1e-6:
+        if abs(raw_agg[tk][0] - bq_) >= QTY_TOL:   # phần lẻ corp-action (ZaloPay MBB 52,3 vs 52)
             warnings.append(f"WARN qty mismatch {tk}: lệnh khớp + khai báo quyền mua = "
                             f"{raw_agg[tk][0]:.0f} ≠ broker {bq_:.0f} — kiểm khai báo rights_subscription")
 
@@ -869,6 +1071,15 @@ def main():
                 f"chưa xong/gặp lỗi) thay vì "
                 f"giá ATC DNSE hôm nay cho: {missing_today}")
 
+    # Bất biến KL broker trên MỌI mã sổ còn giữ, TRƯỚC khi lọc giá/candidate (arch-review r1).
+    book_qty = {}
+    for tk in tickers:
+        _b, _q, _rec, _mm = select_live_book(raw_agg[tk][0], raw_books[tk], raw_reopen_books[tk],
+                                             (asof_positions or {}).get(tk, {}).get("qty", 0.0))
+        if not _mm:
+            book_qty[tk] = _q
+    warnings.extend(broker_qty_invariant(book_qty, asof_positions, acks, args.asof))
+
     positions = []
     total_cost = total_mtm = 0.0
     for tk in tickers:
@@ -879,6 +1090,10 @@ def main():
         book, qty, recovered, mismatch = select_live_book(qty, book, candidate, broker_qty)
         if mismatch:
             warnings.append(
+                # CỐ Ý không mang tiền tố "WARN qty": mã bị LOẠI khỏi P&L (không phải vị thế ma —
+                # không hiện trong positions) và đã làm pnl_coverage_complete=False. Đổi sang
+                # "WARN qty" (r1) sinh 45 ngày verified=False giả cho lô lẻ VPB ZaloPay (replay
+                # 01/09→03/12, r3) mà không thêm thông tin nào.
                 f"WARN reconstructed qty vs broker {tk}: candidate={candidate.qty:.0f} "
                 f"snapshot={broker_qty:.0f} — loại khỏi P&L (coverage chưa đầy đủ)")
             continue
@@ -920,7 +1135,7 @@ def main():
     for w in cov_warns:
         print(f"⚠️ {w}", file=sys.stderr)
 
-    guard_warn = legacy_majority_guard(legacy_tickers, live_pos, args.dates, args.account,
+    guard_warn = legacy_majority_guard(legacy_tickers, live_pos, ",".join(dates), args.account,
                                         args.asof)
     if guard_warn:
         warnings.append(guard_warn)

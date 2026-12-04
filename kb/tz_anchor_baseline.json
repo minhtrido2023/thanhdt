@@ -39,7 +39,6 @@
     "mike/bin/paper_programs_daily_report.py": 1,
     "mike/bin/report_delivery_gate.py": 1,
     "mike/bin/spend_report_weekly.py": 1,
-    "mike/bin/verify_account_snapshot.py": 1,
     "money_path_freshness_selfcheck.py": 1,
     "newdeals_daily_report.py": 3,
     "package_for_deploy.py": 1,
