@@ -146,6 +146,9 @@ if [ "${FAKE_PY_TOUCH:-0}" = "1" ]; then
   mkdir -p "$WORKDIR_8L/deploy_golive_dt5g_v4/out"
   touch "$WORKDIR_8L/deploy_golive_dt5g_v4/golive_state_today.json"
   touch "$WORKDIR_8L/deploy_golive_dt5g_v4/out/golive_v23_recommendations_20990101.csv"
+  # cổng artifact thứ ba (2266f5efd, 29/11): golive ghi cả status.json
+  mkdir -p "$WORKDIR_8L/data"
+  echo '{}' > "$WORKDIR_8L/data/golive_v23_status.json"
 fi
 exit 0
 '''
@@ -194,6 +197,8 @@ def build_sandbox(tmp: Path) -> dict:
     # Logic ngưỡng của chính cổng đó do selfcheck riêng của nó lo, không pin lại ở đây.
     w(root / "bin" / "prune_depth_gate.py",
       "#!/usr/bin/env python3\nprint('PRUNE_DEPTH n=250 (stub selfcheck)')\n")
+    # FEE_NOTE của prompt DollarBill import hằng phí từ $ROOT/bin
+    w(root / "bin" / "dnse_fee_rates.py", "FEE_RATE_BUY_PCT = 0.097\n", exe=False)
     # Hai hook WARN-only gọi `python3 bin/<x>.py` từ $ROOT; stub rc=0 = "chạy ổn, không có gì báo".
     w(root / "bin" / "pnj_q3_review_watch.py", DT5G_WATCH_STUB)
     w(root / "bin" / "nav_exdate_forecast.py", DT5G_WATCH_STUB)
@@ -298,8 +303,8 @@ def part_a():
               "risk_rating" in out and "WARN risk_rating" not in out)
         check(f"S1 boundary-PASS writer-alive x2 (last-modified {LASTMOD_MAX}d ≤ {LASTMOD_MAX})",
               out.count(f"last-modified {LASTMOD_MAX}d trước (≤{LASTMOD_MAX})") == 2, out[-800:])
-        check("S1 ALL FRESH → pipeline chạy + artifact fresh-ok x2",
-              "ALL FRESH" in out and out.count("[fresh-ok]") == 2, out[-800:])
+        check("S1 ALL FRESH → pipeline chạy + artifact fresh-ok x3",
+              "ALL FRESH" in out and out.count("[fresh-ok]") == 3, out[-800:])
         check("S1 dispatch DollarBill được gọi (TestAcct)", "TestAcct" in dsp, dsp)
         check("S1 rc=0, không alert nào", rc == 0 and ntf == "" and "🟡" not in thr,
               f"rc={rc} ntf={ntf!r}")
