@@ -148,3 +148,8 @@ WorkingClaude/data/raw/bdi_handybulk_*.html
 # lock của refresh_lagged_caches.py (flock, không phải artifact)
 WorkingClaude/data/.refresh_lagged_caches.lock
 data/.refresh_lagged_caches.lock
+
+# pillar2_live (FINAL_PLAN council prod_strat_8l_v22 Buoc 1A.2): fixture dong bang ~2G + raw + output song — KHONG track (arch-review 04/12/2026)
+WorkingClaude/data/pillar2_live/
+WorkingClaude/data/pillar2_v22_shadow_latest.*
+WorkingClaude/data/.pillar2_v22_shadow_latest.*
