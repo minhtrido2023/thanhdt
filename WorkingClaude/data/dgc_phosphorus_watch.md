@@ -1,25 +1,25 @@
 # DGC × Phốt pho vàng (P4) — nhận định tuần
 
-_Cập nhật: 2026-11-27 · nguồn giá: SunSirs prodetail-708 (spot Trung Quốc, benchmark xuất khẩu P4 của DGC)_
+_Cập nhật: 2026-12-04 · nguồn giá: SunSirs prodetail-708 (spot Trung Quốc, benchmark xuất khẩu P4 của DGC)_
 
 ## 1. Xu hướng giá P4
-- **Mới nhất:** 28,363 RMB/tấn (2026-11-27) ▼
-- **~1 tuần:** -0.4% (vs 2026-11-20)  ·  **~1 tháng:** +0.5% (vs 2026-10-28)
-- **So với đáy chu kỳ** (~24,173, 2026-03-02): **+17.3%**
+- **Mới nhất:** 28,296 RMB/tấn (2026-12-04) →
+- **~1 tuần:** -0.2% (vs 2026-11-27)  ·  **~1 tháng:** +0.2% (vs 2026-11-04)
+- **So với đáy chu kỳ** (~24,173, 2026-03-02): **+17.1%**
 - **Vùng chu kỳ:** `HỒI PHỤC` — đang hồi từ đáy — biên bắt đầu cải thiện nhưng chưa mạnh
 - **Kiểm tra cấu trúc:** ⚠️ dưới mốc ~30k → phục hồi **chưa được xác nhận**
 
 | Tuần (giá đóng) | P4 (RMB/tấn) |
 |---|---|
 | 2026-03-02 _(đáy chu kỳ)_ | 24,173 |
-| 2026-10-11 | 28,000 |
 | 2026-10-18 | 28,296 |
 | 2026-10-25 | 28,296 |
 | 2026-11-01 | 28,233 |
 | 2026-11-08 | 28,233 |
 | 2026-11-15 | 28,466 |
 | 2026-11-22 | 28,466 |
-| 2026-11-27 | 28,363 |
+| 2026-11-29 | 28,363 |
+| 2026-12-04 | 28,296 |
 
 ## 2. Nhận định cho DGC
 - **Cơ chế:** DGC là nhà sản xuất P4 chi phí thấp nhất (apatite + thủy điện Lào Cai) → mỗi đồng giá P4 tăng chảy gần thẳng vào lợi nhuận gộp (đòn bẩy vận hành lớn). Truyền dẫn trễ ~1 quý.

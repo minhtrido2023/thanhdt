@@ -1,10 +1,10 @@
 # pt_v22_dt5g — V2.3 = V2.2 (BAL | LAG static + park) + CAPIT v2 on DT5G
 
-*Period*: 2026-06-11 -> 2026-12-02 (0.476y, 121 trading days)
+*Period*: 2026-06-11 -> 2026-12-03 (0.479y, 122 trading days)
 
-*Init NAV*: 50B  |  *Final NAV*: 45.1867B  |  *Total ret*: -9.63%  |  *MaxDD*: -14.85%
+*Init NAV*: 50B  |  *Final NAV*: 44.6366B  |  *Total ret*: -10.73%  |  *MaxDD*: -15.19%
 
-*Books*: BAL 23.6222B | LAG 21.5171B  |  *CAPIT events*: 2
+*Books*: BAL 23.3873B | LAG 21.2025B  |  *CAPIT events*: 2
 
 ## CAPIT washout events
 

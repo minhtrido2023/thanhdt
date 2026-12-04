@@ -1,8 +1,8 @@
 # Paper-Trade Comparison — 5 Systems
 
-*Generated: 2026-12-03 15:44*
+*Generated: 2026-12-04 15:44*
 
-*Window: 2026-04-01 → 2026-12-02 (245 calendar days)*
+*Window: 2026-04-01 → 2026-12-03 (246 calendar days)*
 
 *Init NAV: 50B VND fresh, all-cash, no positions (each system)*
 
@@ -11,30 +11,30 @@
 
 | System | Final NAV | Total Ret | CAGR | Vol (ann) | Sharpe | Max DD | Calmar |
 |---|---|---|---|---|---|---|---|
-| **V11 Song Sinh + KELLY + DT5G ⭐** | 48.284B | -3.29% | -4.86% | 16.40% | -0.23 | -14.33% | -0.34 |
-| **V12 Âm Dương (BAL+LAGGED) + DT5G ⭐** | 47.718B | -4.51% | -6.65% | 10.01% | -0.64 | -8.44% | -0.79 |
-| **V4 12.1 (V121_ENS + BASE) + DT5G — fresh 2026-06-01** | 46.348B | -7.26% | -13.89% | 10.55% | -1.35 | -8.44% | -1.64 |
-| **V2.3 = V2.2 (BAL|LAG static + park) + capit — fresh 2026-06-11 ⭐** | 45.187B | -9.63% | -19.14% | 13.60% | -1.50 | -14.85% | -1.29 |
-| **VNINDEX Buy & Hold (rebased 50B)** | 49.026B | -1.95% | -2.89% | 17.01% | -0.09 | -15.47% | -0.19 |
+| **V11 Song Sinh + KELLY + DT5G ⭐** | 48.130B | -3.59% | -5.29% | 16.36% | -0.25 | -14.33% | -0.37 |
+| **V12 Âm Dương (BAL+LAGGED) + DT5G ⭐** | 47.518B | -4.91% | -7.21% | 10.10% | -0.69 | -8.93% | -0.81 |
+| **V4 12.1 (V121_ENS + BASE) + DT5G — fresh 2026-06-01** | 46.241B | -7.47% | -14.21% | 10.51% | -1.39 | -8.44% | -1.68 |
+| **V2.3 = V2.2 (BAL|LAG static + park) + capit — fresh 2026-06-11 ⭐** | 44.637B | -10.73% | -21.09% | 13.74% | -1.65 | -15.19% | -1.39 |
+| **VNINDEX Buy & Hold (rebased 50B)** | 48.438B | -3.12% | -4.60% | 17.02% | -0.19 | -15.47% | -0.30 |
 
 ## Delta vs V23 (production baseline)
 
 | System | ΔRet | ΔDD | Verdict |
 |---|---|---|---|
-| V11 Song Sinh + KELLY + DT5G ⭐ | +6.34pp | +0.52pp | Both better |
-| V12 Âm Dương (BAL+LAGGED) + DT5G ⭐ | +5.11pp | +6.41pp | Both better |
-| V4 12.1 (V121_ENS + BASE) + DT5G — fresh 2026-06-01 | +2.37pp | +6.41pp | Both better |
-| VNINDEX Buy & Hold (rebased 50B) | +7.68pp | -0.62pp | Return better, DD worse |
+| V11 Song Sinh + KELLY + DT5G ⭐ | +7.13pp | +0.86pp | Both better |
+| V12 Âm Dương (BAL+LAGGED) + DT5G ⭐ | +5.81pp | +6.26pp | Both better |
+| V4 12.1 (V121_ENS + BASE) + DT5G — fresh 2026-06-01 | +3.26pp | +6.75pp | Both better |
+| VNINDEX Buy & Hold (rebased 50B) | +7.60pp | -0.28pp | Return better, DD worse |
 
 ## Grind lens — current drawdown & recent momentum
 
 | System | Cur DD (from peak) | Underwater | Peak date | Trailing 1M | Trailing 3M |
 |---|---|---|---|---|---|
-| V11 Song Sinh + KELLY + DT5G ⭐ | -13.2% | 202d | 2026-05-14 | -3.2% | -9.5% |
-| V12 Âm Dương (BAL+LAGGED) + DT5G ⭐ | -7.9% | 209d | 2026-05-07 | -2.1% | -6.4% |
-| V4 12.1 (V121_ENS + BASE) + DT5G — fresh 2026-06-01 | -7.6% | 154d | 2026-07-01 | -1.9% | -6.6% |
-| V2.3 = V2.2 (BAL|LAG static + park) + capit — fresh 2026-06-11 ⭐ | -13.1% | 154d | 2026-07-01 | -1.5% | -9.1% |
-| VNINDEX Buy & Hold (rebased 50B) | -13.4% | 198d | 2026-05-18 | -2.4% | -8.6% |
+| V11 Song Sinh + KELLY + DT5G ⭐ | -13.5% | 203d | 2026-05-14 | -2.7% | -10.3% |
+| V12 Âm Dương (BAL+LAGGED) + DT5G ⭐ | -8.3% | 210d | 2026-05-07 | -2.2% | -7.1% |
+| V4 12.1 (V121_ENS + BASE) + DT5G — fresh 2026-06-01 | -7.8% | 155d | 2026-07-01 | -1.6% | -7.2% |
+| V2.3 = V2.2 (BAL|LAG static + park) + capit — fresh 2026-06-11 ⭐ | -14.1% | 155d | 2026-07-01 | -3.4% | -10.6% |
+| VNINDEX Buy & Hold (rebased 50B) | -14.4% | 199d | 2026-05-18 | -2.9% | -11.0% |
 
 *Grind = sustained underwater stretch where the book bleeds while the index holds/rises (style-divergence). V2.3's known weak spot is the 2025-08→ style-divergence grind (momentum lags the VIC-led megacap index); watch V2.3 trailing-3M vs VNINDEX.*
 
@@ -71,12 +71,12 @@
 | 2026-10-08 | 51.23B | 49.64B | 48.09B | 47.34B | 51.06B |
 | 2026-10-15 | 49.78B | 48.96B | 47.27B | 46.98B | 49.87B |
 | 2026-10-22 | 51.22B | 50.00B | 48.13B | 47.88B | 51.69B |
-| 2026-10-29 | 51.25B | 49.82B | 48.15B | 47.46B | 51.55B |
-| 2026-11-05 | 50.89B | 49.19B | 48.11B | 47.13B | 51.11B |
-| 2026-11-12 | 50.37B | 48.97B | 47.79B | 46.91B | 50.93B |
-| 2026-11-19 | 49.15B | 48.21B | 46.97B | 45.60B | 49.61B |
-| 2026-11-27 | 47.84B | 47.64B | 46.07B | 44.74B | 48.56B |
-| 2026-12-02 | 48.28B | 47.72B | 46.35B | 45.19B | 49.03B |
+| 2026-10-29 | 51.25B | 49.80B | 48.15B | 47.41B | 51.55B |
+| 2026-11-05 | 50.89B | 49.19B | 48.11B | 47.14B | 51.11B |
+| 2026-11-12 | 50.37B | 48.94B | 47.79B | 46.91B | 50.93B |
+| 2026-11-19 | 49.15B | 48.16B | 46.97B | 45.63B | 49.61B |
+| 2026-11-27 | 47.84B | 47.48B | 46.07B | 44.66B | 48.56B |
+| 2026-12-03 | 48.13B | 47.52B | 46.24B | 44.64B | 48.44B |
 
 ## Files
 
