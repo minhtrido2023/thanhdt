@@ -59,6 +59,14 @@ REF_BASES = [WC, MIKE, os.path.join(MIKE, "bin")]
 # Tầng của GỐC theo basename script gốc (hoặc tên unit/hook). Phân loại theo VAI TRÒ dòng cron.
 T0, T1, T2 = "T0", "T1", "T2"
 ROOT_TIER = {
+    # 2026-12-04 (selfcheck-red sweep, job Wags_20261204_104003): grep place_order|PlannedOrder|trade_plans|
+    # nav_history|send_report|report_delivery = 0 hit trên cả 4 vỏ/gốc. collect_order_history ghi dnse_raw mà
+    # verify_account_snapshot (số NAV báo cáo) đọc ⇒ T0 (cùng lập luận prefetch_dnse_statement); còn lại
+    # lens/shadow/one-shot chỉ-đọc ⇒ T1. T0 chỉ CHẶT hơn, không nới ranh giới tự-sửa.
+    "collect_order_history.py": T0,
+    "refresh_8l_lenses_weekly.sh": T1, "capit_v2_shadow_tracker.py": T1,
+    "run_daily.sh": T1,  # pillar2_live shadow V2.2
+    "refresh.py": T1,    # lag_dd_zone_review_20261215 (one-shot 15/12)
     # 2026-11-27 (selfcheck-red sweep): 8 gốc mới 22-26/11
     "plan_gate_recovery.py": T0,  # retry/tăng cấp cổng plan T+1 — dispatch lại chuỗi lập plan
     "prune_depth_gate.py": T0,  # cổng dữ liệu chặn lập plan (bq_freshness_check + preflight)

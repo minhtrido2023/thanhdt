@@ -23,6 +23,14 @@ def check(name, cond):
 
 doc = T.read_json(T.CARDS)
 led = T.read_json(T.LEDGER)
+# Fixture KHÔNG phụ thuộc trạng thái sống: bỏ stale_reason và khớp dd_ref theo sổ giá hiện hành
+# (thẻ sống có thể đang cố ý giữ rev cũ, vd NNC chờ skeptic ⇒ plan() bỏ qua mã đó và các ca NNC đỏ oan).
+for _t, _c in T.latest_cards(doc).items():
+    _e = T.latest_ledger(led["entries"]).get(_t)
+    _d = _c.get("dd_ref")
+    if _d and _e is not None:
+        _d.pop("stale_reason", None)
+        _d.update(rev=_e.get("rev", 1), **{k: _e[k] for k in ("dd_date", "center", "zone_low", "zone_high")})
 with tempfile.TemporaryDirectory() as td:
     lp, cp = os.path.join(td, "led.json"), os.path.join(td, "cards.json")
 

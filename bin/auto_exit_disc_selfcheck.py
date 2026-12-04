@@ -484,6 +484,7 @@ def _fake_exec(orders=()):
     f._buy_chase_pct = lambda t: 0.03
     f._journal = lambda ev, o, **kw: f.journal.append(ev)
     f._save_state = lambda: None
+    f._lever_buy_paused = types.MethodType(Executor._lever_buy_paused, f)  # đòn bẩy bị pause (bd8eb02, 03/12)
     f.plan = types.SimpleNamespace(orders=list(orders))
     return f
 

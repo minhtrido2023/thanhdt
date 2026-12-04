@@ -312,7 +312,11 @@ def t_repro(T):
     m = hist.merge(b2[b2.tier == "A"], on=["ticker", "quarter"]).dropna(subset=["c_yoy_x", "c_yoy_y", "sue1", "np_d"])
     ok(len(m) > 500, f"ghép được >500 sự kiện tier A với b2_panel ({len(m)})")
     ok(np.abs(m.c_yoy_x - m.c_yoy_y).max() < 1e-9, "c_yoy khớp b2_panel ≤1e-9")
-    ok(np.abs(m.sue1 - m.np_d).max() < 1e-9, "sue1 khớp np_d b2_panel ≤1e-9")
+    # b2_panel đóng băng 26/10, ticker_financial là cache SỐNG: vendor còn sửa LNST quý mới nhất lúc đóng băng
+    # (đo 04/12: 10/772 dòng lệch, TẤT CẢ ở 2026Q2) ⇒ chỉ so các quý đã chốt; công thức vẫn phải khớp tuyệt đối.
+    closed = m[m.quarter.astype(str) <= "2026Q1"]
+    ok(len(closed) > 500, f"còn >500 sự kiện quý đã chốt để so sue1 ({len(closed)})")
+    ok(np.abs(closed.sue1 - closed.np_d).max() < 1e-9, "sue1 khớp np_d b2_panel ≤1e-9 (quý ≤ 2026Q1)")
     sys.path.insert(0, WC)
     from lag_live_schedule import live_lag_candidates
     L = live_lag_candidates(start="2025-01-01")
