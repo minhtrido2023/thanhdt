@@ -20,7 +20,15 @@ def check(n, c, d=""):
         fails.append(n)
 
 
-doc = T.read_json(T.CARDS)
+doc = copy.deepcopy(T.read_json(T.CARDS))
+# Ghim fixture: các test dưới mô phỏng ngày 24/11 nên cần FPT-M1/M2 CHƯA chấm và thẻ FPT rà lần cuối
+# 22/11 — đúng trạng thái thật lúc đó. Không ghim thì test gãy mỗi khi thẻ thật được chấm/rà
+# (FPT rev4 04/12/2026 chấm M1/M2 ⇒ 3 FAIL giả). Chỉ sửa bản sao trong bộ nhớ.
+_fpt = max((c for c in doc["cards"] if c["ticker"] == "FPT"), key=lambda c: c["rev"])
+for _m in _fpt["milestones"]:
+    if _m["id"] in ("FPT-M1", "FPT-M2"):
+        _m["status"], _m["checked_at"] = "pending", None
+_fpt["last_review_at"] = "2026-11-22"
 asof = dt.date(2026, 11, 24)
 pos = {"SpaceX": {"FPT": {"qty": 800, "cost": 51137.5, "market": 45000}, "NNC": {"qty": 400, "cost": 46675, "market": 47450},
                   "VGS": {"qty": 2300, "cost": 20000, "market": 19200}},

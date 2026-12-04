@@ -59,7 +59,7 @@ mut("thiếu approval_ref", lambda d: c0(d)["exit_policy"].pop("approval_ref"), 
 mut("milestone date không ISO", lambda d: c0(d)["milestones"][0].__setitem__("date", "27/11/2026"), "date không ISO")
 mut("milestone thiếu source", lambda d: c0(d)["milestones"][0].pop("source"), "thiếu source")
 mut("milestone id trùng", lambda d: c0(d)["milestones"][1].__setitem__("id", c0(d)["milestones"][0]["id"]), "id thiếu/trùng")
-mut("đã chấm thiếu checked_at", lambda d: c0(d)["milestones"][0].update(status="checked_ok"), "checked_at")
+mut("đã chấm thiếu checked_at", lambda d: c0(d)["milestones"][0].update(status="checked_ok", checked_at=None), "checked_at")
 mut("abandon thiếu how_measured", lambda d: c0(d)["abandon_triggers"][0].pop("how_measured"), "how_measured")
 mut("dd_ref center lệch sổ giá", lambda d: c0(d)["dd_ref"].__setitem__("center", 1), "dd_ref.center")
 mut("dd_ref rev lệch sổ giá", lambda d: c0(d)["dd_ref"].__setitem__("rev", 1), "dd_ref.rev")
