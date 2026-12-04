@@ -2,14 +2,14 @@
 kind: reference
 title: Production manifest ARIA — tự sinh, ĐỪNG sửa tay
 generated_by: python3 mike/bin/production_manifest.py
-generated_at: 2026-12-04T10:47:22Z
+generated_at: 2026-12-04T22:28:15Z
 ---
 
 # Production manifest (auto-generated — sửa `mike/bin/production_manifest.py`, không sửa file này)
 
 Tái sinh: `cd /home/trido/thanhdt/WorkingClaude && python3 mike/bin/production_manifest.py` · Kiểm drift: `bash mike/bin/production_manifest_selfcheck.sh` (lệch bản commit = FAIL).
 
-**846 file** — T0 money-path **212** · T1 dữ liệu/regime/paper **140** · T2 fleet-ops **101** · T3 selfcheck **393** · gốc: 184 (systemd: ok).
+**847 file** — T0 money-path **212** · T1 dữ liệu/regime/paper **141** · T2 fleet-ops **101** · T3 selfcheck **393** · gốc: 184 (systemd: ok).
 
 Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settings*.json`; đóng bao AST import + tham chiếu exec `*.py|*.sh` resolve ra file có thật, lặp tới điểm bất động. Tầng = nhỏ nhất theo các gốc với tới, KHÔNG đi xuyên entry script của gốc khác (và dispatch.sh với gốc ngoài T2) — tầng blast radius thuần nằm ở `blast_tier` trong JSON. T3 = selfcheck ngoài bao đóng import/exec trực tiếp file T0–T2. Loại trừ: mike_paseo/, wt-*/ (mọi worktree), .claude/worktrees/, venv/__pycache__/node_modules.
 
@@ -319,6 +319,7 @@ Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settin
 | `mike/bin/refresh_fa_ratings.sh` | T1 | 0 | exec | cron `15 2 * * 6` refresh_fa_ratings.sh |
 | `mike/bin/refresh_fa_ratings_8l.sh` | T1 | 0 | exec | cron `30 1 * * 6` refresh_fa_ratings_8l.sh |
 | `mike/bin/send_macro_note_email.py` | T1 | 1 | exec | cron `0 20 6 * *` vn_realestate_monthly_check.sh (+2) |
+| `mike/bin/shadow_v22_view.py` | T1 | 1 | import | cron `37 12 * * 1-5` discretionary_candidate_funnel.py (+1) |
 | `mike/bin/snapshot_corp_action_daily.py` | T1 | 0 | exec | cron `50 23 * * *` snapshot_corp_action_daily.py |
 | `mike/bin/snapshot_macro_commodity_vintage.py` | T1 | 0 | exec | cron `20 16 * * *` snapshot_macro_commodity_vintage.py |
 | `mike/bin/thesis_card_watch.py` | T1 | 0 | exec | cron `33 1 * * 1-5` thesis_card_watch.py |
@@ -776,6 +777,7 @@ Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settin
 | `mike/bin/send_plan_report_park_jit_selfcheck.py` | T3 | - | selfcheck | phủ: mike/bin/send_plan_report.sh, mike/bin/wc_paths.py |
 | `mike/bin/send_plan_report_state_gate_selfcheck.py` | T3 | - | selfcheck | phủ: mike/bin/gate_source_check.py, mike/bin/send_plan_report.sh |
 | `mike/bin/session_limit_resume_selfcheck.py` | T3 | - | selfcheck | phủ: mike/bin/dispatch.sh, mike/bin/limit_reset.py (+3) |
+| `mike/bin/shadow_v22_view_selfcheck.py` | T3 | - | selfcheck | phủ: mike/bin/discretionary_candidate_funnel.py, mike/bin/discretionary_dd_pick.py (+2) |
 | `mike/bin/signal_holds_selfcheck.py` | T3 | - | selfcheck | phủ: mike/bin/signal_holds.py |
 | `mike/bin/snapshot_corp_action_selfcheck.py` | T3 | - | selfcheck | phủ: mike/bin/snapshot_corp_action_daily.py |
 | `mike/bin/snapshot_macro_commodity_vintage_selfcheck.py` | T3 | - | selfcheck | phủ: mike/bin/snapshot_macro_commodity_vintage.py |
@@ -838,7 +840,6 @@ Phương pháp: gốc = `crontab -l` + systemd user units + hook `.claude/settin
 | `probe_linger_selfcheck.py` | T3 | - | selfcheck | phủ: trading_bot/__init__.py, trading_bot/config.py (+2) |
 | `quote_l2_logging_selfcheck.py` | T3 | - | selfcheck | phủ: trading_bot/__init__.py, trading_bot/brokers.py |
 | `rating8l_eff_guard_selfcheck.py` | T3 | - | selfcheck | phủ: rating_8l_history.py |
-| `rating8l_icb_pit_selfcheck.py` | T3 | - | selfcheck | phủ: rating_8l_history.py |
 | `rating_8l_bank_nodata_selfcheck.py` | T3 | - | selfcheck | phủ: rating_8l.py, rating_8l_history.py |
 | `rating_8l_history_bank_aq_selfcheck.py` | T3 | - | selfcheck | phủ: rating_8l_history.py |
 | `rating_8l_history_bank_nodata_gate_selfcheck.py` | T3 | - | selfcheck | phủ: rating_8l_history.py |

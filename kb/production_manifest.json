@@ -12045,6 +12045,35 @@
    "tier_root": null,
    "via": "selfcheck"
   },
+  "mike/bin/shadow_v22_view.py": {
+   "blast_tier": "T0",
+   "depth": 1,
+   "parent": "mike/bin/discretionary_candidate_funnel.py",
+   "roots": [
+    "cron `33 1 * * 1-5` thesis_card_watch.py",
+    "cron `37 12 * * 1-5` discretionary_candidate_funnel.py"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/discretionary_candidate_funnel.py",
+   "tier_root": "cron `37 12 * * 1-5` discretionary_candidate_funnel.py",
+   "via": "import"
+  },
+  "mike/bin/shadow_v22_view_selfcheck.py": {
+   "blast_tier": "T3",
+   "covers": [
+    "mike/bin/discretionary_candidate_funnel.py",
+    "mike/bin/discretionary_dd_pick.py",
+    "mike/bin/shadow_v22_view.py",
+    "mike/bin/thesis_card_watch.py"
+   ],
+   "depth": null,
+   "parent": "mike/bin/discretionary_candidate_funnel.py",
+   "roots": [],
+   "tier": "T3",
+   "tier_parent": null,
+   "tier_root": null,
+   "via": "selfcheck"
+  },
   "mike/bin/signal_holds.py": {
    "blast_tier": "T0",
    "depth": 1,
@@ -14672,19 +14701,6 @@
    "tier_root": null,
    "via": "selfcheck"
   },
-  "rating8l_icb_pit_selfcheck.py": {
-   "blast_tier": "T3",
-   "covers": [
-    "rating_8l_history.py"
-   ],
-   "depth": null,
-   "parent": "rating_8l_history.py",
-   "roots": [],
-   "tier": "T3",
-   "tier_parent": null,
-   "tier_root": null,
-   "via": "selfcheck"
-  },
   "rating_8l.py": {
    "blast_tier": "T1",
    "depth": 1,
@@ -16641,7 +16657,7 @@
    "via": "exec"
   }
  },
- "generated_at": "2026-12-04T10:47:22Z",
+ "generated_at": "2026-12-04T22:28:15Z",
  "generated_by": "python3 mike/bin/production_manifest.py",
  "roots": [
   {
