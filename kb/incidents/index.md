@@ -5,7 +5,7 @@ owner: Mike
 status: active
 updated: 2026-11-27
 format: OKF — 1 sự cố = 1 file, index tự đồng bộ bởi bin/incidents_index_sync.py
-entries: 262 file (117 sự cố + 144 RETRO + 1 mục open-items chung)
+entries: 264 file (118 sự cố + 145 RETRO + 1 mục open-items chung)
 ---
 
 # Incidents — Mike fleet
@@ -41,6 +41,7 @@ python3 mike/bin/incidents_index_sync.py --check   # --fix để tự đồng b�
 
 | Ngày | Sự cố | status |
 |---|---|---|
+| 2026-12-03 | [2026-12-03 — verify_account_snapshot.py sinh vị thế ma SCL/DRI (bỏ sót lệnh tay order_history)](2026-12/2026-12-03-verify-snapshot-phantom-positions.md) | fixed |
 | 2026-12-02 | [2026-12-02 — host tắt 01/12 21:52 → 02/12 05:30 ICT: retro 01/12 + loạt cron đêm bị bỏ lỡ (không phải bug script)](2026-12/2026-12-02-host-downtime-missed-nightly-crons.md) | recovered |
 
 ### 2026-11
@@ -68,10 +69,11 @@ python3 mike/bin/incidents_index_sync.py --check   # --fix để tự đồng b�
 
 ## RETRO hằng ngày (14 bản mới nhất)
 
-> Kho đầy đủ (144 bản): [`retro/index.md`](retro/index.md) — tự đồng bộ bởi `bin/incidents_index_sync.py`.
+> Kho đầy đủ (145 bản): [`retro/index.md`](retro/index.md) — tự đồng bộ bởi `bin/incidents_index_sync.py`.
 
 | Ngày | Tóm tắt RETRO |
 |---|---|
+| 2026-12-04 | [RETRO — 2026-12-04: 9 sự cố, 2 pattern xuyên suốt](retro/retro-2026-12-04.md) |
 | 2026-12-03 | [RETRO — 2026-12-03: 6 sự cố, 2 pattern xuyên suốt](retro/retro-2026-12-03.md) |
 | 2026-12-02 | [RETRO — 2026-12-02: 6 sự cố, 2 pattern xuyên suốt](retro/retro-2026-12-02.md) |
 | 2026-12-01 | [RETRO — 2026-12-01: 4 sự cố, 2 pattern xuyên suốt](retro/retro-2026-12-01.md) |
@@ -85,4 +87,3 @@ python3 mike/bin/incidents_index_sync.py --check   # --fix để tự đồng b�
 | 2026-11-23 | [RETRO — 2026-11-23: 3 sự cố (cùng 1 gốc: plan 24/11 chưa có), 1 pattern xuyên suốt](retro/retro-2026-11-23.md) |
 | 2026-11-22 | [RETRO — 2026-11-22: 2 sự cố (cả 2 đã đóng có bằng chứng), 1 pattern xuyên suốt, 1 vi phạm wakeup](retro/retro-2026-11-22.md) |
 | 2026-11-21 | [RETRO — 2026-11-21: 1 sự cố (backup mike-fleet, đã đóng), 1 pattern xuyên suốt, 1 mục mở (báo cáo tuần INCOMPLETE)](retro/retro-2026-11-21.md) |
-| 2026-11-20 | [RETRO — 2026-11-20: 2 sự cố, 1 pattern xuyên suốt](retro/retro-2026-11-20.md) |

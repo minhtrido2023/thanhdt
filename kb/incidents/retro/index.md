@@ -3,16 +3,17 @@ kind: retro-index
 title: Daily RETRO Archive Index
 owner: Mike
 status: generated
-updated: 2026-12-03
-entries: 144
+updated: 2026-12-04
+entries: 145
 ---
 
-# Daily RETRO Archive Index (144 bản)
+# Daily RETRO Archive Index (145 bản)
 
 > Tự đồng bộ bởi `bin/incidents_index_sync.py`. 14 bản mới nhất hiển thị tại [index.md](../index.md).
 
 | Ngày | Tóm tắt RETRO |
 |---|---|
+| 2026-12-04 | [RETRO — 2026-12-04: 9 sự cố, 2 pattern xuyên suốt](retro-2026-12-04.md) |
 | 2026-12-03 | [RETRO — 2026-12-03: 6 sự cố, 2 pattern xuyên suốt](retro-2026-12-03.md) |
 | 2026-12-02 | [RETRO — 2026-12-02: 6 sự cố, 2 pattern xuyên suốt](retro-2026-12-02.md) |
 | 2026-12-01 | [RETRO — 2026-12-01: 4 sự cố, 2 pattern xuyên suốt](retro-2026-12-01.md) |
