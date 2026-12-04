@@ -50,7 +50,7 @@ def cls_note(n):
 
 
 def load_orders(log_dir, asof):
-    """Fill thật, lọc account (§12), dedupe (account,id), HYBRID_ON_DATE <= transDate < asof."""
+    """Fill thật, lọc account (§12), dedupe (account,ngày,id) — DNSE TÁI DÙNG id giữa các phiên, HYBRID_ON_DATE <= transDate < asof."""
     files = sorted(glob.glob(str(Path(log_dir) / "dnse_raw_2026-*.jsonl")))
     if not files:
         raise MonitorError(f"không có file dnse_raw_2026-*.jsonl trong {log_dir}")
@@ -66,12 +66,12 @@ def load_orders(log_dir, asof):
                     if an not in ACCOUNTS: continue
                     td = str(o.get("transDate", ""))
                     if (o.get("fillQuantity") or 0) > 0 and HYBRID_ON_DATE <= td < asof:
-                        acct[(an, str(o["id"]))] = o
+                        acct[(an, td, str(o["id"]))] = o
     if not acct:
         raise MonitorError(f"0 fill thật trong [{HYBRID_ON_DATE}, {asof}) sau lọc account — dnse_raw có {len(files)} file")
     O = pd.DataFrame([dict(account=ACCOUNTS[an], oid=i, date=o["transDate"], sym=o["symbol"],
                            side="BUY" if o["side"] == "NB" else "SELL", qty=o["fillQuantity"],
-                           avg=o.get("averagePrice")) for (an, i), o in acct.items()])
+                           avg=o.get("averagePrice")) for (an, _, i), o in acct.items()])
     rows = []
     for f in sorted(glob.glob(str(Path(log_dir) / "exec_*_2026-*_journal.csv"))):
         m = re.match(r".*exec_(SpaceX|ZaloPay)_(\d{4}-\d\d-\d\d)_journal\.csv$", f)
@@ -79,11 +79,12 @@ def load_orders(log_dir, asof):
         d = pd.read_csv(f, dtype=str, on_bad_lines="skip")
         d = d[d.event == "PLACE"]
         d["account"] = m.group(1)
-        rows.append(d[["account", "child_oid", "note"]])
+        d["date"] = m.group(2)
+        rows.append(d[["account", "date", "child_oid", "note"]])
     if not rows:
         raise MonitorError(f"không có journal exec_*_journal.csv từ {HYBRID_ON_DATE} trong {log_dir}")
-    J = pd.concat(rows).drop_duplicates(["account", "child_oid"], keep="last").rename(columns={"child_oid": "oid"})
-    M = O.merge(J, on=["account", "oid"], how="left")
+    J = pd.concat(rows).drop_duplicates(["account", "date", "child_oid"], keep="last").rename(columns={"child_oid": "oid"})
+    M = O.merge(J, on=["account", "date", "oid"], how="left")
     M["cls"] = M.note.map(cls_note)
     return M
 

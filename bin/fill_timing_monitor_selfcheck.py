@@ -45,7 +45,8 @@ def fixture(tmp, buy_bps, n_weeks=9, per_week=4, other_account=False, dup=False,
             recs.append(dict(id=900000 + k, accountNo="0009999999", fillQuantity=100000, transDate="2026-09-08", symbol="ZZZ", side="NB", averagePrice=99999))
     (log / "dnse_raw_2026-09-30.jsonl").write_text("\n".join(json.dumps({"kind": "orders", "payload": {"orders": [r]}}) for r in recs) + "\n")
     if journals:
-        pd.DataFrame(jr).to_csv(log / "exec_SpaceX_2026-09-30_journal.csv", index=False)
+        for day, g in pd.DataFrame(jr).groupby("ts"):   # mỗi phiên 1 journal, đúng như thật
+            g.to_csv(log / f"exec_SpaceX_{day}_journal.csv", index=False)
     pd.DataFrame(opens, columns=["ticker", "d", "Open", "Close", "Price"]).drop_duplicates(["ticker", "d"]).to_csv(tmp / "open.csv", index=False)
     fake = tmp / "fake_notify.sh"; out = tmp / "notify_out.txt"
     fake.write_text('#!/bin/bash\nprintf "%s|%s\\n" "$2" "$1" >> ' + str(out) + "\n"); fake.chmod(0o755)
@@ -80,6 +81,7 @@ g = subprocess.run(["git", "-C", str(HERE), "show", "-s", "--format=%cs", f.HYBR
 ok(g.returncode == 0 and g.stdout.strip() == f.HYBRID_ON_DATE, f"HYBRID_ON_DATE khớp ngày commit {f.HYBRID_FLAG_COMMIT} ({g.stdout.strip()})")
 txt = PREREG.read_text()
 ok(hashlib.md5(txt.encode()).hexdigest() == (PREREG.parent / "PREREG.md5").read_text().strip(), "PREREG md5 khớp file .md5")
+ok("(account, ngày, id)" in (PREREG.parent / "PREREG_AMENDMENT_20261204.md").read_text(), "amendment khoá (account, ngày, id) tồn tại cạnh PREREG")
 ok(all(s in txt for s in (f.HYBRID_ON_DATE, f.HYBRID_FLAG_COMMIT, ">=30", ">=8", "+22", str(f.BOOT_SEED), str(f.BOOT_N))), "hằng số trong code đều có trong PREREG")
 
 # 3) Chưa đủ N không kết luận / ngưỡng +22 với dữ liệu tổng hợp (E2E)
@@ -113,7 +115,18 @@ with tempfile.TemporaryDirectory() as t:
 with tempfile.TemporaryDirectory() as t:
     log, oc, fake, out, state = fixture(t, buy_bps=0.0, other_account=True, dup=True)
     M2 = f.load_orders(log, "2026-11-17")
-    ok(set(M2.account) == {"SpaceX"} and len(M2) == 9 * 4 * 2, "account lạ bị loại; bản ghi trùng (account,id) dedupe")
+    ok(set(M2.account) == {"SpaceX"} and len(M2) == 9 * 4 * 2, "account lạ bị loại; bản ghi trùng (account,ngày,id) dedupe")
+
+# 5b) DNSE tái dùng order id giữa các phiên: note/fill của phiên sau không được đè phiên trước
+with tempfile.TemporaryDirectory() as t:
+    log = Path(t)
+    recs = [dict(id=7, accountNo="0002023347", fillQuantity=100, transDate=d, symbol="AAA", side="NS", averagePrice=10000)
+            for d in ("2026-09-08", "2026-09-15")]
+    (log / "dnse_raw_2026-09-30.jsonl").write_text(json.dumps({"kind": "orders", "payload": {"orders": recs}}) + "\n")
+    for d, note in (("2026-09-08", "ft:out×4 hyb"), ("2026-09-15", "ft:in-window hyb:blk left=3")):
+        pd.DataFrame([dict(event="PLACE", child_oid="7", note=note)]).to_csv(log / f"exec_SpaceX_{d}_journal.csv", index=False)
+    M3 = f.load_orders(log, "2026-11-17").sort_values("date")
+    ok(list(M3.cls) == ["HYB_OUT_OF_BLOCK", "HYB_IN_BLOCK"], f"id tái dùng giữa 2 phiên: giữ đủ 2 lệnh, mỗi lệnh đúng note phiên mình ({list(M3.cls)})")
 
 # 6) Fail-closed
 with tempfile.TemporaryDirectory() as t:
