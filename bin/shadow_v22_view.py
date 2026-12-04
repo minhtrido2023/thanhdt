@@ -56,7 +56,7 @@ def load(now=None, out_dir=None):
         kw = {"now": now or dt.datetime.now(ICT)}
         if out_dir:
             kw["out_dir"] = out_dir
-        d = pd.read_csv(os.path.join(out_dir or '/home/trido/thanhdt/WorkingClaude/data', 'pillar2_v22_shadow' + '_latest.csv'))
+        d = R.read_latest(**kw)
         if d is None or d.empty:
             return None
         flat = d.drop_duplicates("ticker").reset_index(drop=True)
