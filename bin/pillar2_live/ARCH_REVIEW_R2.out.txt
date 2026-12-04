@@ -1,0 +1,64 @@
+**Kết luận: NEEDS_CHANGES.** Cả 8 mục R1 (1–6, 8, 9) đều đã xử lý và mục 7 đã làm. Selfcheck chạy lại ALL_PASS dưới cả `env -u TZ` lẫn `TZ=Asia/Tokyo`. Còn 1 lỗ hổng chí mạng mới ở `run_daily.sh` và 1 lỗi rò cột dữ liệu ITF qua `read_latest`.
+
+**Đã tự chạy lại (cả 2 lần cho kết quả giống nhau)**
+- Parity: max|Δscore| = 3.55e-15, lệch 0/0/0, sha 4 TZ đều là `fae2d4ad…`.
+- Guard L2: biên 5 phiên thì hiện, 6 phiên thì ẩn; cắt prop_flow (nguồn trễ quyết định, pf) và nạp thiếu ngày (lùi về 11-19) đều ẩn.
+- Cache P2: lúc cache hit, các cờ sự kiện lệch 0 so với frame đủ; đối chứng nếu đóng băng như R1 thì CRP lệch 9 mã. Đủ các ca hết 7 ngày, cache bị sửa, thêm dòng Release_Date NULL, asof lùi về trước cache, force.
+- Guard raw: pull cũ trả rc 3 và che cờ; sha lệch hoặc thiếu manifest trả rc 1, không ghi gì.
+- 65 file khoá + 6 file prod không đổi (selfcheck 71 sha; file khoá có mtime ≤ 03/12; 6 file prod git sạch).
+
+**Từng mục R1**
+- 1 ✓ Cờ sự kiện không còn đi qua cache.
+- 2 ✓ một phần (xem lỗi B).
+- 3 ✓ (lưu ý lịch thiếu Tết, xem lỗi D).
+- 4 ✓, 6 ✓, 8 ✓ (test u4 đúng biên 08-14 / 11-14).
+- 5 ✓ một phần (xem lỗi C).
+- 7: `git check-ignore` khớp cả `WorkingClaude/data/pillar2_live/` lẫn `WorkingClaude/data/pillar2_v22_shadow_latest.*`. Nhưng `.gitignore` trong `/home/trido/thanhdt` mới sửa ở working tree, chưa commit. Chưa có chính sách giữ/dọn fixture. File tạm `data/.pillar2_v22_shadow_latest.csv.*.tmp` không bị ignore.
+- 9 ✓ nhưng có lỗ hổng (lỗi A).
+
+**Các câu soi thêm**
+- **(a) Đồng ý.** `INSIDER_REVERSAL_FLAG` chỉ tính từ giao dịch insider và N_pit (`features_p2.py:761-765`), không dùng L2. Độ tươi đã có raw guard che. Lập luận đúng, không phải lỗi.
+- **(b) Đúng ở tầng `run_shadow`, nhưng bị wrapper vô hiệu.** Thêm nữa, `read_latest` không chỉ trả `itf_archetype_display` (lỗi B).
+- **(c) Không khớp con số "30/30".** `MANIFEST.sha256` có 32 dòng, `sha256sum -c` cho 32/32 OK, đúng bằng tập 32 file trong thư mục. PROGRESS ghi "32 file" là đúng; con số 30/30 không tái hiện được.
+- **(d) Xử lý đúng.** Manifest prod hiện ở định dạng M2 (không có khoá `files`) nên `verify_raw_dir` báo hỏng và từ chối. Lần đầu chạy wrapper: chưa có meta nên coi là ngày mới → `pull_raw` (panel đã có, không cần bootstrap) → `--daily` với cache trống → refresh. Do ticker_1m đang trễ, lần đầu này sẽ ra rc 4 kèm dòng ❌.
+- **(e) Giờ cron an toàn.** Máy chạy giờ UTC. Sync bq_cache xong khoảng 17:00 UTC (log 03/12 17:00:29Z). Cron giao dịch chạy 02–08 UTC, không trùng. Chỉ chồng CPU với `dcf_rstar_refresh` (18:23 UTC, ngày 2–7 hằng tháng), đã có `nice 10`.
+
+**Lỗi mới**
+- **A. Wrapper im lặng khi ticker_1m kẹt (chí mạng, đang xảy ra ngay lúc này).** Hiện ticker_1m dừng ở 12-01, ticker đã có 12-03. Ở nhánh "chưa có ngày mới", `run_daily.sh:44-52` chỉ `exit 0` mà không kiểm độ trễ.
+  - Nếu ticker_1m kẹt sau một lượt chạy bình thường, asof không tăng, nên `run_shadow` không bao giờ chạy và cảnh báo ASOF_LAG (rc 4) không bao giờ bắn.
+  - `cron_health_check` cũng không bắt được: log vẫn tươi vì wrapper in dòng "start" mỗi lượt, và không có dòng `^❌`.
+  - Hậu quả: consumer âm thầm mất cảnh báo ITF/insider sau 5 ngày và mất toàn bộ P2 sau 35 ngày.
+  - Không có test nào cho wrapper (chỉ chạy shellcheck).
+- **B. `read_latest` lọc cột theo danh sách loại trừ, nên vẫn trả các trục ITF thô.** Đã thử trên output s5 lúc L2 stale: badge là `HIDDEN_L2_STALE` nhưng vẫn trả 1270 giá trị khác rỗng của `ITF_FLOW_TYPE`, `ITF_Behavioral_L1L2`, `itf_flow_type_l2prop`… Các trục này phụ thuộc L2 và trên thực tế L2 kẹt vĩnh viễn từ 20/11.
+- **C. Ngưỡng tươi riêng của insider (3 phiên) và CA (10 phiên) chưa được test.** Ca stale duy nhất là pull cũ, nhánh này che luôn cả hai cờ. Nếu đổi ngưỡng 3 hoặc 10 thành số khác, selfcheck vẫn PASS.
+- **D. `vn_market.is_holiday` không có Tết.** Năm 2026 chỉ có 7 ngày nghỉ, năm 2027 chỉ có 3 (code ghi Tết "xử lý sau"). Hệ quả: các phiên Tết bị đếm là phiên giao dịch.
+  - Khoảng Tết 2027 có thể sinh cảnh báo RAW_STALE_INSIDER giả kèm che cờ insider, và nhiễu CALENDAR_GAP trong 45 ngày.
+  - Mike cần lưu ý: trading_bot cũng dùng hàm này.
+- **Lỗi nhỏ:**
+  - `read_latest` có kẽ hở giữa lúc kiểm sha và lúc `read_csv` (đọc file 2 lần).
+  - `pull_raw` bị SIGTERM thì để lại `.staging_<pid>` khoảng 180MB.
+  - Wording FINAL_PLAN 1B vẫn chờ Mike sửa.
+
+<<<VERDICT_JSON>>>
+{"finding_topic": "pillar2_live Bước 1A.2 vòng 2 (feat/pillar2-live-1a2 f7893432a+6d0f66113+74bc42dcf) — xác nhận sửa R1 mục 1–9", "verdict": "NEEDS_CHANGES",
+ "confidence": "high",
+ "summary": "Mục R1 1–6, 8, 9 đã sửa thật: selfcheck full tự chạy lại ALL_PASS dưới env -u TZ và TZ=Asia/Tokyo (max|Δ| 3.55e-15, 0/0/0, sha fae2d4ad 4/4, cờ sự kiện lúc cache-hit lệch 0 so với 9 nếu đóng băng, 71 sha khoá/prod không đổi); lập luận (a) đúng. Nhưng wrapper run_daily.sh im lặng hoàn toàn khi ticker_1m kẹt (tình trạng đang có thật: 12-01 vs 12-03), và read_latest vẫn trả các trục ITF thô phụ thuộc L2 khi L2 stale.",
+ "checks": {"blast_radius": "pass — module độc lập, chưa cài cron/merge; 2 flock khác nhau không tự khoá chết; chỉ chồng CPU với dcf_rstar_refresh 18:23 UTC (nice 10)",
+            "race_idempotency": "pass — pipeline_lock chung cho pull_raw/--daily/--lock-cohort (u5); manifest bị xoá trước os.replace ⇒ bị giết giữa chừng thì run_shadow từ chối; từ chối --asof lùi khi ghi prod (v3); nhỏ: read_latest có kẽ hở giữa kiểm sha và read_csv; pull_raw bị SIGTERM để lại .staging_<pid> ~180MB",
+            "fail_silent": "fail — run_daily.sh:44-52 nhánh SAME exit 0 không kiểm asof_lag_sessions: ticker_1m kẹt sau một lượt chạy bình thường ⇒ asof đứng yên ⇒ run_shadow không chạy, rc 4 ASOF_LAG không bao giờ bắn; log vẫn tươi (dòng 'start' mỗi lượt), không có '^❌' ⇒ cron_health_check xanh; hiện ticker_1m max 2026-12-01 vs ticker 2026-12-03; consumer âm thầm mất ITF/insider sau 5 ngày và P2 sau 35 ngày",
+            "artifact_vs_selfreport": "pass có lưu ý — tự chạy lại full: ALL_PASS cả 2 môi trường TZ, khớp selfcheck_full_r2.json; fixture MANIFEST 32/32 OK (con số '30/30' không tái hiện được, PROGRESS ghi 32 là đúng); thiếu test: run_daily.sh (0 test), ngưỡng insider 3 / CA 10 phiên của raw_guard (mutant sống), projection ITF của read_latest",
+            "authority_boundary": "pass — pull_raw chỉ SELECT; 6 file prod git sạch (commit cuối 12-03); 65 file khoá mtime ≤ 03/12, selfcheck 71 sha không đổi; 0 token chiến lược; không chạm trading",
+            "complexity": "pass — các cơ chế mới (manifest, guard thuần, decide_p2_cache) gọn và có test; cache P2 chỉ để giữ điểm ổn định theo tuần (compute_full vẫn chạy mỗi ngày) — chấp nhận theo FINAL_PLAN",
+            "long_term_ops": "fail — .gitignore (/home/trido/thanhdt) mới sửa ở working tree, chưa commit; chưa có chính sách giữ fixture 1,8G; data/.pillar2_v22_shadow_latest.csv.*.tmp không ignore; vn_market.is_holiday thiếu Tết (2026: 7 ngày, 2027: 3) ⇒ quanh Tết 2027 có thể RAW_STALE_INSIDER giả + nhiễu CALENDAR_GAP; đã bỏ hardcode BANK_AQ 08-14 (u4 PASS)",
+            "guard_compares": "fail — G-L2: a: n_ticker/ngày thật từng nguồn + độ phủ ≥50% median 20 ngày, lịch = thứ 2–6 trừ is_holiday ∪ ngày quan sát (thiếu Tết ⇒ đếm dư, nghiêng về stale); b: @11-30 5 phiên hiện ✓; c: @12-01 6 phiên ẩn, pf cắt, nạp thiếu, hồi phục (u2) ✓; d: read_latest đọc itf_l2_stale từ meta + cột ✓ nhưng vẫn trả trục ITF thô phụ thuộc L2 ✗. G-cache P2: a: fin_known_sha256 + code + sha input + sha cache ✓; b: s4 byte-identical ✓; c: s3/s6/s7/s8/s9 ✓; d: chỉ run_daily đọc cache ✓. G-raw: a: sha manifest + max ngày từng nguồn ✓; b: fixture tươi không che ✓; c: chỉ có ca pull cũ, ngưỡng riêng insider/CA chưa test ✗. G-asof-lag: a: ticker_max vs ticker_1m_max theo phiên ✓; c: wrapper nuốt mất nhánh kẹt kéo dài ✗; d: consumer cron_health_check theo dõi mtime log nhưng dòng 'start' luôn làm mới log ✗"},
+ "killer_objection": "run_daily.sh chỉ chạy run_shadow khi asof=min(ticker,ticker_1m) tăng, nên khi ticker_1m kẹt (đang xảy ra: 12-01 vs 12-03) wrapper exit 0 mỗi đêm với log tươi, không có dòng ❌; cảnh báo ASOF_LAG ≥2 phiên mà điều phối viên dựa vào ở (b) không bao giờ đến được người, trong khi read_latest âm thầm che ITF/insider sau 5 ngày rồi trả None sau 35 ngày.",
+ "required_changes": [
+  "run_daily.sh nhánh SAME: gọi resolve_asof_info và nếu asof_lag_sessions ≥ ASOF_LAG_WARN_SESSIONS (hoặc latest itf_asof chậm hơn ticker_max ≥2 phiên) thì in 1 dòng '❌ … ASOF_LAG' và exit 4; tham số hoá WC/META/PY qua biến môi trường và viết selfcheck theo mẫu extract-and-test trong tmpdir cho wrapper: ngày mới; SAME không trễ ⇒ exit 0 không có ❌; SAME trễ ≥2 phiên ⇒ ❌ rc 4; ticker_1m bắt đầu kẹt SAU một lượt chạy bình thường ⇒ ❌ từ phiên thứ 2",
+  "read_latest: đổi sang danh sách cột được phép (allowlist) cho consumer 1B; khi itf_l2_stale thì che (NaN) các trục phụ thuộc L2 (ITF_FLOW_TYPE, ITF_HERD_MANIP, ITF_PERSIST_vs_MR, ITF_MACRO_SYNC, ITF_LIQ_FRICTION, itf_flow_type_l2prop, ITF_Behavioral_L1L2) hoặc bỏ hẳn; khi quá ITF TTL thì che mọi cột ITF_*/ins_*; thêm ca vào u3",
+  "raw_guard: thêm test biên riêng từng nguồn — pull tươi + insider snapshot trễ 3 phiên (không che) / 4 phiên (chỉ che insider, CRP giữ nguyên); CA trễ 10 / 11 phiên (chỉ che CRP)",
+  "Lịch phiên: với cửa sổ đã qua (≤ ticker max), dùng ngày giao dịch quan sát được từ bq_cache/ticker làm lịch, hoặc bổ sung Tết vào lịch; thêm selfcheck ca nghỉ Tết 5 phiên không sinh RAW_STALE/CALENDAR_GAP giả; báo Mike rằng trading_bot.vn_market.is_holiday thiếu Tết 2026/2027",
+  "Mục 7: commit thay đổi .gitignore ở /home/trido/thanhdt (thêm pattern WorkingClaude/data/.pillar2_v22_shadow_latest.*); ghi chính sách giữ/dọn fixture fx_20261204 (1,8G) và cập nhật PROGRESS (mục 7 vẫn ghi 'chưa làm')",
+  "Nhỏ: read_latest đọc CSV một lần thành bytes, tính sha rồi parse từ chính bytes đó; pull_raw dọn .staging_* cũ khi khởi động hoặc bắt SIGTERM; Mike sửa wording FINAL_PLAN 1B (consumer chỉ dùng read_latest()/itf_archetype_display)"
+ ]}
+<<<END_VERDICT>>>
+rc=0

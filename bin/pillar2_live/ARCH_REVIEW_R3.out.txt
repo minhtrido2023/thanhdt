@@ -1,0 +1,58 @@
+**Kết luận: CONFIRMED, cho phép merge và cài cron 01:20 ICT.** Cả 6 mục required_changes của vòng 2 đã sửa thật. Tôi tự chạy lại toàn bộ selfcheck và mutation, tất cả khớp với PROGRESS. Còn 7 lỗi nhỏ (N1–N7), không mục nào chặn merge.
+
+**Kết quả tự chạy (artifact ở `/tmp/ar3/`):**
+- **unit:** `ALL_PASS` dưới `env -u TZ`, `Asia/Tokyo` và `Pacific/Kiritimati`.
+- **full:** `ALL_PASS` 13/13 dưới `env -u TZ` và `Asia/Tokyo`.
+  - Parity 1280/1280 dòng, max|Δscore| 3,55e-15, key mismatch 0/0/0.
+  - sha fae2d4ad… trùng 4/4 môi trường TZ.
+  - vii: 71 sha (65 file khoá + 6 file prod) không đổi.
+  - iii đo được đúng 4 trục phụ thuộc L2, cả 4 đều nằm trong `L2_MASK_COLS`, `not_masked=[]`.
+- **mutation:** 42/42 bị diệt, 0 sống. Mỗi mutant chết ở đúng check mục tiêu (u7, u8, u12, u3, u1, u2, u9–u11), không mutant nào chỉ chết vì crash.
+- **Prod:** danh sách file `data/pillar2_live` trước và sau khi chạy giống hệt.
+
+**Từng mục:**
+1. **Wrapper, nhánh SAME (killer vòng 2):** đã sửa. Tôi viết probe riêng, chạy `run_daily.sh` thật trong tmpdir với stub thay cho pull/--daily. Kịch bản: thứ 6 chạy bình thường, sau đó ticker_1m kẹt.
+   - Thứ 2 (trễ 1 phiên): rc 0, không có dòng ❌.
+   - Thứ 3 (trễ 2 phiên): `❌ … ASOF_LAG` rc 4.
+   - Thứ 4: vẫn rc 4.
+   - ticker_1m bắt kịp: chạy lại bình thường (NEW), lượt sau SAME.
+   - Kết quả giống nhau dưới `env -u TZ` và `Kiritimati`. Meta hỏng thì ❌ rc 1.
+   - `--check-new` trên dữ liệu thật (chỉ đọc) ra `LAG 2026-12-01 … 2 2`. Đây là do bq_cache local chưa sync lại sau lần bq_admin nạp 13:16, nên không dùng làm bằng chứng kẹt.
+2. **read_latest:** đã sửa.
+   - Lọc theo allowlist, thiếu cột nào thì trả None.
+   - Khi L2 stale thì che `L2_MASK_COLS` và display.
+   - Khi quá TTL ITF thì che toàn bộ ITF_* và ins_*.
+   - Khi raw insider stale thì che các cột ins_*.
+   - Đọc file một lần: bytes → sha → parse.
+   - Có helper `itf_archetype_display()`, chặn khi badge ≠ OK.
+3. **raw_guard biên:** đã có test. Insider trễ 3/4 phiên, CA 10/11, pull 1/2; mỗi nguồn che riêng cờ của nó.
+4. **Lịch phiên:** dùng ngày quan sát thực tế. Ca Tết 2027 nghỉ 5 phiên chỉ đếm 2 phiên, `gaps=[]`, ghi là closure; một lỗ dữ liệu thật vẫn bị báo. Không có commit nào chạm `vn_market.py`.
+5. **Mục 7:** commit `cedef0347` đã có. `check-ignore` khớp các dòng 153–155. Chính sách giữ fixture 1,8G đã ghi.
+6. **pull_raw:** chỉ có câu SELECT. Lúc khởi động dọn `.staging_*`; bị SIGTERM thì thoát rc 143 và thư mục raw sạch.
+
+**Lỗi nhỏ, không chặn merge:**
+- **N1 — Chiều ngược của killer vẫn im lặng.** Khi ticker daily kẹt còn ticker_1m vẫn chạy, wrapper cứ rc 0 SAME (probe `rev_tk_stuck_4`). Nguyên nhân: `asof_lag_sessions` chỉ đo theo một chiều (`run_shadow_v22.py:291`). Hiện được đỡ bởi `bq_freshness_check` theo dõi ticker phía BQ, và consumer tự che ITF sau 5 ngày. Sửa khoảng 1 dòng: đo lag cả hai chiều.
+- **N2 — Quá TTL ITF nhưng cờ sự kiện ngày không bị che.** `read_latest` vẫn trả `CAPITAL_RAISE_PENDING`, `RE_LIQ_GATE_FAIL`, `forensic_excl_pit`, `Close` của bản cũ tới 35 ngày.
+- **N3 — `timeout` thiếu `-k`.** Nếu python kẹt và bỏ qua SIGTERM, wrapper sẽ treo; các lượt sau báo ❌ rc 75, nên không im lặng.
+- **N4 — Comment lỗi thời.** `run_daily.sh:12` nhắc `selfcheck_wrapper.py`, nhưng test thật là `selfcheck_parity.wrapper_checks` (u12).
+- **N5 — Lỗ dữ liệu dài bị coi là ngày nghỉ.** Nếu bq_cache/ticker thiếu từ 3 phiên liên tiếp trở lên, lịch quan sát coi đó là closure, nên đếm thiếu phiên (lệch về phía bỏ sót, mức nhẹ).
+- **N6 — CSV và meta ghi hai bước.** Giữa hai lần ghi, `read_latest` trả None; tự hết sau khi ghi xong.
+- **N7 — Credential BQ có quyền ghi.** Credential cấu hình qua `CLOUDSDK_CONFIG` trong `wc_env.sh` có quyền read-WRITE trên BQ. Code chỉ SELECT; ghi nhận theo nguyên tắc quyền tối thiểu.
+
+Hai việc ngoài phạm vi nhánh này: Mike cần báo việc `vn_market.is_holiday` thiếu Tết và sửa wording FINAL_PLAN 1B.
+
+<<<VERDICT_JSON>>>
+{"finding_topic": "pillar2_live Bước 1A.2 vòng 3 (cuối) — feat/pillar2-live-1a2 f7893432a+6d0f66113+74bc42dcf+371093362, xác nhận sửa R2 mục 1–6 + L7–L11", "verdict": "CONFIRMED",
+ "confidence": "high",
+ "summary": "APPROVED merge + cron 20 18 * * 1-5 UTC: cả 6 required_changes R2 sửa thật, tự chạy lại unit (unset/Tokyo/Kiritimati), full (unset/Tokyo) đều ALL_PASS, mutation 42/42 killed bằng đúng check mục tiêu, 71 sha khoá/prod không đổi; probe wrapper độc lập tái hiện 'ticker_1m kẹt sau lượt bình thường' ⇒ ❌ ASOF_LAG rc 4 từ phiên trễ thứ 2. Còn 7 nit không chặn merge.",
+ "checks": {"blast_radius": "pass — module độc lập; wrapper flock run_daily.sh.lock + pipeline.lock chung khác file, không khoá chết; không dispatch/fan-out; diff chỉ trong bin/pillar2_live",
+            "race_idempotency": "pass — flock chặn chồng lượt (u12 s9 rc 75); pull_raw xoá manifest trước os.replace, dọn .staging_* trong khoá, SIGTERM ⇒ rc 143 sạch (u11); read_latest đọc bytes 1 lần (mutant rl_parse_from_path chết); nit N6: CSV+meta ghi 2 bước ⇒ None thoáng qua (fail-closed)",
+            "fail_silent": "pass có nit — SAME+trễ ≥2 phiên ⇒ '❌ … ASOF_LAG' rc 4 (probe Fri→Tue độc lập, cả env -u TZ và Kiritimati); env file thiếu/meta hỏng/pull lỗi đều ❌; nit N1: chiều ngược (ticker daily kẹt, ticker_1m chạy) vẫn SAME rc 0 (run_shadow_v22.py:291 lag một chiều) — bq_freshness_check upstream + TTL consumer che 5 ngày; nit N3: timeout không -k",
+            "artifact_vs_selfreport": "pass — tự chạy: unit ALL_PASS ×3 TZ; full ALL_PASS 13/13 ×2 TZ (parity 3,55e-15, 0/0/0, sha fae2d4ad 4/4, iii đo 4 trục L2 ⊆ L2_MASK_COLS, vii 71 sha); mutation_r3 42/42 killed, mỗi mutant chết ở đúng u7/u8/u12/u3/u1/u2/u9/u10/u11 (không chết vì crash); khớp PROGRESS 'Vòng 3 — kết quả đo'; live --check-new khớp claim LAG 2026-12-01 … 2 2",
+            "authority_boundary": "pass — pull_raw chỉ 5 câu SELECT (tav2_bq.*, tav2_mike.insider_transaction_snapshots); không chạm trading_bot/vn_market.py hay surface tiền thật; 6 prod + 65 khoá không đổi; nit N7: CLOUDSDK_CONFIG trong wc_env.sh là account BQ read-WRITE (code chỉ SELECT)",
+            "complexity": "pass — wrapper_check tái dùng resolve_asof_info/session_calendar; lịch quan sát thay vì sửa vn_market dùng chung; không thêm daemon",
+            "long_term_ops": "pass có nit — .gitignore commit cedef0347 (dòng 153–155 khớp check-ignore); chính sách fixture 1,8G ghi PROGRESS; Tết xử lý qua lịch quan sát; nit N5: lỗ dữ liệu ticker ≥3 phiên liền bị coi closure (đếm thiếu phiên); N4 comment run_daily.sh:12 nhắc selfcheck_wrapper.py không tồn tại",
+            "guard_compares": "pass — G-asof-lag: a: so MAX(time) thật của bq_cache/ticker_1m và ticker + itf_asof trong meta latest (run_shadow_v22.py:276-320), đếm theo phiên quan sát; b: s2/s3 + probe mon_lag1/recover_same ⇒ không báo; c: s4 + probe tue_lag2 sau lượt bình thường ⇒ ❌ rc 4, s5 rc 4 trên đường NEW; d: consumer = dòng '^❌' trong cron log, meta không bị nhánh SAME/LAG ghi ⇒ lượt sau vẫn NEW khi có ngày mới. G-raw: a: manifest sha + max snapshot/ingest từng nguồn; b/c: biên 3/4, 10/11, 1/2 (u7); d: che riêng insider/CRP. G-read_latest: allowlist + mask L2/TTL/insider (u3 + iii đo). Nit N2: quá TTL ITF không che cờ sự kiện ngày (CRP/RE_LIQ/forensic/Close) tới 35 ngày"},
+ "killer_objection": null,
+ "required_changes": []}
+<<<END_VERDICT>>>

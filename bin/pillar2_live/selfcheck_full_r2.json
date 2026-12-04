@@ -1,0 +1,295 @@
+{
+ "fixture": "/home/trido/thanhdt/WorkingClaude/data/pillar2_live/fixtures/fx_20261204",
+ "work": "/tmp/pillar2_live_selfcheck",
+ "checks": {
+  "fixture_manifest_before": true,
+  "u_unit": {
+   "u1_calendar": {
+    "has_1124": false,
+    "has_1123_1125": true,
+    "gaps_when_1125_missing": [
+     "2026-11-25"
+    ],
+    "sessions_1120_to_1130": 5,
+    "sessions_1120_to_1201": 6,
+    "PASS": true
+   },
+   "u2_l2_guard": {
+    "s5": [
+     5,
+     false
+    ],
+    "s6": [
+     6,
+     true
+    ],
+    "lag_src": [
+     "pf",
+     true
+    ],
+    "recovered": [
+     3,
+     false
+    ],
+    "thin": [
+     "2026-11-19",
+     6,
+     true,
+     0.1429
+    ],
+    "empty_src": [
+     "pf",
+     true
+    ],
+    "PASS": true
+   },
+   "u3_read_latest": {
+    "ok_df": true,
+    "ok_drops_raw_cols": true,
+    "ok_keeps_display_insider": true,
+    "missing_meta_none": true,
+    "bad_json_none": true,
+    "meta_list_none": true,
+    "no_sha_key_none": true,
+    "sha_mismatch_none": true,
+    "p2_asof_empty_none": true,
+    "p2_asof_missing_none": true,
+    "p2_asof_nat_none": true,
+    "p2_asof_garbage_none": true,
+    "itf_asof_empty_none": true,
+    "p2_future_none": true,
+    "itf_future_none": true,
+    "p2_after_itf_none": true,
+    "p2_ttl_consumer_const": true,
+    "p2_ttl_edge_35_ok": true,
+    "itf_ttl_masks": true,
+    "itf_ttl_edge_5_ok": true,
+    "l2_stale_hides_archetype": true,
+    "l2_stale_col_hides": "True",
+    "l2_meta_missing_fail_closed": "True",
+    "raw_insider_stale_masks": true,
+    "raw_guard_missing_fail_closed": true,
+    "rows_mismatch_none": true,
+    "missing_required_col_none": true,
+    "empty_csv_none": true,
+    "missing_dir_none": true,
+    "default_now_no_exc": true,
+    "PASS": true
+   },
+   "u4_bank_aq": {
+    "stale": [
+     false,
+     true,
+     true,
+     true,
+     false,
+     false
+    ],
+    "PASS": true
+   },
+   "u5_lock": {
+    "refused_while_held": true,
+    "reacquired_after": true,
+    "same_default_path": true,
+    "PASS": true
+   },
+   "u6_raw_manifest": {
+    "no_manifest": [
+     "thiếu raw_manifest.json trong /tmp/tmp4fl_0exm"
+    ],
+    "ok": [],
+    "sha_changed": [
+     "sha256 lệch manifest: insider_v2.parquet"
+    ],
+    "missing_file": [
+     "thiếu file prop_flow_v2.parquet",
+     "sha256 lệch manifest: insider_v2.parquet"
+    ],
+    "PASS": true
+   },
+   "ALL_PASS": true,
+   "PASS": true
+  },
+  "i_parity": {
+   "PASS": true,
+   "PASS_ALL_COLS": true,
+   "rows_new": 1280,
+   "rows_old": 1280,
+   "max_score_diff": 3.552713678800501e-15,
+   "key_mismatch": {
+    "p2_quartile_route_ig": 0,
+    "ITF_ARCHETYPE": 0,
+    "insider_sell_warning": 0
+   },
+   "strategy_tokens": [],
+   "cols_not_identical": {},
+   "emit": null
+  },
+  "v5_asof_lag": {
+   "ticker_max": "2026-12-03",
+   "ticker_1m_max": "2026-12-01",
+   "asof_lag_sessions": 2,
+   "n_in_universe": 328,
+   "PASS": true
+  },
+  "iv_3tz": {
+   "sha256": {
+    "inherit": "fae2d4ade8928e3a2553155f0726f3b9459921c1bff0f1acd56232b079c810a3",
+    "unset": "fae2d4ade8928e3a2553155f0726f3b9459921c1bff0f1acd56232b079c810a3",
+    "NY": "fae2d4ade8928e3a2553155f0726f3b9459921c1bff0f1acd56232b079c810a3",
+    "ICT": "fae2d4ade8928e3a2553155f0726f3b9459921c1bff0f1acd56232b079c810a3"
+   },
+   "PASS": true
+  },
+  "ii_guard_l2": {
+   "b5_1130": {
+    "sessions": 5,
+    "shown": true
+   },
+   "b6_1201": {
+    "sessions": 6,
+    "hidden": true
+   },
+   "pfcut_1125": {
+    "guard_src": "pf",
+    "hidden": true
+   },
+   "pf_thin_1130": {
+    "guard_date": "2026-11-19",
+    "sessions": 6,
+    "hidden": true,
+    "itf_pf_max_date": "2026-11-20"
+   },
+   "rc": [
+    0,
+    0,
+    0
+   ],
+   "PASS": true
+  },
+  "iii_p2_independent_of_l2": {
+   "n_diff": {
+    "potential_score": 0,
+    "p2_quartile_route_ig": 0,
+    "p2_rank_pct_route_ig": 0,
+    "c1_durability": 0,
+    "c2_cf_quality": 0,
+    "c3_cap_alloc": 0,
+    "c4_growth": 0,
+    "c5_risk": 0,
+    "engine_label": 0
+   },
+   "PASS": true
+  },
+  "v_daily": {
+   "reasons": {
+    "s1_1120": "no_cache",
+    "s2_1127_skip": "skip:weekly_age_7d",
+    "s3_1127": "weekly_age_7d",
+    "s4_1127": "cache_hit",
+    "s5_1201": "cache_hit",
+    "s6_tamper": "cache_sha_mismatch",
+    "s7_rdnull": "fingerprint_changed:fin_known_sha256",
+    "s8_before": "asof_before_cache",
+    "s9_force": "force"
+   },
+   "rcs": {
+    "s1_1120": 4,
+    "s2_1127_skip": 4,
+    "s3_1127": 4,
+    "s4_1127": 4,
+    "s5_1201": 4,
+    "s6_tamper": 4,
+    "s7_rdnull": 4,
+    "s8_before": 4,
+    "s9_force": 4
+   },
+   "s3_eq_s4_bytes": true,
+   "s5_meta": {
+    "p2_asof": "2026-11-27",
+    "itf_asof": "2026-12-01",
+    "latest_release_date": "2026-11-20",
+    "asof_lag_warn": true,
+    "raw_stale": false
+   },
+   "cachehit_event_cols_vs_full": {},
+   "frozen_crp_would_differ_n": 9,
+   "cachehit_itf_fresh_eq_emit": true,
+   "cachehit_p2_frozen_eq_s3": true,
+   "rdnull": {
+    "ticker": "AAA",
+    "added_time": "2026-11-30",
+    "Release_Date": null,
+    "reason": "fingerprint_changed:fin_known_sha256",
+    "latest_release_date_same": true
+   },
+   "force_eq_emit_frame": true,
+   "PASS": true
+  },
+  "v2_raw_guard": {
+   "stale_rc": 3,
+   "stale_meta": {
+    "raw_stale": true,
+    "lag": {
+     "pull": 4,
+     "insider_snapshot": 0,
+     "ca_ingest": 0
+    }
+   },
+   "stale_masked": true,
+   "fresh_has_warnings": [
+    6,
+    87
+   ],
+   "badsha_rc": 1,
+   "badsha_no_output": true,
+   "badsha_msg": true,
+   "nomanifest_rc": 1,
+   "nomanifest_no_output": true,
+   "PASS": true
+  },
+  "v3_prod_backfill_guard": {
+   "rc": 1,
+   "msg": true,
+   "prod_state_untouched": true,
+   "no_out": true,
+   "PASS": true
+  },
+  "vi_lock_cohort": {
+   "rc_first": 0,
+   "rc_second": 1,
+   "second_refused": true,
+   "cohort_vs_old": {
+    "rows": [
+     1280,
+     1280
+    ],
+    "cols_a_only": [],
+    "cols_b_only": [],
+    "diff": {},
+    "identical": true
+   },
+   "baselines_vs_old_rows": [
+    1280,
+    1280
+   ],
+   "ledger_sha_ok": true,
+   "baselines_overlap": {
+    "overlap": 801,
+    "new_only": 444,
+    "old_only": 0,
+    "overlap_diff": {}
+   },
+   "stderr_first": "",
+   "PASS": true
+  },
+  "vii_guard": {
+   "locked_and_prod_unchanged": true,
+   "n_files": 71,
+   "prod_latest_state_unchanged": true,
+   "fixture_manifest_after": true,
+   "PASS": true
+  }
+ },
+ "ALL_PASS": true
+}
