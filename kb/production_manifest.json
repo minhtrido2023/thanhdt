@@ -127,6 +127,7 @@
     "cron `20 13 * * 1-5` merge_park_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
+    "cron `25 17 * * 1-5` capit_v2_shadow_tracker.py",
     "cron `30 0 * * 1-5` corp_action_daily.sh",
     "cron `30 0 * * 2-6` paper_programs_daily_report.sh",
     "cron `30 0 * * 6` fund_bench_cron.sh",
@@ -234,6 +235,18 @@
    "tier_parent": "daily_refresh_v34b_linux.sh",
    "tier_root": "cron `30 11 * * 1-5` daily_refresh_v34b_linux.sh",
    "via": "exec"
+  },
+  "asset_play_detector.py": {
+   "blast_tier": "T1",
+   "depth": 1,
+   "parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "roots": [
+    "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "tier_root": "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh",
+   "via": "ref"
   },
   "atc_postclose_selfcheck.py": {
    "blast_tier": "T3",
@@ -618,12 +631,12 @@
    "roots": [
     "cron `* 2-7 * * 1-5` intraday_price_watch.py",
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
-    "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py",
     "cron `0 12 * * 0` sunday_plan_round.sh",
     "cron `0 14 * * 1-5` send_plan_report.sh",
     "cron `0 16 * * 0` sunday_plan_round.sh",
     "cron `0 16 * * 1-5` send_plan_report.sh",
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 2 * * 1,3,5` bot_execute.py",
     "cron `15 17 * * 1-5` dc_book_waterfall_paper.py",
@@ -634,6 +647,7 @@
     "cron `30 11 * * 1-5` daily_refresh_v34b_linux.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30 8 * * 1-5` papertrade_daily.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `35 12 * * 1-5` telegram_run_daily.sh",
     "cron `45 12 * * *` newdeals_season.py",
@@ -695,7 +709,6 @@
     "cron `*/15 12-14 * * 1-5` nav_sync_retry.sh",
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
     "cron `*/5 2-7 * * 1-5` bot_heartbeat.sh",
-    "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py",
     "cron `0 1 * * *` daily_decision_topic.py",
     "cron `0 12 * * 0` sunday_plan_round.sh",
     "cron `0 12 * * 1-5` bq_freshness_check.sh",
@@ -708,6 +721,7 @@
     "cron `0 2 1 * *` check_report_cadence.sh",
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 12 * * 1-5` eod_trading_report.sh",
@@ -731,6 +745,7 @@
     "cron `30 14 * * 1-5` nav_snapshot_daily.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30 8 * * 1-5` papertrade_daily.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 12 * * 1-5` telegram_run_daily.sh",
@@ -790,6 +805,73 @@
    "tier_root": null,
    "via": "selfcheck"
   },
+  "capit_select_v2.py": {
+   "blast_tier": "T0",
+   "depth": 1,
+   "parent": "mike/bin/send_plan_report.sh",
+   "roots": [
+    "cron `0 12 * * 1-5` bq_freshness_check.sh",
+    "cron `0 14 * * 1-5` send_plan_report.sh",
+    "cron `0 16 * * 1-5` send_plan_report.sh",
+    "cron `10 12 * * 1-5` eod_trading_report.sh",
+    "cron `25 17 * * 1-5` capit_v2_shadow_tracker.py"
+   ],
+   "tier": "T0",
+   "tier_parent": "deploy_golive_dt5g_v4/golive_recommend_v23.py",
+   "tier_root": "cron `0 12 * * 1-5` bq_freshness_check.sh",
+   "via": "import"
+  },
+  "capit_select_v2_selfcheck.py": {
+   "blast_tier": "T3",
+   "covers": [
+    "capit_select_v2.py"
+   ],
+   "depth": null,
+   "parent": "capit_select_v2.py",
+   "roots": [],
+   "tier": "T3",
+   "tier_parent": null,
+   "tier_root": null,
+   "via": "selfcheck"
+  },
+  "capit_v2_shadow_tracker.py": {
+   "blast_tier": "T1",
+   "depth": 0,
+   "parent": "(root)",
+   "roots": [
+    "cron `25 17 * * 1-5` capit_v2_shadow_tracker.py"
+   ],
+   "tier": "T1",
+   "tier_parent": "(root)",
+   "tier_root": "cron `25 17 * * 1-5` capit_v2_shadow_tracker.py",
+   "via": "exec"
+  },
+  "capit_v2_shadow_tracker_selfcheck.py": {
+   "blast_tier": "T3",
+   "covers": [
+    "capit_select_v2.py",
+    "capit_v2_shadow_tracker.py"
+   ],
+   "depth": null,
+   "parent": "capit_select_v2.py",
+   "roots": [],
+   "tier": "T3",
+   "tier_parent": null,
+   "tier_root": null,
+   "via": "selfcheck"
+  },
+  "cash_machine_screen.py": {
+   "blast_tier": "T1",
+   "depth": 1,
+   "parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "roots": [
+    "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "tier_root": "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh",
+   "via": "ref"
+  },
   "cash_only_loan_package_selfcheck.py": {
    "blast_tier": "T3",
    "covers": [
@@ -797,6 +879,7 @@
     "trading_bot/__init__.py",
     "trading_bot/brokers.py",
     "trading_bot/discretionary_accumulation.py",
+    "trading_bot/executor.py",
     "trading_bot/plan.py"
    ],
    "depth": null,
@@ -889,6 +972,7 @@
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `23 18 2-7 * *` fund_bench_cron.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
+    "cron `25 17 * * 1-5` capit_v2_shadow_tracker.py",
     "cron `30 0 * * 1-5` corp_action_daily.sh",
     "cron `30 0 * * 2-6` paper_programs_daily_report.sh",
     "cron `30 0 * * 6` fund_bench_cron.sh",
@@ -1093,6 +1177,7 @@
     "cron `20 1 * * 1-5` ops_health_check.sh",
     "cron `20 12 * * 1-5` pt_8l_daily.sh",
     "cron `20 13 * * 1-5` merge_park_daily.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `23 18 2-7 * *` fund_bench_cron.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -1385,6 +1470,18 @@
    "tier_parent": null,
    "tier_root": null,
    "via": "selfcheck"
+  },
+  "cyclical_structural.py": {
+   "blast_tier": "T1",
+   "depth": 1,
+   "parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "roots": [
+    "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "tier_root": "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh",
+   "via": "ref"
   },
   "daily_refresh_morning_selfcheck.sh": {
    "blast_tier": "T3",
@@ -1843,6 +1940,7 @@
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `23 18 2-7 * *` fund_bench_cron.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
+    "cron `25 17 * * 1-5` capit_v2_shadow_tracker.py",
     "cron `30 0 * * 1-5` corp_action_daily.sh",
     "cron `30 0 * * 2-6` paper_programs_daily_report.sh",
     "cron `30 0 * * 6` fund_bench_cron.sh",
@@ -2063,6 +2161,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0,15,30 7 * * 1-5` egg_transfer_alert.py",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
@@ -2085,6 +2184,7 @@
     "cron `30 14 * * 1-5` nav_snapshot_daily.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30,45 1 * * 1-5` egg_transfer_alert.py",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `37 12 * * 1-5` discretionary_candidate_funnel.py",
@@ -2096,6 +2196,7 @@
     "cron `5 0 * * 1-5` corp_action_feed_canary.py",
     "cron `5 2 * * 1-5` run_bot.sh",
     "cron `5 6 * * 1-5` bot_execute.py",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py"
    ],
@@ -2387,6 +2488,7 @@
     "cron `45 5 * * 1-5` ops_health_check.sh",
     "cron `5 0 * * 1-5` corp_action_feed_canary.py",
     "cron `5 2 * * 1-5` run_bot.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py"
    ],
@@ -2452,6 +2554,7 @@
     "lag_liq_ledger.py",
     "mike/bin/bq_freshness_check.sh",
     "mike/bin/dispatch.sh",
+    "mike/bin/dnse_fee_rates.py",
     "mike/bin/dt5g_writer_watch.py",
     "mike/bin/macro_indicator_freshness.py",
     "mike/bin/nav_exdate_forecast.py",
@@ -2605,6 +2708,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0,15,30 7 * * 1-5` egg_transfer_alert.py",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
@@ -2626,6 +2730,7 @@
     "cron `30 14 * * 1-5` nav_snapshot_daily.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30,45 1 * * 1-5` egg_transfer_alert.py",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `37 12 * * 1-5` discretionary_candidate_funnel.py",
@@ -2638,6 +2743,7 @@
     "cron `5 0 * * 1-5` corp_action_feed_canary.py",
     "cron `5 2 * * 1-5` run_bot.sh",
     "cron `5 6 * * 1-5` bot_execute.py",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py"
    ],
@@ -2977,7 +3083,6 @@
     "cron `*/15 2-6 * * 1-5` egg_transfer_alert.py",
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
     "cron `*/5 2-7 * * 1-5` bot_heartbeat.sh",
-    "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py",
     "cron `0 1 * * *` daily_decision_topic.py",
     "cron `0 12 * * 0` sunday_plan_round.sh",
     "cron `0 12 * * 1-5` bq_freshness_check.sh",
@@ -2992,6 +3097,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0,15,30 7 * * 1-5` egg_transfer_alert.py",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
@@ -3019,6 +3125,7 @@
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30 8 * * 1-5` papertrade_daily.sh",
     "cron `30,45 1 * * 1-5` egg_transfer_alert.py",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 12 * * 1-5` telegram_run_daily.sh",
@@ -3250,6 +3357,18 @@
    "tier_parent": "deploy_golive_dt5g_v4/publish_gated_state.py",
    "tier_root": "cron `0 12 * * 1-5` bq_freshness_check.sh",
    "via": "import"
+  },
+  "margin_cycle_detector.py": {
+   "blast_tier": "T1",
+   "depth": 1,
+   "parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "roots": [
+    "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "tier_root": "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh",
+   "via": "ref"
   },
   "mike/agents/Mafee/push_recommend_v23_to_bq.py": {
    "blast_tier": "T0",
@@ -3598,6 +3717,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 1 3 * *` refresh_deposit_rate_vn.sh",
@@ -3607,6 +3727,7 @@
     "cron `10 3 1 * *` dd_forward_outcome.py",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 1 * * 1-5` cron_health_check_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -3627,6 +3748,7 @@
     "cron `30 21 * * *` selfcheck_weekly_baseline_check.sh",
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 1 * * *` backup_freshness_check.sh",
@@ -3736,6 +3858,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 1 3 * *` refresh_deposit_rate_vn.sh",
@@ -3745,6 +3868,7 @@
     "cron `10 3 1 * *` dd_forward_outcome.py",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 1 * * 1-5` cron_health_check_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -3765,6 +3889,7 @@
     "cron `30 21 * * *` selfcheck_weekly_baseline_check.sh",
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 1 * * *` backup_freshness_check.sh",
@@ -4112,6 +4237,7 @@
     "cron `45 5 * * 1-5` ops_health_check.sh",
     "cron `5 0 * * 1-5` corp_action_feed_canary.py",
     "cron `5 2 * * 1-5` run_bot.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py"
    ],
@@ -4195,6 +4321,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 1 3 * *` refresh_deposit_rate_vn.sh",
@@ -4204,6 +4331,7 @@
     "cron `10 3 1 * *` dd_forward_outcome.py",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 1 * * 1-5` cron_health_check_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -4224,6 +4352,7 @@
     "cron `30 21 * * *` selfcheck_weekly_baseline_check.sh",
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 1 * * *` backup_freshness_check.sh",
@@ -4316,6 +4445,7 @@
     "cron `10 12 * * 1-5` eod_trading_report.sh",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
     "cron `30 0 * * 1-5` corp_action_daily.sh",
@@ -4414,6 +4544,7 @@
     "mike/bin/cash_identity.py",
     "mike/bin/cron_health_check.py",
     "mike/bin/daily_nav_snapshot.py",
+    "mike/bin/derivative_margin.py",
     "mike/bin/eod_trading_report.sh",
     "mike/bin/nav_period_returns.py",
     "mike/bin/nav_snapshot_daily.sh",
@@ -4642,6 +4773,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 1 3 * *` refresh_deposit_rate_vn.sh",
@@ -4651,6 +4783,7 @@
     "cron `10 3 1 * *` dd_forward_outcome.py",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 1 * * 1-5` cron_health_check_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -4671,6 +4804,7 @@
     "cron `30 21 * * *` selfcheck_weekly_baseline_check.sh",
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 1 * * *` backup_freshness_check.sh",
@@ -4778,6 +4912,32 @@
    ],
    "depth": null,
    "parent": "mike/bin/code_quality_scope.py",
+   "roots": [],
+   "tier": "T3",
+   "tier_parent": null,
+   "tier_root": null,
+   "via": "selfcheck"
+  },
+  "mike/bin/collect_order_history.py": {
+   "blast_tier": "T0",
+   "depth": 0,
+   "parent": "(root)",
+   "roots": [
+    "cron `50 11 * * 1-5` collect_order_history.py"
+   ],
+   "tier": "T0",
+   "tier_parent": "(root)",
+   "tier_root": "cron `50 11 * * 1-5` collect_order_history.py",
+   "via": "exec"
+  },
+  "mike/bin/collect_order_history_selfcheck.py": {
+   "blast_tier": "T3",
+   "covers": [
+    "mike/bin/collect_order_history.py",
+    "mike/bin/verify_account_snapshot.py"
+   ],
+   "depth": null,
+   "parent": "mike/bin/collect_order_history.py",
    "roots": [],
    "tier": "T3",
    "tier_parent": null,
@@ -5360,6 +5520,26 @@
    "tier_root": null,
    "via": "selfcheck"
   },
+  "mike/bin/cq_20261129_wags_selfcheck.py": {
+   "blast_tier": "T3",
+   "covers": [
+    "mike/bin/append_event.sh",
+    "mike/bin/bq_freshness_check.sh",
+    "mike/bin/dispatch.sh",
+    "mike/bin/eod_trading_report.sh",
+    "mike/bin/mike_json.py",
+    "mike/bin/notify.sh",
+    "mike/bin/notify_thread.sh",
+    "mike/bin/plan_gate_recovery.py"
+   ],
+   "depth": null,
+   "parent": "mike/bin/append_event.sh",
+   "roots": [],
+   "tier": "T3",
+   "tier_parent": null,
+   "tier_root": null,
+   "via": "selfcheck"
+  },
   "mike/bin/cron_health_check.py": {
    "blast_tier": "T2",
    "depth": 1,
@@ -5836,6 +6016,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 1 3 * *` refresh_deposit_rate_vn.sh",
@@ -5845,6 +6026,7 @@
     "cron `10 3 1 * *` dd_forward_outcome.py",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 1 * * 1-5` cron_health_check_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -5865,6 +6047,7 @@
     "cron `30 21 * * *` selfcheck_weekly_baseline_check.sh",
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 1 * * *` backup_freshness_check.sh",
@@ -5932,6 +6115,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 1 3 * *` refresh_deposit_rate_vn.sh",
@@ -5941,6 +6125,7 @@
     "cron `10 3 1 * *` dd_forward_outcome.py",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 1 * * 1-5` cron_health_check_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -5961,6 +6146,7 @@
     "cron `30 21 * * *` selfcheck_weekly_baseline_check.sh",
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 1 * * *` backup_freshness_check.sh",
@@ -6109,6 +6295,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0,15,30 7 * * 1-5` egg_transfer_alert.py",
     "cron `0,20,40 13 * * 1-5` plan_gate_recovery.py",
     "cron `0,20,40 15 * * 1-5` plan_gate_recovery.py",
@@ -6129,6 +6316,7 @@
     "cron `20 16 * * *` snapshot_macro_commodity_vintage.py",
     "cron `20 16 * * 1-5` plan_gate_recovery.py",
     "cron `20 17 * * 1-5` nav_loss_brake_monitor.py",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 20 * * *` disk_guard_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `20,40 14 * * 1-5` plan_gate_recovery.py",
@@ -6159,6 +6347,7 @@
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
     "cron `30,40 0 * * 1-5` plan_gate_recovery.py",
     "cron `30,45 1 * * 1-5` egg_transfer_alert.py",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `31 4 * * 1-5` session_announce.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
@@ -6187,6 +6376,7 @@
     "cron `5 9 * * 1-5` custom30v_rebalance_watch.sh",
     "cron `50 1 * * 1-5` plan_approval_reminder.sh",
     "cron `50 1 * * 1` sunday_plan_round.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py",
     "cron `50 23 * * *` snapshot_corp_action_daily.py",
@@ -6194,7 +6384,6 @@
     "cron `50 8 * * 1-5` orb_drift_monitor.py",
     "cron `52 11 * * 5` selfcheck_red_owner_sweep.sh",
     "cron `7 * * * *` consolidate.sh",
-    "cron `8 1 * * 1` trading_calendar_watch.py",
     "hook `SessionStart` session_start.sh",
     "hook `StopFailure` session_limit_resume.py",
     "hook `Stop` session_limit_resume.py",
@@ -6423,6 +6612,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 1 3 * *` refresh_deposit_rate_vn.sh",
@@ -6432,6 +6622,7 @@
     "cron `10 3 1 * *` dd_forward_outcome.py",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 1 * * 1-5` cron_health_check_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -6453,6 +6644,7 @@
     "cron `30 21 * * *` selfcheck_weekly_baseline_check.sh",
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 1 * * *` backup_freshness_check.sh",
@@ -6859,31 +7051,6 @@
    "tier_parent": "mike/bin/bq_freshness_check.sh",
    "tier_root": "cron `0 12 * * 1-5` bq_freshness_check.sh",
    "via": "import"
-  },
-  "mike/bin/dri_buy_gate_watch.py": {
-   "blast_tier": "T1",
-   "depth": 0,
-   "parent": "(root)",
-   "roots": [
-    "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py"
-   ],
-   "tier": "T1",
-   "tier_parent": "(root)",
-   "tier_root": "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py",
-   "via": "exec"
-  },
-  "mike/bin/dri_buy_gate_watch_selfcheck.py": {
-   "blast_tier": "T3",
-   "covers": [
-    "mike/bin/dri_buy_gate_watch.py"
-   ],
-   "depth": null,
-   "parent": "mike/bin/dri_buy_gate_watch.py",
-   "roots": [],
-   "tier": "T3",
-   "tier_parent": null,
-   "tier_root": null,
-   "via": "selfcheck"
   },
   "mike/bin/dt5g_publish_runs_selfcheck.py": {
    "blast_tier": "T3",
@@ -7348,6 +7515,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 1 3 * *` refresh_deposit_rate_vn.sh",
@@ -7357,6 +7525,7 @@
     "cron `10 3 1 * *` dd_forward_outcome.py",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 1 * * 1-5` cron_health_check_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -7377,6 +7546,7 @@
     "cron `30 21 * * *` selfcheck_weekly_baseline_check.sh",
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 1 * * *` backup_freshness_check.sh",
@@ -7456,6 +7626,7 @@
     "cron `30,45 1 * * 1-5` egg_transfer_alert.py",
     "cron `45 1 * * 1-5` preflight_check.sh",
     "cron `45 5 * * 1-5` ops_health_check.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 13 * * 1-5` plan_position_drift_check.py"
    ],
    "tier": "T0",
@@ -7944,6 +8115,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 1 3 * *` refresh_deposit_rate_vn.sh",
@@ -7953,6 +8125,7 @@
     "cron `10 3 1 * *` dd_forward_outcome.py",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 1 * * 1-5` cron_health_check_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -7973,6 +8146,7 @@
     "cron `30 21 * * *` selfcheck_weekly_baseline_check.sh",
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 1 * * *` backup_freshness_check.sh",
@@ -8529,6 +8703,7 @@
     "cron `45 5 * * 1-5` ops_health_check.sh",
     "cron `5 0 * * 1-5` corp_action_feed_canary.py",
     "cron `5 2 * * 1-5` run_bot.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py"
    ],
@@ -8669,6 +8844,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 1 3 * *` refresh_deposit_rate_vn.sh",
@@ -8678,6 +8854,7 @@
     "cron `10 3 1 * *` dd_forward_outcome.py",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 1 * * 1-5` cron_health_check_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -8698,6 +8875,7 @@
     "cron `30 21 * * *` selfcheck_weekly_baseline_check.sh",
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 1 * * *` backup_freshness_check.sh",
@@ -9218,6 +9396,7 @@
     "mike/bin/account_cash_flows.py",
     "mike/bin/cash_identity.py",
     "mike/bin/corp_actions.py",
+    "mike/bin/derivative_margin.py",
     "mike/bin/dnse_fee_rates.py",
     "mike/bin/manual_actions.py",
     "mike/bin/nav_period_returns.py",
@@ -9319,11 +9498,11 @@
     "cron `5 2 * * 1-5` run_bot.sh",
     "cron `50 1 * * 1-5` plan_approval_reminder.sh",
     "cron `50 1 * * 1` sunday_plan_round.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py",
     "cron `52 11 * * 5` selfcheck_red_owner_sweep.sh",
-    "cron `7 * * * *` consolidate.sh",
-    "cron `8 1 * * 1` trading_calendar_watch.py"
+    "cron `7 * * * *` consolidate.sh"
    ],
    "tier": "T0",
    "tier_parent": "mike/bin/bq_freshness_check.sh",
@@ -9409,11 +9588,11 @@
     "cron `5 2 * * 1-5` run_bot.sh",
     "cron `50 1 * * 1-5` plan_approval_reminder.sh",
     "cron `50 1 * * 1` sunday_plan_round.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py",
     "cron `52 11 * * 5` selfcheck_red_owner_sweep.sh",
-    "cron `7 * * * *` consolidate.sh",
-    "cron `8 1 * * 1` trading_calendar_watch.py"
+    "cron `7 * * * *` consolidate.sh"
    ],
    "tier": "T0",
    "tier_parent": "mike/bin/notify.sh",
@@ -9441,13 +9620,14 @@
    "roots": [
     "cron `* 2-7 * * 1-5` intraday_price_watch.py",
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
-    "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py",
     "cron `0 14 * * 1-5` send_plan_report.sh",
     "cron `0 16 * * 1-5` send_plan_report.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
     "cron `30 1 * * 1-5` intraday_price_watch.py",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `45 5 * * 1-5` ops_health_check.sh"
    ],
@@ -9487,6 +9667,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0,20,40 13 * * 1-5` plan_gate_recovery.py",
     "cron `0,20,40 15 * * 1-5` plan_gate_recovery.py",
     "cron `0,20,40 22-23 * * 0-4` plan_gate_recovery.py",
@@ -9506,6 +9687,7 @@
     "cron `20 16 * * *` snapshot_macro_commodity_vintage.py",
     "cron `20 16 * * 1-5` plan_gate_recovery.py",
     "cron `20 17 * * 1-5` nav_loss_brake_monitor.py",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `20,40 14 * * 1-5` plan_gate_recovery.py",
     "cron `23 1 1-5 * *` run_monthly_pit2.sh",
@@ -9531,6 +9713,7 @@
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
     "cron `30,40 0 * * 1-5` plan_gate_recovery.py",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `31 4 * * 1-5` session_announce.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
@@ -9557,6 +9740,7 @@
     "cron `5 2 * * 1-5` run_bot.sh",
     "cron `5 6 * * 1-5` bot_execute.py",
     "cron `5 9 * * 1-5` custom30v_rebalance_watch.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py",
     "cron `50 23 * * *` snapshot_corp_action_daily.py",
@@ -9564,7 +9748,6 @@
     "cron `50 8 * * 1-5` orb_drift_monitor.py",
     "cron `52 11 * * 5` selfcheck_red_owner_sweep.sh",
     "cron `7 * * * *` consolidate.sh",
-    "cron `8 1 * * 1` trading_calendar_watch.py",
     "hook `SessionStart` session_start.sh",
     "hook `StopFailure` session_limit_resume.py",
     "hook `Stop` session_limit_resume.py",
@@ -9774,8 +9957,10 @@
    "parent": "(root)",
    "roots": [
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh"
    ],
    "tier": "T0",
@@ -9794,6 +9979,18 @@
    "tier_parent": "mike/bin/orb_drift_monitor.py",
    "tier_root": "cron `50 8 * * 1-5` orb_drift_monitor.py",
    "via": "import"
+  },
+  "mike/bin/orb_pt_realfee.py": {
+   "blast_tier": "T1",
+   "depth": 1,
+   "parent": "papertrade_daily.sh",
+   "roots": [
+    "cron `30 8 * * 1-5` papertrade_daily.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "papertrade_daily.sh",
+   "tier_root": "cron `30 8 * * 1-5` papertrade_daily.sh",
+   "via": "exec"
   },
   "mike/bin/orphan_lot_blocked_selfcheck.py": {
    "blast_tier": "T3",
@@ -10104,6 +10301,90 @@
    "tier_root": null,
    "via": "selfcheck"
   },
+  "mike/bin/pillar2_live/features_p2.py": {
+   "blast_tier": "T1",
+   "depth": 2,
+   "parent": "mike/bin/pillar2_live/run_shadow_v22.py",
+   "roots": [
+    "cron `20 18 * * 1-5` run_daily.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/pillar2_live/run_shadow_v22.py",
+   "tier_root": "cron `20 18 * * 1-5` run_daily.sh",
+   "via": "import"
+  },
+  "mike/bin/pillar2_live/itf_compute.py": {
+   "blast_tier": "T1",
+   "depth": 2,
+   "parent": "mike/bin/pillar2_live/run_shadow_v22.py",
+   "roots": [
+    "cron `20 18 * * 1-5` run_daily.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/pillar2_live/run_shadow_v22.py",
+   "tier_root": "cron `20 18 * * 1-5` run_daily.sh",
+   "via": "import"
+  },
+  "mike/bin/pillar2_live/pull_raw.py": {
+   "blast_tier": "T1",
+   "depth": 1,
+   "parent": "mike/bin/pillar2_live/run_daily.sh",
+   "roots": [
+    "cron `20 18 * * 1-5` run_daily.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/pillar2_live/run_daily.sh",
+   "tier_root": "cron `20 18 * * 1-5` run_daily.sh",
+   "via": "exec"
+  },
+  "mike/bin/pillar2_live/raw_manifest.py": {
+   "blast_tier": "T1",
+   "depth": 2,
+   "parent": "mike/bin/pillar2_live/run_shadow_v22.py",
+   "roots": [
+    "cron `20 18 * * 1-5` run_daily.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/pillar2_live/run_shadow_v22.py",
+   "tier_root": "cron `20 18 * * 1-5` run_daily.sh",
+   "via": "import"
+  },
+  "mike/bin/pillar2_live/run_daily.sh": {
+   "blast_tier": "T1",
+   "depth": 0,
+   "parent": "(root)",
+   "roots": [
+    "cron `20 18 * * 1-5` run_daily.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "(root)",
+   "tier_root": "cron `20 18 * * 1-5` run_daily.sh",
+   "via": "exec"
+  },
+  "mike/bin/pillar2_live/run_shadow_v22.py": {
+   "blast_tier": "T1",
+   "depth": 1,
+   "parent": "mike/bin/pillar2_live/run_daily.sh",
+   "roots": [
+    "cron `20 18 * * 1-5` run_daily.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/pillar2_live/run_daily.sh",
+   "tier_root": "cron `20 18 * * 1-5` run_daily.sh",
+   "via": "exec"
+  },
+  "mike/bin/pillar2_live/score_v2c3.py": {
+   "blast_tier": "T1",
+   "depth": 2,
+   "parent": "mike/bin/pillar2_live/run_shadow_v22.py",
+   "roots": [
+    "cron `20 18 * * 1-5` run_daily.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/pillar2_live/run_shadow_v22.py",
+   "tier_root": "cron `20 18 * * 1-5` run_daily.sh",
+   "via": "import"
+  },
   "mike/bin/plan_approval_reminder.sh": {
    "blast_tier": "T0",
    "depth": 0,
@@ -10137,7 +10418,6 @@
     "mike/bin/late_plan_catchup.sh",
     "mike/bin/send_plan_report.sh",
     "mike/bin/trading_calendar.py",
-    "mike/bin/trading_calendar_watch.py",
     "wc_env.sh"
    ],
    "depth": null,
@@ -10607,6 +10887,18 @@
    "tier_root": null,
    "via": "selfcheck"
   },
+  "mike/bin/refresh_8l_lenses_weekly.sh": {
+   "blast_tier": "T1",
+   "depth": 0,
+   "parent": "(root)",
+   "roots": [
+    "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "(root)",
+   "tier_root": "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh",
+   "via": "exec"
+  },
   "mike/bin/refresh_fa_ratings.sh": {
    "blast_tier": "T1",
    "depth": 0,
@@ -10656,6 +10948,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
     "cron `10 1 3 * *` refresh_deposit_rate_vn.sh",
@@ -10665,6 +10958,7 @@
     "cron `10 3 1 * *` dd_forward_outcome.py",
     "cron `15 13 * * 1-5` compute_active_nav_all.sh",
     "cron `20 1 * * 1-5` ops_health_check.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `25 1 * * 1-5` cron_health_check_daily.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -10685,6 +10979,7 @@
     "cron `30 21 * * *` selfcheck_weekly_baseline_check.sh",
     "cron `30 6 * * *` work_tree_verify_daily.sh",
     "cron `30 9 * * 5` selfcheck_red_owner_sweep.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 1 * * *` backup_freshness_check.sh",
@@ -11588,6 +11883,20 @@
    "tier_root": null,
    "via": "selfcheck"
   },
+  "mike/bin/send_plan_report_capit_v2_selfcheck.py": {
+   "blast_tier": "T3",
+   "covers": [
+    "capit_select_v2.py",
+    "mike/bin/send_plan_report.sh"
+   ],
+   "depth": null,
+   "parent": "capit_select_v2.py",
+   "roots": [],
+   "tier": "T3",
+   "tier_parent": null,
+   "tier_root": null,
+   "via": "selfcheck"
+  },
   "mike/bin/send_plan_report_ddzone_wire_selfcheck.py": {
    "blast_tier": "T3",
    "covers": [
@@ -11621,6 +11930,20 @@
    ],
    "depth": null,
    "parent": "mike/bin/send_plan_report.sh",
+   "roots": [],
+   "tier": "T3",
+   "tier_parent": null,
+   "tier_root": null,
+   "via": "selfcheck"
+  },
+  "mike/bin/send_plan_report_orders_hash_selfcheck.sh": {
+   "blast_tier": "T3",
+   "covers": [
+    "mike/bin/gate_block_question.py",
+    "mike/bin/send_plan_report.sh"
+   ],
+   "depth": null,
+   "parent": "mike/bin/gate_block_question.py",
    "roots": [],
    "tier": "T3",
    "tier_parent": null,
@@ -12187,24 +12510,11 @@
     "cron `20 16 * * 1-5` plan_gate_recovery.py",
     "cron `20,40 14 * * 1-5` plan_gate_recovery.py",
     "cron `30,40 0 * * 1-5` plan_gate_recovery.py",
-    "cron `40 12 * * 1-5` plan_gate_recovery.py",
-    "cron `8 1 * * 1` trading_calendar_watch.py"
+    "cron `40 12 * * 1-5` plan_gate_recovery.py"
    ],
    "tier": "T0",
    "tier_parent": "mike/bin/bq_freshness_check.sh",
    "tier_root": "cron `0 12 * * 1-5` bq_freshness_check.sh",
-   "via": "exec"
-  },
-  "mike/bin/trading_calendar_watch.py": {
-   "blast_tier": "T1",
-   "depth": 0,
-   "parent": "(root)",
-   "roots": [
-    "cron `8 1 * * 1` trading_calendar_watch.py"
-   ],
-   "tier": "T1",
-   "tier_parent": "(root)",
-   "tier_root": "cron `8 1 * * 1` trading_calendar_watch.py",
    "via": "exec"
   },
   "mike/bin/treasury_buyback_window_monitor.py": {
@@ -12421,6 +12731,19 @@
    "via": "selfcheck"
   },
   "mike/bin/verify_account_snapshot_broker_positions_marketprice_selfcheck.py": {
+   "blast_tier": "T3",
+   "covers": [
+    "mike/bin/verify_account_snapshot.py"
+   ],
+   "depth": null,
+   "parent": "mike/bin/verify_account_snapshot.py",
+   "roots": [],
+   "tier": "T3",
+   "tier_parent": null,
+   "tier_root": null,
+   "via": "selfcheck"
+  },
+  "mike/bin/verify_account_snapshot_broker_qty_reconcile_selfcheck.py": {
    "blast_tier": "T3",
    "covers": [
     "mike/bin/verify_account_snapshot.py"
@@ -13018,6 +13341,7 @@
     "cron `5 0 * * 1-5` corp_action_feed_canary.py",
     "cron `5 15 * * 1-5` nav_loss_brake_monitor.py",
     "cron `5 2 * * 1-5` run_bot.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py",
     "cron `50 17 * * 1-5` fund_bench_cron.sh",
@@ -13599,6 +13923,7 @@
     "cron `20 1 * * 1-5` ops_health_check.sh",
     "cron `20 12 * * 1-5` pt_8l_daily.sh",
     "cron `20 13 * * 1-5` merge_park_daily.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `23 18 2-7 * *` fund_bench_cron.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -13731,6 +14056,7 @@
     "cron `20 1 * * 1-5` ops_health_check.sh",
     "cron `20 12 * * 1-5` pt_8l_daily.sh",
     "cron `20 13 * * 1-5` merge_park_daily.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `23 18 2-7 * *` fund_bench_cron.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
@@ -13969,6 +14295,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0,15,30 7 * * 1-5` egg_transfer_alert.py",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
@@ -13990,6 +14317,7 @@
     "cron `30 14 * * 1-5` nav_snapshot_daily.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30,45 1 * * 1-5` egg_transfer_alert.py",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `37 12 * * 1-5` discretionary_candidate_funnel.py",
@@ -14046,6 +14374,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0,15,30 7 * * 1-5` egg_transfer_alert.py",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
@@ -14067,6 +14396,7 @@
     "cron `30 14 * * 1-5` nav_snapshot_daily.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30,45 1 * * 1-5` egg_transfer_alert.py",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `37 12 * * 1-5` discretionary_candidate_funnel.py",
@@ -14131,6 +14461,18 @@
    "tier_parent": null,
    "tier_root": null,
    "via": "selfcheck"
+  },
+  "power_lens.py": {
+   "blast_tier": "T1",
+   "depth": 1,
+   "parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "roots": [
+    "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "tier_root": "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh",
+   "via": "ref"
   },
   "preflight_bq_cache.py": {
    "blast_tier": "T0",
@@ -14330,6 +14672,19 @@
    "tier_root": null,
    "via": "selfcheck"
   },
+  "rating8l_icb_pit_selfcheck.py": {
+   "blast_tier": "T3",
+   "covers": [
+    "rating_8l_history.py"
+   ],
+   "depth": null,
+   "parent": "rating_8l_history.py",
+   "roots": [],
+   "tier": "T3",
+   "tier_parent": null,
+   "tier_root": null,
+   "via": "selfcheck"
+  },
   "rating_8l.py": {
    "blast_tier": "T1",
    "depth": 1,
@@ -14356,11 +14711,29 @@
    "tier_root": null,
    "via": "selfcheck"
   },
+  "rating_8l_core.py": {
+   "blast_tier": "T0",
+   "depth": 2,
+   "parent": "rating_8l.py",
+   "roots": [
+    "cron `10 12 * * 1-5` eod_trading_report.sh",
+    "cron `20 12 * * 1-5` pt_8l_daily.sh",
+    "cron `20 18 * * 1-5` run_daily.sh",
+    "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh",
+    "cron `30 1 * * 6` refresh_fa_ratings_8l.sh",
+    "cron `30 8 * * 1-5` papertrade_daily.sh"
+   ],
+   "tier": "T0",
+   "tier_parent": "custom_basket.py",
+   "tier_root": "cron `10 12 * * 1-5` eod_trading_report.sh",
+   "via": "import"
+  },
   "rating_8l_history.py": {
    "blast_tier": "T1",
    "depth": 1,
    "parent": "mike/bin/refresh_fa_ratings_8l.sh",
    "roots": [
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `30 1 * * 6` refresh_fa_ratings_8l.sh"
    ],
    "tier": "T1",
@@ -14394,6 +14767,24 @@
    "tier_root": null,
    "via": "selfcheck"
   },
+  "rating_8l_phase0_selfcheck.py": {
+   "blast_tier": "T3",
+   "covers": [
+    "capit_select_v2.py",
+    "custom_basket.py",
+    "lag_forensic_filter.py",
+    "rating_8l.py",
+    "rating_8l_core.py",
+    "rating_8l_history.py"
+   ],
+   "depth": null,
+   "parent": "capit_select_v2.py",
+   "roots": [],
+   "tier": "T3",
+   "tier_parent": null,
+   "tier_root": null,
+   "via": "selfcheck"
+  },
   "rating_pit_filter_selfcheck.py": {
    "blast_tier": "T3",
    "covers": [
@@ -14416,12 +14807,12 @@
    "roots": [
     "cron `* 2-7 * * 1-5` intraday_price_watch.py",
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
-    "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py",
     "cron `0 12 * * 0` sunday_plan_round.sh",
     "cron `0 14 * * 1-5` send_plan_report.sh",
     "cron `0 16 * * 0` sunday_plan_round.sh",
     "cron `0 16 * * 1-5` send_plan_report.sh",
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 2 * * 1,3,5` bot_execute.py",
     "cron `15 17 * * 1-5` dc_book_waterfall_paper.py",
@@ -14432,6 +14823,7 @@
     "cron `30 11 * * 1-5` daily_refresh_v34b_linux.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30 8 * * 1-5` papertrade_daily.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `35 12 * * 1-5` telegram_run_daily.sh",
     "cron `45 12 * * *` newdeals_season.py",
@@ -14692,6 +15084,18 @@
    "tier_root": null,
    "via": "selfcheck"
   },
+  "saturation_detector.py": {
+   "blast_tier": "T1",
+   "depth": 1,
+   "parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "roots": [
+    "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh"
+   ],
+   "tier": "T1",
+   "tier_parent": "mike/bin/refresh_8l_lenses_weekly.sh",
+   "tier_root": "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh",
+   "via": "ref"
+  },
   "sbv_macro_overlay.py": {
    "blast_tier": "T0",
    "depth": 2,
@@ -14699,7 +15103,6 @@
    "roots": [
     "cron `* 2-7 * * 1-5` intraday_price_watch.py",
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
-    "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py",
     "cron `0 12 * * 0` sunday_plan_round.sh",
     "cron `0 12 * * 1-5` bq_freshness_check.sh",
     "cron `0 14 * * 1-5` send_plan_report.sh",
@@ -14707,6 +15110,7 @@
     "cron `0 16 * * 1-5` send_plan_report.sh",
     "cron `0 19 * * *` kb_nightly.sh",
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 12 * * 1-5` eod_trading_report.sh",
     "cron `10 2 * * 1,3,5` bot_execute.py",
@@ -14718,6 +15122,7 @@
     "cron `30 11 * * 1-5` daily_refresh_v34b_linux.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30 8 * * 1-5` papertrade_daily.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `35 12 * * 1-5` telegram_run_daily.sh",
     "cron `45 12 * * *` newdeals_season.py",
@@ -15038,12 +15443,12 @@
    "roots": [
     "cron `* 2-7 * * 1-5` intraday_price_watch.py",
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
-    "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py",
     "cron `0 12 * * 0` sunday_plan_round.sh",
     "cron `0 14 * * 1-5` send_plan_report.sh",
     "cron `0 16 * * 0` sunday_plan_round.sh",
     "cron `0 16 * * 1-5` send_plan_report.sh",
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 2 * * 1,3,5` bot_execute.py",
     "cron `15 17 * * 1-5` dc_book_waterfall_paper.py",
@@ -15054,6 +15459,7 @@
     "cron `30 11 * * 1-5` daily_refresh_v34b_linux.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30 8 * * 1-5` papertrade_daily.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `35 12 * * 1-5` telegram_run_daily.sh",
     "cron `45 12 * * *` newdeals_season.py",
@@ -15107,7 +15513,6 @@
     "cron `*/15 2-6 * * 1-5` egg_transfer_alert.py",
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
     "cron `*/5 2-7 * * 1-5` bot_heartbeat.sh",
-    "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py",
     "cron `0 0 * * 1-5` plan_gate_recovery.py",
     "cron `0 1 * * *` daily_decision_topic.py",
     "cron `0 12 * * 0` sunday_plan_round.sh",
@@ -15126,6 +15531,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0,15,30 7 * * 1-5` egg_transfer_alert.py",
     "cron `0,20,40 13 * * 1-5` plan_gate_recovery.py",
     "cron `0,20,40 15 * * 1-5` plan_gate_recovery.py",
@@ -15144,10 +15550,12 @@
     "cron `20 13 * * 1-5` merge_park_daily.sh",
     "cron `20 16 * * 1-5` plan_gate_recovery.py",
     "cron `20 17 * * 1-5` nav_loss_brake_monitor.py",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `20,40 14 * * 1-5` plan_gate_recovery.py",
     "cron `23 18 2-7 * *` fund_bench_cron.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
+    "cron `25 17 * * 1-5` capit_v2_shadow_tracker.py",
     "cron `30 0 * * 1-5` corp_action_daily.sh",
     "cron `30 0 * * 2-6` paper_programs_daily_report.sh",
     "cron `30 0 * * 6` fund_bench_cron.sh",
@@ -15165,6 +15573,7 @@
     "cron `30 8 * * 1-5` papertrade_daily.sh",
     "cron `30,40 0 * * 1-5` plan_gate_recovery.py",
     "cron `30,45 1 * * 1-5` egg_transfer_alert.py",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `31 4 * * 1-5` session_announce.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
@@ -15191,14 +15600,14 @@
     "cron `5 6 * * 1-5` bot_execute.py",
     "cron `50 1 * * 1-5` plan_approval_reminder.sh",
     "cron `50 1 * * 1` sunday_plan_round.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py",
     "cron `50 17 * * 1-5` fund_bench_cron.sh",
     "cron `50 7 * * 1-5` session_announce.sh",
     "cron `50 8 * * 1-5` orb_drift_monitor.py",
     "cron `52 1 * * 1-5` paper_main_probe_plan.py",
-    "cron `55 23 * * *` fund_bench_cron.sh",
-    "cron `8 1 * * 1` trading_calendar_watch.py"
+    "cron `55 23 * * *` fund_bench_cron.sh"
    ],
    "tier": "T0",
    "tier_parent": "mike/bin/bq_freshness_check.sh",
@@ -15227,6 +15636,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0,15,30 7 * * 1-5` egg_transfer_alert.py",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `10 0 * * 2-6` adjfactor_drift_daily.sh",
@@ -15248,6 +15658,7 @@
     "cron `30 14 * * 1-5` nav_snapshot_daily.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30,45 1 * * 1-5` egg_transfer_alert.py",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `37 12 * * 1-5` discretionary_candidate_funnel.py",
@@ -15278,7 +15689,6 @@
     "cron `*/15 2-6 * * 1-5` egg_transfer_alert.py",
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
     "cron `*/5 2-7 * * 1-5` bot_heartbeat.sh",
-    "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py",
     "cron `0 1 * * *` daily_decision_topic.py",
     "cron `0 12 * * 0` sunday_plan_round.sh",
     "cron `0 12 * * 1-5` bq_freshness_check.sh",
@@ -15294,6 +15704,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0,15,30 7 * * 1-5` egg_transfer_alert.py",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `1 6 * * 1-5` session_announce.sh",
@@ -15324,6 +15735,7 @@
     "cron `30 2 * * 1-5` orb_futures_run.sh",
     "cron `30 8 * * 1-5` papertrade_daily.sh",
     "cron `30,45 1 * * 1-5` egg_transfer_alert.py",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `31 4 * * 1-5` session_announce.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
@@ -15345,6 +15757,7 @@
     "cron `5 6 * * 1-5` bot_execute.py",
     "cron `50 1 * * 1-5` plan_approval_reminder.sh",
     "cron `50 1 * * 1` sunday_plan_round.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py",
     "cron `50 7 * * 1-5` session_announce.sh",
@@ -15615,8 +16028,10 @@
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
     "cron `0 14 * * 1-5` send_plan_report.sh",
     "cron `0 16 * * 1-5` send_plan_report.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0-50/2 7 * * 1-5` orb_futures_run.sh",
     "cron `30 2 * * 1-5` orb_futures_run.sh",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh"
    ],
    "tier": "T0",
@@ -15804,7 +16219,6 @@
     "cron `*/15 2-6 * * 1-5` egg_transfer_alert.py",
     "cron `*/2 3-6 * * 1-5` orb_futures_run.sh",
     "cron `*/5 2-7 * * 1-5` bot_heartbeat.sh",
-    "cron `*/5 2-7 * * 1-5` dri_buy_gate_watch.py",
     "cron `0 0 * * 1-5` plan_gate_recovery.py",
     "cron `0 1 * * *` daily_decision_topic.py",
     "cron `0 12 * * 0` sunday_plan_round.sh",
@@ -15822,6 +16236,7 @@
     "cron `0 23 * * 0-4` newdeals_daily_report.py",
     "cron `0 3 * * 0` code_quality_weekly.sh",
     "cron `0 6 * * 1-5` run_bot.sh",
+    "cron `0,15 2 * * 1-5` orb_futures_run.sh",
     "cron `0,15,30 7 * * 1-5` egg_transfer_alert.py",
     "cron `0,20,40 13 * * 1-5` plan_gate_recovery.py",
     "cron `0,20,40 15 * * 1-5` plan_gate_recovery.py",
@@ -15838,10 +16253,12 @@
     "cron `20 13 * * 1-5` merge_park_daily.sh",
     "cron `20 16 * * 1-5` plan_gate_recovery.py",
     "cron `20 17 * * 1-5` nav_loss_brake_monitor.py",
+    "cron `20 18 * * 1-5` run_daily.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `20,40 14 * * 1-5` plan_gate_recovery.py",
     "cron `23 18 2-7 * *` fund_bench_cron.sh",
     "cron `25 12 * * 1-5` corp_action_auto_confirm.py",
+    "cron `25 17 * * 1-5` capit_v2_shadow_tracker.py",
     "cron `30 0 * * 1-5` corp_action_daily.sh",
     "cron `30 0 * * 2-6` paper_programs_daily_report.sh",
     "cron `30 0 * * 6` fund_bench_cron.sh",
@@ -15859,6 +16276,7 @@
     "cron `30 8 * * 1-5` papertrade_daily.sh",
     "cron `30,40 0 * * 1-5` plan_gate_recovery.py",
     "cron `30,45 1 * * 1-5` egg_transfer_alert.py",
+    "cron `30,45 1 * * 1-5` orb_futures_run.sh",
     "cron `32-58/2 2 * * 1-5` orb_futures_run.sh",
     "cron `33 1 * * 1-5` thesis_card_watch.py",
     "cron `35 12 * * 1-5` telegram_run_daily.sh",
@@ -15879,13 +16297,13 @@
     "cron `5 6 * * 1-5` bot_execute.py",
     "cron `50 1 * * 1-5` plan_approval_reminder.sh",
     "cron `50 1 * * 1` sunday_plan_round.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py",
     "cron `50 17 * * 1-5` fund_bench_cron.sh",
     "cron `50 8 * * 1-5` orb_drift_monitor.py",
     "cron `52 1 * * 1-5` paper_main_probe_plan.py",
-    "cron `55 23 * * *` fund_bench_cron.sh",
-    "cron `8 1 * * 1` trading_calendar_watch.py"
+    "cron `55 23 * * *` fund_bench_cron.sh"
    ],
    "tier": "T0",
    "tier_parent": "mike/bin/bq_freshness_check.sh",
@@ -16149,6 +16567,7 @@
     "cron `20 16 * * *` snapshot_macro_commodity_vintage.py",
     "cron `20 16 * * 1-5` plan_gate_recovery.py",
     "cron `20 17 * * 1-5` nav_loss_brake_monitor.py",
+    "cron `20 2 * * 0` refresh_8l_lenses_weekly.sh",
     "cron `20 8 * * 1-5` discretionary_margin_check_exits_daily.sh",
     "cron `20,40 14 * * 1-5` plan_gate_recovery.py",
     "cron `23 1 1-5 * *` run_monthly_pit2.sh",
@@ -16207,14 +16626,14 @@
     "cron `5 2 * * 1-5` run_bot.sh",
     "cron `5 9 * * 1-5` custom30v_rebalance_watch.sh",
     "cron `50 1 * * 1` sunday_plan_round.sh",
+    "cron `50 11 * * 1-5` collect_order_history.py",
     "cron `50 12 * * 1-5` nav_snapshot_daily.sh",
     "cron `50 13 * * 1-5` plan_position_drift_check.py",
     "cron `50 17 * * 1-5` fund_bench_cron.sh",
     "cron `50 23 * * *` snapshot_corp_action_daily.py",
     "cron `52 11 * * 5` selfcheck_red_owner_sweep.sh",
     "cron `55 23 * * *` fund_bench_cron.sh",
-    "cron `7 * * * *` consolidate.sh",
-    "cron `8 1 * * 1` trading_calendar_watch.py"
+    "cron `7 * * * *` consolidate.sh"
    ],
    "tier": "T0",
    "tier_parent": "mike/bin/bq_freshness_check.sh",
@@ -16222,7 +16641,7 @@
    "via": "exec"
   }
  },
- "generated_at": "2026-11-28T11:56:02Z",
+ "generated_at": "2026-12-04T10:47:22Z",
  "generated_by": "python3 mike/bin/production_manifest.py",
  "roots": [
   {
@@ -17554,16 +17973,6 @@
    "tier": "T0"
   },
   {
-   "command": "cd /home/trido/thanhdt/WorkingClaude && TZ=Asia/Ho_Chi_Minh timeout 50 /home/trido/thanhdt/wc_venv/bin/python mike/bin/dri_buy_gate_watch.py run >> mike/logs/dri_buy_gate_watch.log 2>&1",
-   "in_repo_files": [
-    "mike/bin/dri_buy_gate_watch.py"
-   ],
-   "kind": "cron",
-   "schedule": "*/5 2-7 * * 1-5",
-   "script": "dri_buy_gate_watch.py",
-   "tier": "T1"
-  },
-  {
    "command": "cd /home/trido/thanhdt/WorkingClaude/mike && TZ=Asia/Ho_Chi_Minh timeout 120 python3 bin/work_tree_build.py --quiet >> logs/work_tree_build.log 2>&1",
    "in_repo_files": [
     "mike/bin/work_tree_build.py"
@@ -17889,17 +18298,6 @@
    "tier": "T0"
   },
   {
-   "command": ". /home/trido/thanhdt/WorkingClaude/wc_env.sh && /home/trido/thanhdt/WorkingClaude/mike/bin/trading_calendar_watch.py >> /home/trido/thanhdt/WorkingClaude/mike/logs/trading_calendar_watch.log 2>&1",
-   "in_repo_files": [
-    "mike/bin/trading_calendar_watch.py",
-    "wc_env.sh"
-   ],
-   "kind": "cron",
-   "schedule": "8 1 * * 1",
-   "script": "trading_calendar_watch.py",
-   "tier": "T1"
-  },
-  {
    "command": "bash /home/trido/thanhdt/WorkingClaude/mike/agents/Taylor/research/dcf_lvens2_pit2_20261126/calc/run_monthly_pit2.sh >> /home/trido/thanhdt/WorkingClaude/mike/logs/paper_cell_monthly_pit2.log 2>&1",
    "in_repo_files": [
     "mike/agents/Taylor/research/dcf_lvens2_pit2_20261126/calc/run_monthly_pit2.sh"
@@ -17920,6 +18318,83 @@
    "schedule": "0 2 20 12 *",
    "script": "fund_bench_cron.sh",
    "tier": "T0"
+  },
+  {
+   "command": "/home/trido/thanhdt/WorkingClaude/mike/bin/orb_futures_run.sh funding-alert >> /home/trido/thanhdt/WorkingClaude/mike/logs/orb_futures_run.log 2>&1",
+   "in_repo_files": [
+    "mike/bin/orb_futures_run.sh"
+   ],
+   "kind": "cron",
+   "schedule": "30,45 1 * * 1-5",
+   "script": "orb_futures_run.sh",
+   "tier": "T0"
+  },
+  {
+   "command": "/home/trido/thanhdt/WorkingClaude/mike/bin/orb_futures_run.sh funding-alert >> /home/trido/thanhdt/WorkingClaude/mike/logs/orb_futures_run.log 2>&1",
+   "in_repo_files": [
+    "mike/bin/orb_futures_run.sh"
+   ],
+   "kind": "cron",
+   "schedule": "0,15 2 * * 1-5",
+   "script": "orb_futures_run.sh",
+   "tier": "T0"
+  },
+  {
+   "command": "cd /home/trido/thanhdt/WorkingClaude && TZ=Asia/Ho_Chi_Minh timeout 200 /home/trido/thanhdt/wc_venv/bin/python capit_v2_shadow_tracker.py >> /home/trido/thanhdt/WorkingClaude/mike/logs/capit_v2_shadow.log 2>&1",
+   "in_repo_files": [
+    "capit_v2_shadow_tracker.py"
+   ],
+   "kind": "cron",
+   "schedule": "25 17 * * 1-5",
+   "script": "capit_v2_shadow_tracker.py",
+   "tier": "T1"
+  },
+  {
+   "command": "/home/trido/thanhdt/WorkingClaude/mike/bin/refresh_8l_lenses_weekly.sh >> /home/trido/thanhdt/WorkingClaude/mike/logs/refresh_8l_lenses_weekly.log 2>&1",
+   "in_repo_files": [
+    "mike/bin/refresh_8l_lenses_weekly.sh"
+   ],
+   "kind": "cron",
+   "schedule": "20 2 * * 0",
+   "script": "refresh_8l_lenses_weekly.sh",
+   "tier": "T1"
+  },
+  {
+   "command": "/home/trido/thanhdt/WorkingClaude/mike/bin/for_each_live_account.sh /home/trido/thanhdt/WorkingClaude/mike/bin/collect_order_history.py >> /home/trido/thanhdt/WorkingClaude/mike/logs/collect_order_history.log 2>&1",
+   "in_repo_files": [
+    "mike/bin/collect_order_history.py",
+    "mike/bin/for_each_live_account.sh"
+   ],
+   "kind": "cron",
+   "schedule": "50 11 * * 1-5",
+   "script": "collect_order_history.py",
+   "tier": "T0"
+  },
+  {
+   "command": "[ \"$(date -u +\\%Y)\" = 2026 ] && cd /home/trido/thanhdt/WorkingClaude && /home/trido/thanhdt/wc_venv/bin/python mike/agents/Taylor/research/lag_dd_zone_review_20261215/refresh.py >> mike/logs/lag_dd_zone_refresh_20261215.log 2>&1",
+   "in_repo_files": [],
+   "kind": "cron",
+   "schedule": "30 1 15 12 *",
+   "script": "refresh.py",
+   "tier": "T1"
+  },
+  {
+   "command": "[ \"$(date -u +\\%Y)\" = 2026 ] && cd /home/trido/thanhdt/WorkingClaude && /home/trido/thanhdt/wc_venv/bin/python mike/agents/Taylor/research/lag_dd_zone_review_20261215/refresh.py >> mike/logs/lag_dd_zone_refresh_20261215.log 2>&1",
+   "in_repo_files": [],
+   "kind": "cron",
+   "schedule": "30 14 15 12 *",
+   "script": "refresh.py",
+   "tier": "T1"
+  },
+  {
+   "command": "/home/trido/thanhdt/WorkingClaude/mike/bin/pillar2_live/run_daily.sh >> /home/trido/thanhdt/WorkingClaude/data/pillar2_live/run_daily.log 2>&1",
+   "in_repo_files": [
+    "mike/bin/pillar2_live/run_daily.sh"
+   ],
+   "kind": "cron",
+   "schedule": "20 18 * * 1-5",
+   "script": "run_daily.sh",
+   "tier": "T1"
   },
   {
    "command": "/workspace/claude-code-discord-bridge/.venv/bin/python -m claude_discord.main",
@@ -17950,7 +18425,7 @@
    "tier": "T2"
   },
   {
-   "command": "/home/trido/.nvm/versions/node/v22.23.0/bin/paseo start --foreground",
+   "command": "/home/trido/.nvm/versions/node/v22.23.0/bin/paseo daemon run --home /home/trido/.paseo",
    "in_repo_files": [],
    "kind": "unit",
    "schedule": "paseo.service",
@@ -18035,5 +18510,7 @@
   }
  ],
  "units_status": "ok",
- "untracked_refs": []
+ "untracked_refs": [
+  "mike/agents/Taylor/research/lag_dd_zone_review_20261215/refresh.py"
+ ]
 }
