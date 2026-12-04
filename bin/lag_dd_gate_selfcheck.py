@@ -73,7 +73,7 @@ def sources(fin=None, dd=None, val=None, rating=None, forensic=None):
         "valuation": (lambda t, a: val) if not callable(val) else val,
         "rating": (lambda t, a, r: rating) if not callable(rating) else rating,
         "forensic": (lambda t, a: forensic) if not callable(forensic) else forensic,
-        "bank": lambda t: {"note": "fake"},
+        "bank": lambda t, *a: {"note": "fake"},
         "capraise": lambda t, a: [],
         "macro": lambda p: {"path": p, "status": "fake"},
     }
@@ -91,6 +91,123 @@ def boom(*a):
 
 def codes(p):
     return sorted({f["code"] for f in p["flags"]})
+
+
+BANK_HDR = "ticker,year,quarter,npl_ratio_3_5_pct,nim_pct,casa_ratio_pct,llr_coverage_pct,flags\n"
+# file MỚI: npl 1.x  |  file CŨ (FiinPro): npl 9.x  ⇒ nhìn npl biết đã đọc file nào
+BANK_NEW = ("AAB,2025,2,1.1,3.0,20,90,\nAAB,2025,3,1.2,3.1,21,91,\nAAB,2026,1,1.3,3.2,22,92,\n"
+            "AAB,2026,2,1.4,3.3,23,93,\nAAB,2026,3,1.5,,24,94,nim_withheld_formula_mismatch\n"
+            "QQ2,2025,2,1.6,3.0,20,90,\nQQ2,2026,2,1.7,3.0,20,90,\n"
+            "DUP,2026,2,1.0,3.0,20,90,\nDUP,2026,2,1.0,3.0,20,90,\n"
+            "NIY,2026.5,2,1.0,3.0,20,90,\nQ4A,2025,3,2.3,3.0,20,90,\nQ4A,2025,4,2.4,3.0,20,90,\n"
+            "BADQ,2026,7,1.0,3.0,20,90,\nFUT,2099,1,1.0,3.0,20,90,\nYR0,0,1,1.0,3.0,20,90,\n")
+BANK_OLD = ("AAB,2026,2,9.4,3.3,23,93,\nOLDQ3,2026,2,9.1,3.0,20,90,\nOLDQ3,2026,3,9.2,3.0,20,90,\n"
+            "DUP,2026,2,9.0,3.0,20,90,\nNIY,2026,2,9.0,3.0,20,90,\nBADQ,2026,2,9.0,3.0,20,90,\nFUT,2026,2,9.0,3.0,20,90,\n"
+            "YR0,2026,2,9.0,3.0,20,90,\n")
+
+
+def bank_ratio_cases(P, td):
+    """read_bank_ratios trên CSV fixture trong tmpdir (WC_ROOT vá) — không phụ thuộc dữ liệu sống."""
+    import hashlib
+    root = os.path.join(td, "wc")
+    os.makedirs(os.path.join(root, "mike", "data"), exist_ok=True)
+    new, old = (os.path.join(root, "mike", "data", f) for f in P.BANK_RATIO_FILES)
+    saved = (P.WC_ROOT, dict(P.BANK_FILE_SHA256))
+
+    def put(path, data):
+        data = data if isinstance(data, bytes) else data.encode()
+        with open(path, "wb") as fh:
+            fh.write(data)
+        if path == new:
+            P.BANK_FILE_SHA256[P.BANK_RATIO_FILES[0]] = hashlib.sha256(data).hexdigest()
+
+    R = P.read_bank_ratios
+    P.WC_ROOT = root
+    try:
+        put(new, BANK_HDR + BANK_NEW)
+        put(old, BANK_HDR + BANK_OLD)
+        r = R("AAB", "2026-11-20")
+        ck("bank: file mới thắng, quý 2026Q3 đã biết (q_end+45 ≤ asof)",
+           r.get("latest_quarter") == "2026Q3" and r["source"].endswith(P.BANK_RATIO_FILES[0])
+           and r["latest"]["npl_ratio_3_5_pct"] == "1.5", r)
+        ck("bank: nhãn dòng ≥2026Q3 trong file mới = BCTC gốc OCR", r.get("source_label", "").startswith("BCTC"), r)
+        ck("bank: year_ago 2025Q3 nhãn RIÊNG = FiinProX", isinstance(r.get("year_ago"), dict)
+           and r["year_ago"]["quarter"] == "3" and r.get("year_ago_source_label", "").startswith("FiinProX"), r)
+        ck("bank: NIM trống nêu lý do cờ", "NIM 2026Q3 trống (nim_withheld_formula_mismatch)" in r.get("note", ""), r)
+        ck("bank: không CŨ khi đã có quý kỳ vọng", r.get("stale") is False and r.get("expected_quarter") == "2026Q3"
+           and "CŨ" not in r["note"], r)
+        r = R("AAB", "2026-10-30", (), "2026Q3")
+        ck("bank PIT: asof 2026-10-30 chưa biết Q3 ⇒ 2026Q2 (nhãn FiinProX)", r.get("latest_quarter") == "2026Q2"
+           and r.get("source_label", "").startswith("FiinProX"), r)
+        ck("bank: kỳ ≠ quý công bố đang xét ⇒ nói KHÔNG phải", "KHÔNG phải quý công bố đang xét (2026Q3)" in r["note"], r)
+        r = R("AAB", "2026-11-03", ["2026Q3"], "2026Q3")
+        ck("bank PIT: Release_Date Q3 ≤ asof (released) ⇒ 2026Q3 + ĐÚNG quý đang xét",
+           r.get("latest_quarter") == "2026Q3" and "ĐÚNG quý công bố đang xét" in r["note"], r)
+        # PIT Q4 (q_end + 90, không phải 45) và các ngày biên (p2 merge_asof backward: ngày bằng = đã biết)
+        for d, want in (("2026-02-14", (2025, 3)), ("2026-03-30", (2025, 3)), ("2026-03-31", (2025, 4)),
+                        ("2026-11-13", (2026, 2)), ("2026-11-14", (2026, 3))):
+            got = P.expected_bank_quarter(d)
+            ck(f"bank PIT biên: expected_bank_quarter({d}) = {want[0]}Q{want[1]}", got == want, got)
+        for t, d, want in (("Q4A", "2026-02-14", "2025Q3"), ("Q4A", "2026-03-30", "2025Q3"),
+                           ("Q4A", "2026-03-31", "2025Q4"), ("AAB", "2026-11-13", "2026Q2"),
+                           ("AAB", "2026-11-14", "2026Q3")):
+            r = R(t, d)
+            ck(f"bank PIT biên: {t} tại {d} đọc tới {want}", r.get("latest_quarter") == want, r)
+        r = R("QQ2", "2026-11-20")
+        ck("bank: mã file mới chỉ tới 2026Q2 ⇒ nhãn FiinProX, CŨ (kỳ vọng 2026Q3)",
+           r.get("latest_quarter") == "2026Q2" and r["source"].endswith(P.BANK_RATIO_FILES[0])
+           and r["source_label"].startswith("FiinProX") and r["stale"] is True and "CŨ" in r["note"], r)
+        r = R("QQ2", "2026-11-03", ["2026Q3"])
+        ck("bank: quý kỳ vọng tính cả quý đã công bố (released) ⇒ CŨ", r.get("stale") is True
+           and r.get("expected_quarter") == "2026Q3", r)
+        for t, why in (("OLDQ3", "mã không có trong file"), ("DUP", "trùng dòng 2026Q2"),
+                       ("BADQ", "kỳ không hợp lệ"), ("NIY", "year='2026.5'"), ("FUT", "quý tương lai 2099Q1"), ("YR0", "ValueError")):
+            r = R(t, "2026-11-20")
+            ck(f"bank fallback THEO MÃ ({why}) ⇒ file cũ + lý do", r.get("source", "").endswith(P.BANK_RATIO_FILES[1])
+               and r["latest"]["npl_ratio_3_5_pct"].startswith("9.") and "fallback" in r["note"] and why in r["note"], r)
+        r = R("OLDQ3", "2026-11-20")
+        ck("bank: dòng 2026Q3 trong file CŨ vẫn nhãn FiinProX (nhãn theo file + kỳ)",
+           r.get("latest_quarter") == "2026Q3" and r["source_label"].startswith("FiinProX"), r)
+        P.BANK_FILE_SHA256[P.BANK_RATIO_FILES[0]] = "0" * 64
+        r = R("AAB", "2026-11-20")
+        ck("bank: sha file mới ≠ bản duyệt ⇒ fallback file cũ + lý do sha", r.get("source", "").endswith(
+            P.BANK_RATIO_FILES[1]) and "sha256" in r["note"], r)
+        for label, data, why in (("UTF-8 hỏng", b"\xff\xfe" + (BANK_HDR + BANK_NEW).encode("utf-16-le"), "UnicodeDecodeError"),
+                                 ("csv.Error", BANK_HDR + "AAB,2026,2," + "x" * 200000 + ",3,20,90,\n", "Error"),
+                                 ("đổi tên cột", BANK_HDR.replace("ticker", "ma") + BANK_NEW, "không có cột ticker"),
+                                 ("0 byte", "", "không có cột ticker")):
+            put(new, data)
+            r = R("AAB", "2026-11-20")
+            ck(f"bank: file mới {label} ⇒ fallback file cũ, không raise", r.get("source", "").endswith(
+                P.BANK_RATIO_FILES[1]) and why in r["note"], r)
+        os.remove(new)
+        r = R("AAB", "2026-11-20")
+        ck("bank: file mới vắng ⇒ fallback + CŨ (file cũ chỉ tới 2026Q2)", r.get("source", "").endswith(
+            P.BANK_RATIO_FILES[1]) and r["stale"] is True and "fallback" in r["note"], r)
+        ck("bank: mã vắng cả 2 file ⇒ không đủ dữ liệu", "không đủ dữ liệu" in R("NOWHERE", "2026-11-20")["note"])
+        # build_pack truyền asof + quý đã công bố (Release_Date ≤ asof) + quý đang xét
+        put(new, BANK_HDR + BANK_NEW + BANK_NEW.replace("AAB,", "AAA,").split("QQ2")[0])
+        bank = dict(GOOD, dd=dd_ok(yield_floor={"icb_code": 8355}),
+                    fin=fin_rows(EBITM_P0=0, AR_P0=0, Inventory_P0=0, CF_OA_P0=-99.0),
+                    val=({"status": "NOT_COMPUTED"}, "", "🟢 Gordon P/B", None))
+        src = dict(sources(**bank), bank=P.read_bank_ratios)
+        p = P.build_pack("AAA", "2026-10-21", cand={"entry_date": "2026-10-26"}, sources=src)
+        b = p["earnings_quality"].get("bank") or {}
+        ck("build_pack: Q3 đã công bố 10-19 ≤ asof ⇒ bank 2026Q3, ĐÚNG quý đang xét",
+           b.get("latest_quarter") == "2026Q3" and "ĐÚNG quý công bố đang xét (2026Q3)" in b.get("note", ""), b)
+        p0 = P.build_pack("AAA", "2026-10-21", cand={"entry_date": "2026-10-26"}, sources=sources(**bank))
+        ck("build_pack: nguồn bank thật/giả không đổi flags/flags_hash/status",
+           (p["flags"], p["flags_hash"], p["status"]) == (p0["flags"], p0["flags_hash"], p0["status"]))
+        late = dict(bank, fin=fin_rows(EBITM_P0=0, AR_P0=0, Inventory_P0=0, CF_OA_P0=-99.0, Release_Date="2026-10-25"))
+        p = P.build_pack("AAA", "2026-10-21", sources=dict(sources(**late), bank=P.read_bank_ratios))
+        ck("build_pack PIT: Release_Date > asof không tính là đã công bố ⇒ bank 2026Q2",
+           (p["earnings_quality"].get("bank") or {}).get("latest_quarter") == "2026Q2", p["earnings_quality"].get("bank"))
+        same = dict(bank, fin=fin_rows(EBITM_P0=0, AR_P0=0, Inventory_P0=0, CF_OA_P0=-99.0, Release_Date="2026-10-21"))
+        p = P.build_pack("AAA", "2026-10-21", sources=dict(sources(**same), bank=P.read_bank_ratios))
+        ck("build_pack PIT biên: Release_Date == asof tính là đã công bố ⇒ bank 2026Q3",
+           (p["earnings_quality"].get("bank") or {}).get("latest_quarter") == "2026Q3", p["earnings_quality"].get("bank"))
+    finally:
+        P.WC_ROOT, P.BANK_FILE_SHA256 = saved[0], saved[1]
 
 
 def run_inner():
@@ -295,6 +412,7 @@ def run_inner():
         ck("ngân hàng: CFO/vốn lưu động không áp dụng, không cờ giả ⇒ CLEARED", p["status"] == "CLEARED",
            codes(p))
         ck("ngân hàng: có mục bank (thông tin)", "bank" in p["earnings_quality"], p["earnings_quality"].keys())
+        bank_ratio_cases(P, td)
         ck("thiếu dữ liệu ghi 'không đủ dữ liệu', không đoán 0",
            B(fin=[fin_row(AR_P0=None)])["earnings_quality"]["working_capital"]["receivables"] == "không đủ dữ liệu")
         h1, h2 = B(dd=dd_ok(adv=1.5e9))["flags_hash"], B(dd=dd_ok(adv=1.2e9))["flags_hash"]
@@ -670,6 +788,31 @@ MUTANTS = [
     ("lag_dd_ack.py", '        if st == "NO_PACK":\n            continue', '        if False:\n            continue'),
     ("lag_plan_consistency_check.py", '            if g["state"] in BUY_OK:\n                continue',
      '            if g["state"] != "NO_PACK":\n                continue'),
+    # read_bank_ratios (F8 r2, 04/12): nhãn/fallback theo mã/PIT/sha/dữ liệu hỏng
+    ("lag_dd_pack.py", "yq >= BANK_OCR_FROM", "yq > BANK_OCR_FROM"),
+    ("lag_dd_pack.py", "        if known:\n            break", "        if known:\n            pass"),
+    ("lag_dd_pack.py", "if fname == BANK_RATIO_FILES[0] and yq >= BANK_OCR_FROM:", "if yq >= BANK_OCR_FROM:"),
+    ("lag_dd_pack.py", "except (OSError, UnicodeDecodeError, csv.Error, ValueError) as e:\n        return None",
+     "except OSError as e:\n        return None"),
+    ("lag_dd_pack.py", "if _bank_known(*yq) <= a or yq in released:", "if True:"),
+    ("lag_dd_pack.py", "if _bank_known(*yq) <= a or yq in released:", "if _bank_known(*yq) <= a:"),
+    ("lag_dd_pack.py", "        if want and got != want:", "        if False:"),
+    ("lag_dd_pack.py", "            if yq in seen:", "            if False:"),
+    ("lag_dd_pack.py", " or q not in (1, 2, 3, 4) or ", " or "),
+    ("lag_dd_pack.py", "            if _q_end(*yq) > today:", "            if False:"),
+    ("lag_dd_pack.py", "    stale = (y, q) < (ey, eq_)", "    stale = False"),
+    ("lag_dd_pack.py", "'ĐÚNG' if rq == (y, q) else 'KHÔNG phải'", "'KHÔNG phải'"),
+    ("lag_dd_pack.py", "_bank_row_source(fname, (y - 1, q)) if ago else None", "src if ago else None"),
+    ("lag_dd_pack.py", "    return max([(y, q), *released])", "    return (y, q)"),
+    ("lag_dd_pack.py", "    while _bank_known(y, q) > a:", "    while False:"),
+    ("lag_dd_pack.py", "if r.get(\"Release_Date\") and str(r[\"Release_Date\"])[:10] <= str(asof)[:10]]", "]"),
+    ("lag_dd_pack.py", "s.get(\"bank\", read_bank_ratios), ticker, asof,", "s.get(\"bank\", read_bank_ratios), ticker, \"2999-12-31\","),
+    # F8 r3: Q4 +90 ngày, ngày biên, năm không nguyên
+    ("lag_dd_pack.py", "days=BANK_KD_Y if q == 4 else BANK_KD_Q", "days=BANK_KD_Q"),
+    ("lag_dd_pack.py", "    while _bank_known(y, q) > a:", "    while _bank_known(y, q) >= a:"),
+    ("lag_dd_pack.py", "if _bank_known(*yq) <= a or yq in released:", "if _bank_known(*yq) < a or yq in released:"),
+    ("lag_dd_pack.py", "str(r[\"Release_Date\"])[:10] <= str(asof)[:10]]", "str(r[\"Release_Date\"])[:10] < str(asof)[:10]]"),
+    ("lag_dd_pack.py", " or y != int(y):", ":"),
 ]
 
 

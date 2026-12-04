@@ -1,0 +1,114 @@
+{
+ "VPB": {
+  "before": {
+   "source": "mike/data/fiinprox_bank_ratios_quarterly_20260914.csv",
+   "latest_quarter": "2026Q2",
+   "latest": {
+    "ticker": "VPB",
+    "year": "2026",
+    "quarter": "2",
+    "npl_ratio_3_5_pct": "3.341",
+    "nim_pct": "5.165",
+    "casa_ratio_pct": "11.485",
+    "llr_coverage_pct": "56.173",
+    "flags": ""
+   },
+   "year_ago": {
+    "ticker": "VPB",
+    "year": "2025",
+    "quarter": "2",
+    "npl_ratio_3_5_pct": "4.058",
+    "nim_pct": "5.517",
+    "casa_ratio_pct": "13.466",
+    "llr_coverage_pct": "52.195",
+    "flags": ""
+   },
+   "note": "số FiinPro mới nhất 2026Q2 (trial hết hạn 09-28) — KHÔNG phải quý công bố đang xét; tăng trưởng tín dụng: không đủ dữ liệu (không có cột). CHỈ THÔNG TIN, không sinh cờ."
+  },
+  "after": {
+   "source": "mike/data/bank_aq_quarterly_2026Q3.csv",
+   "source_label": "BCTC hợp nhất gốc (OCR)",
+   "latest_quarter": "2026Q3",
+   "latest": {
+    "ticker": "VPB",
+    "year": "2026",
+    "quarter": "3",
+    "npl_ratio_3_5_pct": "3.171",
+    "nim_pct": "",
+    "casa_ratio_pct": "12.258",
+    "llr_coverage_pct": "53.993",
+    "flags": "nim_withheld_formula_mismatch"
+   },
+   "year_ago": {
+    "ticker": "VPB",
+    "year": "2025",
+    "quarter": "3",
+    "npl_ratio_3_5_pct": "3.583",
+    "nim_pct": "5.377",
+    "casa_ratio_pct": "13.675",
+    "llr_coverage_pct": "55.055",
+    "flags": ""
+   },
+   "year_ago_source_label": "FiinProX (trial)",
+   "expected_quarter": "2026Q3",
+   "stale": false,
+   "note": "số mới nhất 2026Q3 — nguồn BCTC hợp nhất gốc (OCR); ĐÚNG quý công bố đang xét (2026Q3); NIM 2026Q3 trống (nim_withheld_formula_mismatch); tăng trưởng tín dụng: không đủ dữ liệu (không có cột). CHỈ THÔNG TIN, không sinh cờ."
+  }
+ },
+ "MSB": {
+  "before": {
+   "source": "mike/data/fiinprox_bank_ratios_quarterly_20260914.csv",
+   "latest_quarter": "2026Q2",
+   "latest": {
+    "ticker": "MSB",
+    "year": "2026",
+    "quarter": "2",
+    "npl_ratio_3_5_pct": "2.562",
+    "nim_pct": "3.168",
+    "casa_ratio_pct": "21.905",
+    "llr_coverage_pct": "51.547",
+    "flags": ""
+   },
+   "year_ago": {
+    "ticker": "MSB",
+    "year": "2025",
+    "quarter": "2",
+    "npl_ratio_3_5_pct": "2.744",
+    "nim_pct": "3.452",
+    "casa_ratio_pct": "25.407",
+    "llr_coverage_pct": "55.594",
+    "flags": ""
+   },
+   "note": "số FiinPro mới nhất 2026Q2 (trial hết hạn 09-28) — KHÔNG phải quý công bố đang xét; tăng trưởng tín dụng: không đủ dữ liệu (không có cột). CHỈ THÔNG TIN, không sinh cờ."
+  },
+  "after": {
+   "source": "mike/data/bank_aq_quarterly_2026Q3.csv",
+   "source_label": "BCTC hợp nhất gốc (OCR)",
+   "latest_quarter": "2026Q3",
+   "latest": {
+    "ticker": "MSB",
+    "year": "2026",
+    "quarter": "3",
+    "npl_ratio_3_5_pct": "2.733",
+    "nim_pct": "",
+    "casa_ratio_pct": "20.419",
+    "llr_coverage_pct": "47.166",
+    "flags": "nim_withheld_formula_mismatch"
+   },
+   "year_ago": {
+    "ticker": "MSB",
+    "year": "2025",
+    "quarter": "3",
+    "npl_ratio_3_5_pct": "2.834",
+    "nim_pct": "3.449",
+    "casa_ratio_pct": "26.456",
+    "llr_coverage_pct": "53.68",
+    "flags": ""
+   },
+   "year_ago_source_label": "FiinProX (trial)",
+   "expected_quarter": "2026Q3",
+   "stale": false,
+   "note": "số mới nhất 2026Q3 — nguồn BCTC hợp nhất gốc (OCR); ĐÚNG quý công bố đang xét (2026Q3); NIM 2026Q3 trống (nim_withheld_formula_mismatch); tăng trưởng tín dụng: không đủ dữ liệu (không có cột). CHỈ THÔNG TIN, không sinh cờ."
+  }
+ }
+}

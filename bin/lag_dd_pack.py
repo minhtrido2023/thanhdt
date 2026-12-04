@@ -42,6 +42,7 @@ import csv
 import datetime as dt
 import fcntl
 import hashlib
+import io
 import json
 import math
 import os
@@ -302,29 +303,123 @@ def read_macro_note(path):
         return {"path": path, "status": f"KHÔNG đọc được: {e}"}
 
 
-def read_bank_ratios(ticker):
-    """Thông tin NPL/LLR/CASA quý gần nhất (fiinprox, registry fiinprox_bank_ratios_quarterly.md:
-    DERIVED, nguồn trial hết hạn 09-28). CHỈ THÔNG TIN — không sinh cờ (spec: "nếu có cột")."""
-    p = os.path.join(WC_ROOT, "mike", "data", "fiinprox_bank_ratios_quarterly_20260914.csv")
+# Nguồn NPL/LLR/CASA ngân hàng, ưu tiên theo thứ tự (registry kb/data_registry/fundamentals/):
+# file kế nhiệm = FiinPro tới 2026Q2 (giữ nguyên byte) + BCTC gốc OCR từ 2026Q3 (bank_aq_quarterly_2026q3.md);
+# file nào không dùng được CHO MÃ ĐANG XÉT ⇒ thử file kế (fiinprox_bank_ratios_quarterly.md), kèm lý do.
+BANK_RATIO_FILES = ("bank_aq_quarterly_2026Q3.csv", "fiinprox_bank_ratios_quarterly_20260914.csv")
+# sha256 bản đã duyệt (quant-skeptic CONFIRMED Đợt 2, 24 mã IU, 04/12). Lệch ⇒ KHÔNG tin file (ghi dở /
+# chưa duyệt) ⇒ fallback. Đổi file = đổi hằng này cùng commit với registry.
+BANK_FILE_SHA256 = {"bank_aq_quarterly_2026Q3.csv": "8c5fc833240ec8fcba5f741bf2917fb49a99c8fed284c3f2f965459a84ea8544"}
+BANK_OCR_FROM = (2026, 3)       # quý đầu tiên lấy từ BCTC gốc OCR (FiinPro trial chỉ tới 2026Q2)
+BANK_KD_Q, BANK_KD_Y = 45, 90   # = p2_build_panel_v2.KD_Q/KD_Y: quý biết được tại q_end + 45 ngày (Q4: 90)
+
+
+def _q_end(y, q):
+    return dt.date(y + (q == 4), 3 * q % 12 + 1, 1) - dt.timedelta(days=1)
+
+
+def _bank_known(y, q):
+    """Ngày quý (y,q) chắc chắn đã công bố theo luật p2 (q_end + KD_Q/KD_Y)."""
+    return _q_end(y, q) + dt.timedelta(days=BANK_KD_Y if q == 4 else BANK_KD_Q)
+
+
+def _yq_str(s):
+    m = re.fullmatch(r"(\d{4})Q([1-4])", str(s or "").strip().upper())
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def expected_bank_quarter(asof, released=()):
+    """Quý mới nhất LẼ RA đã biết tại asof = max(quý có q_end+KD ≤ asof, quý đã công bố ≤ asof).
+    released: tập (năm, quý) đã chuẩn hoá."""
+    a = dt.date.fromisoformat(str(asof)[:10])
+    y, q = a.year, (a.month - 1) // 3 + 1
+    while _bank_known(y, q) > a:
+        y, q = (y, q - 1) if q > 1 else (y - 1, 4)
+    return max([(y, q), *released])
+
+
+def _bank_row_source(fname, yq):
+    """Nhãn nguồn THẬT của MỘT dòng, suy từ file đã đọc + kỳ của dòng (không hardcode theo file)."""
+    if fname == BANK_RATIO_FILES[0] and yq >= BANK_OCR_FROM:
+        return "BCTC hợp nhất gốc (OCR)"
+    return "FiinProX (trial)"
+
+
+def _load_bank_rows(fname, ticker, asof, released):
+    """([(yq, dòng)] đã biết tại asof, cũ → mới; None) hoặc (None, lý do). Mọi lỗi dữ liệu của MÃ NÀY ⇒ lý do."""
+    a = dt.date.fromisoformat(str(asof)[:10])
+    today = today_ict()
     try:
-        with open(p, encoding="utf-8") as fh:
-            rows = [r for r in csv.DictReader(fh) if (r.get("ticker") or "").upper() == ticker]
-    except OSError as e:
-        return {"note": f"không đủ dữ liệu ({e})"}
-    if not rows:
-        return {"note": "không đủ dữ liệu (mã không có trong file fiinprox)"}
-    def _yq(r):
-        y, q = _num(r.get("year")), _num(r.get("quarter"))
-        return (int(y), int(q)) if y is not None and q is not None else None
-    rows = sorted((r for r in rows if _yq(r)), key=_yq)
-    if not rows:
-        return {"note": "không đủ dữ liệu (dòng fiinprox thiếu year/quarter)"}
-    y, q = _yq(rows[-1])
-    ago = next((r for r in rows if _yq(r) == (y - 1, q)), None)
-    return {"source": os.path.relpath(p, WC_ROOT), "latest_quarter": f"{y}Q{q}", "latest": rows[-1],
+        with open(os.path.join(WC_ROOT, "mike", "data", fname), "rb") as fh:
+            raw = fh.read()
+        want = BANK_FILE_SHA256.get(fname)
+        got = hashlib.sha256(raw).hexdigest()
+        if want and got != want:
+            return None, f"sha256 {got[:12]} ≠ bản đã duyệt {want[:12]}"
+        rd = csv.DictReader(io.StringIO(raw.decode("utf-8"), newline=""))
+        if "ticker" not in (rd.fieldnames or []):
+            return None, "không có cột ticker"
+        rows = [r for r in rd if (r.get("ticker") or "").strip().upper() == ticker]
+        if not rows:
+            return None, "mã không có trong file"
+        seen, known = set(), []
+        for r in rows:
+            y, q = _num(r.get("year")), _num(r.get("quarter"))
+            if y is None or q is None or q not in (1, 2, 3, 4) or y != int(y):
+                return None, f"kỳ không hợp lệ year={r.get('year')!r} quarter={r.get('quarter')!r}"
+            yq = (int(y), int(q))
+            if yq in seen:
+                return None, f"trùng dòng {yq[0]}Q{yq[1]}"
+            seen.add(yq)
+            if _q_end(*yq) > today:
+                return None, f"quý tương lai {yq[0]}Q{yq[1]} (chưa kết thúc tại {today})"
+            if _bank_known(*yq) <= a or yq in released:
+                known.append((yq, r))
+    except (OSError, UnicodeDecodeError, csv.Error, ValueError) as e:
+        return None, f"{type(e).__name__}: {str(e)[:120]}"
+    if not known:
+        return None, f"không có dòng nào đã biết tại asof {a}"
+    return sorted(known, key=lambda x: x[0]), None
+
+
+def read_bank_ratios(ticker, asof, released=(), review_quarter=None):
+    """Thông tin NPL/LLR/CASA quý gần nhất ĐÃ BIẾT tại asof (PIT: q_end+KD_Q/KD_Y như p2, hoặc quý có
+    Release_Date ≤ asof trong `released`). Thử BANK_RATIO_FILES theo thứ tự, THEO MÃ. Nhãn nguồn theo dòng.
+    CHỈ THÔNG TIN — không sinh cờ (spec: "nếu có cột")."""
+    ticker = ticker.strip().upper()
+    released = {r for r in map(_yq_str, released) if r}
+    errs = []
+    for fname in BANK_RATIO_FILES:
+        known, why = _load_bank_rows(fname, ticker, asof, released)
+        if known:
+            break
+        errs.append(f"{fname}: {why}")
+    else:
+        return {"note": f"không đủ dữ liệu ({'; '.join(errs)})"}
+    (y, q), last = known[-1]
+    ago = next((r for yq, r in known if yq == (y - 1, q)), None)
+    src = _bank_row_source(fname, (y, q))
+    ey, eq_ = expected_bank_quarter(asof, released)
+    stale = (y, q) < (ey, eq_)
+    rq = _yq_str(review_quarter)
+    notes = [f"số mới nhất {y}Q{q} — nguồn {src}"]
+    if errs:
+        notes.append(f"fallback: {'; '.join(errs)}")
+    if rq:
+        notes.append(f"{'ĐÚNG' if rq == (y, q) else 'KHÔNG phải'} quý công bố đang xét ({rq[0]}Q{rq[1]})")
+    else:
+        notes.append("không xác định được quý công bố đang xét")
+    if stale:
+        notes.append(f"CŨ: tại asof {str(asof)[:10]} lẽ ra đã có {ey}Q{eq_} — nguồn chưa xoay sang quý mới")
+    if _num(last.get("nim_pct")) is None:
+        notes.append(f"NIM {y}Q{q} trống ({last.get('flags') or 'không có cờ'})")
+    notes.append("tăng trưởng tín dụng: không đủ dữ liệu (không có cột). CHỈ THÔNG TIN, không sinh cờ.")
+    return {"source": os.path.join("mike", "data", fname), "source_label": src,
+            "latest_quarter": f"{y}Q{q}", "latest": last,
             "year_ago": ago if ago else "không đủ dữ liệu",
-            "note": f"số FiinPro mới nhất {y}Q{q} (trial hết hạn 09-28) — KHÔNG phải quý công bố đang xét; "
-                    "tăng trưởng tín dụng: không đủ dữ liệu (không có cột). CHỈ THÔNG TIN, không sinh cờ."}
+            "year_ago_source_label": _bank_row_source(fname, (y - 1, q)) if ago else None,
+            "expected_quarter": f"{ey}Q{eq_}", "stale": stale,
+            "note": "; ".join(notes)}
 
 
 # ── (b) chất lượng cú bất ngờ lợi nhuận ──────────────────────────────────────────────────────
@@ -666,7 +761,11 @@ def build_pack(ticker, asof, cand=None, release_date=None, macro_note=None, sour
     flags += [f for f in eq_flags if not (f["code"] == "QUY_LO_TRONG_NEN"
                                          and any(x["code"] == "SURPRISE_PHONG_CO_HOC" for x in flags))]
     if is_bank:
-        eq["bank"] = _try("bank", s.get("bank", read_bank_ratios), ticker) or {"note": "không đủ dữ liệu"}
+        rel_q = next((r.get("quarter") for r in rows or [] if str(r.get("Release_Date") or "")[:10] == rel), None)
+        eq["bank"] = _try("bank", s.get("bank", read_bank_ratios), ticker, asof,
+                          [r.get("quarter") for r in rows or []
+                           if r.get("Release_Date") and str(r["Release_Date"])[:10] <= str(asof)[:10]],
+                          rel_q) or {"note": "không đủ dữ liệu"}
 
     # gộp cờ trùng mã (giữ bằng chứng đầu tiên)
     seen, uniq = set(), []

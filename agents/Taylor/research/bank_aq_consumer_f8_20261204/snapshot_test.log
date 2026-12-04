@@ -1,0 +1,15 @@
+PASS VPB: render_message byte-identical (render không hiện mục bank)
+PASS VPB: before = 2026Q2 FiinPro
+PASS VPB: after = 2026Q3 BCTC gốc OCR, ĐÚNG quý đang xét, không CŨ
+PASS VPB: lịch sử ≤2026Q2 giữ nguyên byte (dòng 2026Q2 file mới == FiinPro)
+  VPB after : số mới nhất 2026Q3 — nguồn BCTC hợp nhất gốc (OCR); ĐÚNG quý công bố đang xét (2026Q3); NIM 2026Q3 trống (nim_withheld_formula_mismatch); tăng trưởng tín dụng: 
+PASS MSB: render_message byte-identical (render không hiện mục bank)
+PASS MSB: before = 2026Q2 FiinPro
+PASS MSB: after = 2026Q3 BCTC gốc OCR, ĐÚNG quý đang xét, không CŨ
+PASS MSB: lịch sử ≤2026Q2 giữ nguyên byte (dòng 2026Q2 file mới == FiinPro)
+  MSB after : số mới nhất 2026Q3 — nguồn BCTC hợp nhất gốc (OCR); ĐÚNG quý công bố đang xét (2026Q3); NIM 2026Q3 trống (nim_withheld_formula_mismatch); tăng trưởng tín dụng: 
+PASS ABB (Đợt 2): 2026Q3 từ file mới
+PASS PCB (Đợt 2): 2026Q3 từ file mới
+PASS VCB asof 2026-10-30 (Q3 công bố 11-02) ⇒ 2026Q2
+json: snapshot_before_after.json
+ALL_PASS
