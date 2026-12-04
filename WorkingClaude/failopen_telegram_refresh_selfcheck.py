@@ -135,6 +135,9 @@ def _run_refresh_block(ref, out_env, env_extra=None):
     if "def _is_live_run(" in text:
         exec(fn_src(text, "_is_live_run", f"rating_8l_history @{ref or 'HEAD'}"), g)
     g["override_current_bank_aq"] = lambda o, live_run=False: o
+    # Khối nay gồm cả forensic override lịch sử — stub đi thẳng (đã có rating_8l_phase0_selfcheck).
+    g["apply_forensic_history_overrides"] = lambda o, p: (o, dict.fromkeys(
+        ("tickers_capped", "rows_capped", "boundary_rows_added", "restore_rows_added"), 0))
     try:
         exec(block, g)
     finally:
