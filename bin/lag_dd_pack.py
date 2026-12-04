@@ -810,6 +810,183 @@ def write_atomic(path, obj):
     os.replace(tmp, path)
 
 
+# ── Shadow V2.2 LOG NGẦM (FINAL_PLAN prod_strat_8l_v22 Bước 1B.3, A4/A22; PREREG_TRIAGE_EVAL §9.2) ─────────
+# Ghi nhãn Shadow V2.2 của mỗi gói LAG vào data/shadow_v22_logs/lag_shadow_log.csv để chấm hậu kiểm 25 phiên.
+# BẤT BIẾN: KHÔNG ghi gì vào gói (status/flags/flags_hash/warnings), KHÔNG hiện trong render_message() (user Q1:
+# tin duyệt 0 thay đổi), KHÔNG ảnh hưởng rc/notify. Đọc shadow DUY NHẤT qua pillar2_live.run_shadow_v22.read_latest()
+# (+ itf_archetype_display) — CẤM đọc thẳng CSV shadow. read_latest None / mọi lỗi ⇒ không ghi log, không exception.
+LAG_SHADOW_LOG_ENABLED = True     # rollback 1 dòng: False ⇒ không import pillar2_live, không ghi log
+LAG_SHADOW_LOG_COLS = ("asof", "ticker", "release_date", "lag_status", "flags_hash", "shadow_asof", "shadow_stale",
+                       "p2_q_route", "p2_score", "itf_arch", "out_of_ig", "dilution_3y", "crp", "insider_warn",
+                       "fwd_25td_due", "logged_at")
+LAG_SHADOW_FWD_SESSIONS = 26      # phiên thứ 26 sau asof (T+1+25), lịch vn_market (thiếu Tết 2026/2027 — backlog
+#                                   F12) ⇒ chỉ là mốc gợi ý; scorer tính lại theo lịch phiên thật (PREREG §9.2)
+
+
+TMP_PREFIX = "lag_shadow_log.csv."
+
+
+def shadow_log_path():
+    return os.path.join(WC_ROOT, "data", "shadow_v22_logs", "lag_shadow_log.csv")
+
+
+def _shadow_api():
+    """(read_latest, itf_archetype_display) — import lười: thiếu module/thư viện ⇒ caller fail-open."""
+    from pillar2_live import run_shadow_v22 as rs
+    return rs.read_latest, rs.itf_archetype_display
+
+
+def _cell(v):
+    """Ô CSV theo PREREG §9: rỗng = không có giá trị."""
+    if v is None:
+        return ""
+    if hasattr(v, "item"):
+        v = v.item()
+    s = str(v)
+    return "" if s in ("nan", "NaN", "<NA>", "NaT", "None") else s
+
+
+def _bool_cell(v):
+    s = _cell(v).lower()
+    return "True" if s in ("true", "1", "1.0") else "False" if s in ("false", "0", "0.0") else ""
+
+
+def _fwd_due(asof, n=LAG_SHADOW_FWD_SESSIONS):
+    from trading_bot.vn_market import next_trading_day
+    d = dt.date.fromisoformat(str(asof)[:10])
+    for _ in range(n):
+        d = next_trading_day(d)
+    return d.isoformat()
+
+
+def _shadow_now():
+    """Đồng hồ của log (ICT). Tách hàm để selfcheck bơm ngày cố định — fixture không phụ thuộc hôm nay."""
+    return dt.datetime.now(_ICT)
+
+
+def _max_day(s):
+    """Ngày lớn nhất 'YYYY-MM-DD' của 1 cột shadow; rỗng/không parse được ⇒ '' (caller fail-closed)."""
+    v = sorted({x[:10] for x in (_cell(y) for y in s) if len(x) >= 10})
+    try:
+        return dt.date.fromisoformat(v[-1]).isoformat() if v else ""
+    except ValueError:
+        return ""
+
+
+def _shadow_row(p, latest, itf_disp, now, shadow_asof):
+    """1 dòng log cho gói p. CHỈ ĐỌC p (không gán/sửa khoá nào). Mã vắng trong shadow ⇒ trường nhãn rỗng."""
+    t = p["ticker"]
+    r = latest[latest["ticker"] == t] if latest is not None else None
+
+    def g(c):
+        return r[c].iloc[0] if r is not None and not r.empty and c in r.columns else None
+    stale_itf = latest is None or bool((latest["itf_badge_status"].astype(str) != "OK").any())
+    q = _cell(g("p2_quartile_route_ig"))
+    rf = _cell(g("risk_flags_summary"))
+    ins_masked = "RAW_STALE_INSIDER" in rf or "ITF_TTL_STALE" in rf   # read_latest đã ép False ⇒ stale ≠ sạch (§8)
+    return {
+        "asof": str(p["asof"])[:10], "ticker": t, "release_date": str(p["release_date"])[:10],
+        "lag_status": p["status"],
+        "flags_hash": p["flags_hash"],
+        "shadow_asof": shadow_asof,
+        "shadow_stale": "ITF" if stale_itf else "NONE",
+        "p2_q_route": q, "p2_score": _cell(g("potential_score")),
+        "itf_arch": "" if stale_itf else (itf_disp(t, latest=latest) or ""),
+        "out_of_ig": str(q == "OUT_OF_IG") if q else "",
+        "dilution_3y": _cell(g("Dilution_3Y")),
+        "crp": _bool_cell(g("CAPITAL_RAISE_PENDING")),
+        "insider_warn": "" if ins_masked else _bool_cell(g("insider_sell_warning")),
+        "fwd_25td_due": _fwd_due(p["asof"]),
+        "logged_at": now.isoformat(timespec="seconds"),
+    }
+
+
+def _shadow_log_error(msg):
+    """PREREG §9.3: stderr + bus `error`. Bus CHỈ ngoài test (§5b: MIKE_BOT_TEST_MODE / PYTEST_CURRENT_TEST)."""
+    print(f"  ⚠ lag_shadow_log (log-only, gói/tin KHÔNG đổi): {msg}", file=sys.stderr)
+    if os.environ.get("MIKE_BOT_TEST_MODE") == "1" or os.environ.get("PYTEST_CURRENT_TEST"):
+        return
+    try:
+        subprocess.run([os.path.join(HERE, "append_event.sh"), "Taylor", "error", "lag-shadow-log-fail",
+                        json.dumps({"error": msg, "writer": "mike/bin/lag_dd_pack.py", "step": "1B.3"},
+                                   ensure_ascii=False)], capture_output=True, text=True, timeout=SUBPROC_TIMEOUT_S)
+    except Exception:                                   # noqa: BLE001 — báo lỗi không được làm hỏng gói
+        pass
+
+
+def shadow_log(packs, now=None):
+    """Số dòng MỚI đã ghi (0 khi tắt / read_latest None / lỗi). KHÔNG BAO GIỜ raise, KHÔNG sửa packs."""
+    if not LAG_SHADOW_LOG_ENABLED:
+        return 0
+    try:
+        return _shadow_log_impl(packs, now)
+    except Exception as e:                              # noqa: BLE001 — fail-open: log hậu kiểm, không phải cổng
+        _shadow_log_error(f"{type(e).__name__}: {str(e)[:200]}")
+        return 0
+
+
+def _shadow_log_impl(packs, now):
+    keyed = [p for p in packs if p.get("ticker") and p.get("release_date")]   # khoá (ticker, release_date)
+    if not keyed:
+        return 0
+    read_latest, itf_disp = _shadow_api()
+    now = now or _shadow_now()
+    latest = read_latest(out_dir=os.path.join(WC_ROOT, "data"), now=now)
+    if latest is None:
+        return 0                                        # thiếu / sha lệch / quá TTL P2 ⇒ no-op (PREREG §9.3)
+    # PREREG §5.1/§5.4 chống look-ahead, THEO DÒNG: shadow p2_asof hoặc itf_asof (cột `asof` của frame = itf_asof
+    # meta) MỚI HƠN asof của gói ⇒ KHÔNG ghi dòng đó (first-write-wins sẽ khoá vĩnh viễn nhãn tương lai). Lấy MAX
+    # trên toàn frame (bảo thủ); thiếu/không parse được ⇒ không ghi (fail-closed).
+    p2a, itfa = _max_day(latest["p2_asof"]), _max_day(latest["asof"])
+    ok = [p for p in keyed if p2a and itfa and p2a <= str(p["asof"])[:10] and itfa <= str(p["asof"])[:10]]
+    if len(ok) < len(keyed):
+        print(f"  lag_shadow_log: bỏ {len(keyed) - len(ok)} dòng — shadow (p2 {p2a or '?'}, itf {itfa or '?'}) "
+              f"mới hơn asof gói (PREREG §5.1)", file=sys.stderr)
+    if not ok:
+        return 0
+    rows = [_shadow_row(p, latest, itf_disp, now, p2a) for p in ok]
+    path = shadow_log_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".lock", "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        for f in os.listdir(os.path.dirname(path)):     # .tmp mồ côi (bị giết giữa chừng) — đang giữ lock ⇒ an toàn
+            if f.startswith(TMP_PREFIX) and f.endswith(".tmp"):
+                os.unlink(os.path.join(os.path.dirname(path), f))
+        old = b""
+        if os.path.exists(path):
+            with open(path, "rb") as fh:
+                old = fh.read()
+        seen = set()
+        if old:
+            rd = csv.DictReader(io.StringIO(old.decode("utf-8")))
+            if tuple(rd.fieldnames or ()) != LAG_SHADOW_LOG_COLS or not old.endswith(b"\n"):
+                raise ValueError(f"{path}: header/đuôi lệch schema PREREG §9.2 — không ghi đè")
+            seen = {(x["ticker"], x["release_date"]) for x in rd}
+        new = []
+        for r in rows:
+            k = (r["ticker"], r["release_date"])
+            if k not in seen:                           # first-write-wins
+                seen.add(k)
+                new.append(r)
+        if not new:
+            return 0
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=LAG_SHADOW_LOG_COLS, lineterminator="\n")
+        if not old:
+            w.writeheader()
+        w.writerows(new)
+        fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=TMP_PREFIX, suffix=".tmp")
+        try:
+            with os.fdopen(fd, "wb") as fh:
+                fh.write(old + buf.getvalue().encode("utf-8"))
+            os.chmod(tmp, 0o644)
+            os.replace(tmp, path)                       # bị giết giữa chừng ⇒ file cũ nguyên vẹn
+        finally:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+    return len(new)
+
+
 # ── ứng viên ─────────────────────────────────────────────────────────────────────────────────
 def candidates_from_csv(signal_date=None):
     """Ứng viên LAG chưa qua cửa sổ của CSV khuyến nghị (due_today + upcoming). (list, lỗi|None)."""
@@ -980,6 +1157,8 @@ def main(argv=None):
                 return 1
             p["_path"] = os.path.relpath(path, WC_ROOT)
         packs.append(p)
+    if not a.no_write:
+        shadow_log(packs)        # Bước 1B.3: log ngầm, fail-open — KHÔNG đổi gói/tin/rc
     for p in packs:
         codes = ",".join(f["code"] for f in p["flags"]) or "-"
         print(f"{p['ticker']:5s} release={p['release_date']} status={p['status']:7s} flags={codes} "

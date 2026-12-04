@@ -1,0 +1,490 @@
+{
+ "_source": {
+  "file": "bin/lag_dd_pack.py",
+  "note": "dựng từ main 84aecb72d (đã có F8 dab4945dc) — R1 FINAL_PLAN",
+  "sha256": "0cde19b8ecb4a71d5b9dc0f3d24e07916e3fb2fb5a086abda09bee403f59521f"
+ },
+ "packs": {
+  "AAA_2026-10-30.json": {
+   "asof": "2026-11-20",
+   "book": "LAG",
+   "candidate": {
+    "bucket": "manual",
+    "entry_date": "2026-11-24",
+    "ticker": "AAA"
+   },
+   "dd_basic": {
+    "adv": 5000000000.0,
+    "adv_date": "2026-10-20",
+    "adv_err": null,
+    "anomaly_err": null,
+    "anomaly_rec": null,
+    "corp_ok": true,
+    "dd": {
+     "in_universe": true,
+     "insider_net_sell": null,
+     "liquidity": "OK",
+     "quality_flag": "QUALITY_OK",
+     "red_flags": [],
+     "upcoming_exdate": null,
+     "yield_floor": {
+      "icb_code": 2353
+     }
+    },
+    "forensic": {
+     "dropped": [],
+     "err": null,
+     "rows": []
+    },
+    "insider_ok": true,
+    "rating": {
+     "err": null,
+     "fail": null,
+     "stale": null
+    },
+    "valuation": {
+     "alt_lens": "",
+     "dcf": {
+      "robust": true,
+      "status": "CHEAP"
+     },
+     "err": null,
+     "text": "🟢 DCF CHEAP"
+    }
+   },
+   "earnings_quality": {
+    "base_same_q_vs_median_p5_p7": 1.1111111111111112,
+    "cfo_vs_np": {
+     "cfo_2q_vnd": 27.0,
+     "cfo_4q_vnd": 50.0,
+     "cfo_p0_vnd": 14.0,
+     "np_2q_vnd": 25.0,
+     "np_4q_vnd": 46.0,
+     "np_p0_vnd": 13.0,
+     "ratio": 1.0869565217391304
+    },
+    "data_notes": [],
+    "non_operating_proxy": {
+     "EBITM_P0": 0.1,
+     "NPM_P0": 0.08,
+     "note": "ticker_financial KHÔNG có cột LNTT/thu nhập khác ⇒ không đo được % thu nhập khác/LNTT; dùng proxy NPM>EBITM"
+    },
+    "np_r_bq": 0.3,
+    "np_vnd": {
+     "P0": 13.0,
+     "P1": 12.0,
+     "P2": 11.0,
+     "P3": 10.0,
+     "P4": 10.0,
+     "P5": 9.0,
+     "P6": 9.0,
+     "P7": 8.0
+    },
+    "np_yoy": 0.30000000000000004,
+    "quarter": "2026Q3",
+    "revenue_yoy": 0.30000000000000004,
+    "working_capital": {
+     "DIO": {
+      "P0": 40.0,
+      "P4": 40.0
+     },
+     "DSO": {
+      "P0": 30.0,
+      "P4": 30.0
+     },
+     "inventory": {
+      "gap_vs_revenue": -0.25,
+      "now_vnd": 105.0,
+      "year_ago_vnd": 100.0,
+      "yoy": 0.050000000000000044
+     },
+     "receivables": {
+      "basis": "AR_P0 = TỔNG phải thu NH (gồm trả trước người bán + phải thu khác − dự phòng); ticker_financial không tách được phải thu khách hàng/trả trước ⇒ cờ tính trên tổng, kiểm thuyết minh BCTC trước khi kết luận",
+      "gap_vs_revenue": -0.19999999999999996,
+      "now_vnd": 110.0,
+      "year_ago_vnd": 100.0,
+      "yoy": 0.10000000000000009
+     }
+    }
+   },
+   "flag_definition": "CLEARED ⇔ flags rỗng; danh sách mã cờ = lag_dd_pack.FLAG_CODES",
+   "flags": [],
+   "flags_hash": "4f53cda18c2baa0c",
+   "generator": "mike/bin/lag_dd_pack.py",
+   "macro_note": {
+    "path": null,
+    "status": "fake"
+   },
+   "plan_contract": "DollarBill CHỈ đưa vào orders[] mã có status=CLEARED HOẶC ack PROCEED (decided_by=user) trong data/lag_dd/ack.json; FLAG chưa ack ⇒ ngoài plan.",
+   "release_date": "2026-10-30",
+   "schema_version": 1,
+   "source_errors": {},
+   "status": "CLEARED",
+   "ticker": "AAA",
+   "warnings": [
+    {
+     "code": "CAPITAL_RAISE_PENDING",
+     "evidence": "QUYỀN MUA pha loãng 20.00%, trạng thái P, công bố 2026-10-01, GDKHQ CHƯA CÓ",
+     "severity": "WARNING"
+    }
+   ]
+  },
+  "HT1_2026-10-30.json": {
+   "asof": "2026-11-20",
+   "book": "LAG",
+   "candidate": {
+    "bucket": "manual",
+    "entry_date": "2026-11-24",
+    "ticker": "HT1"
+   },
+   "dd_basic": {
+    "adv": 5000000000.0,
+    "adv_date": "2026-10-20",
+    "adv_err": null,
+    "anomaly_err": null,
+    "anomaly_rec": null,
+    "corp_ok": true,
+    "dd": {
+     "in_universe": true,
+     "insider_net_sell": null,
+     "liquidity": "OK",
+     "quality_flag": "QUALITY_OK",
+     "red_flags": [],
+     "upcoming_exdate": null,
+     "yield_floor": {
+      "icb_code": 2353
+     }
+    },
+    "forensic": {
+     "dropped": [],
+     "err": null,
+     "rows": []
+    },
+    "insider_ok": true,
+    "rating": {
+     "err": null,
+     "fail": null,
+     "stale": null
+    },
+    "valuation": {
+     "alt_lens": "",
+     "dcf": {
+      "margin_of_safety": -1.4,
+      "status": "RICH"
+     },
+     "err": null,
+     "text": "🔴 DCF RICH sâu"
+    }
+   },
+   "earnings_quality": {
+    "base_same_q_vs_median_p5_p7": 1.1111111111111112,
+    "cfo_vs_np": {
+     "cfo_2q_vnd": 27.0,
+     "cfo_4q_vnd": 50.0,
+     "cfo_p0_vnd": 14.0,
+     "np_2q_vnd": 25.0,
+     "np_4q_vnd": 46.0,
+     "np_p0_vnd": 13.0,
+     "ratio": 1.0869565217391304
+    },
+    "data_notes": [],
+    "non_operating_proxy": {
+     "EBITM_P0": 0.1,
+     "NPM_P0": 0.08,
+     "note": "ticker_financial KHÔNG có cột LNTT/thu nhập khác ⇒ không đo được % thu nhập khác/LNTT; dùng proxy NPM>EBITM"
+    },
+    "np_r_bq": 0.3,
+    "np_vnd": {
+     "P0": 13.0,
+     "P1": 12.0,
+     "P2": 11.0,
+     "P3": 10.0,
+     "P4": 10.0,
+     "P5": 9.0,
+     "P6": 9.0,
+     "P7": 8.0
+    },
+    "np_yoy": 0.30000000000000004,
+    "quarter": "2026Q3",
+    "revenue_yoy": 0.30000000000000004,
+    "working_capital": {
+     "DIO": {
+      "P0": 40.0,
+      "P4": 40.0
+     },
+     "DSO": {
+      "P0": 30.0,
+      "P4": 30.0
+     },
+     "inventory": {
+      "gap_vs_revenue": -0.25,
+      "now_vnd": 105.0,
+      "year_ago_vnd": 100.0,
+      "yoy": 0.050000000000000044
+     },
+     "receivables": {
+      "basis": "AR_P0 = TỔNG phải thu NH (gồm trả trước người bán + phải thu khác − dự phòng); ticker_financial không tách được phải thu khách hàng/trả trước ⇒ cờ tính trên tổng, kiểm thuyết minh BCTC trước khi kết luận",
+      "gap_vs_revenue": -0.19999999999999996,
+      "now_vnd": 110.0,
+      "year_ago_vnd": 100.0,
+      "yoy": 0.10000000000000009
+     }
+    }
+   },
+   "flag_definition": "CLEARED ⇔ flags rỗng; danh sách mã cờ = lag_dd_pack.FLAG_CODES",
+   "flags": [
+    {
+     "code": "DCF_RICH",
+     "evidence": "🔴 DCF RICH sâu",
+     "meaning": "DCF status RICH SÂU: biên an toàn < -100% (hoặc thiếu MoS ⇒ fail-closed); khi DCF dùng OShares live: RICH sâu theo số live HOẶC số quý (R10); RICH nhẹ chỉ là cảnh báo, xem pack['warnings']",
+     "severity": "FLAG"
+    }
+   ],
+   "flags_hash": "d3144c184595f6b0",
+   "generator": "mike/bin/lag_dd_pack.py",
+   "macro_note": {
+    "path": null,
+    "status": "fake"
+   },
+   "plan_contract": "DollarBill CHỈ đưa vào orders[] mã có status=CLEARED HOẶC ack PROCEED (decided_by=user) trong data/lag_dd/ack.json; FLAG chưa ack ⇒ ngoài plan.",
+   "release_date": "2026-10-30",
+   "schema_version": 1,
+   "source_errors": {},
+   "status": "FLAG",
+   "ticker": "HT1",
+   "warnings": []
+  },
+  "MSB_2026-10-30.json": {
+   "asof": "2026-11-20",
+   "book": "LAG",
+   "candidate": {
+    "bucket": "manual",
+    "entry_date": "2026-11-24",
+    "ticker": "MSB"
+   },
+   "dd_basic": {
+    "adv": 5000000000.0,
+    "adv_date": "2026-10-20",
+    "adv_err": null,
+    "anomaly_err": null,
+    "anomaly_rec": null,
+    "corp_ok": true,
+    "dd": {
+     "in_universe": true,
+     "insider_net_sell": null,
+     "liquidity": "OK",
+     "quality_flag": "QUALITY_OK",
+     "red_flags": [],
+     "upcoming_exdate": null,
+     "yield_floor": {
+      "icb_code": 8355
+     }
+    },
+    "forensic": {
+     "dropped": [],
+     "err": null,
+     "rows": []
+    },
+    "insider_ok": true,
+    "rating": {
+     "err": null,
+     "fail": null,
+     "stale": null
+    },
+    "valuation": {
+     "alt_lens": "",
+     "dcf": {
+      "robust": true,
+      "status": "CHEAP"
+     },
+     "err": null,
+     "text": "🟢 DCF CHEAP"
+    }
+   },
+   "earnings_quality": {
+    "bank": {
+     "expected_quarter": "2026Q3",
+     "latest": {
+      "casa_ratio_pct": "25",
+      "flags": "",
+      "llr_coverage_pct": "68",
+      "nim_pct": "2.9",
+      "npl_ratio_3_5_pct": "2.3",
+      "quarter": "3",
+      "ticker": "MSB",
+      "year": "2026"
+     },
+     "latest_quarter": "2026Q3",
+     "note": "số mới nhất 2026Q3 — nguồn BCTC hợp nhất gốc (OCR); ĐÚNG quý công bố đang xét (2026Q3); tăng trưởng tín dụng: không đủ dữ liệu (không có cột). CHỈ THÔNG TIN, không sinh cờ.",
+     "source": "mike/data/bank_aq_quarterly_2026Q3.csv",
+     "source_label": "BCTC hợp nhất gốc (OCR)",
+     "stale": false,
+     "year_ago": {
+      "casa_ratio_pct": "26",
+      "flags": "",
+      "llr_coverage_pct": "70",
+      "nim_pct": "3.1",
+      "npl_ratio_3_5_pct": "1.7",
+      "quarter": "3",
+      "ticker": "MSB",
+      "year": "2025"
+     },
+     "year_ago_source_label": "FiinProX (trial)"
+    },
+    "base_same_q_vs_median_p5_p7": 1.1111111111111112,
+    "cfo_vs_np": "không áp dụng cho ngân hàng (CFO NH phản ánh huy động/cho vay)",
+    "non_operating_proxy": "không áp dụng cho ngân hàng (EBITM=0)",
+    "np_r_bq": 0.3,
+    "np_vnd": {
+     "P0": 13.0,
+     "P1": 12.0,
+     "P2": 11.0,
+     "P3": 10.0,
+     "P4": 10.0,
+     "P5": 9.0,
+     "P6": 9.0,
+     "P7": 8.0
+    },
+    "np_yoy": 0.30000000000000004,
+    "quarter": "2026Q3",
+    "revenue_yoy": "không áp dụng cho ngân hàng",
+    "working_capital": "không áp dụng cho ngân hàng"
+   },
+   "flag_definition": "CLEARED ⇔ flags rỗng; danh sách mã cờ = lag_dd_pack.FLAG_CODES",
+   "flags": [],
+   "flags_hash": "4f53cda18c2baa0c",
+   "generator": "mike/bin/lag_dd_pack.py",
+   "macro_note": {
+    "path": null,
+    "status": "fake"
+   },
+   "plan_contract": "DollarBill CHỈ đưa vào orders[] mã có status=CLEARED HOẶC ack PROCEED (decided_by=user) trong data/lag_dd/ack.json; FLAG chưa ack ⇒ ngoài plan.",
+   "release_date": "2026-10-30",
+   "schema_version": 1,
+   "source_errors": {},
+   "status": "CLEARED",
+   "ticker": "MSB",
+   "warnings": [
+    {
+     "code": "CAPITAL_RAISE_PENDING",
+     "evidence": "QUYỀN MUA pha loãng 20.00%, trạng thái P, công bố 2026-10-01, GDKHQ CHƯA CÓ",
+     "severity": "WARNING"
+    }
+   ]
+  },
+  "VPB_2026-10-30.json": {
+   "asof": "2026-11-20",
+   "book": "LAG",
+   "candidate": {
+    "bucket": "manual",
+    "entry_date": "2026-11-24",
+    "ticker": "VPB"
+   },
+   "dd_basic": {
+    "adv": 5000000000.0,
+    "adv_date": "2026-10-20",
+    "adv_err": null,
+    "anomaly_err": null,
+    "anomaly_rec": null,
+    "corp_ok": true,
+    "dd": {
+     "in_universe": true,
+     "insider_net_sell": null,
+     "liquidity": "OK",
+     "quality_flag": "QUALITY_OK",
+     "red_flags": [],
+     "upcoming_exdate": null,
+     "yield_floor": {
+      "icb_code": 8355
+     }
+    },
+    "forensic": {
+     "dropped": [],
+     "err": null,
+     "rows": []
+    },
+    "insider_ok": true,
+    "rating": {
+     "err": null,
+     "fail": null,
+     "stale": null
+    },
+    "valuation": {
+     "alt_lens": "",
+     "dcf": {
+      "robust": true,
+      "status": "CHEAP"
+     },
+     "err": null,
+     "text": "🟢 DCF CHEAP"
+    }
+   },
+   "earnings_quality": {
+    "bank": {
+     "expected_quarter": "2026Q3",
+     "latest": {
+      "casa_ratio_pct": "14",
+      "flags": "",
+      "llr_coverage_pct": "56",
+      "nim_pct": "3.5",
+      "npl_ratio_3_5_pct": "2.8",
+      "quarter": "3",
+      "ticker": "VPB",
+      "year": "2026"
+     },
+     "latest_quarter": "2026Q3",
+     "note": "số mới nhất 2026Q3 — nguồn BCTC hợp nhất gốc (OCR); ĐÚNG quý công bố đang xét (2026Q3); tăng trưởng tín dụng: không đủ dữ liệu (không có cột). CHỈ THÔNG TIN, không sinh cờ.",
+     "source": "mike/data/bank_aq_quarterly_2026Q3.csv",
+     "source_label": "BCTC hợp nhất gốc (OCR)",
+     "stale": false,
+     "year_ago": {
+      "casa_ratio_pct": "15",
+      "flags": "",
+      "llr_coverage_pct": "60",
+      "nim_pct": "3.9",
+      "npl_ratio_3_5_pct": "1.9",
+      "quarter": "3",
+      "ticker": "VPB",
+      "year": "2025"
+     },
+     "year_ago_source_label": "FiinProX (trial)"
+    },
+    "base_same_q_vs_median_p5_p7": 1.1111111111111112,
+    "cfo_vs_np": "không áp dụng cho ngân hàng (CFO NH phản ánh huy động/cho vay)",
+    "non_operating_proxy": "không áp dụng cho ngân hàng (EBITM=0)",
+    "np_r_bq": 0.3,
+    "np_vnd": {
+     "P0": 13.0,
+     "P1": 12.0,
+     "P2": 11.0,
+     "P3": 10.0,
+     "P4": 10.0,
+     "P5": 9.0,
+     "P6": 9.0,
+     "P7": 8.0
+    },
+    "np_yoy": 0.30000000000000004,
+    "quarter": "2026Q3",
+    "revenue_yoy": "không áp dụng cho ngân hàng",
+    "working_capital": "không áp dụng cho ngân hàng"
+   },
+   "flag_definition": "CLEARED ⇔ flags rỗng; danh sách mã cờ = lag_dd_pack.FLAG_CODES",
+   "flags": [],
+   "flags_hash": "4f53cda18c2baa0c",
+   "generator": "mike/bin/lag_dd_pack.py",
+   "macro_note": {
+    "path": null,
+    "status": "fake"
+   },
+   "plan_contract": "DollarBill CHỈ đưa vào orders[] mã có status=CLEARED HOẶC ack PROCEED (decided_by=user) trong data/lag_dd/ack.json; FLAG chưa ack ⇒ ngoài plan.",
+   "release_date": "2026-10-30",
+   "schema_version": 1,
+   "source_errors": {},
+   "status": "CLEARED",
+   "ticker": "VPB",
+   "warnings": []
+  }
+ },
+ "rc": 2,
+ "stdout": "VPB   release=2026-10-30 status=CLEARED flags=- data/lag_dd/VPB_2026-10-30.json\nMSB   release=2026-10-30 status=CLEARED flags=- data/lag_dd/MSB_2026-10-30.json\nAAA   release=2026-10-30 status=CLEARED flags=- data/lag_dd/AAA_2026-10-30.json\nHT1   release=2026-10-30 status=FLAG    flags=DCF_RICH data/lag_dd/HT1_2026-10-30.json\n[\n {\n  \"schema_version\": 1,\n  \"ticker\": \"VPB\",\n  \"book\": \"LAG\",\n  \"release_date\": \"2026-10-30\",\n  \"asof\": \"2026-11-20\",\n  \"generated_at\": \"<T>\",\n  \"generator\": \"mike/bin/lag_dd_pack.py\",\n  \"candidate\": {\n   \"ticker\": \"VPB\",\n   \"entry_date\": \"2026-11-24\",\n   \"bucket\": \"manual\"\n  },\n  \"status\": \"CLEARED\",\n  \"flags\": [],\n  \"flags_hash\": \"4f53cda18c2baa0c\",\n  \"warnings\": [],\n  \"flag_definition\": \"CLEARED ⇔ flags rỗng; danh sách mã cờ = lag_dd_pack.FLAG_CODES\",\n  \"dd_basic\": {\n   \"dd\": {\n    \"in_universe\": true,\n    \"quality_flag\": \"QUALITY_OK\",\n    \"red_flags\": [],\n    \"liquidity\": \"OK\",\n    \"upcoming_exdate\": null,\n    \"insider_net_sell\": null,\n    \"yield_floor\": {\n     \"icb_code\": 8355\n    }\n   },\n   \"adv\": 5000000000.0,\n   \"adv_date\": \"2026-10-20\",\n   \"adv_err\": null,\n   \"insider_ok\": true,\n   \"corp_ok\": true,\n   \"anomaly_rec\": null,\n   \"anomaly_err\": null,\n   \"valuation\": {\n    \"dcf\": {\n     \"status\": \"CHEAP\",\n     \"robust\": true\n    },\n    \"text\": \"🟢 DCF CHEAP\",\n    \"alt_lens\": \"\",\n    \"err\": null\n   },\n   \"rating\": {\n    \"err\": null,\n    \"fail\": null,\n    \"stale\": null\n   },\n   \"forensic\": {\n    \"dropped\": [],\n    \"rows\": [],\n    \"err\": null\n   }\n  },\n  \"earnings_quality\": {\n   \"quarter\": \"2026Q3\",\n   \"np_vnd\": {\n    \"P0\": 13.0,\n    \"P1\": 12.0,\n    \"P2\": 11.0,\n    \"P3\": 10.0,\n    \"P4\": 10.0,\n    \"P5\": 9.0,\n    \"P6\": 9.0,\n    \"P7\": 8.0\n   },\n   \"np_yoy\": 0.30000000000000004,\n   \"np_r_bq\": 0.3,\n   \"base_same_q_vs_median_p5_p7\": 1.1111111111111112,\n   \"revenue_yoy\": \"không áp dụng cho ngân hàng\",\n   \"cfo_vs_np\": \"không áp dụng cho ngân hàng (CFO NH phản ánh huy động/cho vay)\",\n   \"working_capital\": \"không áp dụng cho ngân hàng\",\n   \"non_operating_proxy\": \"không áp dụng cho ngân hàng (EBITM=0)\",\n   \"bank\": {\n    \"source\": \"mike/data/bank_aq_quarterly_2026Q3.csv\",\n    \"source_label\": \"BCTC hợp nhất gốc (OCR)\",\n    \"latest_quarter\": \"2026Q3\",\n    \"latest\": {\n     \"ticker\": \"VPB\",\n     \"year\": \"2026\",\n     \"quarter\": \"3\",\n     \"npl_ratio_3_5_pct\": \"2.8\",\n     \"nim_pct\": \"3.5\",\n     \"casa_ratio_pct\": \"14\",\n     \"llr_coverage_pct\": \"56\",\n     \"flags\": \"\"\n    },\n    \"year_ago\": {\n     \"ticker\": \"VPB\",\n     \"year\": \"2025\",\n     \"quarter\": \"3\",\n     \"npl_ratio_3_5_pct\": \"1.9\",\n     \"nim_pct\": \"3.9\",\n     \"casa_ratio_pct\": \"15\",\n     \"llr_coverage_pct\": \"60\",\n     \"flags\": \"\"\n    },\n    \"year_ago_source_label\": \"FiinProX (trial)\",\n    \"expected_quarter\": \"2026Q3\",\n    \"stale\": false,\n    \"note\": \"số mới nhất 2026Q3 — nguồn BCTC hợp nhất gốc (OCR); ĐÚNG quý công bố đang xét (2026Q3); tăng trưởng tín dụng: không đủ dữ liệu (không có cột). CHỈ THÔNG TIN, không sinh cờ.\"\n   }\n  },\n  \"macro_note\": {\n   \"path\": null,\n   \"status\": \"fake\"\n  },\n  \"source_errors\": {},\n  \"plan_contract\": \"DollarBill CHỈ đưa vào orders[] mã có status=CLEARED HOẶC ack PROCEED (decided_by=user) trong data/lag_dd/ack.json; FLAG chưa ack ⇒ ngoài plan.\",\n  \"_path\": \"data/lag_dd/VPB_2026-10-30.json\"\n },\n {\n  \"schema_version\": 1,\n  \"ticker\": \"MSB\",\n  \"book\": \"LAG\",\n  \"release_date\": \"2026-10-30\",\n  \"asof\": \"2026-11-20\",\n  \"generated_at\": \"<T>\",\n  \"generator\": \"mike/bin/lag_dd_pack.py\",\n  \"candidate\": {\n   \"ticker\": \"MSB\",\n   \"entry_date\": \"2026-11-24\",\n   \"bucket\": \"manual\"\n  },\n  \"status\": \"CLEARED\",\n  \"flags\": [],\n  \"flags_hash\": \"4f53cda18c2baa0c\",\n  \"warnings\": [\n   {\n    \"code\": \"CAPITAL_RAISE_PENDING\",\n    \"severity\": \"WARNING\",\n    \"evidence\": \"QUYỀN MUA pha loãng 20.00%, trạng thái P, công bố 2026-10-01, GDKHQ CHƯA CÓ\"\n   }\n  ],\n  \"flag_definition\": \"CLEARED ⇔ flags rỗng; danh sách mã cờ = lag_dd_pack.FLAG_CODES\",\n  \"dd_basic\": {\n   \"dd\": {\n    \"in_universe\": true,\n    \"quality_flag\": \"QUALITY_OK\",\n    \"red_flags\": [],\n    \"liquidity\": \"OK\",\n    \"upcoming_exdate\": null,\n    \"insider_net_sell\": null,\n    \"yield_floor\": {\n     \"icb_code\": 8355\n    }\n   },\n   \"adv\": 5000000000.0,\n   \"adv_date\": \"2026-10-20\",\n   \"adv_err\": null,\n   \"insider_ok\": true,\n   \"corp_ok\": true,\n   \"anomaly_rec\": null,\n   \"anomaly_err\": null,\n   \"valuation\": {\n    \"dcf\": {\n     \"status\": \"CHEAP\",\n     \"robust\": true\n    },\n    \"text\": \"🟢 DCF CHEAP\",\n    \"alt_lens\": \"\",\n    \"err\": null\n   },\n   \"rating\": {\n    \"err\": null,\n    \"fail\": null,\n    \"stale\": null\n   },\n   \"forensic\": {\n    \"dropped\": [],\n    \"rows\": [],\n    \"err\": null\n   }\n  },\n  \"earnings_quality\": {\n   \"quarter\": \"2026Q3\",\n   \"np_vnd\": {\n    \"P0\": 13.0,\n    \"P1\": 12.0,\n    \"P2\": 11.0,\n    \"P3\": 10.0,\n    \"P4\": 10.0,\n    \"P5\": 9.0,\n    \"P6\": 9.0,\n    \"P7\": 8.0\n   },\n   \"np_yoy\": 0.30000000000000004,\n   \"np_r_bq\": 0.3,\n   \"base_same_q_vs_median_p5_p7\": 1.1111111111111112,\n   \"revenue_yoy\": \"không áp dụng cho ngân hàng\",\n   \"cfo_vs_np\": \"không áp dụng cho ngân hàng (CFO NH phản ánh huy động/cho vay)\",\n   \"working_capital\": \"không áp dụng cho ngân hàng\",\n   \"non_operating_proxy\": \"không áp dụng cho ngân hàng (EBITM=0)\",\n   \"bank\": {\n    \"source\": \"mike/data/bank_aq_quarterly_2026Q3.csv\",\n    \"source_label\": \"BCTC hợp nhất gốc (OCR)\",\n    \"latest_quarter\": \"2026Q3\",\n    \"latest\": {\n     \"ticker\": \"MSB\",\n     \"year\": \"2026\",\n     \"quarter\": \"3\",\n     \"npl_ratio_3_5_pct\": \"2.3\",\n     \"nim_pct\": \"2.9\",\n     \"casa_ratio_pct\": \"25\",\n     \"llr_coverage_pct\": \"68\",\n     \"flags\": \"\"\n    },\n    \"year_ago\": {\n     \"ticker\": \"MSB\",\n     \"year\": \"2025\",\n     \"quarter\": \"3\",\n     \"npl_ratio_3_5_pct\": \"1.7\",\n     \"nim_pct\": \"3.1\",\n     \"casa_ratio_pct\": \"26\",\n     \"llr_coverage_pct\": \"70\",\n     \"flags\": \"\"\n    },\n    \"year_ago_source_label\": \"FiinProX (trial)\",\n    \"expected_quarter\": \"2026Q3\",\n    \"stale\": false,\n    \"note\": \"số mới nhất 2026Q3 — nguồn BCTC hợp nhất gốc (OCR); ĐÚNG quý công bố đang xét (2026Q3); tăng trưởng tín dụng: không đủ dữ liệu (không có cột). CHỈ THÔNG TIN, không sinh cờ.\"\n   }\n  },\n  \"macro_note\": {\n   \"path\": null,\n   \"status\": \"fake\"\n  },\n  \"source_errors\": {},\n  \"plan_contract\": \"DollarBill CHỈ đưa vào orders[] mã có status=CLEARED HOẶC ack PROCEED (decided_by=user) trong data/lag_dd/ack.json; FLAG chưa ack ⇒ ngoài plan.\",\n  \"_path\": \"data/lag_dd/MSB_2026-10-30.json\"\n },\n {\n  \"schema_version\": 1,\n  \"ticker\": \"AAA\",\n  \"book\": \"LAG\",\n  \"release_date\": \"2026-10-30\",\n  \"asof\": \"2026-11-20\",\n  \"generated_at\": \"<T>\",\n  \"generator\": \"mike/bin/lag_dd_pack.py\",\n  \"candidate\": {\n   \"ticker\": \"AAA\",\n   \"entry_date\": \"2026-11-24\",\n   \"bucket\": \"manual\"\n  },\n  \"status\": \"CLEARED\",\n  \"flags\": [],\n  \"flags_hash\": \"4f53cda18c2baa0c\",\n  \"warnings\": [\n   {\n    \"code\": \"CAPITAL_RAISE_PENDING\",\n    \"severity\": \"WARNING\",\n    \"evidence\": \"QUYỀN MUA pha loãng 20.00%, trạng thái P, công bố 2026-10-01, GDKHQ CHƯA CÓ\"\n   }\n  ],\n  \"flag_definition\": \"CLEARED ⇔ flags rỗng; danh sách mã cờ = lag_dd_pack.FLAG_CODES\",\n  \"dd_basic\": {\n   \"dd\": {\n    \"in_universe\": true,\n    \"quality_flag\": \"QUALITY_OK\",\n    \"red_flags\": [],\n    \"liquidity\": \"OK\",\n    \"upcoming_exdate\": null,\n    \"insider_net_sell\": null,\n    \"yield_floor\": {\n     \"icb_code\": 2353\n    }\n   },\n   \"adv\": 5000000000.0,\n   \"adv_date\": \"2026-10-20\",\n   \"adv_err\": null,\n   \"insider_ok\": true,\n   \"corp_ok\": true,\n   \"anomaly_rec\": null,\n   \"anomaly_err\": null,\n   \"valuation\": {\n    \"dcf\": {\n     \"status\": \"CHEAP\",\n     \"robust\": true\n    },\n    \"text\": \"🟢 DCF CHEAP\",\n    \"alt_lens\": \"\",\n    \"err\": null\n   },\n   \"rating\": {\n    \"err\": null,\n    \"fail\": null,\n    \"stale\": null\n   },\n   \"forensic\": {\n    \"dropped\": [],\n    \"rows\": [],\n    \"err\": null\n   }\n  },\n  \"earnings_quality\": {\n   \"quarter\": \"2026Q3\",\n   \"np_vnd\": {\n    \"P0\": 13.0,\n    \"P1\": 12.0,\n    \"P2\": 11.0,\n    \"P3\": 10.0,\n    \"P4\": 10.0,\n    \"P5\": 9.0,\n    \"P6\": 9.0,\n    \"P7\": 8.0\n   },\n   \"np_yoy\": 0.30000000000000004,\n   \"np_r_bq\": 0.3,\n   \"base_same_q_vs_median_p5_p7\": 1.1111111111111112,\n   \"revenue_yoy\": 0.30000000000000004,\n   \"data_notes\": [],\n   \"cfo_vs_np\": {\n    \"cfo_4q_vnd\": 50.0,\n    \"np_4q_vnd\": 46.0,\n    \"ratio\": 1.0869565217391304,\n    \"cfo_p0_vnd\": 14.0,\n    \"np_p0_vnd\": 13.0,\n    \"cfo_2q_vnd\": 27.0,\n    \"np_2q_vnd\": 25.0\n   },\n   \"non_operating_proxy\": {\n    \"NPM_P0\": 0.08,\n    \"EBITM_P0\": 0.1,\n    \"note\": \"ticker_financial KHÔNG có cột LNTT/thu nhập khác ⇒ không đo được % thu nhập khác/LNTT; dùng proxy NPM>EBITM\"\n   },\n   \"working_capital\": {\n    \"receivables\": {\n     \"now_vnd\": 110.0,\n     \"year_ago_vnd\": 100.0,\n     \"yoy\": 0.10000000000000009,\n     \"gap_vs_revenue\": -0.19999999999999996,\n     \"basis\": \"AR_P0 = TỔNG phải thu NH (gồm trả trước người bán + phải thu khác − dự phòng); ticker_financial không tách được phải thu khách hàng/trả trước ⇒ cờ tính trên tổng, kiểm thuyết minh BCTC trước khi kết luận\"\n    },\n    \"inventory\": {\n     \"now_vnd\": 105.0,\n     \"year_ago_vnd\": 100.0,\n     \"yoy\": 0.050000000000000044,\n     \"gap_vs_revenue\": -0.25\n    },\n    \"DSO\": {\n     \"P0\": 30.0,\n     \"P4\": 30.0\n    },\n    \"DIO\": {\n     \"P0\": 40.0,\n     \"P4\": 40.0\n    }\n   }\n  },\n  \"macro_note\": {\n   \"path\": null,\n   \"status\": \"fake\"\n  },\n  \"source_errors\": {},\n  \"plan_contract\": \"DollarBill CHỈ đưa vào orders[] mã có status=CLEARED HOẶC ack PROCEED (decided_by=user) trong data/lag_dd/ack.json; FLAG chưa ack ⇒ ngoài plan.\",\n  \"_path\": \"data/lag_dd/AAA_2026-10-30.json\"\n },\n {\n  \"schema_version\": 1,\n  \"ticker\": \"HT1\",\n  \"book\": \"LAG\",\n  \"release_date\": \"2026-10-30\",\n  \"asof\": \"2026-11-20\",\n  \"generated_at\": \"<T>\",\n  \"generator\": \"mike/bin/lag_dd_pack.py\",\n  \"candidate\": {\n   \"ticker\": \"HT1\",\n   \"entry_date\": \"2026-11-24\",\n   \"bucket\": \"manual\"\n  },\n  \"status\": \"FLAG\",\n  \"flags\": [\n   {\n    \"code\": \"DCF_RICH\",\n    \"evidence\": \"🔴 DCF RICH sâu\",\n    \"severity\": \"FLAG\",\n    \"meaning\": \"DCF status RICH SÂU: biên an toàn < -100% (hoặc thiếu MoS ⇒ fail-closed); khi DCF dùng OShares live: RICH sâu theo số live HOẶC số quý (R10); RICH nhẹ chỉ là cảnh báo, xem pack['warnings']\"\n   }\n  ],\n  \"flags_hash\": \"d3144c184595f6b0\",\n  \"warnings\": [],\n  \"flag_definition\": \"CLEARED ⇔ flags rỗng; danh sách mã cờ = lag_dd_pack.FLAG_CODES\",\n  \"dd_basic\": {\n   \"dd\": {\n    \"in_universe\": true,\n    \"quality_flag\": \"QUALITY_OK\",\n    \"red_flags\": [],\n    \"liquidity\": \"OK\",\n    \"upcoming_exdate\": null,\n    \"insider_net_sell\": null,\n    \"yield_floor\": {\n     \"icb_code\": 2353\n    }\n   },\n   \"adv\": 5000000000.0,\n   \"adv_date\": \"2026-10-20\",\n   \"adv_err\": null,\n   \"insider_ok\": true,\n   \"corp_ok\": true,\n   \"anomaly_rec\": null,\n   \"anomaly_err\": null,\n   \"valuation\": {\n    \"dcf\": {\n     \"status\": \"RICH\",\n     \"margin_of_safety\": -1.4\n    },\n    \"text\": \"🔴 DCF RICH sâu\",\n    \"alt_lens\": \"\",\n    \"err\": null\n   },\n   \"rating\": {\n    \"err\": null,\n    \"fail\": null,\n    \"stale\": null\n   },\n   \"forensic\": {\n    \"dropped\": [],\n    \"rows\": [],\n    \"err\": null\n   }\n  },\n  \"earnings_quality\": {\n   \"quarter\": \"2026Q3\",\n   \"np_vnd\": {\n    \"P0\": 13.0,\n    \"P1\": 12.0,\n    \"P2\": 11.0,\n    \"P3\": 10.0,\n    \"P4\": 10.0,\n    \"P5\": 9.0,\n    \"P6\": 9.0,\n    \"P7\": 8.0\n   },\n   \"np_yoy\": 0.30000000000000004,\n   \"np_r_bq\": 0.3,\n   \"base_same_q_vs_median_p5_p7\": 1.1111111111111112,\n   \"revenue_yoy\": 0.30000000000000004,\n   \"data_notes\": [],\n   \"cfo_vs_np\": {\n    \"cfo_4q_vnd\": 50.0,\n    \"np_4q_vnd\": 46.0,\n    \"ratio\": 1.0869565217391304,\n    \"cfo_p0_vnd\": 14.0,\n    \"np_p0_vnd\": 13.0,\n    \"cfo_2q_vnd\": 27.0,\n    \"np_2q_vnd\": 25.0\n   },\n   \"non_operating_proxy\": {\n    \"NPM_P0\": 0.08,\n    \"EBITM_P0\": 0.1,\n    \"note\": \"ticker_financial KHÔNG có cột LNTT/thu nhập khác ⇒ không đo được % thu nhập khác/LNTT; dùng proxy NPM>EBITM\"\n   },\n   \"working_capital\": {\n    \"receivables\": {\n     \"now_vnd\": 110.0,\n     \"year_ago_vnd\": 100.0,\n     \"yoy\": 0.10000000000000009,\n     \"gap_vs_revenue\": -0.19999999999999996,\n     \"basis\": \"AR_P0 = TỔNG phải thu NH (gồm trả trước người bán + phải thu khác − dự phòng); ticker_financial không tách được phải thu khách hàng/trả trước ⇒ cờ tính trên tổng, kiểm thuyết minh BCTC trước khi kết luận\"\n    },\n    \"inventory\": {\n     \"now_vnd\": 105.0,\n     \"year_ago_vnd\": 100.0,\n     \"yoy\": 0.050000000000000044,\n     \"gap_vs_revenue\": -0.25\n    },\n    \"DSO\": {\n     \"P0\": 30.0,\n     \"P4\": 30.0\n    },\n    \"DIO\": {\n     \"P0\": 40.0,\n     \"P4\": 40.0\n    }\n   }\n  },\n  \"macro_note\": {\n   \"path\": null,\n   \"status\": \"fake\"\n  },\n  \"source_errors\": {},\n  \"plan_contract\": \"DollarBill CHỈ đưa vào orders[] mã có status=CLEARED HOẶC ack PROCEED (decided_by=user) trong data/lag_dd/ack.json; FLAG chưa ack ⇒ ngoài plan.\",\n  \"_path\": \"data/lag_dd/HT1_2026-10-30.json\"\n }\n]\n\n--- TIN SẼ GỬI (dry-run) ---\n🧾 **DD trước plan — book LAG** (CLEARED = không có cờ nào; FLAG chưa trả lời ⇒ ĐỨNG NGOÀI plan)\n- **VPB** (release 2026-10-30, vào lệnh ~2026-11-24): ✅ CLEARED\n- **MSB** (release 2026-10-30, vào lệnh ~2026-11-24): ✅ CLEARED\n    ⚠️ WARNING `CAPITAL_RAISE_PENDING` — QUYỀN MUA pha loãng 20.00%, trạng thái P, công bố 2026-10-01, GDKHQ CHƯA CÓ\n- **AAA** (release 2026-10-30, vào lệnh ~2026-11-24): ✅ CLEARED\n    ⚠️ WARNING `CAPITAL_RAISE_PENDING` — QUYỀN MUA pha loãng 20.00%, trạng thái P, công bố 2026-10-01, GDKHQ CHƯA CÓ\n- **HT1** (release 2026-10-30, vào lệnh ~2026-11-24): 🚩 FLAG — 1 cờ, hash `d3144c184595f6b0` (DCF_RICH):\n    • `DCF_RICH` — 🔴 DCF RICH sâu\n    ➜ Trả lời trước **19:00 ICT 2026-11-23 (vòng lập plan cho phiên 2026-11-24; lệch nếu 2026-11-23 là ngày lễ)**: (1) nghiên cứu thêm · (2) loại · (3) mua dù có cờ. Không trả lời = đứng ngoài plan. (Ack gắn hash `d3144c184595f6b0`; gói đổi cờ sau tin này ⇒ ack bị từ chối, sẽ hỏi lại.)\n    ℹ️ CFO/LNST: 4Q 0.0/0.0 tỷ · 2Q gần nhất 0.0/0.0 tỷ\nGói đầy đủ: `data/lag_dd/<mã>_<release>.json`.\n"
+}

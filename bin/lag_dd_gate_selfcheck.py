@@ -210,6 +210,455 @@ def bank_ratio_cases(P, td):
         P.WC_ROOT, P.BANK_FILE_SHA256 = saved[0], saved[1]
 
 
+# ── Bước 1B.3 (FINAL_PLAN prod_strat_8l_v22): snapshot main() + log ngầm Shadow V2.2 ───────────────────
+# Baseline `lag_dd_shadow_snapshot_baseline.json` dựng từ lag_dd_pack.py của main 84aecb72d (ĐÃ có F8) bằng
+#   python3 bin/lag_dd_gate_selfcheck.py --gen-snapshot-baseline   (chạy trên file CHƯA sửa)
+# So sánh: stdout main(--dry-run --json) + mọi gói data/lag_dd/*.json (bỏ generated_at) + rc.
+SNAP_ARGV = ["--tickers", "VPB,MSB,AAA,HT1", "--asof", "2026-11-20", "--entry-date", "2026-11-24",
+             "--dry-run", "--json"]
+SNAP_BASELINE = os.path.join(HERE, "lag_dd_shadow_snapshot_baseline.json")
+SNAP_BANK_CSV = (BANK_HDR + "VPB,2025,3,1.9,3.9,15,60,\nVPB,2026,2,2.9,3.6,14,55,\nVPB,2026,3,2.8,3.5,14,56,\n"
+                 "MSB,2025,3,1.7,3.1,26,70,\nMSB,2026,2,2.4,3.0,25,66,\nMSB,2026,3,2.3,2.9,25,68,\n")
+SHADOW_TOKENS = ("p2_q", "p2_quartile", "Q1_WATCH", "ITF_ARCHETYPE", "shadow_v22", "p2_score")
+
+
+def snap_patch(P, root):
+    """Vá hàm nguồn MẶC ĐỊNH của module (build_pack tra tên lúc chạy) để main() chạy offline. Trả hàm hoàn tác."""
+    import hashlib
+    os.makedirs(os.path.join(root, "mike", "data"), exist_ok=True)
+    data = SNAP_BANK_CSV.encode()
+    with open(os.path.join(root, "mike", "data", P.BANK_RATIO_FILES[0]), "wb") as fh:
+        fh.write(data)
+    names = ("fetch_fin_rows", "run_dd", "run_valuation", "run_rating", "run_forensic", "fetch_issuance",
+             "read_macro_note", "WC_ROOT")
+    saved = {n: getattr(P, n) for n in names}
+    saved_sha = dict(P.BANK_FILE_SHA256)
+    P.BANK_FILE_SHA256[P.BANK_RATIO_FILES[0]] = hashlib.sha256(data).hexdigest()
+    bank = {"VPB", "MSB"}
+    pend = {"id": "x1", "ticker": "AAA", "issue_method_code": "Rights", "issue_status_code": "P",
+            "event_status": "announced", "exright_date": None, "record_date": None, "public_date": "2026-10-01",
+            "exercise_ratio": 0.2, "value_per_share": None, "total_value": 0.0, "issue_volumn": 0}
+
+    def fin(t, a):
+        r = fin_rows(ticker=t, Release_Date="2026-10-30", time="2026-10-30")
+        return r
+    P.fetch_fin_rows = fin
+    P.run_dd = lambda t, a: dd_ok(yield_floor={"icb_code": 8355}) if t in bank else dd_ok()
+    P.run_valuation = lambda t, a: (({"status": "RICH", "margin_of_safety": -1.4}, "🔴 DCF RICH sâu", "", None)
+                                    if t == "HT1" else GOOD["val"])
+    P.run_rating = lambda t, a, r: GOOD["rating"]
+    P.run_forensic = lambda t, a: GOOD["forensic"]
+    P.fetch_issuance = lambda t, a: [dict(pend, ticker=t)] if t in ("AAA", "MSB") else []
+    P.read_macro_note = lambda p: {"path": p, "status": "fake"}
+    P.WC_ROOT = root
+
+    def undo():
+        for n, v in saved.items():
+            setattr(P, n, v)
+        P.BANK_FILE_SHA256.clear()
+        P.BANK_FILE_SHA256.update(saved_sha)
+    return undo
+
+
+def snap_run(P, root):
+    """main() trên fixture ⇒ dict chuẩn hoá {rc, stdout, packs}. Gói đọc lại từ đĩa (bỏ generated_at)."""
+    import contextlib
+    import io
+    import re
+    dd = os.path.join(root, "data", "lag_dd")
+    shutil.rmtree(dd, ignore_errors=True)
+    os.environ["MIKE_LAG_DD_DIR"] = dd
+    os.environ["MIKE_LAG_DD_STATE_DIR"] = os.path.join(root, "st")
+    undo = snap_patch(P, root)
+    out, err = io.StringIO(), io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = P.main(list(SNAP_ARGV))
+    finally:
+        undo()
+    packs = {}
+    for f in sorted(os.listdir(dd)) if os.path.isdir(dd) else []:
+        with open(os.path.join(dd, f), encoding="utf-8") as fh:
+            pk = json.load(fh)
+        pk.pop("generated_at", None)
+        packs[f] = pk
+    so = re.sub(r'"generated_at": "[^"]*"', '"generated_at": "<T>"', out.getvalue())
+    return {"rc": rc, "stdout": so, "packs": packs, "_stderr": err.getvalue()}
+
+
+# Đồng hồ cố định của fixture 1B.3 (bơm vào P._shadow_now): gói asof=2026-11-20 (SNAP_ARGV), shadow p2_asof 18/11 ≠
+# itf_asof 19/11 ≠ asof ⇒ ghim cột nguồn shadow_asof; KHÔNG phụ thuộc ngày chạy selfcheck (arch-review r1 #1).
+SHADOW_NOW = (2026, 11, 20, 19, 35)
+SHADOW_P2, SHADOW_ITF = "2026-11-18", "2026-11-19"
+
+
+def _ict(y, m, d, hh=19, mm=35):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime(y, m, d, hh, mm, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+
+
+def put_shadow(RS, root, rows, l2_stale=False, ins_stale=False, corrupt=False, p2_asof=SHADOW_P2, itf_asof=SHADOW_ITF):
+    """File shadow fixture ĐÚNG hợp đồng read_latest (allowlist CONSUMER_COLS + meta sha/rows; cột `asof` = itf_asof
+    như producer daily). Hàng có khoá `p2_asof`/`asof` riêng trong rows ⇒ ghi đè theo hàng (ca lệch theo dòng)."""
+    import hashlib
+    import pandas as pd
+    recs = []
+    for r in rows:
+        b = {c: None for c in RS.CONSUMER_COLS}
+        b.update(asof=itf_asof, p2_asof=p2_asof, itf_badge_status="HIDDEN_L2_STALE" if l2_stale else "OK",
+                 itf_l2_stale=l2_stale, risk_flags_summary="")
+        b.update(r)
+        recs.append(b)
+    raw = pd.DataFrame(recs, columns=list(RS.CONSUMER_COLS)).to_csv(index=False).encode()
+    d = os.path.join(root, "data")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, RS.LATEST_NAME), "wb") as fh:
+        fh.write(raw)
+    meta = {"csv_sha256": "0" * 64 if corrupt else hashlib.sha256(raw).hexdigest(), "rows": len(recs),
+            "p2_asof": p2_asof, "itf_asof": itf_asof, "itf_l2_stale": l2_stale,
+            "raw_guard": {"insider_stale": ins_stale}}
+    with open(os.path.join(d, RS.LATEST_NAME[:-4] + ".meta.json"), "w") as fh:
+        json.dump(meta, fh)
+    return p2_asof
+
+
+SHADOW_ROWS = [
+    dict(ticker="VPB", route="BANK", p2_quartile_route_ig="SHADOW_ONLY_BANK", potential_score=0.41,
+         itf_archetype_display="", ITF_FLOW_TYPE="MIXED", Dilution_3Y=0.0, CAPITAL_RAISE_PENDING=False,
+         insider_sell_warning=False),
+    dict(ticker="MSB", route="BANK", p2_quartile_route_ig="Q2", potential_score=0.55,
+         itf_archetype_display="INST_COMPOUNDER", ITF_FLOW_TYPE="INST", Dilution_3Y=0.05,
+         CAPITAL_RAISE_PENDING=True, insider_sell_warning=False),
+    dict(ticker="AAA", route="COMPOUNDER", p2_quartile_route_ig="Q1", potential_score=0.83,
+         itf_archetype_display="RETAIL_LOTTERY_MANIP", ITF_FLOW_TYPE="RETAIL", Dilution_3Y=0.12,
+         CAPITAL_RAISE_PENDING=True, insider_sell_warning=True),
+    dict(ticker="HT1", route="COMPOUNDER", p2_quartile_route_ig="OUT_OF_IG", potential_score=0.2,
+         itf_archetype_display="", ITF_FLOW_TYPE="MIXED", Dilution_3Y=0.0, CAPITAL_RAISE_PENDING=False,
+         insider_sell_warning=False),
+]
+
+
+def _read_log(P):
+    import csv as _csv
+    p = P.shadow_log_path()
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        return {r["ticker"]: r for r in _csv.DictReader(fh)}
+
+
+def shadow_cases(P, td):
+    """Bước 1B.3: bất biến gói/tin/rc (snapshot vs baseline main) + log ngầm đúng dòng + fail-open + chống lộ token."""
+    import types
+    from pillar2_live import run_shadow_v22 as RS
+    with open(SNAP_BASELINE, encoding="utf-8") as fh:
+        base = json.load(fh)
+    base.pop("_source", None)
+    calls = []
+    fake_sp = types.SimpleNamespace(run=lambda *a, **k: calls.append(a) or types.SimpleNamespace(
+        returncode=0, stdout="", stderr=""), TimeoutExpired=subprocess.TimeoutExpired)
+    saved = (P.subprocess, P.LAG_SHADOW_LOG_ENABLED, P._shadow_api, os.environ.get("MIKE_BOT_TEST_MODE"),
+             P._shadow_now)
+    P._shadow_now = lambda: _ict(*SHADOW_NOW)
+    P.subprocess = fake_sp               # mọi nhánh lỗi trong test (kể cả mutant gỡ cổng test-mode) KHÔNG chạm bus thật
+    n = [0]
+
+    def fresh_root():
+        n[0] += 1
+        return os.path.join(td, f"snap{n[0]}", "wc")
+
+    def same(snap, label):
+        got = {k: snap[k] for k in ("rc", "stdout", "packs")}
+        ok = got == {k: base[k] for k in ("rc", "stdout", "packs")}
+        diff = "" if ok else next((f"{k}: {str(got[k])[:160]!r} ≠ {str(base[k])[:160]!r}"
+                                   for k in ("rc", "stdout", "packs") if got[k] != base[k]), "")
+        ck(f"1B.3 snapshot [{label}]: rc+stdout+gói (VPB/MSB ngân hàng + AAA/HT1) = baseline main, 0 ký tự khác",
+           ok, diff)
+
+    def with_root(fn):
+        root = fresh_root()
+        saved_root = P.WC_ROOT
+        P.WC_ROOT = root
+        try:
+            return root, fn(root)
+        finally:
+            P.WC_ROOT = saved_root
+
+    try:
+        ck("1B.3 baseline snapshot có 4 gói (2 ngân hàng) + ≥1 CLEARED + ≥1 FLAG + CAPITAL_RAISE_PENDING",
+           len(base["packs"]) == 4 and {"VPB_2026-10-30.json", "MSB_2026-10-30.json"} <= set(base["packs"])
+           and {p["status"] for p in base["packs"].values()} == {"CLEARED", "FLAG"}
+           and "CAPITAL_RAISE_PENDING" in base["stdout"], list(base["packs"]))
+        # (a) bật log + shadow tươi ⇒ gói/tin y hệt, log 4 dòng đúng giá trị
+        root = fresh_root()
+        today = put_shadow(RS, root, SHADOW_ROWS)
+        s1 = snap_run(P, root)
+        same(s1, "LAG_SHADOW_LOG_ENABLED=True, shadow tươi")
+        P.WC_ROOT, saved_root = root, P.WC_ROOT
+        try:
+            log = _read_log(P)
+            lp = P.shadow_log_path()
+            ck("1B.3 log ghi đúng 4 dòng (khoá ticker+release_date) vào <WC_ROOT>/data/shadow_v22_logs/lag_shadow_log.csv",
+               log is not None and sorted(log) == ["AAA", "HT1", "MSB", "VPB"]
+               and lp == os.path.join(root, "data", "shadow_v22_logs", "lag_shadow_log.csv"), log and sorted(log))
+            with open(lp, encoding="utf-8") as fh:
+                hdr = fh.readline().strip()
+            ck("1B.3 header log = schema PREREG §9.2", tuple(hdr.split(",")) == P.LAG_SHADOW_LOG_COLS, hdr)
+            a = (log or {}).get("AAA", {})
+            exp_a = {"asof": "2026-11-20", "ticker": "AAA", "release_date": "2026-10-30", "lag_status": "CLEARED",
+                     "flags_hash": base["packs"]["AAA_2026-10-30.json"]["flags_hash"], "shadow_asof": today,
+                     "shadow_stale": "NONE", "p2_q_route": "Q1", "p2_score": "0.83", "itf_arch": "RETAIL_LOTTERY_MANIP",
+                     "out_of_ig": "False", "dilution_3y": "0.12", "crp": "True", "insider_warn": "True",
+                     "fwd_25td_due": "2026-12-29",   # 26 phiên sau T6 20/11; 24/11/2026 là ngày lễ trong vn_market
+                     "logged_at": "2026-11-20T19:35:00+07:00"}
+            ck("1B.3 dòng AAA đúng mọi trường (shadow_asof = p2_asof 18/11 ≠ itf 19/11 ≠ asof 20/11; itf_arch qua "
+               "itf_archetype_display; fwd = phiên thứ 26; logged_at = đồng hồ bơm, ISO +07:00)",
+               {k: a.get(k) for k in exp_a} == exp_a and today == "2026-11-18",
+               {k: (a.get(k), v) for k, v in exp_a.items() if a.get(k) != v})
+            m = (log or {}).get("MSB", {})
+            ck("1B.3 dòng MSB: crp=True (CAPITAL_RAISE_PENDING) ≠ insider_warn=False, Q2, out_of_ig=False",
+               (m.get("crp"), m.get("insider_warn"), m.get("p2_q_route"), m.get("out_of_ig"), m.get("itf_arch"))
+               == ("True", "False", "Q2", "False", "INST_COMPOUNDER"), m)
+            ck("1B.3 file log mode 0644 (mkstemp tạo 0600)", os.stat(lp).st_mode & 0o777 == 0o644,
+               oct(os.stat(lp).st_mode & 0o777))
+            h, v = (log or {}).get("HT1", {}), (log or {}).get("VPB", {})
+            ck("1B.3 HT1 FLAG: lag_status/flags_hash sao chép gói, out_of_ig=True",
+               h.get("lag_status") == "FLAG" and h.get("flags_hash") == base["packs"]["HT1_2026-10-30.json"]["flags_hash"]
+               and h.get("out_of_ig") == "True", h)
+            ck("1B.3 VPB ngân hàng: SHADOW_ONLY_BANK, out_of_ig=False, itf_arch rỗng",
+               v.get("p2_q_route") == "SHADOW_ONLY_BANK" and v.get("out_of_ig") == "False" and v.get("itf_arch") == "", v)
+            b1 = open(lp, "rb").read()
+        finally:
+            P.WC_ROOT = saved_root
+        toks = [t for t in SHADOW_TOKENS if t in s1["stdout"]]
+        msg = P.render_message(list(s1["packs"].values()))
+        toks += [t for t in SHADOW_TOKENS if t in msg]
+        ck("1B.3 anti-leakage A22: render_message() + stdout KHÔNG chứa p2_q/p2_quartile/Q1_WATCH/ITF_ARCHETYPE/shadow_v22/p2_score",
+           not toks and "2026Q3" in json.dumps(s1["packs"], ensure_ascii=False), toks)
+        # (b) chạy lại ⇒ first-write-wins: file y hệt từng byte
+        s1b = snap_run(P, root)
+        same(s1b, "chạy lại lần 2")
+        ck("1B.3 idempotent: lần 2 không thêm/sửa dòng (byte-identical)",
+           open(os.path.join(root, "data", "shadow_v22_logs", "lag_shadow_log.csv"), "rb").read() == b1)
+        # (c) rollback 1 dòng
+        P.LAG_SHADOW_LOG_ENABLED = False
+        root = fresh_root()
+        put_shadow(RS, root, SHADOW_ROWS)
+        same(snap_run(P, root), "LAG_SHADOW_LOG_ENABLED=False")
+        ck("1B.3 LAG_SHADOW_LOG_ENABLED=False ⇒ không tạo log",
+           not os.path.exists(os.path.join(root, "data", "shadow_v22_logs")))
+        P.LAG_SHADOW_LOG_ENABLED = True
+        # (d) read_latest None: sha lệch meta / thiếu file
+        for lbl, kw in (("read_latest None (sha lệch meta)", dict(corrupt=True)), ("read_latest None (thiếu file)", None)):
+            root = fresh_root()
+            if kw is not None:
+                put_shadow(RS, root, SHADOW_ROWS, **kw)
+            calls.clear()
+            sn = snap_run(P, root)
+            same(sn, lbl)
+            ck(f"1B.3 {lbl} ⇒ KHÔNG ghi log, no-op IM LẶNG (không stderr lỗi, 0 bus — PREREG §9.3)",
+               not os.path.exists(os.path.join(root, "data", "shadow_v22_logs"))
+               and "lag_shadow_log" not in sn["_stderr"] and not calls, (sn["_stderr"][-200:], len(calls)))
+        # (e) reader ném lỗi ⇒ fail-open
+        P._shadow_api = lambda: (_ for _ in ()).throw(ImportError("pillar2_live giả hỏng"))
+        root = fresh_root()
+        put_shadow(RS, root, SHADOW_ROWS)
+        s5 = snap_run(P, root)
+        same(s5, "reader ném ImportError")
+        ck("1B.3 reader lỗi ⇒ không log, stderr nêu lỗi, 0 lời gọi bus (test-mode)",
+           not os.path.exists(os.path.join(root, "data", "shadow_v22_logs")) and "pillar2_live giả hỏng" in s5["_stderr"]
+           and not calls, (s5["_stderr"][-200:], len(calls)))
+        P._shadow_api = saved[2]
+        # (f) không ghi được log (thư mục log là FILE) ⇒ gói y hệt
+        root = fresh_root()
+        put_shadow(RS, root, SHADOW_ROWS)
+        os.makedirs(os.path.join(root, "data"), exist_ok=True)
+        open(os.path.join(root, "data", "shadow_v22_logs"), "w").close()
+        same(snap_run(P, root), "ghi log lỗi (OSError)")
+        # (g) L2 stale ⇒ itf_arch rỗng + shadow_stale=ITF; insider không bị che bởi L2
+        _, log = with_root(lambda r: (put_shadow(RS, r, SHADOW_ROWS, l2_stale=True),
+                                      P.shadow_log(list(base["packs"].values())), _read_log(P))[2])
+        ck("1B.3 L2 stale ⇒ mọi itf_arch rỗng, shadow_stale=ITF, AAA insider_warn vẫn True",
+           log and all(r["itf_arch"] == "" and r["shadow_stale"] == "ITF" for r in log.values())
+           and log["AAA"]["insider_warn"] == "True", log)
+        # (h) raw insider stale ⇒ insider_warn rỗng (stale ≠ sạch), ITF vẫn hiện
+        _, log = with_root(lambda r: (put_shadow(RS, r, SHADOW_ROWS, ins_stale=True),
+                                      P.shadow_log(list(base["packs"].values())), _read_log(P))[2])
+        ck("1B.3 insider raw stale ⇒ insider_warn rỗng mọi dòng, itf_arch AAA vẫn có",
+           log and all(r["insider_warn"] == "" for r in log.values())
+           and log["AAA"]["itf_arch"] == "RETAIL_LOTTERY_MANIP", log)
+        # (i) mã vắng trong shadow ⇒ trường nhãn rỗng; gói không bị sửa
+        zz = dict(base["packs"]["AAA_2026-10-30.json"], ticker="ZZZ")
+        before = json.dumps([zz] + list(base["packs"].values()), sort_keys=True, ensure_ascii=False)
+        _, (k, log) = with_root(lambda r: (put_shadow(RS, r, SHADOW_ROWS),
+                                           (P.shadow_log([zz] + list(base["packs"].values())), _read_log(P)))[1])
+        ck("1B.3 mã vắng shadow ⇒ dòng có, p2_q_route/out_of_ig/itf_arch/crp rỗng",
+           k == 5 and log["ZZZ"]["p2_q_route"] == "" and log["ZZZ"]["out_of_ig"] == "" and log["ZZZ"]["itf_arch"] == ""
+           and log["ZZZ"]["crp"] == "", (k, log and log.get("ZZZ")))
+        ck("1B.3 shadow_log KHÔNG sửa gói (deep-equal trước/sau)",
+           json.dumps([zz] + list(base["packs"].values()), sort_keys=True, ensure_ascii=False) == before)
+        # (j) header lệch schema ⇒ không ghi đè
+        def bad_hdr(r):
+            put_shadow(RS, r, SHADOW_ROWS)
+            lp = P.shadow_log_path()
+            os.makedirs(os.path.dirname(lp), exist_ok=True)
+            open(lp, "w").write("ticker,release_date,extra\nAAA,2026-10-30,1\n")
+            k = P.shadow_log(list(base["packs"].values()))
+            return k, open(lp).read()
+        _, (k, txt) = with_root(bad_hdr)
+        ck("1B.3 log có header lệch schema ⇒ 0 dòng, file giữ nguyên", k == 0
+           and txt == "ticker,release_date,extra\nAAA,2026-10-30,1\n", (k, txt))
+        # (k) bus: test-mode ⇒ 0 lời gọi; ngoài test ⇒ đúng 1 event error
+        calls.clear()
+        P._shadow_log_error("x")
+        n_test = len(calls)
+        os.environ.pop("MIKE_BOT_TEST_MODE", None)
+        try:
+            P._shadow_log_error("y")
+        finally:
+            os.environ["MIKE_BOT_TEST_MODE"] = "1"
+        ck("1B.3 lỗi log: test-mode 0 lời gọi bus; ngoài test 1 event `error` (fake subprocess)",
+           n_test == 0 and len(calls) == 1 and calls[0][0][1:3] == ["Taylor", "error"], (n_test, calls))
+        # (k2) --no-write (không ghi gói) ⇒ không log (log gắn với gói ĐÃ ghi)
+        root = fresh_root()
+        put_shadow(RS, root, SHADOW_ROWS)
+        undo = snap_patch(P, root)
+        try:
+            import contextlib
+            import io
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                P.main(list(SNAP_ARGV) + ["--no-write"])
+        finally:
+            undo()
+        ck("1B.3 --no-write ⇒ KHÔNG ghi log", not os.path.exists(os.path.join(root, "data", "shadow_v22_logs")))
+        packs4 = list(base["packs"].values())
+        # (m) PREREG §5.1/§5.4 look-ahead THEO DÒNG: shadow mới hơn asof gói ⇒ 0 dòng (gói/tin vẫn y hệt qua main)
+        for lbl, kw, now in (
+                ("p2+itf mới hơn asof (chạy tay --asof quá khứ)", dict(p2_asof="2026-11-30", itf_asof="2026-12-01"),
+                 _ict(2026, 12, 4)),
+                ("chỉ itf_asof 21/11 > asof 20/11", dict(itf_asof="2026-11-21"), _ict(2026, 11, 22)),
+                ("1 dòng shadow (HT1, hàng cuối) có p2_asof 25/11 > asof", dict(), _ict(2026, 11, 26))):
+            rows = SHADOW_ROWS if "HT1" not in lbl else SHADOW_ROWS[:3] + [dict(SHADOW_ROWS[3], p2_asof="2026-11-25")]
+            root = fresh_root()
+            put_shadow(RS, root, rows, **kw)
+            P._shadow_now = lambda now=now: now
+            try:
+                sm = snap_run(P, root)
+            finally:
+                P._shadow_now = lambda: _ict(*SHADOW_NOW)
+            same(sm, f"look-ahead: {lbl}")
+            ck(f"1B.3 look-ahead [{lbl}] ⇒ KHÔNG ghi dòng nào (stderr nêu PREREG §5.1)",
+               not os.path.exists(os.path.join(root, "data", "shadow_v22_logs", "lag_shadow_log.csv"))
+               and "PREREG §5.1" in sm["_stderr"], sm["_stderr"][-200:])
+        # (m2) biên: p2_asof = itf_asof = asof ⇒ vẫn ghi đủ 4 dòng (≤, không phải <)
+        _, (k, log) = with_root(lambda r: (put_shadow(RS, r, SHADOW_ROWS, p2_asof="2026-11-20", itf_asof="2026-11-20"),
+                                           (P.shadow_log(packs4), _read_log(P)))[1])
+        ck("1B.3 biên shadow_asof = asof ⇒ ghi 4 dòng, shadow_asof=2026-11-20",
+           k == 4 and log and all(r["shadow_asof"] == "2026-11-20" for r in log.values()), (k, log and sorted(log)))
+        # (n) ITF quá TTL (itf_asof 13/11, now 20/11 = 7 ngày > 5) ⇒ insider_warn & itf_arch rỗng, P2 vẫn ghi
+        _, log = with_root(lambda r: (put_shadow(RS, r, SHADOW_ROWS, p2_asof="2026-11-12", itf_asof="2026-11-13"),
+                                      P.shadow_log(packs4), _read_log(P))[2])
+        ck("1B.3 ITF quá TTL ⇒ mọi insider_warn='' + itf_arch='', shadow_stale=ITF; AAA p2_q/crp vẫn ghi",
+           log and all(r["insider_warn"] == "" and r["itf_arch"] == "" and r["shadow_stale"] == "ITF"
+                       for r in log.values())
+           and log["AAA"]["p2_q_route"] == "Q1" and log["AAA"]["crp"] == "True", log)
+        # (o) cùng mã, release_date MỚI ⇒ thêm đúng 1 dòng, các dòng cũ giữ nguyên từng byte
+        def new_release(r):
+            put_shadow(RS, r, SHADOW_ROWS)
+            k1 = P.shadow_log(packs4)
+            lp = P.shadow_log_path()
+            b0 = open(lp, "rb").read()
+            nxt = dict(base["packs"]["AAA_2026-10-30.json"], release_date="2026-11-19")
+            k2 = P.shadow_log(packs4 + [nxt])
+            b1 = open(lp, "rb").read()
+            return k1, k2, b0, b1
+        _, (k1, k2, b0, b1) = with_root(new_release)
+        tail = b1[len(b0):].decode()
+        ck("1B.3 cùng mã AAA release_date mới ⇒ +1 dòng (AAA,2026-11-19), 4 dòng cũ không đổi byte",
+           k1 == 4 and k2 == 1 and b1.startswith(b0) and tail.count("\n") == 1
+           and tail.startswith("2026-11-20,AAA,2026-11-19,"), (k1, k2, tail))
+        # (p) .tmp mồ côi của CHÍNH log bị dọn (dưới lock); .tmp lạ giữ nguyên
+        def orphan(r):
+            put_shadow(RS, r, SHADOW_ROWS)
+            dd = os.path.dirname(P.shadow_log_path())
+            os.makedirs(dd, exist_ok=True)
+            for f in (P.TMP_PREFIX + "dead1.tmp", "other.tmp"):
+                open(os.path.join(dd, f), "w").close()
+            k = P.shadow_log(packs4)
+            return k, sorted(os.listdir(dd))
+        _, (k, ls) = with_root(orphan)
+        ck("1B.3 .tmp mồ côi lag_shadow_log.csv.*.tmp bị dọn; other.tmp giữ; không còn tmp mới",
+           k == 4 and ls == ["lag_shadow_log.csv", "lag_shadow_log.csv.lock", "other.tmp"], (k, ls))
+        # (q) đuôi thiếu newline ⇒ không ghi đè
+        def no_nl(r):
+            put_shadow(RS, r, SHADOW_ROWS)
+            lp = P.shadow_log_path()
+            os.makedirs(os.path.dirname(lp), exist_ok=True)
+            txt = ",".join(P.LAG_SHADOW_LOG_COLS) + "\n2026-11-19,QQQ,2026-10-01"
+            open(lp, "w").write(txt)
+            return P.shadow_log(packs4), open(lp).read() == txt
+        _, (k, same_txt) = with_root(no_nl)
+        ck("1B.3 log header đúng nhưng thiếu newline cuối ⇒ 0 dòng, file giữ nguyên", k == 0 and same_txt, k)
+        # (r) PYTEST_CURRENT_TEST (không có MIKE_BOT_TEST_MODE) ⇒ 0 lời gọi bus
+        calls.clear()
+        os.environ.pop("MIKE_BOT_TEST_MODE", None)
+        os.environ["PYTEST_CURRENT_TEST"] = "x::y"
+        try:
+            P._shadow_log_error("z")
+        finally:
+            os.environ.pop("PYTEST_CURRENT_TEST", None)
+            os.environ["MIKE_BOT_TEST_MODE"] = "1"
+        ck("1B.3 lỗi log dưới PYTEST_CURRENT_TEST ⇒ 0 lời gọi bus", not calls, calls)
+        # (s) flock: writer chờ khi lock đang bị giữ, ghi sau khi nhả
+        def locked(r):
+            import fcntl
+            import threading
+            put_shadow(RS, r, SHADOW_ROWS)
+            lp = P.shadow_log_path()
+            os.makedirs(os.path.dirname(lp), exist_ok=True)
+            res = {}
+            with open(lp + ".lock", "a") as lk:
+                fcntl.flock(lk, fcntl.LOCK_EX)
+                th = threading.Thread(target=lambda: res.update(k=P.shadow_log(packs4)))
+                th.start()
+                th.join(1.0)
+                blocked = th.is_alive() and not os.path.exists(lp)
+                fcntl.flock(lk, fcntl.LOCK_UN)
+            th.join(30)
+            return blocked, res.get("k")
+        _, (blocked, k) = with_root(locked)
+        ck("1B.3 flock: lock đang giữ ⇒ writer chờ (chưa tạo log sau 1s); nhả ⇒ ghi 4 dòng", blocked and k == 4,
+           (blocked, k))
+        # (l) tĩnh: không đọc thẳng CSV shadow
+        src = open(P.__file__, encoding="utf-8").read()
+        ck("1B.3 lag_dd_pack.py KHÔNG nhắc pillar2_v22_shadow_latest / read_csv (chỉ qua read_latest)",
+           "pillar2_v22_shadow_latest" not in src and "read_csv" not in src)
+    finally:
+        P.subprocess, P.LAG_SHADOW_LOG_ENABLED, P._shadow_api, P._shadow_now = saved[0], saved[1], saved[2], saved[4]
+        if saved[3] is not None:
+            os.environ["MIKE_BOT_TEST_MODE"] = saved[3]
+
+
+def gen_snapshot_baseline():
+    import hashlib
+    import lag_dd_pack as P
+    td = tempfile.mkdtemp()
+    try:
+        snap = snap_run(P, os.path.join(td, "wc"))
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+    snap.pop("_stderr")
+    src = open(os.path.join(HERE, "lag_dd_pack.py"), "rb").read()
+    snap["_source"] = {"file": "bin/lag_dd_pack.py", "sha256": hashlib.sha256(src).hexdigest(),
+                       "note": "dựng từ main 84aecb72d (đã có F8 dab4945dc) — R1 FINAL_PLAN"}
+    with open(SNAP_BASELINE, "w", encoding="utf-8") as fh:
+        json.dump(snap, fh, ensure_ascii=False, indent=1, sort_keys=True)
+        fh.write("\n")
+    print(f"baseline → {SNAP_BASELINE} rc={snap['rc']} packs={list(snap['packs'])}")
+    return 0
+
+
 def run_inner():
     import lag_dd_pack as P
     import lag_dd_ack as K
@@ -705,6 +1154,7 @@ def run_inner():
         ck("notify: bộ cờ đổi ⇒ gửi lại đúng mã đó", n4 == 1 and "SCL" in m4 and "HT1" not in m4, (n4, m4))
         ck("tin có hạn trả lời 19:00 CN trước phiên thứ Hai + mốc T6 ngoài mùa", "19:00 ICT CN 2026-10-25" in m4 and "19:00 T6 2026-10-23" in m4, m4)
         ck("hạn trả lời ngày thường = 19:00 hôm trước", "19:00 ICT 2026-10-27" in P._deadline("2026-10-28"))
+        shadow_cases(P, td)
     finally:
         shutil.rmtree(td, ignore_errors=True)
     n_fail = RESULTS.count(False)
@@ -813,6 +1263,51 @@ MUTANTS = [
     ("lag_dd_pack.py", "if _bank_known(*yq) <= a or yq in released:", "if _bank_known(*yq) < a or yq in released:"),
     ("lag_dd_pack.py", "str(r[\"Release_Date\"])[:10] <= str(asof)[:10]]", "str(r[\"Release_Date\"])[:10] < str(asof)[:10]]"),
     ("lag_dd_pack.py", " or y != int(y):", ":"),
+    # 1B.3 (04/12): log ngầm Shadow V2.2 — lộ token / ghi khi None / đổi gói / rollback / idempotent / fail-open
+    ("lag_dd_pack.py", '    q = _cell(g("p2_quartile_route_ig"))\n',
+     '    q = _cell(g("p2_quartile_route_ig"))\n    p.setdefault("warnings", []).append({"code": "p2_q_route", "evidence": q})\n'),
+    ("lag_dd_pack.py", "    if latest is None:\n        return 0", "    if False:\n        return 0"),
+    ("lag_dd_pack.py", '        "lag_status": p["status"],', '        "lag_status": p.update(status="FLAG") or p["status"],'),
+    ("lag_dd_pack.py", '        "flags_hash": p["flags_hash"],', '        "flags_hash": p.update(flags_hash="x") or p["flags_hash"],'),
+    ("lag_dd_pack.py", "    if not LAG_SHADOW_LOG_ENABLED:\n        return 0", "    if False:\n        return 0"),
+    ("lag_dd_pack.py", "            if k not in seen:", "            if True:"),
+    ("lag_dd_pack.py", '"itf_arch": "" if stale_itf else (itf_disp(t, latest=latest) or ""),', '"itf_arch": _cell(g("ITF_FLOW_TYPE")),'),
+    ("lag_dd_pack.py", '    ins_masked = "RAW_STALE_INSIDER" in rf or "ITF_TTL_STALE" in rf', "    ins_masked = False"),
+    ("lag_dd_pack.py", "        return _shadow_log_impl(packs, now)\n    except Exception as e:",
+     "        return _shadow_log_impl(packs, now)\n    except ZeroDivisionError as e:"),
+    ("lag_dd_pack.py", '    if os.environ.get("MIKE_BOT_TEST_MODE") == "1" or os.environ.get("PYTEST_CURRENT_TEST"):\n        return',
+     "    if False:\n        return"),
+    ("lag_dd_pack.py", 'if tuple(rd.fieldnames or ()) != LAG_SHADOW_LOG_COLS or not old.endswith(b"\\n"):', "if False:"),
+    ("lag_dd_pack.py", "LAG_SHADOW_FWD_SESSIONS = 26 ", "LAG_SHADOW_FWD_SESSIONS = 25 "),
+    ("lag_dd_pack.py", '"out_of_ig": str(q == "OUT_OF_IG") if q else "",', '"out_of_ig": str(q == "OUT_OF_IG"),'),
+    ("lag_dd_pack.py", "        shadow_log(packs)        # Bước 1B.3", "        pass        # Bước 1B.3"),
+    ("lag_dd_pack.py", '    stale_itf = latest is None or bool((latest["itf_badge_status"].astype(str) != "OK").any())',
+     "    stale_itf = False"),
+    ("lag_dd_pack.py", "    if not a.no_write:\n        shadow_log(packs)", "    if True:\n        shadow_log(packs)"),
+    ("lag_dd_pack.py", '    return os.path.join(WC_ROOT, "data", "shadow_v22_logs", "lag_shadow_log.csv")',
+     '    return os.path.join(HERE, "data", "shadow_v22_logs", "lag_shadow_log.csv")'),
+    # 1B.3 vòng 2 (arch-review r1): guard look-ahead PREREG §5.1/§5.4 + ngữ nghĩa trường + hygiene
+    ("lag_dd_pack.py", '    ok = [p for p in keyed if p2a and itfa and p2a <= str(p["asof"])[:10] and itfa <= str(p["asof"])[:10]]',
+     "    ok = keyed"),
+    ("lag_dd_pack.py", ' and itfa <= str(p["asof"])[:10]]', "]"),
+    ("lag_dd_pack.py", ' and p2a <= str(p["asof"])[:10] and', " and"),
+    ("lag_dd_pack.py", 'p2a <= str(p["asof"])[:10] and itfa', 'p2a < str(p["asof"])[:10] and itfa'),
+    ("lag_dd_pack.py", "        return dt.date.fromisoformat(v[-1]).isoformat() if v else \"\"",
+     "        return dt.date.fromisoformat(v[0]).isoformat() if v else \"\""),
+    ("lag_dd_pack.py", '    latest = read_latest(out_dir=os.path.join(WC_ROOT, "data"), now=now)',
+     '    latest = read_latest(out_dir=os.path.join(WC_ROOT, "data"))'),
+    ("lag_dd_pack.py", "    rows = [_shadow_row(p, latest, itf_disp, now, p2a) for p in ok]",
+     "    rows = [_shadow_row(p, latest, itf_disp, now, itfa) for p in ok]"),
+    ("lag_dd_pack.py", '        "crp": _bool_cell(g("CAPITAL_RAISE_PENDING")),', '        "crp": _bool_cell(g("insider_sell_warning")),'),
+    ("lag_dd_pack.py", '    ins_masked = "RAW_STALE_INSIDER" in rf or "ITF_TTL_STALE" in rf', '    ins_masked = "RAW_STALE_INSIDER" in rf'),
+    ("lag_dd_pack.py", "                os.unlink(os.path.join(os.path.dirname(path), f))", "                pass"),
+    ("lag_dd_pack.py", "            if f.startswith(TMP_PREFIX) and f.endswith(\".tmp\"):", "            if f.endswith(\".tmp\"):"),
+    ("lag_dd_pack.py", "            os.chmod(tmp, 0o644)\n", ""),
+    ("lag_dd_pack.py", "        fcntl.flock(lk, fcntl.LOCK_EX)\n        for f in os.listdir", "        for f in os.listdir"),
+    ("lag_dd_pack.py", ' or os.environ.get("PYTEST_CURRENT_TEST"):', ":"),
+    ("lag_dd_pack.py", ' or not old.endswith(b"\\n"):', ":"),
+    ("lag_dd_pack.py", '            k = (r["ticker"], r["release_date"])',
+     '            k = next(((t0, x) for (t0, x) in seen if t0 == r["ticker"]), (r["ticker"], r["release_date"]))'),
 ]
 
 
@@ -824,6 +1319,11 @@ def run_mutants():
             for f in ("lag_dd_pack.py", "lag_dd_ack.py", "lag_plan_consistency_check.py", "wc_paths.py",
                       "capital_raise_lib.py", os.path.basename(__file__)):
                 shutil.copy(os.path.join(HERE, f), td)
+            shutil.copy(SNAP_BASELINE, td)
+            os.makedirs(os.path.join(td, "pillar2_live"))
+            for f in os.listdir(os.path.join(HERE, "pillar2_live")):
+                if f.endswith(".py"):
+                    shutil.copy(os.path.join(HERE, "pillar2_live", f), os.path.join(td, "pillar2_live"))
             src = open(os.path.join(td, fn)).read()
             if src.count(old) != 1:
                 print(f"  ❌ mutant {i} ({fn}): chuỗi gốc không khớp đúng 1 lần — sửa danh sách MUTANTS")
@@ -850,6 +1350,8 @@ def _wc_root():
 def main():
     if "--inner" in sys.argv:
         return run_inner()
+    if "--gen-snapshot-baseline" in sys.argv:
+        return gen_snapshot_baseline()
     rc = 0
     for label, env in (("env -u TZ", {k: v for k, v in os.environ.items() if k != "TZ"}),
                        ("TZ=Pacific/Kiritimati", dict(os.environ, TZ="Pacific/Kiritimati")),
