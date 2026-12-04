@@ -3,7 +3,7 @@
 > **Nguồn sự thật của toàn đội — canonical-only, Mike biên tập thủ công.**
 > Consolidator KHÔNG ghi vào đây (raw events → `kb/events_buffer.md`). File này ổn định.
 > Agent đọc `context_pack.md` (~8KB, distilled). File này dành cho tra cứu sâu và weekly editorial.
-> Raw event log: `kb/events_buffer.md` (hot, 7 ngày) + `kb/archive/` (lịch sử). **Curated: 2026-11-28 (Mike, weekly editorial).**
+> Raw event log: `kb/events_buffer.md` (hot, 7 ngày) + `kb/archive/` (lịch sử). **Curated: 2026-12-05 (Mike, weekly editorial).**
 
 ---
 
@@ -72,7 +72,6 @@
   hưởng số: đường LIVE `golive_recommend_v23.py:293` và `edge_health_monitor.py:188` (`neg_streak`)
   vẫn index trên `entry` — benign hôm nay (live luôn lấy dòng cuối ⇒ cùng `w_LAG=0,50`), nhưng
   `neg_streak` chạm ngưỡng sớm ~1,2 tháng.
-- **DSR/PBO annex (chạy lại 2026-09-27, `dsr_pbo_annex.py`):** **DSR 1.0000** (vẫn ≥0.95 ⇒ KHÔNG red flag), **PBO 0.3993** (cũ 0.2088), ann-SR 1.622 (cũ 1.829). ⚠️ PBO tăng **KHÔNG do bug return** — đo bằng cách chạy annex 2 lần trên CÙNG họ 477 CSV chỉ đổi ledger R3: PBO = 0.3993 ở cả hai (CSCV tính trên ma trận HỌ, không dùng R3 làm đầu vào). Toàn bộ +19pp đến từ **họ trial nở 80 → 477** vì `family_paths()` là glob động ⇒ mỗi backtest R&D mới tự nhập họ. ⇒ **PBO/DSR đã pin KHÔNG tái lập được theo thời gian; muốn so sánh phải pin danh sách file (`family_manifest`) — CHƯA LÀM, chờ user/Mike quyết.** PBO 0.40 còn 0.10 là tới mốc "ưu tiên config robust-trung vị".
 
 **Parking — custom30V:**
 - 🆕 **PARK LIVE = 0% (TẮT) từ 2026-10-01** (user chốt 2026-10-01 10:26 ICT: "Park 0% chốt. Chỉ
@@ -85,38 +84,8 @@
   0 vs 0,3 **KHÔNG phân biệt được bằng dữ liệu** (giống kết luận 0,30 vs 0,0 dưới). Nguồn:
   `data/results_registry.md` mục "2026-10-08". Dòng dưới đây (0,30 production/+1.06pp) là **LỊCH
   SỬ của giai đoạn 09-27→09-30**, giữ để hiểu context quyết định, KHÔNG phải trạng thái LIVE nay.
-- *(Lịch sử)* NEUTRAL parking: production ở 0,30 (30 mã, cap 0.10, park = 30% của idle pool,
-  **2026-09-27→2026-09-30, đã SUPERSEDED bởi park=0 ở trên**) — **+1.06pp CAGR** (23.43% park=30% vs 22.37% park=0; và ở 30% parking làm **TỐT hơn** DD −16,1%→−14,4% + Calmar 1,39→1,63, KHÔNG còn đảo dấu rủi ro như ở 70%). ⚠️ 0,30 vs 0,0 **không phân biệt được bằng dữ liệu** (paired block bootstrap P=0,479) — 0,30 là sở thích rủi ro user chốt. *Số cũ @park 0,7 (SUPERSEDED làm production, giữ làm lịch sử):* **+2.05pp CAGR** (24.42% park=70% vs 22.37% park=0, cùng lệnh pin, đổi đúng 1 biến `PARK_STATES`; self-check 0 VND cả 2 chân). ⚠️ **"+7.4pp Full" SUPERSEDED** — lệnh gốc của số đó KHÔNG tồn tại trong registry (grep chỉ ra 3 chỗ trích dẫn lại); ở chân return LỖI delta là +6,49pp ⇒ **~2/3 của "+7,4pp" là return giả từ tăng trưởng số CP**. ⚠️ **Chiều rủi ro ĐẢO DẤU**: parking làm Sharpe 1.95→1.69, DD −16.1%→−18.8%, Calmar 1.39→1.30 ⇒ parking mua ~2pp CAGR bằng cách làm xấu MỌI chỉ tiêu risk-adjusted. Câu "phần tin cậy nhất" KHÔNG còn đứng trên cơ sở risk-adjusted — **giữ/bỏ/hạ parking là quyết định của user**, Taylor không tự đảo.
-- **(30, 0.15) là OVERFIT** — walk-forward bác.
-- Bull parking: chỉ bật khi NAV ≥150B. Custom30B bull-sleeve FAIL walk-forward, không hạ NAV threshold.
-- **NEUTRAL parking target = 30% của idle pool, ở MỌI mức NAV** — user chốt **2026-09-27 15:48 ICT**
-  (`ae81bd47`): `trading_rules.json neutral_parking.default_park_of_idle_pct=0.30` +
-  `golive_recommend_v23.py:99 ETF_PARK={3:0.30}`. Căn cứ: lưới 12 mức 27/09 cho **plateau 0-30%**, mọi
-  mức ≥40% bị loại ở cả 3 ngưỡng rủi ro (bootstrap DD 5th @0,8 = −32,0% vs @0 = −24,0%).
-  🚨 **RAIL BÁN CHƯA ĐỔI**: `mike/bin/compute_park_trim.py:170 PARK_TARGET_F1 = 0.80` là **hardcode**,
-  KHÔNG đọc `trading_rules.json` (0 code path đọc field đó) ⇒ hệ đang **mua tới 30% nhưng chỉ trim khi
-  vượt 80%**; sổ PARK ~80% pool của SpaceX sẽ không được đưa về 30% cho tới khi rail này được duyệt đổi
-  (registry mục (quinquies) §6-§7). *Lịch sử: 0.70 (v2.1) → 0.80 (2026-08-04, v2.3) → 0.30.*
-  80% thắng Calmar cả dải trong 3 mức so sánh cùng vintage `universe_pit`/`LAG_ADV_BASIS=price`:
-  70%=CAGR 28,86%/Sharpe 1,90/DD−17,8%/Calmar 1,62 · **80%=29,85%/1,87/−18,3%/Calmar 1,63** (đỉnh) ·
-  85%=30,51%/1,86/−18,9%/1,62 (nguồn: `agents/Taylor/research/park_wiring_two_options_20260804.md`).
-  ⚠️⚠️ **CẢ BA SỐ NÀY SUPERSEDED 2026-09-27** — đo trên chân return LỖI, nên **xếp hạng Calmar
-  1,63 vs 1,62 (biên 0,01) mà quyết định 80% dựa vào KHÔNG còn được chứng minh**. Ở pin mới, parking
-  làm XẤU Calmar (1,39 park=0 → 1,30 park=70%), tức chiều của cả họ đã đổi. Số chạy lại cho 70/80/85%:
-  ĐÃ CHẠY LẠI 2026-09-27 trên main (cùng lệnh pin, đổi đúng 1 biến, self-check 0 VND):
-  **0%=22,37/1,95/−16,1/Calmar 1,39 · 70%=24,38/1,69/−18,8/1,30 · 80%=24,66/1,64/−19,8/1,24 ·
-  85%=24,57/1,60/−20,5/1,20** ⇒ **Calmar ĐƠN ĐIỆU GIẢM theo park%; "đỉnh Calmar ở 80%" KHÔNG CÒN
-  TỒN TẠI.** CAGR vẫn đỉnh ở 80% nhưng chỉ +0,28pp so với 70% trong khi DD xấu thêm 1,0pp.
-  ⛔ **`trading_rules.json` v2.3 GIỮ 0.8, KHÔNG tự đổi** — đây là câu hỏi mở cho user (giữ 80% /
-  hạ 70% / xét lại parking từ gốc). Chi tiết + caveat: `data/results_registry.md` mục
-  "2026-09-27 (bis) ... §7".
-  Muốn park≠0.30 (mặc định mới) bắt buộc `risk_dial_override` (2 field: `risk_dial_confirmed_by_user` +
-  `risk_dial_warning_acknowledged`) — thiếu 1 trong 2 thì Mafee tự block plan.
-  - *Lịch sử (SUPERSEDED bởi 80% ở trên, giữ làm bối cảnh):* quyết định 70% gốc (thay 93.8-94.7%
-    go-live không qua backtest) đến từ full 2-book NAV backtest job `Taylor_20260703_130720`
-    (quant-skeptic CONFIRMED). Sweep NAV nhỏ 07-09 (`Taylor_20260709_012737`) cũng đo trên baseline
-    70% — kết luận "giữ park thấp ở NAV nhỏ" của sweep đó KHÔNG tự động áp cho baseline 80% mới,
-    chưa có sweep NAV-nhỏ nào re-run trên F1.
+- *Lịch sử knob park 0,70→0,80→0,30, rail bán hardcode (đã vá `adb125b7`), lưới park% 27/09 và quyết định cũ:*
+  `kb/projects/knowledge-park-history-20261205.md` — KHÔNG phải trạng thái hiện tại.
 
 **Multiple-testing discipline (chốt 2026-07-05, Bailey–López de Prado):** mọi wire production khai báo **N trials** + **DSR** trên NAV daily. **DSR<0.95 → RED FLAG**, không wire nếu chưa sign-off. Khi chọn từ họ ≥~8 biến thể: báo thêm **PBO (CSCV)** — PBO≥0.5 = ưu tiên config robust-trung vị. Kèm **per-year leave-one-out** khi OOS edge mỏng năm (bài học Wave1/H8a-tiebreaker, xem §7/§8: OOS tăng đúng luật nhưng toàn bộ đến từ 2 năm, LOO rớt → route qua skeptic trước khi wire, KHÔNG wire).
 
@@ -167,7 +136,7 @@
 - **custom30V 5 vòng nghiên cứu** (2026-09-09, sector lens + rổ mở rộng + phân rã placebo): tất cả NO-GO. Overweight ngân hàng xác nhận là TÁC DỤNG PHỤ của pool thanh khoản (không phải lỗi chọn lọc) — cắt giảm tốn ADV mà gần như không đổi CAGR.
 - **AMH (Adaptive Market Hypothesis) 7 hướng** (2026-09-10, edge-gate BAL, market-efficiency gauge, correlation-cluster): ĐÓNG HẲN 2026-09-10, KHÔNG WIRE gì. Kết luận dùng làm input cho review VPI/BAL 2026-09-16. Chi tiết: `kb/projects/amh-adaptivity-review-20260910.md`.
 
-**V2.5 (tương lai):** R&D-complete, DISABLED. Reminder go-ahead fired 2026-07-07 — **user vẫn CHƯA quyết** (treo, không phải đã bỏ qua). = V2.4 + leverage layer (deep-cheap gate, MGE=1.5, ~2 episodes/decade).
+**V2.5:** = V2.4 + lever MGE=1.5 — **NO-GO 2026-07-12** (edge là IS-artifact, OOS âm, DSR<0.95), giữ DISABLED. `kb/projects/v2.5-leverage-nogo.md`.
 
 **Kill-switches (wired trading_rules.json, gốc v1.7 duyệt bởi Spyros, giờ v2.1 với neutral_parking):** SBV>7.5%, pb_z rising >−0.3 while episode active, episode DD>−12%. `data/BOT_STOP` = kill-switch tức thì toàn hệ thống.
 
@@ -352,6 +321,11 @@ Chi tiết: `kb/projects/discretionary-margin-policy-20260823.md`. Portfolio-lev
 sleeve (Bobby real-time-blind + PIT filter + overreaction indicator, 3 điều kiện ANĐ) vẫn ở mức
 **mandate ESCALATE-ONLY, chưa code** — xem `context_pack.md` §Mandate margin crisis Loại-2.
 
+
+**Thay đổi vận hành tới 2026-12-05:**
+- **ORB VN30F DỪNG LIVE 2026-12-01** (user), chỉ paper, `orb_futures.enabled=false`. `kb/projects/orb-futures-sleeve-20261116.md`.
+- **Prod strategy 8L v2.2** (council 12/04): Shadow chỉ DISPLAY; bước 2.1b đã áp prod (chỉ MBB 2→3). Backlog F1–F15: `kb/projects/prod-strat-8l-v22-followups-20261204.md`.
+- **CHỜ USER (council KRX/hog 12/05, chưa triển khai):** `bq_cache` sync `--delta` không bắt ghi đè giá năm cũ ⇒ `rvol_20d` (chase-cap/EXTREME LIVE) có thể sai; hạn trước phiên đầu 2027 (2027-01-04). Hồ sơ `agents/Mike/council/krx_hog_data_20261204/FINAL_PLAN.md`.
 ---
 
 ## 7. Research Cổ Phiếu — Phát Hiện Đáng Nhớ
@@ -418,10 +392,11 @@ sleeve (Bobby real-time-blind + PIT filter + overreaction indicator, 3 điều k
 | 2026-09-27 | `*_screen.py` 16/20 file sort ngược (`ascending=False` trên thang 1=tốt nhất) | "top-25" thực ra là 25 mã XẤU NHẤT | merge `ec9750f2`; `data/*_verdict.json`/`*_monthly.csv` cũ VẪN mang số sai, chưa sinh lại | Không trích số cũ từ các file output đó; `kb/projects/screen-sort-direction-bug-20260927.md` |
 | 2026-10-01→08 | NEUTRAL parking 0,30→0% rồi re-pin park=0 | User chốt tắt park theo lãi huy động thấp, không phải bug | Re-pin `pin0%`22,12%…`pin1M`25,42% (registry mục "2026-10-08"), duyệt 10-08 | Pin dải 2 số bắt buộc kèm quy ước — xem §1 |
 | 2026-10-09 | ZaloPay DNSE 401 lúc kiểm drift vị thế (retro Pattern G) | Đính chính retro-10-07: cơ chế "second-chance" KHÔNG thực retry khi plan không đổi — thành công 07/10 là trùng hợp | Chưa vá (rủi ro thấp, chỉ-cờ) | Đừng đánh giá cơ chế tự phục hồi "đúng thiết kế" từ 1 lần quan sát thành công — `kb/incidents/retro/retro-2026-10-09.md` |
+| 2026-12-04 | Mutant của mutation runner lọt vào commit `0ca781b16` | Runner sửa-tại-chỗ chạy trên cây chính song song lúc commit | Khôi phục bản đã review `37321f418` | KHÔNG chạy mutation sửa-tại-chỗ trên cây chính lúc có commit |
 
 **Pattern đang mở (chưa đóng hẳn):** "code âm thầm đọc/dùng dữ liệu chưa sẵn sàng, che giấu bởi tolerance/giả định lịch trình rộng" — đã vá 1 lát cắt hẹp (BQ-vs-DNSE, 07-09) và 1 lát cắt khác lộ ra ngay sau đó dưới dạng khác (DT5G cron-order + chain freshness, 07-10). Bus question `retro-pattern-recurring-dataprovenance-2` đề xuất tổng quát hoá quy tắc freshness-check cho MỌI cặp pipeline producer→consumer nội bộ — **vẫn chờ user/Mike xác nhận hướng**, chưa tới ngưỡng escalate mức cao hơn.
 
-**2026-09-11 — DGC NAV ZaloPay stuck-retry, ĐÃ GIẢI THÍCH 2026-09-12** (DNSE điều chỉnh giá tối T−1 trước ex-date; luật ở `kb/canonical.md`). *Mô tả gốc lúc phát hiện:* gap 20.6% giữa `close_price` BQ (46.750) vs `marketPrice` broker (38.750), quá cutoff 21:15 ICT. Trùng thời điểm DGC GDKHQ cổ tức 8.000đ/cp hiệu lực 2026-09-14 nhưng CHƯA qua ex-date lúc phát hiện — nguyên nhân gốc CHƯA xác định (nguyên nhân gốc thứ 5 khác 4 nguyên nhân đã đóng bằng commit `c30e0580` 09-10). Cần Winston/Mafee verify DNSE trực tiếp trước phiên 2026-09-14. Topic bus: `Mafee/nav-price-xcheck-stuck-ZaloPay-2026-09-11`. Chi tiết: `kb/incidents/retro/retro-2026-09-11.md`.
+**2026-09-11 — DGC NAV ZaloPay stuck-retry: ĐÃ ĐÓNG 09-12** (DNSE điều chỉnh giá tối T−1 trước ex-date; luật ở `kb/canonical.md`; `kb/incidents/retro/retro-2026-09-11.md`).
 
 ---
 
@@ -444,7 +419,7 @@ sleeve (Bobby real-time-blind + PIT filter + overreaction indicator, 3 điều k
 - `data/trade_plans/plan_<Account>_YYYY-MM-DD.json` — plan hàng ngày, per account (SpaceX/ZaloPay). Luôn overwrite tên file chính thức khi duyệt lại — không dùng suffix `_v2`.
 - `data/execution_logs/nav_history_<Account>.csv` — nguồn NAV duy nhất mọi báo cáo ngày/tuần/tháng dùng chung.
 - `kb/incidents/` (index: `kb/incidents/index.md`) — nhật ký sự cố đầy đủ. `kb/ops_runbook.md` — quy trình tự phát hiện/tự sửa vận hành hàng ngày.
-- `kb/paper_programs_registry.json` — 9 chương trình paper-trading chính thức (bao gồm `pt_v22_dt5g` = production signal book, KHÔNG phải paper mirror).
+- `kb/paper_programs_registry.json` — các chương trình paper-trading chính thức (bao gồm `pt_v22_dt5g` = production signal book, KHÔNG phải paper mirror).
 - `kb/archive/` — raw consolidation blocks cũ (không cần đọc thường xuyên).
 
 **Cron quan trọng (ICT)** — *nguồn sống là `kb/ops_runbook.md` (bảng timeline) + `crontab -l`; bảng dưới chỉ là bản tóm, đã đối chiếu 2026-09-12:*

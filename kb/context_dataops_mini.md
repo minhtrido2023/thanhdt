@@ -54,3 +54,4 @@ trong `data_registry/` đánh dấu DEPRECATED + trỏ tới bản thay thế.
 BQ chỉ sync qua đêm 23:45 ICT — bất kỳ check freshness/giá "hôm nay" chạy TRƯỚC giờ đó đọc BQ sẽ
 luôn là dữ liệu hôm qua. Freshness check tự thân dùng BQ (đúng việc của nó — kiểm tra BQ đã sync
 chưa), nhưng đừng lẫn với việc cần giá LIVE (đó là việc của DollarBill/Mafee qua DNSE API).
+- ⚠️ `ticker_foreign_flow`/`ticker_prop_flow` = TRAP: nạp bù tới 2026-12-03, CHƯA có lịch hằng ngày + chưa có freshness check (`kb/data_registry/feeds/ticker_*_flow.md`, đo 12-05).

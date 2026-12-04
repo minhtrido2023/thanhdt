@@ -107,3 +107,5 @@ bằng chứng phân loại). Không agent khác bị flag FAIL-RATE. **Spend-tr
 dao động không đơn điệu) ⇒ **không đủ điều kiện "tăng liên tục ≥3 tuần" của item 5, không đề xuất
 gì.**
 
+
+**2026-12-05:** opus 25% (32/126 cột model), fable 0, không effort drift (high ≤16%), retry 5%. ops_h tuần 2,3→3,7→3,9 (11/21→12/05), research_h 13,6→23,9→9,7: mới 2 nhịp tăng, chưa đủ 3. Chuỗi 7 ngày đắt nhất $76 (resume sau usage-limit). Routing retrospective: không anomaly.

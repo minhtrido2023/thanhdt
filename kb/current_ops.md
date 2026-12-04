@@ -35,9 +35,9 @@
 
 ## Macro kill-switch A (lãi huy động > 7,5%) — merged 2026-10-01, DISPLAY-ONLY
 - Code trên WC main (`deposit_rate_vn.macro_killswitch_a_status()`, `cctg_rate_vn.py`, dòng hiển thị trong `dna_report`/`value_radar`); quant-skeptic vòng 7 CONFIRMED, user duyệt. effective = max(Big-4 12M, CCTG Big-4), ngưỡng `> 7,5%`. **CCTG = kỳ hạn 12 THÁNG, lấy CAO NHẤT trong các NH Big-4 có phát 12M (user chốt 2026-10-05; trước đó 6M — anchor 09-30 7,5% là 6M, REBASE 10-05 = 7,4% BIDV/VietinBank; cặp 7,5→7,4 là artifact đổi kỳ hạn, đã ack trong state trend-check). Big-4 12M: cùng NH có online lẫn quầy ⇒ lấy số CAO NHẤT.** **KHÔNG có code path production nào đọc nó** — sleeve recovery vẫn paper, chưa chặn lệnh nào.
-- ✅ **CCTG + Big-4 12M có auto-fetch HÀNG TUẦN** (thứ Hai 08:05 ICT; chi tiết guard: `kb/projects/deposit-rate-effective-rate-20261001.md`). Anchor 2026-09-30 = 7,5%; không cập nhật ⇒ stale >45 ngày ⇒ **ARMED vĩnh viễn từ 2026-11-15**. Big-4 stale ≈ 2026-10-20 (cùng cơ chế fail-closed).
+- ✅ **CCTG + Big-4 12M có auto-fetch HÀNG TUẦN** (thứ Hai 08:05 ICT; chi tiết guard: `kb/projects/deposit-rate-effective-rate-20261001.md`). Anchor 2026-09-30 = 7,5%; stale >45 ngày ⇒ cờ **ARMED (forced)**. Neo CCTG 12T mới nhất 7,4% hiệu lực **2026-11-02** ⇒ không có nguồn mới thì forced-ARMED từ **2026-12-18** (đo 12-05). Số effective KHÔNG tụt: giữ CCTG cuối (`cctg_held`).
 - Trước khi wire vào gate thật: siết `deposit_rate_vn.deposit_events_df()` phía Big-4 (đang silent-drop dòng không parse được) + guard ngày tương lai tại load (quant-skeptic NON-BLOCKING #2/#3).
-- ✅ **rating_8l NEUTRAL tilt + custom30_yield_labels + due_diligence DÙNG effective rate = max(Big-4 12M, CCTG 6M)** (LIVE từ 2026-10-01; fail-closed khi CCTG stale >45 ngày; knob lùi `DEPOSIT_RATE_CCTG_OVERLAY=0`). ⚠️ **`dcf_valuation` KHÔNG còn dùng nó từ 2026-10-30 12:48 ICT**: mặc định `DCF_RATE_FRAME=domestic_v2` (r 12,25% hằng + g_T cap 5,5%, Ke báo KHOẢNG 12,5–13,5%); rollback = đổi 1 từ `RATE_FRAME_DEFAULT`→`"legacy"`; tái lập số pin DCF cũ PHẢI `DCF_RATE_FRAME=legacy`; `dcf_refresh_gate` no-op. Chi tiết + dòng gốc nguyên văn: `kb/projects/dcf-domestic-v2-cutover-20261030.md`.
+- ✅ **rating_8l NEUTRAL tilt + custom30_yield_labels + due_diligence DÙNG effective rate = max(Big-4 12M, CCTG 6M)** (LIVE từ 2026-10-01; CCTG stale >45 ngày ⇒ GIỮ giá trị cuối từ 10-13, không tụt về Big-4; knob lùi `DEPOSIT_RATE_CCTG_OVERLAY=0`). ⚠️ **`dcf_valuation` KHÔNG còn dùng nó từ 2026-10-30 12:48 ICT**: mặc định `DCF_RATE_FRAME=domestic_v2` (r 12,25% hằng + g_T cap 5,5%, Ke báo KHOẢNG 12,5–13,5%); rollback = đổi 1 từ `RATE_FRAME_DEFAULT`→`"legacy"`; tái lập số pin DCF cũ PHẢI `DCF_RATE_FRAME=legacy`; `dcf_refresh_gate` no-op. Chi tiết + dòng gốc nguyên văn: `kb/projects/dcf-domestic-v2-cutover-20261030.md`.
 
 ## CAPIT đòn bẩy TẮT từ 2026-10-13 (`capit_margin_lever.enabled=false`, user duyệt): KHÔNG plan nào sizing ×1,3, KHÔNG cấp margin; chỉ user bật lại: `kb/projects/capit-margin-hold-20261013.md`
 
@@ -62,7 +62,7 @@
 - **P0 ACTIVE (HARD BLOCK)**: `check_plan_funding()` trong `bot_execute.py:536` từ 08-04. Chi tiết 2 bug đã vá (08-07): `kb/current_ops_ext.md § Domain-constraint`.
 
 ## Features đang LIVE — đọc đầu phiên, không để mất dấu
-> Cập nhật mỗi khi có feature mới go-live. Source of truth: `kb/projects/paper_programs_registry.json`.
+> Cập nhật mỗi khi có feature mới go-live. Source of truth: `kb/paper_programs_registry.json`.
 
 - **EXTREME-regime gate** (`extreme_regime_enabled=True`) — LIVE SpaceX+ZaloPay từ **2026-08-22** (account overrides `secrets/trading_bot_accounts.json`). Default config=False, override=True. Alert pipeline: `bin/extreme_regime_dd_alert.sh` hook trong `run_bot.sh`. Commit `07726527`.
 - **Vol-scale buy chase-cap** (`chase_cap_vol_scale_enabled=True`) — LIVE toàn bộ từ **2026-08-04** (`config.py:190`). k=2.0, ceil=4%, clamp static→ceil theo 20d rvol.
@@ -110,12 +110,11 @@ Ranh giới cứng (KHÔNG tự sửa): trade plan, trading_rules.json, logic đ
 ## Dự án ĐANG MỞ, chi tiết tách riêng (không inline `current_ops.md`)
 - R&D pipeline (mọi thử nghiệm paper-only) → `rnd-pipeline-tracker.md`
 - **Tài khoản = quỹ mở** (đo hiệu suất; user duyệt 2026-10-10) → `fund-unit-performance-policy-20261010.md`
-- Migration `ticker_prune` → `universe_pit` (G5-G9) → `universe-pit-migration.md`
+- Migration `ticker_prune` → `universe_pit`: G7-G9 đóng 09-19, còn P5/P6 event-gated → `kb/projects/universe-pit-migration.md`
 - LAG ADV>0 filter — đo edge vs hiện vật fill → `lag-adv-filter-tracking.md` — chủ Taylor, mở 2026-08-03.
   **KHÔNG kết luận gì** trước 2 mốc cứng: checkpoint **2026-12-15**, rà soát đầy đủ **2027-03-31**.
 - CASH_VENDOR gate (số cổ tức từ `tav2_bq.corporate_action` khi broker không giải được) →
   `cash-vendor-gate-tracking.md` — user chốt 2026-08-15 **giữ ĐÓNG**; mở lại chỉ khi có ≥1 sự
   kiện ISS/hỗn hợp VÀ đã qua **2026-09-13**, và vẫn cần user xác nhận lần nữa lúc đó.
 
-## DT gate — luật đếm candidate GIỮ NGUYÊN (user chốt 2026-10-20 00:09 ICT, `decided_by: user`, phương án A)
-Taylor `dt-gate-badzone-count-review-20261019` (job `Taylor_20261019_160133`): bộ đếm đúng code (0 lệch/3190 phiên). User chọn A = giữ nguyên gate, KHÔNG đổi luật đếm (B/C là re-tune theo lịch sử), KHÔNG hạ tỷ trọng tay (D). Ngưỡng xem lại "≥15 phiên + VNINDEX ≤−5%" đã kích hoạt kiểm tra này xong. Lưu ý: nền xấu đổi BEAR↔CRISIS làm commit CRISIS sớm nhất ~10/11 (cần 25 phiên CRISIS liên tục). Báo cáo: `agents/Taylor/research/dt_badzone_count_20261019/REPORT.md`.
+## DT gate — luật đếm candidate GIỮ NGUYÊN (user chốt 2026-10-20, `decided_by: user`, phương án A: KHÔNG đổi luật, KHÔNG hạ tỷ trọng tay): `kb/projects/dt-gate-badzone-count-20261020.md`
