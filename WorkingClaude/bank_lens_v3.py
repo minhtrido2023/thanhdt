@@ -77,7 +77,7 @@ BANKS=["VCB","BID","CTG","TCB","MBB","ACB","VPB","VIB","HDB","STB","SHB","TPB","
 # build_bank_npl_coverage.py) — 9/18 mã (VCB BID CTG ACB TCB MBB VIB STB SHB); 9 mã còn lại
 # (HDB TPB MSB VPB OCB LPB EIB NAB SSB) chưa OCR (locate-page tự động không tìm ra trang phân
 # loại nợ; OCB PDF tải lỗi) — vẫn NaN, KHÔNG suy diễn.
-NPL_COVERAGE_CSV=os.path.join(WORKDIR,"data","bank_npl_coverage_primary_20260828.csv")
+NPL_COVERAGE_CSV=os.path.join(WORKDIR,"data","bank_npl_coverage_primary_2026Q3.csv")
 def load_npl_coverage():
     if not os.path.exists(NPL_COVERAGE_CSV): return {}
     d=pd.read_csv(NPL_COVERAGE_CSV)
@@ -140,7 +140,7 @@ def pull(tk, retries=4):
             "CAR":np.nan,"CASA":np.nan,"coverage":coverage,"CIR":cir,
             "loanG":loanG,"ROE":roe,"PB":pb,
             "loanG_basis":f"{periods[0]}->{periods[-1]}", "data_gap":gap_note,
-            "npl_source":"OCR_thuyetminh_2026Q2_verified" if tk in NPL_COV else None}
+            "npl_source":"OCR_thuyetminh_2026Q3_verified" if tk in NPL_COV else None}
     except Exception as e:
         print(f"  [skip {tk}] parse {repr(e)[:50]}",flush=True); return None
 
