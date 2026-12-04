@@ -147,6 +147,11 @@ QUEUE_MAX_DAYS = 30               # mã làn C xếp hàng >= 30 ngày ⇒ xoá 
 PRUNE_LOG_MAX = 500               # state["prune_log"] giữ tối đa N mục gần nhất
 DD_PICK = True                    # v2 2026-11-01: bộ chọn mã DD (discretionary_dd_pick.py); selfcheck
                                   # cũ đặt False để không chạm DCF/giá/vị thế thật
+SHADOW_V22_DISPLAY = True         # 1B.2 (FINAL_PLAN prod_strat_8l_v22 §3): nhãn Shadow V2.2 CHỈ HIỂN THỊ + log
+                                  # triage PREREG 1bb5aedf. Rollback = False (1 dòng). Đọc qua shadow_v22_view
+                                  # (⇒ run_shadow_v22.read_latest); None ⇒ khối in y hệt bản không shadow.
+SHADOW_V22_DIR = None             # None = data/ thật (read_latest mặc định); selfcheck trỏ fixture
+TRIAGE_BUS_CMD = os.path.join(MIKE_ROOT, "bin", "append_event.sh")   # bus `error` khi log triage lỗi (prod)
 
 
 def daily_paths(base_dir=DATA_DIR):
@@ -1244,7 +1249,68 @@ def run_daily(rating_csv=RATING_8L_CSV, base_dir=DATA_DIR, write=True, now=None,
                             f"xuất DD phiên này")
         if write:                                           # cập nhật result atomic (có dd_pick/warnings)
             _atomic_write_text(paths["result"], json.dumps(result, ensure_ascii=False, indent=1))
+    if SHADOW_V22_DISPLAY and write and state_ok:
+        write_triage_log(cands, asof, now, base_dir)
     return result
+
+
+def _shadow_view(now=None):
+    """View Shadow V2.2 (hoặc None). Lỗi bất kỳ ⇒ None — không bao giờ làm hỏng funnel."""
+    if not SHADOW_V22_DISPLAY:
+        return None
+    try:
+        import shadow_v22_view as SV
+        return SV.load(now=now, out_dir=SHADOW_V22_DIR)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"shadow_v22: {type(e).__name__}: {e} ⇒ không hiển thị", file=sys.stderr)
+        return None
+
+
+def write_triage_log(cands, asof, now, base_dir=DATA_DIR):
+    """PREREG_TRIAGE_EVAL §9.1: 1 dòng/(asof, ticker, lane), first-write-wins. FAIL-SOFT: lỗi ⇒ stderr (+ bus
+    `error` khi chạy prod), KHÔNG đổi result/state/log funnel. → số dòng mới | None khi lỗi.
+    §5.1 look-ahead: view POINT-IN-TIME theo asof (SV.pit_view ⇒ read_latest(now=23:59 asof) tự chặn p2_asof/itf_asof
+    > asof). Shadow mới hơn asof (rating trễ so ngày chạy) ⇒ ghi 0 dòng + stderr, KHÔNG ghi MISSING."""
+    try:
+        import shadow_v22_view as SV
+        import discretionary_dd_pick as P
+        view, st = SV.pit_view(asof, now, out_dir=SHADOW_V22_DIR)
+        if st == "AHEAD":
+            print(f"triage_eval_log: shadow mới hơn asof {asof} (p2_asof/itf_asof > asof; chạy {now:%Y-%m-%d %H:%M}) "
+                  f"⇒ ghi 0 dòng (PREREG §5.1)", file=sys.stderr)
+            return 0
+        rows = SV.triage_rows(view, cands, asof, now,
+                              pick_log=P.pick_paths(base_dir)["log"],
+                              research_dir=os.path.join(MIKE_ROOT, "agents", "Taylor", "research")
+                              if os.path.abspath(base_dir) == os.path.abspath(DATA_DIR)
+                              else os.path.join(base_dir, "research"))
+        return SV.append_triage_log(SV.log_path(base_dir, DATA_DIR), rows)
+    except Exception as e:                                  # noqa: BLE001 — fail-soft (PREREG §9.3)
+        msg = f"triage_eval_log lỗi: {type(e).__name__}: {str(e)[:200]}"
+        print(msg, file=sys.stderr)
+        if _triage_bus_enabled(base_dir):
+            _triage_bus_error(msg)
+        return None
+
+
+def _triage_bus_enabled(base_dir):
+    """Bus thật CHỈ khi ghi data/ prod và không ở chế độ test (§5b)."""
+    return (os.path.abspath(base_dir) == os.path.abspath(DATA_DIR)
+            and os.environ.get("MIKE_BOT_TEST_MODE") != "1" and not os.environ.get("PYTEST_CURRENT_TEST"))
+
+
+def _triage_bus_error(msg):
+    """Phát bus `error`; rc≠0 / lỗi gọi ⇒ stderr (không nuốt) — fail-soft, không bao giờ ném."""
+    try:
+        r = subprocess.run([TRIAGE_BUS_CMD, "Taylor", "error", "shadow-v22-triage-log",
+                            json.dumps({"error": msg}, ensure_ascii=False)], capture_output=True, text=True, timeout=30)
+        if r.returncode != 0:
+            print(f"triage_eval_log: append_event rc={r.returncode}: {(r.stderr or r.stdout).strip()[:200]}",
+                  file=sys.stderr)
+        return r.returncode
+    except Exception as e:                                  # noqa: BLE001
+        print(f"triage_eval_log: append_event lỗi gọi: {type(e).__name__}: {e}", file=sys.stderr)
+        return None
 
 
 def _vn(x, nd=1):
@@ -1294,7 +1360,7 @@ def candidate_line(c, reason=None, prev_pbz=None, also_c=None):
             f" · {ctx}{tag}{ctag}")
 
 
-def format_topic_block(result, today, pick_base_dir=DATA_DIR):
+def format_topic_block(result, today, pick_base_dir=DATA_DIR, shadow=None):
     """Khối cho daily_decision_topic.py. `result=None` ⇒ thiếu file (vẫn in, không im lặng).
     Danh sách "mới" chỉ là MỚI ở sáng ngay sau asof; T7/CN/T2 đọc lại kết quả thứ Sáu ⇒ ghi
     rõ "từ phiên <asof>"."""
@@ -1306,7 +1372,8 @@ def format_topic_block(result, today, pick_base_dir=DATA_DIR):
     if "dd_pick" in result:                                 # v2 2026-11-01: 1 dòng mã DD hôm nay
         try:
             import discretionary_dd_pick as P
-            lines.append(P.topic_line(result["dd_pick"], today, base_dir=pick_base_dir))
+            skw = {"shadow": shadow} if shadow is not None else {}     # None ⇒ gọi y hệt bản cũ
+            lines.append(P.topic_line(result["dd_pick"], today, base_dir=pick_base_dir, **skw))
         except Exception as e:                              # noqa: BLE001 — §29: in lỗi thật
             lines.append(f"🔎 Mã DD hôm nay: ⚠️ không dựng được dòng ({type(e).__name__}: {str(e)[:160]})")
     expect = prev_trading_day(today)
@@ -1331,6 +1398,14 @@ def format_topic_block(result, today, pick_base_dir=DATA_DIR):
                      f"{f' ({parts})' if parts else ''} (lần chạy đầu của làn — không báo hàng loạt "
                      f"là mới; từ phiên sau chỉ báo mã MỚI/xấu đi).")
     by_key = {(c["ticker"], c["lane"]): c for c in result["candidates"]}
+    sv = None
+    if shadow is not None:                                  # 1B.2: CHỈ hiển thị; None ⇒ y hệt bản cũ
+        import shadow_v22_view as sv
+        lines.append(sv.banner(shadow))
+        lines.append(sv.summary_line(shadow, [c["ticker"] for c in result["candidates"]]))
+
+    def bdg(t):
+        return sv.badge(shadow, t) if sv else ""
     c_of = {c["ticker"]: c for c in result["candidates"] if c["lane"] == "C"}
     rep = result.get("reported", [])
     rep_ab = [x for x in rep if x["lane"] != "C"]
@@ -1348,7 +1423,7 @@ def format_topic_block(result, today, pick_base_dir=DATA_DIR):
                      f"diligence (mặc định: không làm gì):")
         for x in rep_ab:
             lines.append(candidate_line(by_key[(x["ticker"], x["lane"])], x["reason"],
-                                        x.get("prev_pb_z"), c_of.get(x["ticker"])))
+                                        x.get("prev_pb_z"), c_of.get(x["ticker"])) + bdg(x["ticker"]))
     if not c_ok:
         lines.append("⚠️ LÀN C (tăng trưởng LN) KHÔNG CHẠY phiên này — ticker_financial lỗi/thiếu "
                      "(xem cảnh báo trên); đây KHÔNG phải '0 mã mới'.")
@@ -1359,7 +1434,7 @@ def format_topic_block(result, today, pick_base_dir=DATA_DIR):
     if rep_c:
         lines.append(f"{head_c}: {len(rep_c)} mã mới{since}:")
         for x in rep_c:
-            lines.append(candidate_line(by_key[(x["ticker"], "C")]))
+            lines.append(candidate_line(by_key[(x["ticker"], "C")]) + bdg(x["ticker"]))
     elif "C" not in seeded_today and not rep_cm:
         lines.append(f"Làn C: 0 mới{since} (C={n_c} đang theo dõi)")
     if queued:
@@ -1450,10 +1525,12 @@ def print_block(today=None, result_path=None, dd_zone_path=None):
         zpay = None
     except (OSError, ValueError) as e:                      # §29: in lỗi thật
         zpay = {"schema": f"HỎNG ({type(e).__name__})"}
-    return format_topic_block(result, today, pick_base_dir=base) + "\n" + format_dd_zone_lines(zpay, today)
+    shadow = _shadow_view(dt.datetime.combine(today, dt.time(23, 59), tzinfo=ICT)) if result is not None else None
+    return (format_topic_block(result, today, pick_base_dir=base, shadow=shadow) + "\n"
+            + format_dd_zone_lines(zpay, today))
 
 
-def format_run_report(result):
+def format_run_report(result, shadow=None):
     lines = [f"=== Funnel 8L asof {result['asof']} (run {result['run_at']}) — "
              f"A={result['n_lane_a']} B={result['n_lane_b']} "
              f"C={result['n_lane_c'] if result.get('lane_c_ok') else 'KHÔNG CHẠY'} "
@@ -1463,6 +1540,14 @@ def format_run_report(result):
     for w in result["warnings"]:
         lines.append(f"  CẢNH BÁO: {w}")
     rep = {(x["ticker"], x["lane"]): x for x in result["reported"]}
+    sv = None
+    if shadow is not None:                                  # 1B.2: CHỈ hiển thị
+        import shadow_v22_view as sv
+        lines.append(f"  {sv.banner(shadow)}")
+        lines.append(f"  {sv.summary_line(shadow, [c['ticker'] for c in result['candidates']])}")
+
+    def bdg(t):
+        return sv.badge(shadow, t) if sv else ""
     queued = set(result.get("lane_c_queued") or [])
     c_of = {c["ticker"]: c for c in result["candidates"] if c["lane"] == "C"}
     for c in result["candidates"]:
@@ -1473,7 +1558,7 @@ def format_run_report(result):
         if x and x.get("merged"):
             mark += " (gộp A/B)"
         lines.append(candidate_line(c, x and x["reason"], x and x.get("prev_pb_z"),
-                                    c_of.get(c["ticker"]) if c["lane"] != "C" else None) + mark)
+                                    c_of.get(c["ticker"]) if c["lane"] != "C" else None) + mark + bdg(c["ticker"]))
     for e in result["excluded"]:
         lines.append(f"  LOẠI {e['ticker']} (làn {e['lane']}, {e['route']}): {e['excl_reason']}")
     pk = result.get("dd_pick")
@@ -1483,7 +1568,7 @@ def format_run_report(result):
         for x in pk.get("top", []):
             lines.append(f"    #{x['rank']} {x['ticker']:<5} score={x['score']:.3f} V={x['V']:.2f} E={x['E']:.2f} "
                          f"R={x['R']:.2f} MoS={x['mos'] if x['mos'] is None else round(x['mos'], 3)} "
-                         f"esc={x['escalate_full']} [{x.get('labels') or ''}]")
+                         f"esc={x['escalate_full']} [{x.get('labels') or ''}]{bdg(x['ticker'])}")
     if "snapshot" in result:
         lines.append(f"  snapshot: {result['snapshot']['status']} {result['snapshot']['path']}")
         lines.append(f"  log: {result.get('log_rows', 'KHÔNG GHI (dưới sàn)')} dòng")
@@ -1517,7 +1602,7 @@ def main(argv=None):
         return 0
     result = run_daily(rating_csv=args.rating_csv, base_dir=args.out_dir or DATA_DIR,
                        write=not args.dry_run)
-    print(format_run_report(result))
+    print(format_run_report(result, shadow=_shadow_view()))
     if args.json:
         _atomic_write_text(args.json, json.dumps(result, ensure_ascii=False, indent=1))
     if args.csv:

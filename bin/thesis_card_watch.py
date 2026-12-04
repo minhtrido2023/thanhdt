@@ -26,6 +26,8 @@ LOSS_PCT = 15
 STALE_REVIEW_DAYS = 30
 PRICE_STALE_DAYS = 4        # bản ghi positions cũ hơn thế (so asof) ⇒ cảnh báo giá cũ
 NOTIFY_CHANNEL = "discretionary_stocks"
+THESIS_SHADOW_DISPLAY = True  # 1B.4 mục 2: dòng Shadow V2.2 cho thẻ mở — CHỈ CẢNH BÁO. Rollback = False (1 dòng).
+THESIS_SHADOW_DIR = None      # None = data/ thật (read_latest mặc định); selfcheck trỏ sandbox
 
 
 def _vn(x, nd, sign=False):
@@ -38,8 +40,8 @@ def _d(s):
     return dt.date.fromisoformat(s)
 
 
-def build(doc, asof, pos, ts, fname, notes=None):
-    """→ (lines, n_alerts). Pure — selfcheck bơm dữ liệu."""
+def build(doc, asof, pos, ts, fname, notes=None, shadow=None):
+    """→ (lines, n_alerts). Pure — selfcheck bơm dữ liệu. shadow = view shadow_v22_view (None ⇒ y hệt bản cũ)."""
     cards = {t: c for t, c in T.latest_cards(doc).items() if c.get("status") == "active"}
     out, n = [], 0
     out.append(f"THẺ LUẬN ĐIỂM — nhắc mốc {asof:%d/%m/%Y} (CHỈ HIỂN THỊ; không phải lệnh bán/stop)")
@@ -103,6 +105,14 @@ def build(doc, asof, pos, ts, fname, notes=None):
     out.append(f"(c) Thẻ quá {STALE_REVIEW_DAYS} ngày chưa rà: {len(c_) or 'không có'}")
     out += c_
     n += len(c_)
+    if shadow is not None:                       # (d) Shadow V2.2 — CHỈ CẢNH BÁO, không lệnh bán
+        try:                                     # fail-open: lỗi khối (d) ⇒ khối cũ vẫn in đủ
+            import shadow_v22_view as SV
+            d_, nd = SV.thesis_lines(shadow, list(cards))
+            out += d_
+            n += nd
+        except Exception as e:  # noqa: BLE001
+            print(f"shadow_v22 (d): {type(e).__name__}: {e} ⇒ bỏ khối (d)", file=sys.stderr)
     drafts = [t for t, c in sorted(cards.items()) if c.get("draft_pending_user_review")]
     if drafts:
         out.append(f"ℹ️ Thẻ còn nháp chờ user duyệt: {', '.join(drafts)}")
@@ -128,7 +138,14 @@ def main(argv=None):
     if errs:
         notes.append(f"sổ thẻ có {len(errs)} lỗi invariant (chạy bin/thesis_cards_selfcheck.py): {errs[0]}")
     pos, ts, fname = T.raw_positions()
-    lines, n = build(doc, asof, pos, ts, fname, notes)
+    shadow = None
+    if THESIS_SHADOW_DISPLAY:
+        try:
+            import shadow_v22_view as SV
+            shadow = SV.load(now=SV.eod(asof), out_dir=THESIS_SHADOW_DIR)   # PIT theo asof (--asof quá khứ ⇒ không dùng shadow mới hơn)
+        except Exception as e:  # noqa: BLE001 — fail-open: không shadow ⇒ khối như cũ
+            print(f"shadow_v22: {type(e).__name__}: {e} ⇒ bỏ qua", file=sys.stderr)
+    lines, n = build(doc, asof, pos, ts, fname, notes, shadow=shadow)
     text = "\n".join(lines)
     print(text)
     print(f"\n[nguồn: kb/thesis_cards.json; giá: {fname}; asof {asof}; alerts={n}; notify={'ON' if a.notify and not a.dry_run else 'off'}]")

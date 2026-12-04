@@ -596,8 +596,9 @@ TOPIC_DISCLAIMER = ("xếp việc DD, KHÔNG phải tín hiệu mua — PIT 2016
                     "ngưỡng MoS≥25% gần như không lọc")
 
 
-def topic_line(pick, today, base_dir=F.DATA_DIR, gate=WINDOW_GATE):
-    """1 dòng: mã DD hôm nay + lý do + suất còn lại (suất tính LÚC IN theo sổ claim)."""
+def topic_line(pick, today, base_dir=F.DATA_DIR, gate=WINDOW_GATE, shadow=None):
+    """1 dòng: mã DD hôm nay + lý do + suất còn lại (suất tính LÚC IN theo sổ claim).
+    shadow (1B.2): view shadow_v22_view — CHỈ gắn nhãn hiển thị cạnh mã; None ⇒ y hệt bản cũ. Điểm/thứ tự 0 đổi."""
     sl = slots_line(today, base_dir, gate)
     if pick is None:
         return f"🔎 Mã DD hôm nay: ⚠️ bộ chọn KHÔNG chạy phiên này (xem cảnh báo) · {sl}"
@@ -611,6 +612,9 @@ def topic_line(pick, today, base_dir=F.DATA_DIR, gate=WINDOW_GATE):
            f"MoS DCF {_fmt_pct(_f(p.get('mos')))} (⚠️ top-1 lịch sử KÉM rank 2-8, PIT 2016-26), rating {int(float(p['rating']))}"
            + (f", BCTC {p['release_date']} YoY {_fmt_pct(_f(p.get('g_yoy')))}" if "bctc_moi" in str(p.get("labels")) else "")
            + (f" [{p['labels']}]" if p.get("labels") and str(p.get("labels")) != "nan" else ""))
+    if shadow is not None:
+        import shadow_v22_view as SV
+        why += SV.badge(shadow, p["ticker"])
     return (f"🔎 Mã DD hôm nay: **{p['ticker']}** ({TOPIC_DISCLAIMER}) — {tier}; {why} · {sl}"
             + (f" · ⚠️ {w}" if w else "") + " · Mike quyết, KHÔNG tự dispatch; claim suất bằng "
             "`discretionary_dd_pick.py --claim <MÃ> --tier light|full` trước khi dispatch")

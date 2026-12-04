@@ -25,6 +25,7 @@ import pandas as pd  # noqa: E402
 
 import discretionary_candidate_funnel as F  # noqa: E402
 F.DD_PICK = False   # bộ chọn DD v2 có selfcheck riêng; ca tích hợp: t_dd_pick_integration
+F.SHADOW_V22_DISPLAY = False   # 1B.2: shadow có selfcheck riêng (shadow_v22_view_selfcheck.py) — giữ test cũ kín, không đọc data/ thật
 import anomaly_gate  # noqa: E402  (đường dẫn sys.path do F dựng)
 import importlib.util  # noqa: E402
 
