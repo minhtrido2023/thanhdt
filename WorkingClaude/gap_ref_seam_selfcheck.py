@@ -15,10 +15,18 @@ Ca:
   E5 file năm thiếu cột Price ⇒ đọc như cũ, rvol giống hệt cũ.
   E6 Price NaN ở ranh giới ⇒ giống hệt cũ.
   E7 mã giá thấp (Close ~2.000đ, làm tròn 10đ) ⇒ nhiễu hệ số dưới ngưỡng, giống hệt cũ.
-Mutation (phải bị BẮT): N1 bỏ lớp phòng thủ; N2 ngưỡng 100%; N3 bỏ MỌI lợi suất vắt năm.
+  — vòng 2 (arch-review r1): chặn ngưỡng executor CẢ HAI phía —
+  E8 seam 2% (cache kẹt hệ số, Close ~30.000) ⇒ PHẢI bị bỏ (== chuỗi bỏ đúng ranh giới).
+  E9 hệ số lệch 0,3% ở Close ~30.000 (dưới ngưỡng 0,53%) ⇒ PHẢI giữ (== thuật toán cũ).
+  E5 thêm: rơi về đọc không có Price ⇒ PHẢI in WARNING (lớp phòng thủ tắt không im lặng).
+Mutation (phải bị BẮT): N1 bỏ lớp phòng thủ; N2 ngưỡng 25%; N2b/X1 ngưỡng 5%; X2 ngưỡng 15%;
+N3 bỏ MỌI lợi suất vắt năm; X5 ngưỡng 0,1% không cộng nhiễu tick (phía dưới).
+Ghi nhận, KHÔNG tính vào exit (gần tương đương, reviewer r1 đã nêu): X3 max thay min, X4 bỏ guard >0.
 
 Run: MIKE_BOT_TEST_MODE=1 python3 gap_ref_seam_selfcheck.py [--mutants]
 """
+import contextlib
+import io
 import os
 import shutil
 import sys
@@ -35,6 +43,9 @@ import pandas as pd  # noqa: E402
 from trading_bot import executor as ex  # noqa: E402
 
 PLAN_DATE = "2027-02-01"
+# Mutant ngưỡng: (YEAR_SEAM_TOL_REL, YEAR_SEAM_TOL_TICK)
+TOL_MUTANTS = {"N2": (0.25, 10.0), "N2b": (0.05, 10.0), "X1": (0.05, 10.0),
+               "X2": (0.15, 10.0), "X5": (0.001, 0.0)}
 
 
 def _sessions(a, b):
@@ -86,17 +97,29 @@ def run(mutant=None):
         if not cond:
             fails.append(name)
 
+    orig_rel, orig_tick = ex.YEAR_SEAM_TOL_REL, ex.YEAR_SEAM_TOL_TICK
     if mutant == "N1":
         ex._drop_year_seam_returns = lambda tk, rets: rets
-    elif mutant == "N2":
-        def n2(tk, rets):                      # ngưỡng nới 25% ⇒ seam 20% lọt qua
+    elif mutant in TOL_MUTANTS:
+        ex.YEAR_SEAM_TOL_REL, ex.YEAR_SEAM_TOL_TICK = TOL_MUTANTS[mutant]
+    elif mutant in ("X3", "X4"):
+        def xf(tk, rets):                      # X3: max thay min; X4: bỏ guard >0
+            if "Price" not in tk.columns or len(tk) < 2:
+                return rets
             out = rets.copy()
             y, c, p = tk["time"].dt.year.values, tk["Close"].values, tk["Price"].values
             for i in range(1, len(tk)):
-                if y[i] != y[i - 1] and abs((c[i] / p[i]) / (c[i - 1] / p[i - 1]) - 1) > 0.25:
-                    out.iloc[i] = float("nan")
+                if y[i] == y[i - 1]:
+                    continue
+                if mutant == "X3" and not (c[i] > 0 and c[i - 1] > 0 and p[i] > 0 and p[i - 1] > 0):
+                    continue
+                pick = max if mutant == "X3" else min
+                tol = ex.YEAR_SEAM_TOL_REL + ex.YEAR_SEAM_TOL_TICK / pick(c[i - 1], c[i])
+                with np.errstate(all="ignore"):
+                    if abs((c[i] / p[i]) / (c[i - 1] / p[i - 1]) - 1.0) > tol:
+                        out.iloc[i] = float("nan")
             return out
-        ex._drop_year_seam_returns = n2
+        ex._drop_year_seam_returns = xf
     elif mutant == "N3":
         def n3(tk, rets):                      # bỏ MỌI lợi suất vắt năm
             out = rets.copy()
@@ -162,11 +185,42 @@ def run(mutant=None):
               abs(got4 / r4 - 1) <= 0.15, f"đúng={r4:.5f} sau_vá={got4:.5f} lệch {got4 / r4 - 1:+.1%}")
         # ---- E5: thiếu cột Price ở 1 file ----
         d5 = os.path.join(tmp, "e5"); _write(d5, [cache], drop_price_years=(2026,))
-        got5 = _run_loader(d5, ["SEAM"]).get("SEAM")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            got5 = _run_loader(d5, ["SEAM"]).get("SEAM")
         check("E5 thiếu Price ⇒ đọc như cũ (fail-safe, không sập)",
               got5 is not None and abs(got5 - r_old) < 1e-15, f"new={got5} old={r_old}")
+        check("E5 rơi về đọc không có Price ⇒ in WARNING lớp dò seam TẮT",
+              "WARNING" in buf.getvalue() and "Price" in buf.getvalue(), buf.getvalue().strip()[:120])
+        # ---- E8: seam 2% (phải bỏ) / E9: lệch hệ số 0,3% (phải giữ), Close ~30.000 ----
+        for tag, k, must_drop in (("E8", 0.98, True), ("E9", 0.997, False)):
+            z = _series(8 if tag == "E8" else 9); z["ticker"] = tag
+            exd = pd.Timestamp("2027-01-12")
+            z.loc[z["time"] >= exd, "Price"] = np.round(z.loc[z["time"] >= exd, "Price"] * k, -1)
+            tz = z.copy()                                        # chuỗi đúng (BQ)
+            tz["Close"] = np.where(tz["time"] < exd, tz["Price"] * k, tz["Price"])
+            cz = tz.copy()
+            mz = cz["time"].dt.year == 2026
+            cz.loc[mz, "Close"] = cz.loc[mz, "Price"]          # 2026.parquet kẹt hệ số cũ = 1
+            dz = os.path.join(tmp, tag.lower()); _write(dz, [cz])
+            gz = _run_loader(dz, [tag])[tag]
+            w = cz[cz["time"] < pd.Timestamp(PLAN_DATE)].sort_values("time").tail(22)
+            rr = w["Close"].pct_change()
+            rr[w["time"].dt.year.diff().fillna(0).values != 0] = np.nan
+            r_drop = float(rr.dropna().tail(20).std())
+            r_keep = _rvol_old(cz)
+            seam = abs((w["Close"] / w["Price"]).pct_change()[w["time"].dt.year.diff().fillna(0).values != 0].iloc[0])
+            if must_drop:
+                check(f"{tag} seam {seam:.2%} (> ngưỡng) ⇒ lợi suất ranh giới BỊ BỎ",
+                      abs(gz - r_drop) < 1e-12 and abs(r_keep - r_drop) > 1e-6,
+                      f"got={gz:.6f} bỏ={r_drop:.6f} giữ={r_keep:.6f}")
+            else:
+                check(f"{tag} lệch hệ số {seam:.2%} (< ngưỡng) ⇒ GIỮ, == thuật toán cũ",
+                      abs(gz - r_keep) < 1e-15 and abs(r_keep - r_drop) > 1e-6,
+                      f"got={gz:.6f} giữ={r_keep:.6f} bỏ={r_drop:.6f}")
     finally:
         ex._drop_year_seam_returns = orig
+        ex.YEAR_SEAM_TOL_REL, ex.YEAR_SEAM_TOL_TICK = orig_rel, orig_tick
         shutil.rmtree(tmp)
     return fails
 
@@ -174,11 +228,13 @@ def run(mutant=None):
 if __name__ == "__main__":
     if "--mutants" in sys.argv:
         alive = []
-        for mu in ("N1", "N2", "N3"):
+        for mu in ("N1", "N2", "N2b", "X1", "X2", "N3", "X5", "X3", "X4"):
             print(f"== mutant {mu} ==")
             f = run(mu)
-            print(f"  => mutant {mu} {'BỊ BẮT' if f else 'SỐNG SÓT'} ({len(f)} check FAIL)")
-            if not f:
+            info = mu in ("X3", "X4")
+            print(f"  => mutant {mu} {'BỊ BẮT' if f else 'SỐNG SÓT'} ({len(f)} check FAIL: {f})"
+                  + ("  [ghi nhận, gần tương đương — không tính exit]" if info else ""))
+            if not f and not info:
                 alive.append(mu)
         print("MUTANTS:", "ALL KILLED" if not alive else f"SỐNG SÓT {alive}")
         sys.exit(1 if alive else 0)

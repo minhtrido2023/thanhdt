@@ -100,8 +100,10 @@ TABLES = {
         # dòng không thấy ⇒ file năm cũ kẹt hệ số cũ ⇒ lợi suất giả ở ranh giới năm (đo
         # 2026-12-05: 32/1.264 mã lệch >0,5% ở 2023-12-29, SJS +56,7%; executor đọc cache
         # này cho rvol_20d LIVE). So SUM các cột này theo (năm, mã) để tự vá — xem
-        # _value_drift_tickers(). Chỉ bật cho bảng có cột giá điều chỉnh.
-        "drift_sum_cols": ["Close", "Open", "High", "Low"],
+        # _value_drift_tickers(). Chỉ bật cho bảng có cột giá điều chỉnh. Price (giá thô)
+        # có mặt vì executor dùng tỉ lệ Close/Price để dò seam năm — Price hỏng thì lớp
+        # phòng thủ đó hỏng theo mà không ai thấy (arch-review r1, mutant S4).
+        "drift_sum_cols": ["Close", "Open", "High", "Low", "Price"],
         "verify_sql": """
             SELECT COUNT(*) AS cnt, MAX(t.time) AS max_time
             FROM `{project}.tav2_bq.ticker` AS t
@@ -514,11 +516,28 @@ VALUE_DRIFT_RTOL = 1e-9
 # Quá ngưỡng này trong 1 năm ⇒ tải lại cả năm (1 query) thay vì vá từng mã.
 VALUE_DRIFT_MAX_TICKERS = 300
 _TICKER_RE = re.compile(r"^[A-Z0-9][A-Z0-9_.\-]{0,15}$")
+# Tiền tố mọi log lỗi của lớp value-drift: PHẢI khớp grep "FAILED|FAIL —|RESULT: FAIL" của
+# sync_bq_cache_daily.sh để fail-open vẫn tới notify + ops_autofix (arch-review r1 #1).
+_VD_FAIL = "VALUE-DRIFT FAILED (fail-open)"
+
+
+def _drift_mismatch(loc: pd.DataFrame, ref: pd.DataFrame, cols) -> set:
+    """Mã có COUNT hoặc SUM(cols) lệch giữa `loc` (dòng thô, có cột ticker) và `ref` (khung
+    checksum BQ 1 năm: index=_tk, cột _n + _s_<col>). Mã chỉ có ở một phía = lệch."""
+    agg = loc.groupby("ticker").agg(_n=("ticker", "size"),
+                                    **{f"_s_{c}": (c, "sum") for c in cols})
+    m = agg.join(ref, how="outer", lsuffix="_l", rsuffix="_b").fillna(0.0)
+    bad = m["_n_l"] != m["_n_b"]
+    for c in cols:
+        a, b = m[f"_s_{c}_l"], m[f"_s_{c}_b"]
+        bad |= (a - b).abs() > VALUE_DRIFT_RTOL * b.abs().clip(lower=1.0)
+    return set(m.index[bad])
 
 
 def _value_drift_tickers(name: str, config: dict, chunk_dir: str, chunk_years,
-                         max_year: int, skip_years: set, qtimeout: int) -> dict:
-    """{năm: {mã}} cho năm CŨ có SUM(drift_sum_cols) theo mã ≠ BQ dù số dòng năm khớp.
+                         max_year: int, skip_years: set, qtimeout: int):
+    """({năm: {mã}}, khung checksum BQ) cho năm CŨ có SUM(drift_sum_cols) theo mã ≠ BQ dù
+    số dòng năm khớp. Khung checksum được trả lại để _heal_value_drift tự kiểm kết quả vá.
 
     Bắt đúng lỗ mà _drifted_years() bỏ sót: corp-action nhân lại Close/OHLC toàn bộ lịch
     sử của 1 mã ⇒ số dòng y nguyên. MỘT query GROUP BY (năm, mã), so với SUM tính từ
@@ -528,7 +547,7 @@ def _value_drift_tickers(name: str, config: dict, chunk_dir: str, chunk_years,
     """
     cols = config.get("drift_sum_cols")
     if not cols:
-        return {}
+        return {}, None
     col = config["partition_col"]
     try:
         sums = ", ".join(f"SUM(t.{c}) AS _s_{c}" for c in cols)
@@ -544,8 +563,9 @@ def _value_drift_tickers(name: str, config: dict, chunk_dir: str, chunk_years,
         bq = bq.dropna(subset=["_yr"])
         bq["_yr"] = bq["_yr"].astype(int)
     except Exception as e:
-        log(f"  {name}: VALUE-DRIFT-CHECK BỎ QUA — seam corp-action KHÔNG được vá đêm nay ({e})")
-        return {}
+        log(f"  {name}: {_VD_FAIL} — checksum BỎ QUA, seam corp-action KHÔNG được vá "
+            f"đêm nay ({e})")
+        return {}, None
     out = {}
     for yr in chunk_years:
         if yr >= max_year or yr in skip_years:
@@ -556,22 +576,18 @@ def _value_drift_tickers(name: str, config: dict, chunk_dir: str, chunk_years,
         try:
             loc = _pq.read_table(yr_path, columns=["ticker"] + cols).to_pandas()
         except Exception as e:
-            log(f"  {name}: VALUE-DRIFT {yr} bỏ qua (đọc local lỗi: {e})")
+            log(f"  {name}: {_VD_FAIL} — {yr} bỏ qua (đọc local lỗi: {e})")
             continue
-        loc = loc.groupby("ticker").agg(_n=("ticker", "size"),
-                                         **{f"_s_{c}": (c, "sum") for c in cols})
-        rem = bq[bq["_yr"] == yr].set_index("_tk")[["_n"] + [f"_s_{c}" for c in cols]]
-        m = loc.join(rem, how="outer", lsuffix="_l", rsuffix="_b").fillna(0.0)
-        bad = m["_n_l"] != m["_n_b"]
-        for c in cols:
-            a, b = m[f"_s_{c}_l"], m[f"_s_{c}_b"]
-            bad |= (a - b).abs() > VALUE_DRIFT_RTOL * b.abs().clip(lower=1.0)
-        tks = set(m.index[bad])
+        tks = _drift_mismatch(loc, _ref_year(bq, yr, cols), cols)
         if tks:
             out[yr] = tks
             log(f"  {name}: value-drift {yr}: {len(tks)} mã lệch giá "
                 f"(vd {', '.join(sorted(tks)[:5])}) — vá")
-    return out
+    return out, bq
+
+
+def _ref_year(bq: pd.DataFrame, yr: int, cols) -> pd.DataFrame:
+    return bq[bq["_yr"] == yr].set_index("_tk")[["_n"] + [f"_s_{c}" for c in cols]]
 
 
 def _atomic_write_table(table, dest: str):
@@ -589,8 +605,12 @@ def _atomic_write_table(table, dest: str):
 
 
 def _heal_value_drift(name: str, config: dict, chunk_dir: str, by_year: dict,
-                      max_year: int, qtimeout: int) -> set:
+                      ref: pd.DataFrame, max_year: int, qtimeout: int) -> set:
     """Thay các dòng của mã lệch trong file năm cũ bằng dòng BQ hiện tại.
+
+    Trước os.replace, file đã vá phải khớp `ref` (khung checksum BQ cùng đêm) về COUNT +
+    SUM(drift_sum_cols) cho MỌI mã trong năm; lệch (BQ trả thiếu dòng, splice hỏng một cột,
+    BQ đổi giữa 2 query) ⇒ không ghi, rơi về tải nguyên năm.
 
     Trả về tập năm KHÔNG vá từng mã được ⇒ người gọi tải lại NGUYÊN năm (đường cũ, đã
     kiểm chứng). Splice ở tầng Arrow và cast về ĐÚNG schema file cũ: các file năm phải
@@ -606,7 +626,7 @@ def _heal_value_drift(name: str, config: dict, chunk_dir: str, by_year: dict,
     if not all_tks:
         return whole
     if not all(_TICKER_RE.match(str(t)) for t in all_tks):
-        log(f"  {name}: value-drift có mã lạ — tải lại nguyên năm thay vì vá")
+        log(f"  {name}: {_VD_FAIL} — value-drift có mã lạ, tải lại nguyên năm thay vì vá")
         return whole | set(splice)
     in_list = ", ".join(f"'{t}'" for t in sorted(all_tks))
     lo = min(splice)
@@ -616,7 +636,7 @@ def _heal_value_drift(name: str, config: dict, chunk_dir: str, by_year: dict,
         new = bq_query_to_df(sql, timeout=qtimeout)
         new_yr = pd.to_datetime(new[col]).dt.year
     except Exception as e:
-        log(f"  {name}: value-drift tải dòng vá lỗi ({e}) — tải lại nguyên năm")
+        log(f"  {name}: {_VD_FAIL} — tải dòng vá lỗi ({e}), tải lại nguyên năm")
         return whole | set(splice)
     for yr, tks in sorted(splice.items()):
         yr_path = os.path.join(chunk_dir, f"{yr}.parquet")
@@ -630,10 +650,16 @@ def _heal_value_drift(name: str, config: dict, chunk_dir: str, by_year: dict,
             add = pa.Table.from_pandas(part[old.schema.names], preserve_index=False)
             add = add.cast(old.schema)
             healed = pa.concat_tables([keep, add])
+            cols = config["drift_sum_cols"]
+            still = _drift_mismatch(healed.select(["ticker"] + cols).to_pandas(),
+                                    _ref_year(ref, yr, cols), cols)
+            if still:
+                raise ValueError(f"kiểm sau vá: {len(still)} mã vẫn lệch checksum BQ "
+                                 f"(vd {', '.join(sorted(still)[:5])})")
             _atomic_write_table(healed, yr_path)
             log(f"    {yr}: value-drift vá {len(tks)} mã, {old.num_rows}→{healed.num_rows} dòng")
         except Exception as e:
-            log(f"  {name}: value-drift vá {yr} lỗi ({e}) — tải lại nguyên năm")
+            log(f"  {name}: {_VD_FAIL} — vá {yr} lỗi ({e}), tải lại nguyên năm")
             whole.add(yr)
     return whole
 
@@ -673,11 +699,16 @@ def download_table(name: str, config: dict, manifest: dict, delta: bool):
                                     qtimeout)
             # Lớp 2: số dòng khớp nhưng GIÁ bị corp-action ghi đè ⇒ vá đúng mã lệch;
             # năm nào vá từng mã không được thì nhập vào `drifted` (tải lại nguyên năm).
-            vdrift = _value_drift_tickers(name, config, chunk_dir, chunk_years, max_year,
-                                          drifted, qtimeout)
-            if vdrift:
-                drifted |= _heal_value_drift(name, config, chunk_dir, vdrift, max_year,
-                                             qtimeout)
+            # CẢ lớp bọc fail-open: bug ở đây không được chặn việc tải lại năm hiện tại.
+            try:
+                vdrift, vref = _value_drift_tickers(name, config, chunk_dir, chunk_years,
+                                                    max_year, drifted, qtimeout)
+                if vdrift:
+                    drifted |= _heal_value_drift(name, config, chunk_dir, vdrift, vref,
+                                                 max_year, qtimeout)
+            except Exception as e:
+                log(f"  {name}: {_VD_FAIL} — lớp value-drift lỗi ngoài dự kiến "
+                    f"({type(e).__name__}: {e}), bỏ qua đêm nay")
             total_rows = 0
             max_time_val = None
             for yr in chunk_years:

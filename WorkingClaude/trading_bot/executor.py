@@ -156,6 +156,11 @@ ATC_POSTCLOSE_POLL_SEC = 15
 SESSIONS_CLOSE = next(st for name, st, _end, _cont in SESSIONS if name == "CLOSED")  # 14:45
 
 
+# Ngưỡng dò seam năm của _drop_year_seam_returns (hệ số Close/Price đổi tại ranh giới năm).
+YEAR_SEAM_TOL_REL = 0.005    # 0,5% — dưới mức corp-action nhỏ nhất đáng kể (cổ tức ~1%)
+YEAR_SEAM_TOL_TICK = 10.0    # bước giá 10đ ⇒ nhiễu làm tròn hệ số ≈ 10/Close
+
+
 def _drop_year_seam_returns(tk, rets):
     """Bỏ (NaN) lợi suất vắt ranh giới năm khi hệ số điều chỉnh Close/Price đổi tại đó.
 
@@ -169,9 +174,11 @@ def _drop_year_seam_returns(tk, rets):
     (cả hai đều làm Close/Price đổi tại ranh giới) ⇒ BỎ lợi suất đó trong cả hai trường
     hợp, không bao giờ thay bằng lợi suất Price (Price-return ở ex-date thật cũng giả).
     Mất 1 mẫu / 20 — tail(22) cho 21 lợi suất nên vẫn còn đủ 20.
-    Ngưỡng = 0,5% + nhiễu làm tròn Close 10đ (10/min Close). Hệ số đổi nhỏ hơn ngưỡng ⇒
-    KHÔNG che (lợi suất giả ≤ ~0,5–1%). Thiếu Price/Price≤0 ⇒ giữ nguyên như trước vá.
-    Không có ranh giới năm trong cửa sổ ⇒ trả `rets` y nguyên.
+    Ngưỡng = YEAR_SEAM_TOL_REL (0,5%) + nhiễu làm tròn Close YEAR_SEAM_TOL_TICK/min Close.
+    Hệ số đổi nhỏ hơn ngưỡng ⇒ KHÔNG che (lợi suất giả ≤ ~0,5–1%). Thiếu Price/Price≤0 ⇒
+    giữ nguyên như trước vá. Không có ranh giới năm trong cửa sổ ⇒ trả `rets` y nguyên.
+    Ngưỡng bị selfcheck chặn CẢ HAI phía (gap_ref_seam_selfcheck.py E8 seam 2% phải bỏ,
+    E9 lệch 0,3% ở Close ~30.000 phải giữ) — seam thật đo được 8,5–13% (ABI/GDA/MSH).
     """
     if "Price" not in tk.columns or len(tk) < 2:
         return rets
@@ -185,7 +192,7 @@ def _drop_year_seam_returns(tk, rets):
         c0, c1, p0, p1 = close[i - 1], close[i], price[i - 1], price[i]
         if not (c0 > 0 and c1 > 0 and p0 > 0 and p1 > 0):
             continue
-        tol = 0.005 + 10.0 / min(c0, c1)
+        tol = YEAR_SEAM_TOL_REL + YEAR_SEAM_TOL_TICK / min(c0, c1)
         if abs((c1 / p1) / (c0 / p0) - 1.0) > tol:
             out.iloc[i] = float("nan")
     return out
@@ -1619,7 +1626,9 @@ class Executor:
             # ⇒ đọc như cũ, không có lớp phòng thủ (không để lớp phụ đánh sập rvol).
             try:
                 table = _pq.read_table(chunk_files, columns=["time", "ticker", "Close", "Price"])
-            except Exception:
+            except Exception as e:
+                print(f"[exec:{self.label}] gap_adaptive: WARNING không đọc được cột Price "
+                      f"({e}) — lớp dò seam năm TẮT, rvol_20d có thể phồng ở ranh giới năm")
                 table = _pq.read_table(chunk_files, columns=["time", "ticker", "Close"])
             df = table.to_pandas(ignore_metadata=True)
             df["time"] = pd.to_datetime(df["time"])
