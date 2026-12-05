@@ -1,0 +1,9 @@
+**Kỹ thuật (VN-Index, dữ liệu đóng cửa 04/12/2026) — nhận định độc lập của Livermore:**
+- *Xu hướng:* Chỉ số đóng cửa 04/12/2026 tại 1.659,55 điểm, thay đổi trong kỳ +0,34%, vẫn nằm dưới MA20 (1.696,01), MA50 (1.722,75) và MA200 (1.778,62). Cả ba đường trung bình đều thấp hơn cuối kỳ trước, cho thấy cấu trúc còn nghiêng về pha giảm và nhịp đi ngang trong kỳ chưa làm thay đổi trạng thái này.
+- *Hỗ trợ/kháng cự:* Vùng gần phía dưới là đáy trong kỳ 1.634,41 (03/12/2026) và đáy 60 phiên 1.629,68 (26/11/2026), xa hơn là đáy 250 phiên 1.586,44 (23/03/2026). Phía trên, đỉnh trong kỳ 1.689,23 (02/12/2026), MA20 tại 1.696,01 và MA50 tại 1.722,75 là các vùng cản, nơi lượng cổ phiếu mua ở giá cao hơn có thể tạo áp lực khi giá hồi lên.
+- *Động lượng:* RSI(14) ở mức 40,1 so với 35,5 cuối kỳ trước, MACD trừ đường tín hiệu là −2,83 so với −7,73, còn dòng tiền CMF là +0,07 so với +0,01. Các số liệu này cho thấy đà giảm đã dịu bớt, nhưng chưa đủ để xác nhận xu hướng đã đảo chiều.
+- *Thanh khoản:* Khối lượng khớp trung bình phiên trong kỳ đạt 584 triệu cp, chênh lệch −9,3% so với kỳ trước và thấp hơn mức trung bình 20 phiên là 668 triệu cp. Phiên lớn nhất trong kỳ là 04/12/2026 với 654 triệu cp, đóng cửa +0,59%, vẫn dưới mức trung bình 20 phiên nên lực cầu chưa thể hiện sự bứt phá về khối lượng.
+- *Độ rộng:* Tỷ lệ cổ phiếu đóng cửa trên MA50 là 18,7% ngày 04/12/2026, so với 15,0% ngày 27/11/2026, trong kỳ dao động từ 17,9% (03/12/2026) đến 20,4% (01/12/2026). Độ rộng có cải thiện nhưng phần lớn cổ phiếu trong rổ vẫn nằm dưới đường trung bình này.
+- *Dự báo đang mở:* không có dự báo được lập cho kỳ này.
+
+*Nguồn số liệu: HOSE, tính toán nội bộ; mọi con số do hệ thống tính và được kiểm tra tự động trước khi đưa vào nhận định. Khối này chỉ mô tả cấu trúc giá và khối lượng đã xảy ra, không dự báo hướng thị trường. Đây là nhận định tham khảo, không phải khuyến nghị đầu tư.*

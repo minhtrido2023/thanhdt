@@ -300,3 +300,12 @@
 
 ## Archived 2026-11-26 (keep=12 days=0 require_done=False)
 - [2026-11-25T18:27:55Z] [26/11 01:3x] Skeptic vòng 2 pit2: (a) PIT CONFIRMED, (b) stepcar CONFIRMED, (c) sổ/cron REFUTED — 3 BLOCKING: freshness đo max_time BCTC (fail 39% tháng) → dùng sync; chưa có script tạo extract CA hằng tháng; chưa có cổng chạy trễ >5 ngày. Chờ user: giao Taylor vòng sửa 3 blocking (+non-blocking) rồi mới cron/registry/merge. Nhánh pit2 chưa merge.
+
+## Archived 2026-12-05 (keep=12 days=0 require_done=False)
+- [2026-12-04T17:47:00Z] council krx_hog_data: vòng 2 A REVISE — A15 BLOCKER: bq_cache stale năm cũ (sync --delta không bắt ghi đè giá) → executor.py:1561 rvol_20d cho chase-cap/EXTREME LIVE; hạn trước sync đầu năm 2027-01-04; đã báo user, chờ user quyết có tách xử lý khẩn. Chairman đang viết response_v2+draft_v3.
+
+## Archived 2026-12-05 (keep=12 days=0 require_done=False)
+- [2026-12-04T17:58:58Z] council krx_hog_data_20261204 CHỐT: FINAL_PLAN.md (=draft_v3 + phụ lục A20/A21), 3 vòng, thiếu B (codex lỗi). Chờ user quyết Q0 (KHẨN: vá bq_cache stale năm cũ → rvol_20d executor, hạn trước tối 2027-01-04) + Q1–Q6. KHÔNG triển khai tới khi user nói 'bắt đầu'.
+
+## Archived 2026-12-05 (keep=12 days=0 require_done=False)
+- [2026-12-04T22:34:39Z] [05/12 weekly ops audit] 4 fix (c62354eb9, a3e8f7a13, b4adbc6f7, d9b29f7c1); dong bus l2-flow/classifier-denials/coord-12-04; phs_flash selfcheck do 16d (sandbox 503) — de xuat tier live/manual_only cho user; verify lag_dd_gate + macro_snapshot o lan run_selfchecks ke.

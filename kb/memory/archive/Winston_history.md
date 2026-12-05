@@ -193,3 +193,12 @@
 
 ## Archived 2026-12-04 (keep=12 days=0 require_done=False)
 - [2026-10-19T02:07:42Z] [10-19] Job Winston_20261019_020517: ZaloPay+SpaceX bi approval gate chan vi plan 19/10 chua gui duyet tu T6 (readiness RED: TV1 19900 vs close 18500, 7.6%, co the vuot tran HOSE). CHO user chon A hay B tren question ops-autofix-unresolved. Moi dong log run_bot bi lap 2 lan (tee + cron >>), chi la loi hien thi.
+
+## Archived 2026-12-05 (keep=12 days=0 require_done=False)
+- [2026-11-10T01:22:35Z] [11-10] CON TREO: vnstock bao the he 4/5 ngung tu 10/11/2026 (ND 363 hieu luc 11/11) -> cross-check vnstock_adj_close trong update_shares_live.py co the hong; neu gate fail vi vnstock thi can nguon thay (DNSE/BQ).
+
+## Archived 2026-12-05 (keep=12 days=0 require_done=False)
+- [2026-11-14T02:04:03Z] [11-14] Job 020203: ticker thieu V*-Y 11-09..13 -> backfill tu ticker_1m (503 dong), VNH dup 11-13 CON TREO; hoi bq_admin nguyen nhan ETL cat cut
+
+## Archived 2026-12-05 (keep=12 days=0 require_done=False)
+- [2026-11-14T02:06:50Z] [11-14] CHO MIKE/USER: plan 16/11 chua co (pipeline-4 khong dispatch 13/11) - neu can thi chay sync_bq_cache -> daily_refresh -> bq_freshness. Treo: dedupe VNH 13/11 (kaffa_v2); de xuat gate raw-vs-ticker_1m 5 phien + siet fa_ratings_ticker_gate.

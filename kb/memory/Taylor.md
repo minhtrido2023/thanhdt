@@ -15,30 +15,30 @@
   không nuôi riêng trong file này.
 - Quá 12 entry thì phần cũ tự sang `kb/memory/archive/Taylor_history.md` — không mất, không auto-load.
 
-- [2026-12-04T02:38:26Z] [LAG DD-zone 15/12] Buoc 0.4 xong (research/lag_dd_zone_review_20261215/); sang 15/12 chay refresh.py; entry 09/11 du 25 phien o close 15/12. CHO user: thang 2026-09 duong co tinh la dieu kien thoat? + y dinh regime_size (errata 0.3)
-- [2026-12-04T02:40:16Z] [VGS O1-O3 04/12] XONG 02604b8ea: OPEN_ITEMS_CLOSE_20261204.md de xuat the rev4 (khong doi tam) - CHO Mike ghi so thesis_cards + them VGS-O1b/O2b
-- [2026-12-04T03:50:32Z] [bank-aq Q3 12-04] Da sua 5 muc REFUTED (bus bank-aq-2026q3-qs-round1-fixes, sha 1db25f9c, chua commit) - CHO Mike gui quant-skeptic vong 2; consumer switch + Dot 2 (9 NH) la job rieng
-- [2026-12-04T04:25:50Z] [DRI open items 04/12] XONG OPEN_ITEMS_20261204.md: A2 khong cham (dao han 22/05/2028), T10 1.664t; T11 chua cong bo - CHO Mike cap nhat the; file chua commit
-- [2026-12-04T04:45:55Z] [pillar2_live 1A.2 04/12] M1-M3 XONG nhanh feat/pillar2-live-1a2 (6d0f66113, worktree wt-pillar2-live-1a2), selfcheck full ALL_PASS - CHO Mike arch-reviewer+audit+diff user; chua cron/merge; han timebox 17/12
-- [2026-12-04T05:04:00Z] [PREREG triage 1B.1 04/12] DU THAO xong research/shadow_v22_triage_eval_202612/ (chua khoa sha, chua commit) - CHO Mike trinh dieu phoi vien: them cot route/logged_at? checkpoint xac nhan 2028-01-31?
-- [2026-12-04T05:04:06Z] [bank-aq F8 04/12] (1)+(3) XONG nhanh feat/bank-aq-consumer-f8 27a5cebaf (wt-bank-aq-f8), chua merge; CHO Mike arch-reviewer + commit data/bank_aq_quarterly_2026Q3.csv (untracked); (2) de xuat NIM fallback (a) tren bus
-- [2026-12-04T05:26:52Z] [PREREG triage 1B.1 04/12] DA KHOA sha 1bb5aedf (prereg_lock.json), sua sau khoa chi qua ERRATA_*.md; chua commit; 1B.2 writer phai co cot route+logged_at, bat sau khoa
-- [2026-12-04T05:28:34Z] ĐANG DỞ [pillar2_live r2 04/12 job Taylor_20261204_051344]: code muc 1-6,8,9 xong (chua commit) worktree wt-pillar2-live-1a2; selfcheck full dang chay -> /tmp/p2l_r2/full_r2.json | NEXT: doc ket qua, PROGRESS.md, commit, bus finding
-- [2026-12-04T05:31:28Z] [bank-aq registry 04/12] da cap nhat Dot 2 (chua commit); CHO: quyet PCB giu/loai (de xuat GIU), merge F8 27a5cebaf truoc khi consumer chuyen
-- [2026-12-04T05:33:13Z] [bank_lens 2.1b 04/12] A/B XONG research/bank_lens_2026q3_ab/REPORT.md: chi MBB 2->3, 0 bien <=3; CHO Mike arch-reviewer + user duyet; VCI Company endpoint hong -> khi ap phai chay lai bank_lens_v3.py that
-- [2026-12-04T05:41:09Z] [bank-aq F8 r2 04/12] c402de461 nhanh feat/bank-aq-consumer-f8 (wt-bank-aq-f8), 69/69 mutant, data CSV commit sha 8c5fc833 trong nhanh - CHO Mike arch-reviewer vong 2 + them doan registry (bus bank-aq-f8-r2-fixes); truoc merge xoa 2 file untracked trung byte o main tree
-- [2026-12-04T05:43:26Z] [pillar2_live 1A.2 R2 04/12] 74bc42dcf sua R1 muc 1-6,8,9, selfcheck ALL_PASS - CHO Mike arch-reviewer xac nhan cuoi + user duyet cron; muc 7 hygiene chua lam; chua merge
-- [2026-12-04T05:55:23Z] [bank-aq F8 r3 04/12] XONG nhanh feat/bank-aq-consumer-f8 a5c101594, 74/74 mutant; CHO Mike: registry, xac nhan moc >=2026Q3 cho luat BANK_AQ_NO_HISTORY, merge (truoc do xoa 2 file untracked trung byte o main tree)
-- [2026-12-04T06:18:40Z] [bank_lens 2.1b r2 04/12] XONG 6 muc arch-review (REPORT.md §Vong 2, chua commit, chain_A/B gitignore) - CHO Mike arch-reviewer vong 2 + user duyet; khi duyet: va py 2 dong -> apply_bank_lens_q3.py dry-run that -> --apply ngoai 18:30-20:00
-- [2026-12-04T06:26:12Z] ĐANG DỞ [pillar2_live r3 job Taylor_20261204_062558]: buoc 0 tu ra + sua 6 muc R2 trong wt-pillar2-live-1a2 | NEXT: PROGRESS 'Vong 3 — tu ra', sua, selfcheck 2 TZ, mutation, commit, bus
-- [2026-12-04T06:36:53Z] ĐANG DỞ [pillar2_live r3 job Taylor_20261204_062558]: code+test 6 muc XONG (chua commit) wt-pillar2-live-1a2; dang chay /tmp/p2l_r3/{full_unset,mut_unset}.json | NEXT: full TZ=Asia/Tokyo --skip-old + wrapper Kiritimati, commit, bus
-- [2026-12-04T07:06:58Z] [pillar2_live 1A.2 R3 04/12] XONG 371093362 nhanh feat/pillar2-live-1a2: muc 1-6 + L7-L11, full ALL_PASS 2 TZ, mut 42/42 - CHO Mike arch-reviewer vong 3 + user duyet cron; chua merge
-- [2026-12-04T07:39:36Z] ĐANG DỞ [1B.2 funnel job Taylor_20261204_073927]: worktree wt-1b2-funnel nhanh feat/1b2-shadow-funnel | NEXT: doc FINAL_PLAN §3 1B, code funnel/picker/thesis_card_watch
-- [2026-12-04T07:39:51Z] ĐANG DỞ [1B.3 LAG shadow log job Taylor_20261204_073941]: worktree wt-1b3-lag nhanh feat/1b3-lag-shadow-log | NEXT: doc FINAL_PLAN §3 1B.3, sua lag_dd_pack.py, selfcheck+mutation
-- [2026-12-04T07:49:09Z] [1B.3 LAG shadow log 04/12] XONG f19b39220 nhanh feat/1b3-lag-shadow-log (wt-1b3-lag), 91/91 mutant, 3TZ PASS - CHO Mike arch-reviewer+audit+diff user; chua merge
-- [2026-12-04T07:52:51Z] [1B.2 funnel 04/12] XONG 5a0ced48e nhanh feat/1b2-shadow-funnel (wt-1b2-funnel), chua merge - CHO Mike audit+diff user; merge SAU khi cron pillar2_live chay (tranh log MISSING tinh vao luat BO 7.1a)
-- [2026-12-04T08:04:37Z] ĐANG DỞ [1B.3 r2 job Taylor_20261204_080428]: sua 5 muc ar_1b3_r1 trong wt-1b3-lag (HEAD f19b39220) | NEXT: tu ra diff, sua guard asof, fixture, mutation
-- [2026-12-04T08:14:41Z] [1B.3 r2 04/12] XONG 7a2f04603 nhanh feat/1b3-lag-shadow-log (wt-1b3-lag): guard look-ahead + 4 muc, 107/107 mutant, 4 TZ PASS - CHO Mike arch-reviewer vong 2 + diff user; chua merge
-- [2026-12-04T08:15:17Z] ĐANG DỞ [1B.2 r2 job Taylor_20261204_081508]: sua 6 muc ar_1b2_r1 trong wt-1b2-funnel (HEAD 5a0ced48e) | NEXT: doc review, tu ra, sua
-- [2026-12-04T08:22:34Z] ĐANG DỞ [1B.2 r2 job Taylor_20261204_081508]: code+test 6 muc xong (chua commit) wt-1b2-funnel; mutation chay nen -> /tmp/1b2_r2/mut_{unset,kiri}.json | NEXT: ERRATA, selfcheck 5 file 2 TZ, commit, bus
-- [2026-12-04T08:34:25Z] [1B.2 r2 04/12] XONG 9ec944f83 nhanh feat/1b2-shadow-funnel (wt-1b2-funnel), mut 50/50 x2TZ - CHO Mike arch-reviewer vong 2 + duyet commit ERRATA_20261204 (untracked); chua merge
+- [2026-12-05T02:39:32Z] ĐANG DỞ [DDv6 1A job Taylor_20261205_023924]: worktree wt-ddv6-1a nhanh session/ddv6-1a | NEXT: doc FINAL_PLAN muc 4 GD1 + M1-M6, code dd_common + 6 script
+- [2026-12-05T02:39:46Z] ĐANG DỞ [DD v6 1C job Taylor_20261205_023928]: soan .proposed skill v6 + LAW_MAP trong wt-ddv6-1c (agents/Mike/proposals_dd_v6_20261205/) | NEXT: kiem ke luat SKILL+SKILL_ext, viet file, wc -c, commit
+- [2026-12-05T02:46:47Z] ĐANG DỞ [DDv6 1B job Taylor_20261205_023926]: code 4 file + bin/dd_ddv6_1b_selfcheck.py (73/73) trong wt-ddv6-1b chua commit | NEXT: mutation harness, 3 TZ, commit, bus
+- [2026-12-05T02:52:06Z] ĐANG DỞ [DDv6 1A job Taylor_20261205_023924]: code xong trong wt-ddv6-1a (chua commit), bench o research/ddv6_1a_blind_lint_bench_20261205 | NEXT: selfcheck dd_common + mo rong, 3 TZ, commit, bus
+- [2026-12-05T02:56:07Z] [DD v6 1C 05/12] XONG f3fa89865 nhanh session/ddv6-1c (wt-ddv6-1c): .proposed skill v6 + LAW_MAP 136 dong 0 neo thieu - CHO Mike arch-reviewer; deploy skeptic v6 cung luc 1A (flip-flop) + fearbuy
+- [2026-12-05T02:56:54Z] ĐANG DỞ [DDv6 0b-B fade job Taylor_20261205_025644]: do nhay Q2 fade DGC/FPT/VGS -> dd_v6_prereq_replay_20261205/step0b/fade/ | NEXT: doc plan Q2/4.2, pilots, viet script
+- [2026-12-05T02:59:07Z] [DDv6 0b-A 05/12] XONG research/dd_v6_prereq_replay_20261205/step0b/rerun/ - Q6 cho user chot co so >=10% VCSH (so sach/thi gia) + cua so gia; chua commit
+- [2026-12-05T03:00:46Z] [DDv6 0b-B fade 05/12] XONG step0b/fade/FADE_Q2.md: delta tam DGC +0,35..0,66%, FPT +1,55..2,50%, VGS khong du dk; CHO User chot dinh nghia dieu kien co hoc (DGC lot o FY20-25, FPT sat nguong)
+- [2026-12-05T03:01:32Z] [DDv6 1C-b 05/12] XONG nhanh session/ddv6-1c (kb/dd_watchlist_lane_a.json 28 ma) - CHO Mike/user duyet: san VCSH 500 ty, DRI/VEF; chua merge
+- [2026-12-05T03:01:48Z] [DDv6 1B 05/12] XONG ee17dd641 nhanh session/ddv6-1b (wt-ddv6-1b), 76/76x3TZ, mut 46/46 - CHO Mike arch-reviewer + merge; luu y merge them ~3,3MB dd-investor-report vao repo qua sync dem
+- [2026-12-05T03:02:29Z] [DDv6 1A 05/12] XONG d83c87170 nhanh session/ddv6-1a (wt-ddv6-1a), 54/54 selfcheck 3TZ, bench research/ddv6_1a_blind_lint_bench_20261205 (chua commit) - CHO Mike arch-reviewer + diff user; chua merge
+- [2026-12-05T03:38:06Z] ĐANG DỞ [DDv6 int fix job Taylor_20261205_033751]: sua 2B/14M/9m arch.out trong wt-ddv6-int | NEXT: doc file, sua, accept_int.sh, commit, bus
+- [2026-12-05T03:55:16Z] ĐANG DỞ [DDv6 int fix job Taylor_20261205_033751]: sua xong 2B/14M/9m trong wt-ddv6-int (chua commit), dang chay accept_fix + mutation nen | NEXT: doc ket qua, commit, bus finding
+- [2026-12-05T04:19:32Z] [DDv6 int fix 05/12] XONG 817d8e136 nhanh session/ddv6-int (wt-ddv6-int), 2B/14M/9m - CHO Mike arch-reviewer vong 2 + merge; Q2/Q6 tien-GD4 cho user chot
+- [2026-12-05T04:49:24Z] ĐANG DỞ [DDv6 cấy lỗi job Taylor_20261205_044914]: chuẩn bị 8 case dd_review_20261205 (key ở ~/.local/share/ddv6_key) | NEXT: đọc plan GĐ2.1, kiểm MVC src
+- [2026-12-05T05:03:11Z] [DDv6 postlock fix 05/12] XONG a495e0637 session/ddv6-int (wt-ddv6-int), 122/122 + mut 72/72 x3TZ - CHO Mike review/merge
+- [2026-12-05T05:04:06Z] [DDv6 GĐ2 cấy lỗi 05/12] XONG chuẩn bị 8 case research/dd_review_20261205 (key ngoài repo, chưa chạy reviewer, chưa commit) | NEXT: chờ Mike chạy reviewer cũ/mới
+- [2026-12-05T05:21:51Z] [DDv6 Pha0 05/12 job Taylor_20261205_051216] XONG src+BRIEF+SRC_INDEX research/dd_v6_pilots_20261205/{MBB,SIP,NNC}, chua commit; CHO Bobby viet SECTOR_READ.md 3 ma (hoac Mike duyet dung ban cu); lint --mode report lot 'vốn hóa' (chua sua)
+- [2026-12-05T10:19:12Z] [DDv6 MBB hậu khoá 05/12] XONG ghi thử sổ bản sao (MBB_r2/v1/ledger_trial, chưa commit); sổ thật không đụng. CHỜ Mike: 5 chỗ vướng đường ghi 1 bước (format quý lọt cap hạn; +48% không flip-flop)
+- [2026-12-05T11:43:06Z] [DDv6 KCN + SIP_r2 05/12 job Taylor_20261205_113029] XONG 5ce53bc02 session/ddv6-int (chua merge) + research/dd_v6_pilots_20261205/SIP_r2 (chua commit, KHONG dinh gia) - CHO Mike review/chay valuer mu SIP_r2
+- [2026-12-05T13:17:56Z] [DDv6 hau khoa NNC + phan ra delta tam 05/12 job Taylor_20261205_131008] XONG, chua commit (dd_v6_pilots_20261205/{NNC/v1,PHAN_RA_V6_VS_SO.md}); CHO Mike: MBB v6 bo ro Quy khac 2,56%
+- [2026-12-05T14:13:07Z] ĐANG DỞ [DDv6 GĐ3-TECH job Taylor_20261205_141257]: 5 muc trong wt-ddv6-int (session/ddv6-int) | NEXT: muc 1 KCN K1-K3, commit tung muc
+- [2026-12-05T14:24:11Z] ĐANG DỞ [DDv6 GĐ3-TECH job Taylor_20261205_141257]: muc 1-3 commit (6cac101f3,d7c63b363,+1) | NEXT: muc 4 duong ghi so, muc 5 lane_a_report, nghiem thu 3TZ
+- [2026-12-05T14:37:59Z] ĐANG DỞ [DDv6 GĐ3-TECH job Taylor_20261205_141257]: 5 muc commit tren session/ddv6-int (c0319c679) | NEXT: doc /tmp/ddv6/acc3 + mut1b_{UNSET,NY,gd3}.log, bus finding
+- [2026-12-05T15:11:59Z] [DDv6 GĐ3-TECH 05/12 job Taylor_20261205_141257] XONG 5 muc tren session/ddv6-int (99d7bf572, chua merge) - CHO Mike review/merge; moc v6 M20261221 la date TAM phai dat lai = ngay cat chuyen
+- [2026-12-05T16:07:32Z] ĐANG DỞ [DDv6 GĐ3-COMP job Taylor_20261205_160723]: goi canh tranh trong wt-ddv6-int | NEXT: doc ADDENDUM, muc 1 MARKET_KEY_RE
+- [2026-12-05T16:19:55Z] ĐANG DỞ [DDv6 GĐ3-COMP job Taylor_20261205_160723]: 6 commit tren session/ddv6-int (77d227351..2f4925a44), dang chay /tmp/ddv6/accept_comp.sh nen | NEXT: doc /tmp/ddv6/accept_comp.out, bus finding

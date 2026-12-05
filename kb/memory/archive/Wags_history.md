@@ -506,3 +506,6 @@ BAI HOC: append text phu vao $logfile cua job LA THAY DOI VAN BAN USER-FACING �
 
 ## Archived 2026-12-04 (keep=12 days=0 require_done=False)
 - [2026-11-20T10:07:07Z] [2026-11-20] Chờ user A/B: weekly_orphan_review bảo vệ cả thư mục ⇒ TRIM_DD gần tắt cho 36/57 dd_* (~1,9GB); B = guard mức file trong nhánh is_dd (weekly_orphan_review.py ~125). Nêu trong finding selfcheck-red-owner-sweep-2026-11-20-Wags.
+
+## Archived 2026-12-04 (keep=12 days=0 require_done=False)
+- [2026-11-25T02:32:19Z] [25/11] Plan-gate VÒNG CUỐI xong nhánh wags/plan-gate-rootfix-20261125 (mike 60bbabfa7, outer bbecd22bd), CHƯA merge — chờ arch-reviewer + user; merge mike trước outer; cron theo kb/cron_registry.md (có source wc_env.sh).

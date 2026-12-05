@@ -1,0 +1,49 @@
+{
+ "headline": "Tuần 30/11–04/12 +0,13%, kém VN-Index; hợp đồng tương lai lỗ, kéo giảm kết quả cổ phiếu",
+ "key_points": [
+  "Hiệu suất tuần +0,13% so với VN-Index +0,34%; từ khi bắt đầu −4,32% so với −10,78%.",
+  "Giá cổ phiếu đóng góp dương; giao dịch hợp đồng tương lai chỉ số bị lỗ.",
+  "Tỷ trọng cổ phiếu cuối tuần 39,4%; nợ ký quỹ bằng 0."
+ ],
+ "sections": {
+  "attribution": [
+   "VGS, FPT và VNM đóng góp dương lớn nhất; PVT và DRI âm.",
+   "Khoản còn lại bị âm, chủ yếu do lỗ hợp đồng tương lai hai phiên đầu tuần.",
+   "Phần này cũng gồm lãi tiền gửi, phí giao dịch phái sinh và chênh lệch đối chiếu."
+  ],
+  "trades": [
+   "Cổ phiếu: mua DRI, SIP; bán HT1, VPB.",
+   "Bảng chỉ gồm cổ phiếu; giao dịch hợp đồng tương lai không nằm trong bảng."
+  ],
+  "portfolio": [
+   "Tỷ trọng cổ phiếu thấp do không có tín hiệu mua mới; tiền rảnh không đầu tư chỉ số.",
+   "Biểu đồ phân bổ tính trên tổng tài sản; đầu tuần còn nợ ký quỹ.",
+   "Tính trên NAV, tỷ trọng cổ phiếu đầu tuần là 38,7%."
+  ],
+  "market": [
+   "VN-Index vẫn dưới MA20, MA50 và MA200; độ rộng cải thiện nhưng còn yếu.",
+   "Mô hình trạng thái ở Trung tính; trạng thái xấu hơn đang tích luỹ, chưa xác nhận.",
+   "Định giá thị trường chỉ để tham khảo, không phải tín hiệu mua bán."
+  ]
+ },
+ "outlook": [
+  {
+   "scenario": "Đi ngang trong biên của tuần",
+   "condition": "Giữ trên 1.634,41, thanh khoản thấp",
+   "invalidation": "Đóng cửa ngoài vùng 1.634,41–1.689,23",
+   "prob": "trung bình"
+  },
+  {
+   "scenario": "Hồi phục kỹ thuật",
+   "condition": "Đóng cửa trên 1.689,23, độ rộng cải thiện",
+   "invalidation": "Quay lại dưới 1.634,41",
+   "prob": "thấp"
+  },
+  {
+   "scenario": "Tiếp tục điều chỉnh",
+   "condition": "Đóng cửa dưới 1.634,41",
+   "invalidation": "Lấy lại 1.689,23",
+   "prob": "trung bình"
+  }
+ ]
+}

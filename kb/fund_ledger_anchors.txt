@@ -27,3 +27,7 @@ SEAL_MD5 ZaloPay 3a01e175ca38b1d3b6c1b7fbc33fa6c0 a5ecbd8dbdcaf0b6dc7facea6f27b1
 SEAL_MD5 SpaceX 84a1a18c666198bb2d9bd5f470dd48a9 ca7d040cc6f046c5538afa6bba40a3ce
 # 2026-11-28 07:30 ICT — chốt tuần tự động (ledger_seal_weekly.py) ZaloPay tới 2026-11-19
 SEAL_MD5 ZaloPay 602cfa185f769cfe99069cd7e69c167d dc9a2d2d11979a054e073f991975baad
+# 2026-12-05 07:30 ICT — chốt tuần tự động (ledger_seal_weekly.py) SpaceX tới 2026-11-27
+SEAL_MD5 SpaceX a3efefe84281371c40550ba9d7fd8c4e 530b01964a23294a97ba0b63bd26ca36
+# 2026-12-05 07:30 ICT — chốt tuần tự động (ledger_seal_weekly.py) ZaloPay tới 2026-11-27
+SEAL_MD5 ZaloPay ceb75dc8c98520fef782798a6cb73d95 c03fcf7dc1829003fbe69b93d9c8487d
