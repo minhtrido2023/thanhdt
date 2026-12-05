@@ -15,6 +15,7 @@ import fcntl
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -95,6 +96,12 @@ TABLES = {
         # Bảng lớn nhất hệ thống (~15,2M dòng, ~1M dòng/chunk năm) — 300s mặc định
         # không đủ cho 1 chunk (fail thật ở resync 2026-07-22).
         "query_timeout": 3600,
+        # Corp-action ghi đè Close/OHLC LỊCH SỬ mà KHÔNG đổi số dòng ⇒ drift-check chỉ đếm
+        # dòng không thấy ⇒ file năm cũ kẹt hệ số cũ ⇒ lợi suất giả ở ranh giới năm (đo
+        # 2026-12-05: 32/1.264 mã lệch >0,5% ở 2023-12-29, SJS +56,7%; executor đọc cache
+        # này cho rvol_20d LIVE). So SUM các cột này theo (năm, mã) để tự vá — xem
+        # _value_drift_tickers(). Chỉ bật cho bảng có cột giá điều chỉnh.
+        "drift_sum_cols": ["Close", "Open", "High", "Low"],
         "verify_sql": """
             SELECT COUNT(*) AS cnt, MAX(t.time) AS max_time
             FROM `{project}.tav2_bq.ticker` AS t
@@ -500,6 +507,137 @@ def _drifted_years(name: str, config: dict, chunk_dir: str, chunk_years, max_yea
     return drifted
 
 
+# Ngưỡng lệch tương đối của SUM theo (năm, mã). Nhiễu cộng dồn float đo thật = 2,2e-16
+# (file 2026 vừa tải vs BQ, 2026-12-05); sự kiện nhỏ nhất đáng bắt (cổ tức ~1% của một
+# mã) ≈ 1e-2 trên tổng của CHÍNH mã đó ⇒ 1e-9 cách xa cả hai nhiều bậc.
+VALUE_DRIFT_RTOL = 1e-9
+# Quá ngưỡng này trong 1 năm ⇒ tải lại cả năm (1 query) thay vì vá từng mã.
+VALUE_DRIFT_MAX_TICKERS = 300
+_TICKER_RE = re.compile(r"^[A-Z0-9][A-Z0-9_.\-]{0,15}$")
+
+
+def _value_drift_tickers(name: str, config: dict, chunk_dir: str, chunk_years,
+                         max_year: int, skip_years: set, qtimeout: int) -> dict:
+    """{năm: {mã}} cho năm CŨ có SUM(drift_sum_cols) theo mã ≠ BQ dù số dòng năm khớp.
+
+    Bắt đúng lỗ mà _drifted_years() bỏ sót: corp-action nhân lại Close/OHLC toàn bộ lịch
+    sử của 1 mã ⇒ số dòng y nguyên. MỘT query GROUP BY (năm, mã), so với SUM tính từ
+    parquet local. Mã có số dòng lệch cũng tính là lệch (vá lại toàn bộ dòng của mã đó).
+    FAIL-OPEN như _drifted_years (lỗi ⇒ {} ⇒ hành vi trước bản vá) nhưng log TO, vì im
+    lặng ở đây = seam tồn tại tiếp mà không ai thấy.
+    """
+    cols = config.get("drift_sum_cols")
+    if not cols:
+        return {}
+    col = config["partition_col"]
+    try:
+        sums = ", ".join(f"SUM(t.{c}) AS _s_{c}" for c in cols)
+        sql = (
+            f"SELECT EXTRACT(YEAR FROM t.{col}) AS _yr, t.ticker AS _tk, COUNT(*) AS _n, {sums}"
+            " FROM (" + config["sql"].replace("{project}", PROJECT) + ") AS t"
+            f" WHERE t.{col} < '{max_year}-01-01' GROUP BY _yr, _tk"
+        )
+        bq = bq_query_to_df(sql, max_rows=1_000_000, timeout=qtimeout)
+        need = {"_yr", "_tk", "_n"} | {f"_s_{c}" for c in cols}
+        if not need.issubset(set(bq.columns)):
+            raise ValueError(f"kết quả checksum thiếu cột (có: {list(bq.columns)})")
+        bq = bq.dropna(subset=["_yr"])
+        bq["_yr"] = bq["_yr"].astype(int)
+    except Exception as e:
+        log(f"  {name}: VALUE-DRIFT-CHECK BỎ QUA — seam corp-action KHÔNG được vá đêm nay ({e})")
+        return {}
+    out = {}
+    for yr in chunk_years:
+        if yr >= max_year or yr in skip_years:
+            continue
+        yr_path = os.path.join(chunk_dir, f"{yr}.parquet")
+        if not os.path.exists(yr_path):
+            continue
+        try:
+            loc = _pq.read_table(yr_path, columns=["ticker"] + cols).to_pandas()
+        except Exception as e:
+            log(f"  {name}: VALUE-DRIFT {yr} bỏ qua (đọc local lỗi: {e})")
+            continue
+        loc = loc.groupby("ticker").agg(_n=("ticker", "size"),
+                                         **{f"_s_{c}": (c, "sum") for c in cols})
+        rem = bq[bq["_yr"] == yr].set_index("_tk")[["_n"] + [f"_s_{c}" for c in cols]]
+        m = loc.join(rem, how="outer", lsuffix="_l", rsuffix="_b").fillna(0.0)
+        bad = m["_n_l"] != m["_n_b"]
+        for c in cols:
+            a, b = m[f"_s_{c}_l"], m[f"_s_{c}_b"]
+            bad |= (a - b).abs() > VALUE_DRIFT_RTOL * b.abs().clip(lower=1.0)
+        tks = set(m.index[bad])
+        if tks:
+            out[yr] = tks
+            log(f"  {name}: value-drift {yr}: {len(tks)} mã lệch giá "
+                f"(vd {', '.join(sorted(tks)[:5])}) — vá")
+    return out
+
+
+def _atomic_write_table(table, dest: str):
+    """Như atomic_to_parquet nhưng cho pyarrow.Table (giữ NGUYÊN schema file cũ)."""
+    tmp = _tmp_path(dest)
+    try:
+        _pq.write_table(table, tmp)
+        os.replace(tmp, dest)
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def _heal_value_drift(name: str, config: dict, chunk_dir: str, by_year: dict,
+                      max_year: int, qtimeout: int) -> set:
+    """Thay các dòng của mã lệch trong file năm cũ bằng dòng BQ hiện tại.
+
+    Trả về tập năm KHÔNG vá từng mã được ⇒ người gọi tải lại NGUYÊN năm (đường cũ, đã
+    kiểm chứng). Splice ở tầng Arrow và cast về ĐÚNG schema file cũ: các file năm phải
+    cùng schema thì consumer `read_table([...nhiều năm...])` (executor) mới đọc được.
+    Cast/cột lệch ⇒ không đoán, rơi về tải nguyên năm.
+    """
+    import pyarrow as pa
+    import pyarrow.compute as pc
+    col = config["partition_col"]
+    whole = {yr for yr, tks in by_year.items() if len(tks) > VALUE_DRIFT_MAX_TICKERS}
+    splice = {yr: tks for yr, tks in by_year.items() if yr not in whole}
+    all_tks = set().union(*splice.values()) if splice else set()
+    if not all_tks:
+        return whole
+    if not all(_TICKER_RE.match(str(t)) for t in all_tks):
+        log(f"  {name}: value-drift có mã lạ — tải lại nguyên năm thay vì vá")
+        return whole | set(splice)
+    in_list = ", ".join(f"'{t}'" for t in sorted(all_tks))
+    lo = min(splice)
+    sql = (config["sql"] + f" AND t.{col} >= '{lo}-01-01' AND t.{col} < '{max_year}-01-01'"
+           f" AND t.ticker IN ({in_list})")
+    try:
+        new = bq_query_to_df(sql, timeout=qtimeout)
+        new_yr = pd.to_datetime(new[col]).dt.year
+    except Exception as e:
+        log(f"  {name}: value-drift tải dòng vá lỗi ({e}) — tải lại nguyên năm")
+        return whole | set(splice)
+    for yr, tks in sorted(splice.items()):
+        yr_path = os.path.join(chunk_dir, f"{yr}.parquet")
+        try:
+            old = _pq.read_table(yr_path)
+            part = new[(new_yr == yr).values & new["ticker"].isin(tks).values]
+            if set(part.columns) != set(old.schema.names):
+                raise ValueError("cột BQ ≠ cột file cũ")
+            keep = old.filter(pc.invert(pc.is_in(old["ticker"],
+                                                 value_set=pa.array(sorted(tks)))))
+            add = pa.Table.from_pandas(part[old.schema.names], preserve_index=False)
+            add = add.cast(old.schema)
+            healed = pa.concat_tables([keep, add])
+            _atomic_write_table(healed, yr_path)
+            log(f"    {yr}: value-drift vá {len(tks)} mã, {old.num_rows}→{healed.num_rows} dòng")
+        except Exception as e:
+            log(f"  {name}: value-drift vá {yr} lỗi ({e}) — tải lại nguyên năm")
+            whole.add(yr)
+    return whole
+
+
 def download_table(name: str, config: dict, manifest: dict, delta: bool):
     """Download a table to parquet. Delta mode appends only new rows."""
     if config.get("full_only"):
@@ -533,6 +671,13 @@ def download_table(name: str, config: dict, manifest: dict, delta: bool):
             # không cần ai nhớ chạy --no-delta bằng tay.
             drifted = _drifted_years(name, config, chunk_dir, chunk_years, max_year,
                                     qtimeout)
+            # Lớp 2: số dòng khớp nhưng GIÁ bị corp-action ghi đè ⇒ vá đúng mã lệch;
+            # năm nào vá từng mã không được thì nhập vào `drifted` (tải lại nguyên năm).
+            vdrift = _value_drift_tickers(name, config, chunk_dir, chunk_years, max_year,
+                                          drifted, qtimeout)
+            if vdrift:
+                drifted |= _heal_value_drift(name, config, chunk_dir, vdrift, max_year,
+                                             qtimeout)
             total_rows = 0
             max_time_val = None
             for yr in chunk_years:

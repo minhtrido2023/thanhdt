@@ -156,6 +156,41 @@ ATC_POSTCLOSE_POLL_SEC = 15
 SESSIONS_CLOSE = next(st for name, st, _end, _cont in SESSIONS if name == "CLOSED")  # 14:45
 
 
+def _drop_year_seam_returns(tk, rets):
+    """Bỏ (NaN) lợi suất vắt ranh giới năm khi hệ số điều chỉnh Close/Price đổi tại đó.
+
+    `data/bq_cache/ticker/` chia file theo năm; file năm CŨ có thể kẹt hệ số corp-action
+    cũ (đo 2026-12-05: SJS +56,7%, 32/1.264 mã lệch >0,5% ở 2023-12-29) ⇒ cặp
+    (phiên cuối năm cũ → phiên đầu năm mới) mang một lợi suất GIẢ ⇒ rvol_20d phồng ⇒
+    nới chase cap / làm cùn EXTREME. Trong CÙNG một file năm hệ số đồng nhất nên chỉ
+    ranh giới năm mới cần soi.
+
+    Không phân biệt được "cache cũ kẹt hệ số" với "ex-date THẬT rơi đúng phiên đầu năm"
+    (cả hai đều làm Close/Price đổi tại ranh giới) ⇒ BỎ lợi suất đó trong cả hai trường
+    hợp, không bao giờ thay bằng lợi suất Price (Price-return ở ex-date thật cũng giả).
+    Mất 1 mẫu / 20 — tail(22) cho 21 lợi suất nên vẫn còn đủ 20.
+    Ngưỡng = 0,5% + nhiễu làm tròn Close 10đ (10/min Close). Hệ số đổi nhỏ hơn ngưỡng ⇒
+    KHÔNG che (lợi suất giả ≤ ~0,5–1%). Thiếu Price/Price≤0 ⇒ giữ nguyên như trước vá.
+    Không có ranh giới năm trong cửa sổ ⇒ trả `rets` y nguyên.
+    """
+    if "Price" not in tk.columns or len(tk) < 2:
+        return rets
+    yrs = tk["time"].dt.year.values
+    close = tk["Close"].values
+    price = tk["Price"].values
+    out = rets.copy()
+    for i in range(1, len(tk)):
+        if yrs[i] == yrs[i - 1]:
+            continue
+        c0, c1, p0, p1 = close[i - 1], close[i], price[i - 1], price[i]
+        if not (c0 > 0 and c1 > 0 and p0 > 0 and p1 > 0):
+            continue
+        tol = 0.005 + 10.0 / min(c0, c1)
+        if abs((c1 / p1) / (c0 / p0) - 1.0) > tol:
+            out.iloc[i] = float("nan")
+    return out
+
+
 def _parse_hhmm(s):
     """'HH:MM' → dt.time."""
     h, m = s.split(":")
@@ -1579,8 +1614,13 @@ class Executor:
             if not tickers:
                 return
             today = pd.Timestamp(self.plan.plan_date)
-            # ignore_metadata=True bypasses BQ dbdate pandas extension type annotation
-            table = _pq.read_table(chunk_files, columns=["time", "ticker", "Close"])
+            # ignore_metadata=True bypasses BQ dbdate pandas extension type annotation.
+            # Price (giá thô) chỉ dùng để dò seam năm (_drop_year_seam_returns); thiếu cột
+            # ⇒ đọc như cũ, không có lớp phòng thủ (không để lớp phụ đánh sập rvol).
+            try:
+                table = _pq.read_table(chunk_files, columns=["time", "ticker", "Close", "Price"])
+            except Exception:
+                table = _pq.read_table(chunk_files, columns=["time", "ticker", "Close"])
             df = table.to_pandas(ignore_metadata=True)
             df["time"] = pd.to_datetime(df["time"])
             df = df[df["ticker"].isin(set(tickers))]
@@ -1600,7 +1640,7 @@ class Executor:
                 if (tk["time"].iloc[-1] - tk["time"].iloc[0]).days > 40:
                     continue
                 prior_close = float(tk["Close"].iloc[-1])
-                rets = tk["Close"].pct_change().dropna()
+                rets = _drop_year_seam_returns(tk, tk["Close"].pct_change()).dropna()
                 if len(rets) < 5:
                     continue
                 rvol = float(rets.tail(20).std())
