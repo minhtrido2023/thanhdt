@@ -1904,7 +1904,9 @@ class Executor:
         return self._extreme_cache[key]
 
     def _extreme_regime_raw(self, o, q, now):
-        """EXTREME_DOWN gate (proposal §3c) — ADDITIVE, gated by extreme_regime_enabled (default OFF).
+        """EXTREME_DOWN gate (proposal §3c) — ADDITIVE, gated by extreme_regime_enabled (default OFF
+        trong config.DEFAULTS; BẬT theo account qua `overrides` — tính đến 2026-12-05 đang bật trên
+        paper `main` và LIVE ZaloPay + SpaceX).
 
         Trả True chỉ khi mã đang trong nhịp GIẢM bất thường đã xác nhận:
           (i)  last nằm trong extreme_band của SÀN ngày (cận limit-down) — chỉ cần quote, HOẶC
@@ -1958,7 +1960,8 @@ class Executor:
         ranh giới tuyệt đối), 1 quote lỗi chỉ làm trễ slice mua 1 chu kỳ (20s–8p) — không
         đặt lệnh sai giá, không kích sell-to-floor. Trigger (ii) 3-sigma (nhiễu thật) vẫn
         giữ nguyên 2-poll qua `_extreme_regime`. Fail-safe: thiếu floor/last → False.
-        Gated bởi extreme_regime_enabled (paper `main` only) — LIVE byte-identical."""
+        Gated bởi extreme_regime_enabled — tính đến 2026-12-05 đang bật trên paper `main` và LIVE
+        ZaloPay + SpaceX, nên guard này CHẠY trên đường tiền thật."""
         if not self.cfg.get("extreme_regime_enabled", False):
             return False
         try:
